@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: great-commission
+    runtime: node
+    plan: free            # change to "starter" ($7/mo, always on) when you launch for real
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

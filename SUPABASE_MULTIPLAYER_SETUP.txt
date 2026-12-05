@@ -1,0 +1,55 @@
+GREAT COMMISSION: OPEN WORLD — SUPABASE MULTIPLAYER
+
+PROJECT
+- Project ID: uxolwyhlmjuvekwylpnv
+- Project URL: https://uxolwyhlmjuvekwylpnv.supabase.co
+- The browser game is already configured with the Supabase publishable key you supplied.
+
+WHAT THIS BUILD DOES
+- Connects players to the shared Realtime channel: great-commission-world
+- Automatically connects after a player chooses a starting location.
+- Sends each player's geographic position and heading four times per second.
+- Shows other connected players as character models with their chosen clothing/appearance colors and name labels.
+- Uses latitude/longitude so players remain synchronized when they teleport or the local map recenters.
+
+SUPABASE DASHBOARD
+1. Open https://supabase.com/dashboard/project/uxolwyhlmjuvekwylpnv
+2. Confirm the Realtime service is available/enabled for the project.
+3. This version uses a PUBLIC Realtime channel (private: false), so it does not require a database table or the realtime.messages RLS policies for private channels.
+4. Do not put a service_role/secret key in the browser. The publishable key is intended for client-side use.
+
+DEPLOY
+1. Upload the ZIP contents to the existing Netlify site, keeping the folder layout intact.
+2. The deployed root must contain index.html and netlify.toml.
+3. The Overpass proxy must remain at netlify/functions/overpass.mjs.
+4. Open the deployed site, choose a starting location, and wait for the Multiplayer button to show ON.
+5. Open the site in a second browser/device and choose a location. Both players should appear when they are within about 12 km of each other.
+
+TEST
+- Use two different browser profiles or devices (not just two tabs sharing the same local storage).
+- Set different player names and character colors.
+- Move around and teleport both players to the same city/area; verify the avatars and name labels move.
+
+LIMITATIONS OF THIS FIRST MULTIPLAYER PASS
+- This is a first shared-player pass: player positions, heading, name, and appearance are synchronized.
+- Vehicle models, vehicle driving state, mission progress, church interiors, and mission rewards are not synchronized yet.
+- The first version uses one shared public channel for all players. It is intended for initial testing/small groups, not an unlimited high-population launch.
+- A live connection test against your Supabase project and deployed Netlify URL has not been performed from this build environment.
+
+ACCOUNTS (EMAIL + PASSWORD LOGIN)
+1. Supabase Dashboard > SQL Editor: paste and run SUPABASE_ACCOUNTS_SETUP.sql (creates the profiles table, security rules, and the sign-up trigger).
+2. Authentication > Providers: make sure Email is enabled.
+3. Authentication > Sign In / Providers > Email: "Confirm email" is ON by default. Leave it on (players must click an email link before signing in) or turn it off for instant sign-up while testing.
+4. Authentication > URL Configuration: set the Site URL to your Netlify address so confirmation links return to the game.
+5. Players pick Sign in / Create account / Play as guest on the start screen. Signed-in players keep their username and look on every device. Guests show up as "name (guest)".
+LIMITATION: the shared multiplayer channel is still public, so other players' positions/names are not cryptographically verified. The guest label and account usernames deter casual impersonation, but real enforcement would need a private Realtime channel with RLS policies.
+
+GMAIL-ONLY SIGN-UP + FORGOT PASSWORD
+- Sign-up accepts only name@gmail.com addresses (the page checks it, and the SQL trigger in SUPABASE_ACCOUNTS_SETUP.sql enforces it). Keep "Confirm email" ON so players must prove they own the Gmail address.
+- Forgot password: the player types their Gmail address, presses FORGOT PASSWORD, and clicks the emailed link, which opens the game with a "new password" box.
+- REQUIRED for reset links: Authentication > URL Configuration > Redirect URLs: add your Netlify site address (for example https://your-site.netlify.app/**).
+- Supabase's built-in email sender is rate-limited (a few emails per hour). For many players, add your own SMTP under Authentication > Emails > SMTP Settings.
+
+ACHIEVEMENTS
+- 1000 achievements (easy ones in the first minutes, near-impossible ones after hundreds of hours). The bar at the top shows unlocked / 1000; tap it to browse, filter and search.
+- Each achievement unlocks once. Progress saves in the browser and, for signed-in players, also to the account (run the "alter table ... progress" line in SUPABASE_ACCOUNTS_SETUP.sql) so it follows them to other devices. Guest progress stays in that browser.

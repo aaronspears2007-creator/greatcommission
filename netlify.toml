@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# The Overpass proxy lives at /.netlify/functions/overpass (netlify/functions/overpass.mjs).
+# Optional environment variables (Site settings > Environment variables):
+#   OVERPASS_BUDGET_MS   total proxy time budget, default 8500 (keep under your function timeout: 10 s default)
+#   OVERPASS_HEDGE_MS    delay before trying the next mirror in parallel, default 2000
+#   OVERPASS_ENDPOINTS   comma-separated list of Overpass /api/interpreter URLs to use instead of the defaults

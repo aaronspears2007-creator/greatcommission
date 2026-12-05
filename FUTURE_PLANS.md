@@ -1,0 +1,340 @@
+# Great Commission: Future Plans
+
+A wish list of features to add over time. None of this is committed or scheduled.
+Pick items when there's time, and move finished ones to the "Done" section at the bottom.
+
+## Wonders follow-ups
+
+- [ ] **Collision**: you can't walk through the models. Add climbable stairs on El Castillo and the Great Wall.
+- [ ] **Wonder missions**: mission-office tasks, such as sharing the gospel with tourists at each site.
+- [ ] **Bigger sites**:
+  - [ ] The Colosseum's inner corridors
+
+## Houses follow-ups
+
+- [ ] **Furniture store + placing furniture**: grocery, convenience and gas shops exist now (v47/v48), but nothing for the house yet. Add a furniture/home store, then let the player buy items and place them in their house (the `FURN` list in the Houses block is where furniture lives). Groceries from the pack could go in the house fridge.
+- [ ] **House upgrades** (selling a house was added in v38; the green flag in v37).
+
+## Time, calendar and holidays follow-ups
+
+Ideas from the time-system brainstorm that are not built yet (the first version is listed under Done).
+
+- [ ] **NPC weekday routines**: people at work or school on weekday daytimes, home in the evening, at church on Sunday.
+- [ ] **Offline church time**: decide whether bills and offerings keep running by the real date while the game is closed (with a cap so a missed week doesn't punish the player).
+- [ ] **Holiday world look**: v70 puts 50% more pedestrians out on any holiday. Still to do: trees or decorations on other buildings (v38 added Christmas lights on houses you own). (Workplaces already close on Christmas Day, New Year's Day, Thanksgiving and Easter.)
+- [ ] **Ministry events**: Easter egg hunt for neighborhood kids, Thanksgiving food drive, Christmas outreach.
+- [ ] **More countries' holidays**: v34 added Japan, Spain, Argentina, Colombia, South Africa, the Netherlands and Poland to the starter set (see `build()` in the Calendar block). v39 added Ireland, Sweden, Norway, Portugal, Chile, Peru, Ukraine, Greece, Indonesia, Jamaica, Uganda and Tanzania. v44 added Austria, Belgium, Switzerland, Denmark, Finland, Czechia, Hungary, Romania, Turkey, Vietnam, Thailand, Malaysia, Singapore, Pakistan, Bangladesh, Egypt, Ethiopia, Zimbabwe, Zambia, Rwanda, Ecuador, Venezuela, Bolivia, the Dominican Republic, Panama, Haiti, and a shared Sept 15 Independence Day for Guatemala, Costa Rica, Honduras, El Salvador and Nicaragua. Still to do: more countries and their variable holidays.
+- [ ] **Weekly missions**: a full weekly mission board and more weekday-specific bonuses (v43 added a starred weekly mission with a streak).
+
+## Jobs follow-ups
+
+- [ ] **Workplace interiors with real shift tasks, longer shifts** (requested; first version built in v30: every store, restaurant, fast-food place and cafe has an interior you walk into on shift, a 7-minute shift, customers and messes with multi-step tasks at stations, and clocking out at the door). v78 added delivery and restocking tasks. Still to do: more task types per business (cash drawer), the boss and coworkers as NPCs, unique layouts per business type (gas station, pharmacy, hardware store), and sounds.
+
+## Sound follow-ups
+
+- [ ] **Background music** (first version built in v33: streams music/track1.mp3, loops, Menu > Music and Music volume). v37 added ducking: the music dips while NPCs talk or the mission desk is open. Still to do: several tracks by mood (day, night, church, shift, vehicles) and crossfades.
+
+- [ ] **Sound effects everywhere** (requested; first version built in v32, all synthesized with WebAudio so there are no audio files; Menu > Sound turns it on or off). Done so far: button clicks, footsteps and water splashes, car/bike/jet ski/plane engines that follow speed, rain and thunder, doors (houses, vehicles, workplaces), church bells on planting and nearby services, banners, achievements, job task chimes, missed-task buzz and clock-out bell, vehicle crashes. v34 added a mission-complete fanfare, door-to-door knocking, and a separate Effects volume (Menu > Effects volume). v36 added mission step sounds. v37 added doors opening when someone answers your knock, wind (stronger in storms, blizzards and at speed), ambient birds by day and crickets at night, earthquake and tornado rumble with wildfire crackle, and plane takeoff and landing sounds. v39 added tire noise (cars and motorcycles, louder with speed and rain). Still to do: NPC and crowd murmur, church service music and offering sounds, and a smooth volume slider.
+
+## Shops follow-ups
+
+Built in v47 to v50: grocery stores, convenience stores, gas stations and banks (see Done).
+
+- [ ] **More shop types**: pharmacy (medicine, first aid), hardware store (tools, paint for the garage), clothing store (new outfits for the character), bookstore (Bibles, tracts to restock the tract mission), electronics, and a Christian bookstore.
+- [ ] **Buy supplies for missions**: buy the tracts, Christmas gift bags and food-drive boxes in a store instead of getting them free. A little cost makes money matter for ministry.
+- [ ] **Shop NPCs**: v71 added a chat with the cashier from the shop panel and v72 made cashiers remember you. Still to do: a visible cashier at the counter and other shoppers walking the aisles.
+- [ ] **Restaurants and fast food as customers**: sit down, order, and eat a meal for hunger (jobs already have interiors; the customer side does not).
+
+## Needs follow-ups
+
+Hunger and thirst arrived in v47.
+
+- [ ] **Cook at home follow-ups** (first version built in v71, see Done): a stove and counter you walk to in the kitchen instead of the pack popup, cooking time, more recipes by country, and food that spoils.
+- [ ] **Energy follow-ups**: the energy bar and resting in your bed were added in v57, and v58 made it drain faster when running, driving fast or working a shift. v70 added sleeping in hotels and motels. Still to do: sleeping at a friend's house.
+
+## Vehicles and fuel follow-ups
+
+Fuel arrived in v49.
+
+- [ ] **Fuel for boats** if boats are added (tank levels are saved per vehicle type since v64; the vehicles themselves are still not saved).
+
+## Bank follow-ups
+
+Savings accounts arrived in v50.
+
+- [ ] **Loan follow-ups** (first version built in v74, see Done): a mortgage tied to a particular house, bigger loans for a higher score, and interest that depends on the score.
+- [ ] **Mortgage and rent**: pay for a house over time, or rent a home for less.
+- [ ] **ATMs outside** banks and a card for paying in shops.
+- [ ] **Bank NPCs**: a teller to talk to, and bank hours that follow each country's own bank holidays (v57 closes banks on Sundays and common holidays).
+
+## Interiors and lighting follow-ups
+
+v52 toned the interiors down from near-white to gray.
+
+- [ ] **More light switches**: houses have one now (v56: lights off dims the room); still to do are switches in other buildings and window light that carries more of the day.
+- [ ] **Lighting that follows the time**: v64 did houses, workplaces, shops and banks (the church interior uses the outdoor lights and still does not follow the time).
+- [ ] **Interior style choices**: pick wall and floor colors for a house you own (paint from the hardware store idea above).
+- [ ] **Church interior details**: banners, stained glass that glows by day, and a pulpit, stage and band area.
+- [ ] **Unique layouts** for every shop type so no two kinds feel the same inside (gas station, pharmacy, bakery).
+
+## Character and health follow-ups
+
+- [ ] **Clothing and looks**: buy outfits in a clothing store, with the look visible on foot and in vehicles (the character's appearance already shows while riding).
+- [ ] **Getting sick and getting hurt**: colds in winter, injuries from crashes, with rest, medicine from a pharmacy or a doctor visit to recover.
+- [ ] **Hospital and clinic interiors**: visit someone as a ministry action, and pray with patients.
+- [ ] **Coat in blizzards**: weather already changes hunger and thirst (v55); still to do is needing a coat in cold and snow, with clothes from a clothing store.
+
+## People and relationships follow-ups
+
+- [ ] **Neighbors you get to know**: NPCs with names who remember you, and how many times you have visited or shared the gospel with them.
+- [ ] **Prayer requests follow-ups** (first version built in v72, see Done): requests from more kinds of people (neighbors, church members, missionaries), and answers that depend on what you do.
+- [ ] **Discipleship**: choose someone to meet with each week and watch them grow.
+- [ ] **Small groups and Bible studies**: host one in your house or a church once it is furnished.
+- [ ] **Friends list in multiplayer**: invite a friend to your house or church.
+
+## World events follow-ups
+
+- [ ] **Community events**: church potluck, VBS (vacation Bible school), baptism day, a mission trip departure.
+- [ ] **Disaster relief**: after an earthquake, tornado or wildfire, a relief mission to bring supplies and help rebuild.
+- [ ] **News board follow-ups** (the first version came in v63, see Done): disasters and mission needs in other places, community events once they exist, and a radio you can turn on in vehicles.
+
+## Quality and tools follow-ups
+
+- [ ] **Performance pass for phones**: cheaper interiors (fewer separate meshes, shared materials) and a check of the low-graphics mode inside buildings.
+- [ ] **Settings page**: one place for volumes, graphics, controls, brightness and text size (v55 added Interior light and Text size as buttons in MENU > Settings; a real page would gather them all).
+- [ ] **Guided tutorial**: a step-by-step first-time walkthrough with goals (a How to play guide and a first-play tip were added in v56).
+
+## Travel and transport follow-ups
+
+- [ ] **Public transport**: buses, trains and subways with stops and tickets, so you can travel without owning a vehicle.
+- [ ] **Airports with terminals**: walk-in terminals with check-in, tickets to other cities, and commercial flights as a fast way to far mission fields.
+- [ ] **Passport and visas**: stamps for each country you enter, with a check at the border or airport (ties into the wonders passport).
+- [ ] **Taxi and rideshare**: call a ride, or work as a driver for a job.
+- [ ] **Roadside events**: flat tires, a stranded driver to help, and hitchhikers to talk to and share the gospel with.
+
+## Missionary life follow-ups
+
+- [ ] **Language learning**: pick up phrases in the local language by talking to people, and unlock longer conversations as you learn (builds on local greetings and the full local-language dialogue idea).
+- [ ] **Build things for villages**: wells, clinics, schools and church buildings, paid for with money and built in steps with materials from a hardware store.
+- [ ] **Bible school or training**: classes that unlock new ministry options, such as preaching, counseling or teaching.
+- [ ] **Preaching**: a sermon you prepare and give at your church, with the length and topic affecting turnout.
+- [ ] **Worship band**: play an instrument or lead worship at a service; music affects offerings and attendance.
+- [ ] **Missionary journal follow-ups** (the first version came in v62, see Done): prayer answers in the diary, photos from photo mode attached to entries (v72 added answered prayers to the diary), and more kinds of milestones.
+
+## Economy follow-ups
+
+- [ ] **Own a business**: buy a shop you used to work at, hire NPC workers, set prices and earn income.
+- [ ] **Property market**: house prices that change by country and neighborhood, and renting out a house you own.
+- [ ] **Budget screen follow-ups** (first version built in v73, see Done): income other than jobs (selling a house, interest), this month vs. all time, and a spending goal.
+
+## Life in the world follow-ups
+
+- [ ] **Pets and animals**: adopt a dog or cat that follows you, with food from the store; wildlife that fits each region.
+- [ ] **Farming and gardens**: a garden at your house and community gardens that give food to share.
+- [ ] **Sports and recreation**: a park, basketball court or soccer field for meeting people, and a gym.
+- [ ] **Libraries, schools and post offices** as enterable buildings, each with a small activity.
+- [ ] **Phone**: an in-game phone for the calendar, map, messages, prayer requests and your bank balance.
+
+## Multiplayer safety and social follow-ups
+
+- [ ] **Chat filter, mute and report** buttons, and a kid-safe mode with limited chat.
+- [ ] **Trading and gifting** items and money between players.
+- [ ] **Shared houses and shared church buildings** with permission settings.
+- [ ] **Leaderboards by week** for missions, giving and discipleship (positive, team-friendly stats only).
+
+## Accessibility follow-ups
+
+- [ ] **Colorblind palette follow-ups**: v64 did the HUD and v79 the world markers (mission and tract markers, hungry and thirsty people, Christmas lights) and v80 the minimap dots (mission dot matches the marker, jet skis are round). Still to do: the disaster tint and any other colored 3D shapes.
+- [ ] **Custom controls and left-handed layout** for phone buttons.
+- [ ] **Sound-only alerts and a flashing-light option** (reduced motion with no camera shake was added in v56).
+
+## Mission and ministry
+
+- [ ] **Full local-language dialogue**: NPC conversations in the language of the country (greetings already work).
+- [ ] **Supply runs**: carry Bibles, food or medicine by car, boat or plane to remote villages.
+- [ ] **Missionary letters with real effects**: a named missionary you keep supporting, with letters that show progress, requests for prayer, and special needs you can meet with extra gifts (v55 added weekly support and short letters).
+- [ ] **Shopping-for-others missions**: buy specific groceries or medicine in a store and deliver them to a family.
+- [ ] **Daily and weekly missions that send you to a random world location** (v36 added a starred daily mission with a streak and v43 a weekly one; the location part is still to do).
+
+## World feel
+
+- [ ] **Real terrain height**, so Machu Picchu and Christ the Redeemer sit on actual mountains.
+- [ ] **Weather and a day/night cycle** that match the real location.
+- [ ] **More vehicles**: boat, helicopter, horse.
+
+## Multiplayer
+
+- [ ] **More sync**: share simulated time of day and lightning flashes, and let one player's disaster end for everyone at the same moment.
+- [ ] **More shared vehicle features** (v59 and v61 built the basics, see Done): taking over the driving of a friend's parked vehicle, a bigger plane or a bus with more seats, and vehicles that stay in the world for everyone (right now parked vehicles are shown by their owner while the owner is connected).
+- [ ] **Voice chat** to go with the emotes and the existing multiplayer setup.
+- [ ] **Co-op missions** and a shared mission board.
+- [ ] **Player-built churches** that other players can visit (v42 added joining real mapped churches, and cloud saves are now per account, which is the base this needs; it will also need a shared table).
+
+## Restricted countries, police and jail ministry (requested v84)
+
+Two linked features. The first is the risk and the law; the second is a place to serve people who end up behind bars. The game already has per-country data (fuel prices, holidays, greetings) to build the country list from, and Supply runs, Passport and visas, and Bookstore (see other sections) fit in here.
+
+- [x] **Smuggling Bibles into restricted countries** (first version built in v96; see Done)
+  - [x] A list of countries where Bibles are prohibited or heavily restricted, in one table in the code (country code, how strict, border check chance). Use a gentle, respectful tone: it is about serving the persecuted church, not about glory. Show a short note about the real situation when you arrive.
+  - [x] Buy Bibles (built without a bookstore type: buy at churches, libraries, community centres and shops, and Bibles are kept in the smuggling panel rather than the Pack) at a bookstore or Christian bookstore (needs the bookstore shop type) and keep them in the Pack as a separate item with a count and a weight/size limit.
+  - [x] Carry them (bag, under a seat or a hidden compartment bought in the smuggling panel, not in the Garage) across by car, boat or plane. Choose how to hide them (in a bag, under a seat, in a vehicle compartment you pay for in the Garage), which changes the chance of being searched.
+  - [x] Border and airport checks in restricted countries: a chance of being searched that depends on strictness, how many Bibles you carry, how you hid them and how suspicious you have been. Caught means the Bibles are taken and a fine, a warning or arrest.
+  - [x] Deliver them to a secret church, a contact or a safe house, shown on the map only after you earn the contact (a trust level with local believers). Pay is a thank-you letter, not money; the reward is trust, journal lines and achievements.
+  - [x] Journal, news board, prayer list and achievements for smuggling: first delivery, countries reached, Bibles delivered, close calls, and so on.
+- [ ] **Police and the law** (first version built in v85, see Done; the items below are what is still to do)
+  - [ ] Still to do from v85: police on foot who step out of the cruiser, a siren sound, more laws (red lights, trespassing, flying low over cities), different laws per country, police that avoid buildings when chasing, and (done in v86: arrests now go to a jail, see Done) 
+  - [ ] Police NPCs and patrol cars that exist in the world (more in cities, fewer in villages), with different laws per country (speed limits, running red lights, driving without fuel stops is fine, carrying banned items, entering closed areas, and so on).
+  - [ ] Law checks while you play: speeding, hitting people or vehicles, reckless driving, trespassing, flying low over cities, carrying banned goods. Police notice you only if they are close and can see you.
+  - [ ] A traffic stop: lights and siren, pull over, then a ticket with a fine that comes out of your wallet (and a note in the Budget screen). Paying is quick; running away raises your wanted level.
+  - [ ] A wanted level for serious or repeated offenses: police chase, then arrest. Arrest means a short jail stay (see below), a fine, and a record that follows you (the credit score from the bank loans could drop).
+  - [ ] Police in restricted countries are stricter about banned Bibles, and the punishment is harsher there (longer jail, deported home). Plan for a softer option for younger players.
+  - [ ] Settings: a switch to turn police off or make them lenient (for a calm game), and an achievement set for obeying the law (a long drive with no tickets) as well as for the first ticket and the first arrest.
+- [ ] **Jails as a building type**
+  - [ ] Add jail and prison to the building types (the map already tags police stations, jails and prisons in `BZ`; give them their own look, a fence or wall and a gate, and a name on the minimap).
+  - [ ] A walkable jail interior like the shops and workplaces: a front desk, a visitor room, a row of cells, a chapel or common room, and a yard. Same gray interior style and light rules as the other interiors (use `gcAmb()` and the `HIN` interior flag).
+  - [ ] Visiting hours, shown on the building, that follow each country's own days.
+  - [ ] Being arrested sends you to the nearest jail with a timer (a short game-time stay, with a way to pay bail or wait it out). While inside you can talk to other inmates and a chaplain.
+- [ ] **Jail ministry**
+  - [ ] Apply to be a volunteer jail chaplain at a jail (a new job or ministry track next to the job system), with a schedule and a background check step.
+  - [ ] Services and activities: hold a Bible study, lead a worship time, pray with inmates, write letters for them, and hand out Bibles (legal in most countries, and the permission rules differ by country).
+  - [ ] Inmate NPCs with names and stories who remember you; you can follow one person as they grow in faith, and watch them be released (ties into Discipleship and Neighbors you get to know).
+  - [ ] Help after release: a ride, a meal, a job reference, and a place at church. Each helped person is a journal milestone and a prayer request.
+  - [ ] Persecuted believers held in jails in restricted countries: visit and send letters (and later, pray for their release), which connects the smuggling and the jail ministry.
+  - [ ] Achievements for volunteer hours, Bible studies led, people baptized or released, letters written and visits made.
+
+## Hunting, fishing and leisure activities (requested v85)
+
+Things to do between missions, for fun and for ministry. Many tie into existing systems: hunger and thirst (Needs), the Pack, grocery stores and the bank, energy and resting, the calendar and seasons, and wildlife from the Pets and animals idea. Each new activity should come with achievements (see DEVELOPMENT_NOTES.md).
+
+- [ ] **Fishing**
+  - [ ] Buy a rod, bait and a fishing license at a bait or sporting goods shop (new shop types). Cast from any dock, pier, riverbank or lakeshore, or from a jet ski or boat.
+  - [ ] A small cast-wait-bite-reel mini game that works on a phone (tap to cast, tap when the float dips). Fish type and size depend on the water, region and time of day (dawn and dusk bite best), season and weather.
+  - [ ] Keep fish in the Pack: eat them (cook at home, v71), sell them at a market, or give them away to a hungry person or a family. Catch and release for a "Gentle Hands" achievement.
+  - [ ] Fishing rules: seasons, size limits and licenses that differ by country, which ties in with the police (a ticket for fishing without a license).
+  - [ ] Fishing buddies: invite a neighbor or another player to fish and talk. Quiet time at the water is a good place to share your faith and to pray.
+  - [ ] Achievements: first catch, species caught, biggest fish, fish given away.
+- [ ] **Hunting**
+  - [ ] Hunting license and a hunter safety class (a short quiz) before you can hunt. Buy gear at a sporting goods shop.
+  - [ ] Hunting seasons by animal and region, with legal areas (public land, not near houses or towns) and bag limits. Hunting out of season or in the wrong place is a crime the police can ticket (ties into the v85 police).
+  - [ ] Wildlife that fits each region (deer, rabbits, birds, boar) that moves and notices you; needs the Pets and animals / wildlife system first. Approach quietly, upwind, and wait.
+  - [ ] Keep it non-graphic and age-friendly: no gore, and a clear safety side (never aim near people, a safety check before you carry a weapon).
+  - [ ] Game meat goes to the Pack or to a food drive (a good ministry use), with a skills and tracking level that grows.
+  - [ ] A camera version (photo safari): photograph animals instead of hunting, which works with photo mode and has its own achievements. Offer it as the default for kids.
+- [ ] **Camping and hiking**: trails and a campsite with a tent and campfire, sleep outdoors to rest (energy), cook over the fire, see the stars, and make a campfire devotion with a friend or a youth group.
+- [ ] **Boating and sailing**: rent a canoe, rowboat or sailboat at a marina or dock (ties into fuel for boats and the More vehicles item).
+- [ ] **Sports and games**: pickup basketball, soccer, golf, bowling, tennis, and a pool or beach to swim in. Invite neighbors and make friends. A church league or tournament.
+- [ ] **Relaxing pastimes**:
+  - [ ] Bird watching with a bird list.
+  - [ ] Stargazing at night away from city lights.
+  - [ ] A picnic in a park.
+  - [ ] Playing a board game or cards with a neighbor.
+  - [ ] Reading on a bench, and a library with books you can read for a little bonus (ties into Libraries).
+  - [ ] Photography missions (photo mode already exists): take pictures of wonders, animals and sunsets for a gallery.
+  - [ ] Collecting shells, rocks or coins for a collection page.
+  - [ ] Fireworks and parades on holidays (ties into the calendar).
+- [ ] **Leisure rewards and balance**: a "Rest and play" bonus that refills the energy bar and calms stress, a leisure score in the Journal, and a small cost (license, bait, a day pass) so money matters. Leisure should never be required to progress.
+- [ ] **Leisure as ministry**: invite someone to fish, hike or play with you and talk, a Friday night game night at your house, a church camping trip, and outreach at a local park or ball field.
+- [ ] **Multiplayer**: fish or hike together, share a campfire, and shared catches on a leaderboard (positive, team-friendly stats only).
+
+## Done
+
+- [x] **v85 collisions and police**: you can now run into people and cars. Driving into a pedestrian knocks them down (they get up after 5 seconds) and driving into a car bounces you off; walking into people or cars pushes you out of the way. Police cruisers patrol the roads: speed near one and you are pulled over for a $75 ticket; hit a person or a car and you are WANTED (1 to 3 stars) and police chase you; if they catch you, you are arrested (fine, vehicle impounded, a short hold, then released). Lose them by outrunning them or hiding in a building. MENU > Settings > Police: ON, LENIENT (tickets only) or OFF. Budget screen has a Fines row. 7 new achievements.
+
+- [x] **v79 more holidays**: Yom Kippur and Sukkot (Israel, US), Buddha's Birthday (South Korea), Songkran, Apr 13 (Thailand, Laos, Cambodia, Myanmar) and Nowruz, Mar 21 (Iran, Afghanistan, Tajikistan, Azerbaijan, Uzbekistan, Kazakhstan, Kyrgyzstan, Iraq) are in the calendar, the news board and church-day crowds. Yom Kippur, Sukkot and Buddha's Birthday use the 2025 to 2030 date table; Songkran and Nowruz are fixed dates for any year. They do not close shops. 5 new news-board travel achievements.
+- [x] **v79 colorblind world markers**: with the Colorblind palette on, mission and tract markers turn reddish purple, hungry people orange, thirsty people sky blue, and the Christmas lights orange, blue, yellow and magenta (no red and green). It changes live when you toggle it.
+
+- [x] **v78 jobs and work button fix**: the JOBS / WORK button (and E) did nothing useful at grocery stores, convenience stores and gas stations, because E enters the shop or opens the gas pump first. Now the button always opens the jobs panel for the workplace you stand at, and Y does the same from the keyboard (the button says Y instead of E at those three kinds of place). MENU or ACTION > My job also opens the panel for the workplace you stand at, so you can apply there. The button says (closed) when your own workplace is shut.
+- [x] **v78 delivery tasks**: a third shift task, a delivery: unload it at the stockroom or kitchen (hold still a moment), then restock the shelf, shown as a crate. Slightly bigger tip, 90 seconds to finish. Achievement: Stockroom Hero.
+- [x] **v78 more faith holidays**: Rosh Hashanah (Israel, US), Holi (India, Nepal) and Vesak (Thailand, Singapore, Malaysia, Sri Lanka, Indonesia) in the calendar, the news board and the festival trips, 2025 to 2030 (moon dates can differ by a day).
+- [x] **v78 more journal milestones**: borrowing money, paying off a loan, a hotel stay and finishing a delivery task now write a diary line.
+
+- [x] **v75 hide button**: a HIDE button under the MENU button on the main screen hides all the top-of-screen details at once (info panel, wallet, needs and fuel, mission text, minimap, achievement bar); a SHOW button takes its place while everything is hidden. It is remembered between visits, and the per-item choices in MENU > Settings are not changed. The action buttons moved down a little to make room.
+- [x] **v74 loans and local prices**: the bank has LOANS AND CREDIT SCORE: borrow $100 to $2000 (the limit grows with your score, which starts at 600 and runs 300 to 850), owe 8% extra in 4 weekly payments taken from your wallet and then your savings when you visit the bank, and pay now or pay off early. A paid installment gives +10, a missed one -25 and a $5 fee, and paying off the loan +30. Shop prices now follow the country (a milder version of the fuel price level) with a "Local prices" line in the shop panel. Achievements: Borrower, Debt Free, Pay on Time, Good Credit, Local Prices.
+- [x] **v73 basket and budget**: in every shop the price buttons now fill a basket (with a total, a minus button for each line and Empty basket); Pay checks out once and shows a receipt (store, date, lines, total, wallet left). One item a week, picked from the things every shop sells, is a Weekly special at 25% off (it stacks with the holiday sale). The bank has a FULL BUDGET section: lifetime job income and spending by category (groceries, gas, hotels, garage, houses, offerings, missionary support) with percentage bars. Achievements: Checkout, Full Cart, Weekly Special, Balanced Books.
+- [x] **v72 prayer list**: asking a cashier how their day is, or a person you helped how they are doing, and then praying gives a prayer request. MENU > My Ministry > Prayer list shows what you are praying for (a Pray now button once a day each) and what was answered. Cashier requests are answered when you chat with that cashier again (after 10 minutes of real time); requests from people you cannot find again answer themselves after 20 minutes of play. Answers are written in the journal. Cashiers now remember you (a different greeting on return visits). Achievements: Prayer Warrior, Answered Prayer, Faithful in Prayer, Familiar Face.
+- [x] **v71 small updates**: (1) Cook at home: grocery stores sell ingredients (eggs, rice, vegetables, pasta, tomato sauce, chicken) that cannot be eaten raw; open the fridge (or the Pack) inside a house you own to see the KITCHEN and cook six recipes (vegetable omelet, egg sandwich, rice and vegetables, pasta with sauce, chicken soup, chicken and rice) that restore more than raw food. Cooked meals go in the pack and can be given away. (2) A longer conversation after you help someone: E now opens a dialogue (why are you helping, how are they doing, share the gospel, invite to church, pray). (3) Chat with the cashier from any shop panel: ask about their day, encourage, share hope, pray or invite. Achievements: Home Cook, Master Chef, Good News, Come and See, Check-Out Chat, Kind Words at the Counter.
+- [x] **v64 small updates**: tank levels are saved (a new car, motorcycle or jet ski starts with the fuel you left in the last one of its type, cloud saved); automatic church giving from savings (MENU bank: $10, $25 or $50 a week, split between the churches you joined, paid when you visit the bank); a monthly giving goal ($100 to $1000) with a progress bar that counts missionary support, church giving and $25 offerings; a Colorblind palette in MENU > Settings (blue and orange, striped danger bars, underlined empty bars); and interior light that follows the time of day (warmer and dimmer at night). Achievements: Where I Left Off, Faithful Tither, Setting a Goal, Goal Reached, Colors for Everyone, Cozy Evening.
+- [x] **v63 world news board**: MENU > My Ministry > News board. Holidays today and over the next 7 days in about 65 countries, grouped by holiday, with the nearest countries first and their distance; tap a place to travel there (it asks first). It also shows where you are, the weather and any disaster near you. Traveling from the board is logged in your journal. The journal also got four more milestone kinds (a pastor for a planted church, selling a house, the top job rank, raising a house flag). Achievements: Read All About It, Following the News.
+- [x] **v62 missionary journal**: MENU > My Ministry > Journal. A "by the numbers" page (missions, tracts, doors knocked, people invited, churches planted, offerings, shifts, photos, wonders, countries greeted, places explored) and a dated diary that fills itself with milestones (missions finished, wonders visited, disasters survived, new countries greeted, churches planted, houses bought, jobs and promotions, joining a church, letters from your missionary, rides with other players). You can also write your own notes. Keeps the last 120 entries, saved per account or guest and in the cloud. Achievements: Dear Diary, Pen to Paper, Chronicler.
+- [x] **v61 more shared vehicle seats and sounds**: the car now seats 3 passengers (4 people in all), and the motorcycle and jet ski each take one passenger (plane stays at one). You hear other players' engines (nearest driven vehicle within 90 m, planes within 450 m, louder when closer). Achievement: Full House.
+- [x] **v60 weather and disaster sync**: on Auto weather you follow the lowest-id player within 30 km, so nearby players share one sky (a manual weather choice stays your own). Disasters were already shared when they started; now every player update also carries the disaster that player is in and how long it has been going, so someone who walks into range or joins late still gets it, at the right moment. Achievements: Shared Sky, Storm Buddies.
+- [x] **v59 shared vehicles**: other players' vehicles are now visible (driven ones move smoothly with their paint color, parked ones stay where they were left, up to 4 per player), and a second player can ride along in a car or an airplane (walk up to a stopped vehicle with a free seat and press F or tap RIDE WITH ...; F again to get out once it has stopped). Passengers are seen sitting in the seat by everyone. Achievements: Hop In, Good Host, Flying Together, Traffic Jam.
+- [x] **v58 small updates**: energy drains faster with effort (running x1.8, driving at speed x1.3, working a shift x1.5, and they stack), and fuel prices change by country (about 55 countries, from very cheap to very pricey, shown in the gas station panel). Achievements: Pushing Through, Sticker Shock, Cheap Gas.
+- [x] **v57 small updates**: an energy bar (drops over about 2 hours, slows you at zero) that refills by resting or sleeping in your own bed, even on the real-time clock, plus coffee at convenience and grocery stores; holiday sales (about 20% off shop prices on any holiday); banks closed on Sundays and public holidays; and a budget summary in the bank (net worth, interest earned, missionary giving). Achievements: Bargain Hunter, Well Rested, Caffeinated, Running on Fumes, Closed for the Day, Well Off.
+- [x] **v56 small updates**: light switch (dims the room) and a fridge that opens your pack inside every house you own; Backup & restore (download a save file and load it back); a How to play guide with a first-play tip; High contrast mode; and Reduced motion (no camera shake). All in MENU > Settings except the house items. Achievements: Lights Out, Fridge Raider, Safety Net, Read the Manual, Clear View, Steady Hands.
+- [x] **v55 small updates**: quick eat/drink key (V, or the Quick use button in the Pack) and a low-bar warning sound; weather changes hunger and thirst (hot midday sun in June to August makes thirst 1.5x faster, storms and snow make hunger 1.25x faster); Interior light setting (Dim, Normal, Bright) and Text size setting (Normal, Large, Extra large) in MENU > Settings; and weekly missionary support from savings at the bank, with short letters back. Achievements: Quick Bite, Heat Wave, Light Touch, Easy Reading, Faithful Supporter, Mail Call.
+- [x] **v53 plans update**: new sections for interiors, character and health, relationships, world events and quality tools.
+- [x] **v52 interior tone**: interiors (houses, workplaces, shops, banks, church) now use muted gray walls, ceilings and lighting instead of near-white.
+- [x] **v50 banks**: enter any bank (9 AM to 5 PM), deposit and withdraw at the teller, savings earn 0.5% interest per real day (up to 14 days at once). Cloud saved. Achievements: first deposit, big saver, interest earned.
+- [x] **v49 gas pumps**: cars, motorbikes and jet skis burn fuel by distance; buy +10%, +25% or a fill-up at any gas station; empty tanks coast to a stop; HUD tank line. Achievements: Fill-up, gas spending, running dry.
+- [x] **v48 convenience stores and gas station shops**: small enterable shops with a limited item list.
+- [x] **v47 grocery stores, pack, hunger and thirst**: walk into grocery stores, buy food and drinks, keep them in the Pack (MENU), and keep hunger and thirst bars up or walk slower. Cloud saved.
+- [x] **v46 and v45 menu cleanup**: ACTION popup with the seven in-play actions, MENU in five collapsible groups with no repeated buttons, and the on-screen church button removed (E or ACTION still works).
+- [x] **v44 more holidays**: fixed national holidays for 26 more countries (see the holidays item above).
+- [x] **v43 small updates**: Thanksgiving Food Drive (Nov 14 to 30) and Easter Egg Hunt (the week before Easter) seasonal missions, same door-to-door system as Christmas Outreach; a starred weekly mission with a weekly streak; and a choice of shift length (4, 7 or 12 minutes, the long shift pays 10% extra). Achievements: Full Table, Thankful Heart, Basket Case, He Is Risen, Week Warrior, Steady Servant, plus one per new mission type.
+- [x] **v42 cloud save + join a church**: money, churches, houses, garage, job, calendar streak, daily mission, saved spots and church membership now save to the account profile (Supabase `profiles.save`), not just the device. Run SUPABASE_ACCOUNTS_SETUP.sql again once to add the column. New: join any real mapped church, give $25 offerings, and attend Sunday 10:00 / Wednesday 19:00 services as a member. Achievements: Church Family, Cheerful Giver, Faithful Member.
+- [x] **v41 Christmas Outreach**: a seasonal mission (Dec 1 to 26) at the mission desk. Load gift bags at the church, then deliver 15 gift bags to real mapped houses (same door-to-door system as the tract mission). Achievements: Santa's Helper (complete it), Gift Bearer, Merry Christmas.
+- [x] **v40 break room**: every workplace interior has a break room corner (table, fridge). Stand there and press E for a 6-second break (2 per shift): customers wait 30% longer for a minute and current tasks gain 10 seconds. Achievement: Break Time.
+- [x] **v39 small updates**: tire noise on cars and motorcycles, and national holidays for 12 more countries.
+- [x] **v38 small updates**: sell a house (SELL button by an owned house, 60% refund), sleep in your own bed (walk to the bed, press E; skips to 7:00 AM in simulated time only), and blinking Christmas lights on the front of every house you own from Dec 1 to Dec 26. Achievements: Good Night, Moving On, Deck the Halls.
+- [x] **v37 small updates**: green flag on every house you own, music ducking during NPC dialogue and at the mission desk, door-open sound when someone answers your knock, wind, birds by day and crickets at night, disaster rumble and fire crackle, plane takeoff and landing sounds. Achievements: Welcome Mat, Flying Colors, Wheels Up, Touchdown, Dawn Chorus, Night Music.
+- [x] **v35 tract mission**: hand out 25 gospel tracts at real mapped houses (markers, E to knock, fallback doors in sparse areas). Achievements: Paper Trail, Full Satchel.
+- [x] **v36 daily mission**: one starred mission type each day with a streak, plus mission step sounds. Achievements: Daily Duty, Faithful Servant.
+
+- [x] **v34 small updates**: separate Effects volume (Low/Medium/High, saved), mission-complete fanfare and door-knock sounds, national holidays for seven more countries, and a fix so a saved LOW music volume is remembered. Achievements: Sound Check, Knock Knock.
+- [x] **Time system**: the clock and date are now REAL by default, shifted to the local time of wherever you are (your device's time zone at home, the zone for your longitude when you travel). Changing the clock speed or the time slider in the weather panel switches to simulated time, where the date counter advances at midnight. The status box shows the date and any holiday (tap it, press L, or use the DO menu to open the calendar).
+- [x] **Calendar panel**: month grid with holidays marked, day details, next-holiday countdown, today's bonuses, and a "Set date" tool for testing (for example, jump to December 24).
+- [x] **Holidays**: Christian movable ones (Palm Sunday, Good Friday, Easter, Ascension, Pentecost), fixed ones (Christmas, New Year's, Halloween, and so on), Orthodox Christmas and Easter, plus a starter set of national holidays (US, Canada, UK, Australia, New Zealand, France, Germany, Mexico, Brazil, Philippines, India, South Korea, Italy, Nigeria, Ghana, Kenya). Holidays depend on the country you are standing in.
+- [x] **Holiday and weekday effects**: church turnout and offerings up on holidays (+25% to +50%) and on real Sundays (+15%); mission pay +25% on holidays and +10% on Mondays; more people home to answer the door on weekends and holidays; a banner on holidays.
+- [x] **Houses and time**: a wall clock and date in every house, window light that follows the time of day, and a Christmas tree, pumpkin or Easter eggs in season.
+- [x] **Daily streak and holiday achievements**: Faithful Visitor (days in a row), Holiday Spirit, Planner.
+- [x] **Buy a house**: walk up to any ordinary house, press H (or tap the button) to buy it with mission funds (price scales with size). Press E at its door to go inside a furnished room (bed, kitchen, sofa, table, empty bookshelf); walk back to the door and press E to leave. Achievements: Homeowner, Real Estate, Home Sweet Home.
+- [x] **Garage**: customize and level up the car, motorcycle, jet ski and plane (open it from the G menu or with K). Levels 1-10 come from usage (distance) or paid training; money buys Engine, Acceleration and Handling tiers (each tier needs a matching level). Paint, trim, light and stripe colours, racing stripe, an extra part per vehicle, underglow, and premium paints unlock with level. Achievements: Gearhead, Custom Shop, Big Spender, Vehicle Master and one per vehicle.
+- [x] **Bigger Great Wall**: now 1200 m long with 16 watchtowers, plus more mountains. Achievement: Wall Walker.
+- [x] **Petra gorge walk**: a winding 330 m gorge (the Siq) leading away from the Treasury. Achievement: Siq Explorer.
+- [x] **Church planting**: walkable church interior, door-to-door invites, visitors, Sundays, volunteer pastor, offerings and bills, self-sufficiency, then plant another church.
+- [x] **Wonders passport**: "World Traveler" achievement for visiting all seven wonders.
+- [x] **Save and share locations**: share link (?lat=&lon=), saved spots list, and a start-screen button for shared links.
+- [x] **Photo mode**: hides the UI and saves a PNG screenshot.
+- [x] **Low-graphics toggle**: lowers render resolution for phones.
+- [x] **Local greetings**: "Greet locals" action and door-to-door greetings in the local language, by country.
+- [x] **Wonder compass and labels**: HUD arrow and distance to the nearest wonder, plus floating name labels on wonders within 4 km.
+- [x] **Emotes**: emote menu; other players see them above your head in multiplayer.
+- [x] **Achievements for churches, photos, spots, share links, low graphics, emotes and greetings.**
+
+- Church services on the real calendar: Sunday 10:00 AM and Wednesday 7:00 PM, following the game clock and date (real time by default). Wednesday is a smaller midweek service.
+- Jobs at stores and restaurants: apply (one job at a time), work timed shifts with tasks and tips, get promoted through five ranks. Church missions no longer pay; money is the wallet.
+- Special church services: Good Friday and Christmas Eve at 7 PM and an Easter sunrise service at 6 AM (bigger turnout than Wednesday).
+- The calendar panel lists the church services on the selected day.
+- Stores and restaurants are closed on Christmas Day, New Year's Day, Thanksgiving and Easter Sunday, so jobs can't be worked then.
+- Fuel efficiency upgrade tier in the Garage (v67): a fourth tier for the car, motorcycle and jet ski that adds 8% fuel range per tier (planes do not use fuel, so they do not show it).
+- Out of fuel help (v67): buy fuel cans at any gas station (up to 5, saved per account), then walk back to an empty vehicle and pour one in (+30%) with E or the USE FUEL CAN button.
+- Plane fuel and airport fuel stop (v68): airplanes burn fuel by distance (about 150 km on a full tank, longer with the Garage fuel efficiency tier) and refuel at any mapped airport. Land on the ground near a runway, slow down, and press E or the REFUEL PLANE button. A plane never starts below 25%.
+- Food for others (v69): about one pedestrian in four is hungry (orange marker) or thirsty (blue marker); stand close and press E or the GIVE button to hand over food or water from your pack. v70 added a short prayer after helping (E within 12 seconds). v71 added the longer conversation. Still to do: people in need at fixed places (shelters, church doors).
+- [x] **v77 lunar and faith holidays**: Chinese New Year, Diwali, Ramadan begins, Eid al-Fitr, Eid al-Adha, Hanukkah and Passover are in the calendar, news board and church-day crowds for the countries that keep them, from a date table for 2025 to 2030 (moon dates can differ by a day). Shops, jobs and banks are closed on Chinese New Year, both Eids and Diwali. Still to do: dates after 2030 and more faiths and countries (v78 added Rosh Hashanah, Holi and Vesak; v79 added Yom Kippur, Sukkot, Buddha's Birthday in Korea, Songkran and Nowruz; v80 added Eid, Diwali and Holi in more countries; dates after 2030 are still missing).
+- [x] **v77 letters home**: MENU > My Ministry > Letters home. Write a letter built from your latest diary entries, with an optional personal line; supporters write back within about 15 minutes with a gift ($15 to $120, more for more news). One letter every 4 hours. 4 new achievements.
+- [x] **v80 small updates**: Eid (and Ramadan) now appear in about 45 more Muslim-majority countries, Diwali in Fiji, Mauritius, Trinidad, Guyana, Suriname and Myanmar, and Holi in Fiji, Guyana, Trinidad, Suriname, Mauritius and Bangladesh (shops, jobs and banks close on those days in those countries only). Colorblind palette now covers the minimap. 3 new achievements for traveling to Eid, Diwali and Chinese New Year from the news board.
+## Done in v86
+- Jail: arrested players are taken to a walkable jail for 5 to 10 minutes (by wanted level) with guards, cells, cafeteria, gym, yard and activities. Still to do: bail, visitors, jail chaplain ministry, a jail building on the real map.
+
+## Done in v91
+- Police siren sound during stops and chases; bail to leave jail early ($50 per minute left). Still to do: a siren that fades with distance, visitors, jail chaplain ministry.
+
+## Done in v92
+- Siren fades with distance; named inmates who remember you (first step of the inmate NPC item); stargazing at night (relaxing pastimes). Still to do: inmates released into discipleship, a stargazing spot with a star list.
+
+## Done in v93
+- Bird watching with a bird list, rock hunting, and a Nature log page (relaxing pastimes). Still to do: shells at the water, coins, a gallery of photos, birds that appear in the world.
+
+## Done in v94
+- Quiet time with a verse to read, holiday fireworks, and a Rest and play energy bonus for pastimes. Still to do: a leisure score in the Journal, a bench or park spot for quiet time, fireworks seen in the 3D sky instead of an overlay.
+
+## Done in v95
+
+- [x] Jobs: 10 ranks per ladder with higher pay and a rank achievement.
+- [x] Houses: much higher prices (tiers and a local market factor), exterior paint (walls, trim, roof, door), interior colours, and extras (fence, flower beds, mailbox, porch lights, plants, wall art, floor lamp), with new achievements.
+
+## Done in v96
+
+- [x] Bible smuggling: restricted-country table with checkpoints, buying and hiding Bibles, suspicion, fines or a short hold (follows the Police setting), hidden churches shown as blue lanterns after you earn trust, thank-you letters, journal, news board and prayer list lines, and 10 achievements.
+- Still to do: a real bookstore shop type, putting Bibles in the Pack, Garage compartments per vehicle, stricter police in restricted countries (see the Police item), and visiting jailed believers (see Jail ministry).
