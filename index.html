@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementByI
 <div class="mg open"><button class="mh" type="button">🧭 Explore &amp; Travel</button><div class="pg"><button data-m="tp">🌍 Teleport</button><button data-a="home">🏠 Go home</button><button data-a="sethome">📍 Set home here</button><button data-a="savespot">📌 Save this spot</button><button data-a="spots">⭐ Saved spots</button><button data-a="copy">📋 Copy coordinates</button><button data-a="share">🔗 Copy share link</button></div></div>
 <div class="mg"><button class="mh" type="button">⛪ My Ministry</button><div class="pg"><button data-a="manage">⛪ My churches</button><button data-a="journal">📖 Journal</button><button data-a="prayers">🙏 Prayer list</button><button data-a="smuggle">📖 Bible smuggling</button><button data-a="letters">✉️ Letters home</button><button data-a="news">📰 News board</button><button data-a="plant">🌱 Plant a church</button><button data-a="calendar">📅 Calendar (L)</button><button data-m="mp">👥 Multiplayer</button></div></div>
 <div class="mg"><button class="mh" type="button">🚗 Vehicles &amp; Character</button><div class="pg"><button data-m="car">🚗 Car</button><button data-m="moto">🏍️ Bike</button><button data-m="ski">🚤 Jet Ski</button><button data-m="plane">✈️ Plane</button><button data-m="clearv">🧹 Remove vehicles</button><button data-a="garage">🔧 Garage (K)</button><button data-a="pack">🎒 Pack (eat &amp; drink)</button><button data-m="char">🧍 Character</button></div></div>
-<div class="mg"><button class="mh" type="button">⛅ World</button><div class="pg"><button data-m="wx">⛅ Time &amp; Weather</button><button data-d="toggle">🌪️ Disasters: RARE</button><button data-d="quake">🌍 Test earthquake</button><button data-d="tornado">🌪️ Test tornado</button><button data-d="fire">🔥 Test wildfire</button><button data-d="blizzard">❄️ Test blizzard</button><button data-a="npc">👥 NPCs on / off (N)</button><button data-a="stars">🌠 Stargaze</button><button data-a="birds">🐦 Watch birds</button><button data-a="rocks">🪨 Hunt for rocks</button><button data-a="nature">📖 Nature log</button><button data-a="quiet">📖 Quiet time</button><button data-a="fireworks">🎆 Fireworks</button></div></div>
+<div class="mg"><button class="mh" type="button">⛅ World</button><div class="pg"><button data-m="wx">⛅ Time &amp; Weather</button><button data-d="toggle">🌪️ Disasters: RARE</button><button data-d="quake">🌍 Test earthquake</button><button data-d="tornado">🌪️ Test tornado</button><button data-d="fire">🔥 Test wildfire</button><button data-d="blizzard">❄️ Test blizzard</button><button data-a="npc">👥 NPCs on / off (N)</button><button data-a="stars">🌠 Stargaze</button><button data-a="birds">🐦 Watch birds</button><button data-a="rocks">🪨 Hunt for rocks</button><button data-a="nature">📖 Nature log</button><button data-a="quiet">📖 Quiet time</button><button data-a="fireworks">🎆 Fireworks</button><button data-a="coins">🪙 Coin hunt</button><button data-a="picnic">🧺 Picnic ($5)</button></div></div>
 <div class="mg"><button class="mh" type="button">⚙️ Settings</button><div class="pg"><button data-a="sound">🔊 Sound: ON</button><button data-a="sfxvol">🔊 Effects volume: MEDIUM</button><button data-a="music">🎵 Music: ON</button><button data-a="musicvol">🔉 Music volume: MEDIUM</button><button data-a="low">🪶 Low graphics: OFF</button><button data-a="intlight">💡 Interior light: NORMAL</button><button data-a="txtsize">🔤 Text size: NORMAL</button><button data-a="hcontrast">◐ High contrast: OFF</button><button data-a="colorblind">🎨 Colorblind palette: OFF</button><button data-a="reduce">🌀 Reduced motion: OFF</button><button data-a="howto">❓ How to play</button><button data-a="backup">💾 Backup &amp; restore</button><button data-a="hud">🙈 Hide / show HUD</button><button data-a="hv_top">🧾 Info panel: SHOWN</button><button data-a="hv_funds">💵 Wallet: SHOWN</button><button data-a="hv_needs">❤️ Needs &amp; fuel: SHOWN</button><button data-a="hv_mis">📋 Mission text: SHOWN</button><button data-a="hv_mini">🗺️ Minimap: SHOWN</button><button data-a="hv_ach">🏆 Achievement bar: SHOWN</button><button data-a="photo">📷 Photo mode</button><button data-a="police">🚓 Police: ON</button><button data-a="full">⛶ Fullscreen</button><button data-a="refresh">🔄 Refresh game</button><button data-a="level">👀 Look level</button></div></div></div></div>
 <div id="actPop" class="pop"><div class="popCard"><h2>Actions <button class="x" data-close>Close</button></h2>
 <div class="pg"><button data-a="interact">🤝 Interact / Church</button><button data-a="veh">🚪 Enter / Exit vehicle</button><button data-a="mission">📋 Mission office</button><button data-a="job">💼 My job</button><button data-a="emote">😀 Emote</button><button data-a="greet">👋 Greet locals</button></div></div></div>
@@ -821,7 +821,8 @@ snap(la,lo);base.clear();detail.clear();bClear();
 if(keep){const f=ll=>[lx(ll[1]),lz(ll[0])];let q=f(pll);P.position.x=q[0];P.position.z=q[1];zs.forEach((z,i)=>{q=f(zl[i]);z.position.x=q[0];z.position.z=q[1]});vs.forEach((v,i)=>{q=f(vl[i]);v.g.position.x=q[0];v.g.position.z=q[1];if(v.runway&&rl[i]){q=f(rl[i]);v.runway.position.x=q[0];v.runway.position.z=q[1]}})}
 else{clearVehs();zs.forEach(killMan);zs=[];P.position.x=HX;P.position.z=HZ}
 base.update(P.position.x,P.position.z);detail.update(P.position.x,P.position.z);bUpdate(P.position.x,P.position.z)}
-function teleport(la,lo){achEvent('tp');if(mission)mAbort('Mission cancelled — you teleported away');if(!isFinite(la)||!isFinite(lo)){$('pc').textContent='Invalid coordinates';return}la=Math.max(-84,Math.min(84,la));lo=wrapLon(lo);recenter(la,lo,false);placeName='...';lastNameT=0;nlx=1e9;nameSeq++;hideTp()}
+function gcJailed(){return !!(window.HIN&&window.HIN.jail)}
+function teleport(la,lo){if(gcJailed()){say('⛓️ You can\'t teleport while you\'re in jail.');return}achEvent('tp');if(mission)mAbort('Mission cancelled — you teleported away');if(!isFinite(la)||!isFinite(lo)){$('pc').textContent='Invalid coordinates';return}la=Math.max(-84,Math.min(84,la));lo=wrapLon(lo);recenter(la,lo,false);placeName='...';lastNameT=0;nlx=1e9;nameSeq++;hideTp()}
 function lookupName(){const my=++nameSeq,ep=bEpoch;lastNameT=performance.now();nlx=P.position.x;nlz=P.position.z;const ll=toLL(nlx,nlz);
 fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&accept-language=en&lat='+ll[0]+'&lon='+ll[1]).then(r=>r.json()).then(d=>{if(my!==nameSeq||ep!==bEpoch)return;const a=d.address||{};
 const parts=[a.neighbourhood||a.suburb||a.hamlet||a.village||a.town||a.city||a.county,a.state||a.country].filter((v,i,arr)=>v&&arr.indexOf(v)===i);
@@ -991,7 +992,7 @@ $('mpName').value='Missionary-'+MP_ID.slice(0,4);
  const showIn=on=>{$('authOut').style.display=on?'flex':'none';$('authIn').style.display=on?'none':'flex';document.querySelectorAll('.profBar').forEach(b=>b.style.display=on?'none':'flex')};
  let rec=/type=recovery/.test(location.hash);function showRec(){$('authRec').style.display='flex';msg('Choose a new password for your account.');lock(true)}
  // ---- v42 cloud save: everything saved per account (wallet and churches, houses, garage, job, calendar streak, daily mission, saved spots, church membership) is copied to profiles.save so it follows the account to any device ----
- const CPRE=['gc_church_','gc_garage_','gc_job_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
+ const CPRE=['gc_church_','gc_coins_','gc_picnic_','gc_garage_','gc_job_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
  const cloudSnap=id=>{const d={};CPRE.forEach(p=>{try{const v=localStorage.getItem(p+'u'+id);if(v!==null)d[p]=v}catch(e){}});return d};
  async function cloudPull(id){try{const c=sb();if(!c)return;const r=await c.from('profiles').select('save').eq('id',id).maybeSingle();if(r.error){cloudOK=false;console.warn('[cloud save] pull failed',r.error.message);return}
   const sv=r.data&&r.data.save;if(sv&&sv.d&&sv.t){let lt=0;try{lt=+localStorage.getItem('gc_cloudt_'+id)||0}catch(e){}
@@ -1160,12 +1161,18 @@ F.push(['busted','World','Busted','arrests',[1,3,10],0,0,'n','Get arrested {} ti
 F.push(['quiettime','Churches','Quiet Time','quiet_times',[1,10,50],0,0,'n','Spend quiet time in the Word {} times']);
 F.push(['verselist','Churches','Hidden in My Heart','verse_types',[1,5,10,20],0,0,'n','Read {} different verses in quiet time']);
 F.push(['fireshow','World','Holiday Sparks','fireworks',[1,5,15],0,0,'n','Watch holiday fireworks {} times']);
-F.push(['restplay','World','Rest and Play','leisure',[1,10,50,200],0,0,'n','Rest with a pastime (stars, birds, rocks, quiet time, fireworks) {} times']);
+F.push(['restplay','World','Rest and Play','leisure',[1,10,50,200],0,0,'n','Rest with a pastime (stars, birds, rocks, coins, picnics, quiet time, fireworks) {} times']);
 F.push(['birdwatch','World','Quiet Observer','bird_looks',[1,10,50],0,0,'n','Go bird watching {} times']);
 F.push(['birdlist','World','Bird List','birds_types',[1,5,12,24],0,0,'n','Spot {} different birds']);
 F.push(['rockhunt','World','Rock Hound','rock_looks',[1,10,50],0,0,'n','Hunt for rocks {} times']);
 F.push(['rocklist','World','Rock Collection','rocks_types',[1,5,10,16],0,0,'n','Collect {} different rocks and stones']);
 F.push(['stargaze','World','Heavens Declare','stargazes',[1,10,30],0,0,'n','Stargaze at night {} times']);
+F.push(['coinhunt','World','Penny Pincher','coin_looks',[1,10,50],0,0,'n','Search for coins {} times']);
+F.push(['coinworld','World','Coins from Everywhere','coin_types',[1,5,15,40],0,0,'n','Find coins from {} different countries']);
+F.push(['coinrare','World','Silver Lining','coin_rare',[1,5],0,0,'n','Find {} rare silver coins']);
+F.push(['picnic','World','Blanket and Basket','picnics',[1,5,20],0,0,'n','Have a picnic {} times']);
+F.push(['jailbreak','World','Great Escape','jail_escapes',[1,3],0,0,'n','Escape from jail {} times']);
+F.push(['jailcaught','World','Busted','jail_caught',[1,5,15],0,0,'n','Get caught trying to escape jail {} times']);
 F.push(['inmatemeet','World','Making Friends Inside','inmates_met',[1,3,6],0,0,'n','Get to know {} different inmates']);
 F.push(['inmatechat','World','Listening Ear','inmate_chats',[1,10,30],0,0,'n','Talk with inmates {} times']);
 F.push(['siren','World','Hear the Sirens','sirens',[1,10,50],0,0,'n','Hear police sirens during {} stops or chases']);
@@ -1406,7 +1413,7 @@ cv.addEventListener('pointerdown',e=>{beginLookPointer(e);try{cv.setPointerCaptu
 window.addEventListener('pointermove',moveLookPointer,{passive:true});
 window.addEventListener('pointerup',endLookPointer);window.addEventListener('pointercancel',endLookPointer);
 // tap the minimap to teleport (minimap is centered on you, ~1.2 km across)
-mini.addEventListener('pointerdown',e=>{const r=mini.getBoundingClientRect(),k=WIN/r.width;P.position.x+=(e.clientX-r.left-r.width/2)*k;P.position.z+=(e.clientY-r.top-r.height/2)*k;if(drv){drv.g.position.x=P.position.x;drv.g.position.z=P.position.z}e.stopPropagation()});
+mini.addEventListener('pointerdown',e=>{if(gcJailed()){e.stopPropagation();return}const r=mini.getBoundingClientRect(),k=WIN/r.width;P.position.x+=(e.clientX-r.left-r.width/2)*k;P.position.z+=(e.clientY-r.top-r.height/2)*k;if(drv){drv.g.position.x=P.position.x;drv.g.position.z=P.position.z}e.stopPropagation()});
 $('re').onclick=reset;
 // ---------- VEHICLES: car, motorcycle (land only) and jet ski (water only). F / ENTER button to get in or out ----------
 const VS={car:{n:'Car',max:30,ac:15,br:28,drag:5,turn:2.1,rad:1.7},moto:{n:'Motorcycle',max:36,ac:22,br:30,drag:4,turn:2.8,rad:.9},ski:{n:'Jet ski',max:26,ac:13,br:16,drag:2.2,turn:2.0,rad:1},plane:{n:'Airplane',max:230,ac:20,br:32,drag:1.2,turn:.42,rad:5}};
@@ -1440,7 +1447,7 @@ function paintV(v,pc){if(pc==null||!Number.isFinite(+pc))return;let pd=null;v.g.
 function mkRemoteVeh(t,pc){window.__mpMk=true;let v;try{v=mkVeh(t,0,0,0)}finally{window.__mpMk=false}v.rider.visible=false;paintV(v,pc);return v}
 // the players riding with this driver, sorted by id (the seat is the position in this list; if the vehicle is over-full the highest ids lose out)
 function ridersOf(did){const a=[];if(pax&&pax.id===did)a.push(MP_ID);for(const [id,r] of remotePlayers){if(r.data&&r.data.ride===did)a.push(id)}return a.sort()}
-function mpFindRide(){if(!mpConnected||pax||drv)return null;let best=null,bd=6.5;
+function mpFindRide(){if(!mpConnected||pax||drv||gcJailed())return null;let best=null,bd=6.5;
  for(const [id,r] of remotePlayers){const d=r.data;if(!d||!d.veh||!r.vv||!r.sm)continue;const t=d.veh.t;if(!MSEAT[t]||MSEAT[t].length<2)continue;
   if(Math.abs(+d.veh.v||0)>(t==='plane'?2:3)||(+d.veh.y||0)>1.5)continue;if(ridersOf(id).length>=MSEAT[t].length-1)continue;
   const dd=Math.hypot(r.sm.x-P.position.x,r.sm.z-P.position.z);if(dd<bd){bd=dd;best=id}}return best}
@@ -1479,7 +1486,7 @@ function say(t){const m=$('msg');m.textContent=t;clearTimeout(say.t);say.t=setTi
 function cleanVeh(dt){vehT-=dt;if(vehT>0)return;vehT=2;vs=vs.filter(v=>{if(v!==drv&&vdist(v)>1500){killVeh(v);return false}return true})}
 function nearestAirportRunway(){let best=null,bd=Infinity;chunks.forEach(c=>(c.airports||[]).forEach(a=>{const dx=a.x2-a.x1,dz=a.z2-a.z1,l2=dx*dx+dz*dz,t=Math.max(0,Math.min(1,((P.position.x-a.x1)*dx+(P.position.z-a.z1)*dz)/(l2||1))),x=a.x1+t*dx,z=a.z1+t*dz,d=Math.hypot(P.position.x-x,P.position.z-z);if(d<bd){bd=d;best={...a,nearX:x,nearZ:z,dist:d}}}));return best}
 function spawnPlane(){if(paused||over)return;if(drv){say('Exit your current vehicle first');return}const a=nearestAirportRunway();if(!a||a.dist>220){say('You can only get an airplane at an airport. Go to a mapped airport runway.');return}if(a.length<350){say('This runway is too short for the airplane');return}vs=vs.filter(v=>{if(v.t==='plane'&&v!==drv){killVeh(v);return false}return true});const d1=Math.hypot(P.position.x-a.x1,P.position.z-a.z1),d2=Math.hypot(P.position.x-a.x2,P.position.z-a.z2),forward=d1<d2,dx=a.x2-a.x1,dz=a.z2-a.z1,h=forward?Math.atan2(dx,dz):Math.atan2(-dx,-dz),ux=Math.sin(h),uz=Math.cos(h),startX=(forward?a.x1:a.x2)+ux*24,startZ=(forward?a.z1:a.z2)+uz*24;const v=mkVeh('plane',startX,startZ,h);v.g.position.y=0;const runway=new THREE.Mesh(new THREE.BoxGeometry(a.width,.12,a.length),new THREE.MeshLambertMaterial({color:0x34383c}));runway.position.set((a.x1+a.x2)/2,.02,(a.z1+a.z2)/2);runway.rotation.y=Math.atan2(dx,dz);sc.add(runway);v.runway=runway;enterVeh(v);say('Airplane ready on '+a.name+'. W accelerate · Space take off / climb · Ctrl descend · A/D steer');}
-function spawnVeh(t){if(paused||over)return;if(drv){say('Exit first (F)');return}
+function spawnVeh(t){if(paused||over)return;if(gcJailed()){say('⛓️ No vehicles while you\'re in jail.');return}if(drv){say('Exit first (F)');return}
  const S=VS[t],px=P.position.x,pz=P.position.z;let s=null;
  const front=ok=>{for(const d of[5,7,10,14,20,30,45])for(const o of[0,.5,-.5,1,-1,1.6,-1.6,2.4,-2.4]){const a=yaw+o,x=px+Math.sin(a)*d,z=pz+Math.cos(a)*d;if(ok(x,z))return[x,z]}return null};
  if(t==='ski'){s=front(wOK)||waterSpot();if(!s){say('No water found nearby (map may still be loading)');return}}
@@ -1866,7 +1873,7 @@ const veh={car:()=>spawnVeh('car'),moto:()=>spawnVeh('moto'),ski:()=>spawnVeh('s
 const toggleP=id=>{const p=$$(id);p.style.display=p.style.display==='block'?'none':'block'};
 const ll=()=>toLL(P.position.x,P.position.z);
 const acts={char:()=>openCustomization(),map:()=>$$('tp').click(),interact:()=>{if(!mInteract()&&!(window.cpInteract&&window.cpInteract()))interactChurch()},veh:()=>toggleVeh(),run:()=>toggleRun(),
- mission:()=>$$('missionBtn').click(),job:()=>window.gcJob&&gcJob(),plant:()=>cpPlant(),pack:()=>window.gcPack&&gcPack(),prayers:()=>window.gcPrayers&&gcPrayers(),smuggle:()=>window.gcSmuggle&&gcSmuggle(),sound:()=>gcSoundToggle(),sfxvol:()=>gcSfxVol(),music:()=>gcMusicToggle(),musicvol:()=>gcMusicVol(),manage:()=>cpOpen(),calendar:()=>gcCal(),photo:()=>gcPhoto(),emote:()=>gcEmote(),greet:()=>gcGreet(),low:()=>gcLow(),intlight:()=>gcIntLight(),txtsize:()=>gcTxtSize(),hcontrast:()=>gcHC(),colorblind:()=>window.gcCB&&gcCB(),reduce:()=>gcReduce(),howto:()=>gcHowTo(),journal:()=>window.gcJournal&&gcJournal(),letters:()=>window.gcLetters&&gcLetters(),news:()=>window.gcNews&&gcNews(),backup:()=>gcBackup(),share:()=>gcShare(),savespot:()=>gcSave(),spots:()=>gcSpots(),stars:()=>window.gcStars&&gcStars(),birds:()=>window.gcBirds&&gcBirds(),rocks:()=>window.gcRocks&&gcRocks(),nature:()=>window.gcNature&&gcNature(),quiet:()=>window.gcQuiet&&gcQuiet(),fireworks:()=>window.gcFireworks&&gcFireworks(),sethome:()=>{hSync();home=ll();try{localStorage.setItem(homeK,JSON.stringify(home))}catch(e){}say('Home set here')},home:()=>{hSync();if(!home)say('No home set yet — use "Set home here"');else teleport(home[0],home[1])},
+ mission:()=>$$('missionBtn').click(),job:()=>window.gcJob&&gcJob(),plant:()=>cpPlant(),pack:()=>window.gcPack&&gcPack(),prayers:()=>window.gcPrayers&&gcPrayers(),smuggle:()=>window.gcSmuggle&&gcSmuggle(),sound:()=>gcSoundToggle(),sfxvol:()=>gcSfxVol(),music:()=>gcMusicToggle(),musicvol:()=>gcMusicVol(),manage:()=>cpOpen(),calendar:()=>gcCal(),photo:()=>gcPhoto(),emote:()=>gcEmote(),greet:()=>gcGreet(),low:()=>gcLow(),intlight:()=>gcIntLight(),txtsize:()=>gcTxtSize(),hcontrast:()=>gcHC(),colorblind:()=>window.gcCB&&gcCB(),reduce:()=>gcReduce(),howto:()=>gcHowTo(),journal:()=>window.gcJournal&&gcJournal(),letters:()=>window.gcLetters&&gcLetters(),news:()=>window.gcNews&&gcNews(),backup:()=>gcBackup(),share:()=>gcShare(),savespot:()=>gcSave(),spots:()=>gcSpots(),stars:()=>window.gcStars&&gcStars(),birds:()=>window.gcBirds&&gcBirds(),rocks:()=>window.gcRocks&&gcRocks(),nature:()=>window.gcNature&&gcNature(),quiet:()=>window.gcQuiet&&gcQuiet(),fireworks:()=>window.gcFireworks&&gcFireworks(),coins:()=>window.gcCoins&&gcCoins(),picnic:()=>window.gcPicnic&&gcPicnic(),sethome:()=>{hSync();home=ll();try{localStorage.setItem(homeK,JSON.stringify(home))}catch(e){}say('Home set here')},home:()=>{hSync();if(!home)say('No home set yet — use "Set home here"');else teleport(home[0],home[1])},
  where:()=>{const c=ll();say(c[0].toFixed(5)+', '+c[1].toFixed(5))},
  copy:()=>{const c=ll(),t=c[0].toFixed(6)+', '+c[1].toFixed(6);try{navigator.clipboard.writeText(t).then(()=>say('Copied '+t),()=>say(t))}catch(e){say(t)}},
  level:()=>{pitch=0;say('Looking level')},
@@ -1954,7 +1961,7 @@ function step(n,arr,dt,now){const P_=P.position,m=n.m,dx=m.position.x-P_.x,dz=m.
 // You lose them by getting 130 m away for 18 s, or by going inside a building for 6 s. Settings > Police: ON, LENIENT (tickets only, never arrested) or OFF (saved on this device).
 // Tuning: SPEEDLIM, FINES, CHASE speeds in chaseStep(), hold time in arrest(). A jail building and jail ministry are still in FUTURE_PLANS.md (this version has no jail building yet).
 const POL={mode:(()=>{try{const v=localStorage.getItem('gc_police');return v===null?2:Math.max(0,Math.min(2,+v||0))}catch(e){return 2}})(),wanted:0,fine:0,speedT:0,loseT:0,catchT:0,hideT:0,cleanM:0,cd:0,hold:false,ml:0};
-const SPEEDLIM={car:22,moto:26},FINES={hitped:250,hitcar:120,hitcop:250,speed:75};
+const SPEEDLIM={car:34,moto:40},FINES={hitped:250,hitcar:120,hitcop:250,speed:75};
 const gid=id=>document.getElementById(id);
 const polLab=()=>{const b=document.querySelector('[data-a=police]');if(b)b.textContent='🚓 Police: '+['OFF','LENIENT','ON'][POL.mode]};
 window.gcPolice=()=>{POL.mode=(POL.mode+2)%3;try{localStorage.setItem('gc_police',String(POL.mode))}catch(e){}if(!POL.mode)clearWanted(false);polLab();try{achEvent('stat','police_set',1)}catch(e){}say('Police: '+['off','lenient (tickets only)','on'][POL.mode])};
@@ -2637,6 +2644,8 @@ function build(y,cc){
  add(8,31,'Merdeka Day','\uD83C\uDDF2\uD83C\uDDFE',1.1,['my']);add(9,16,'Malaysia Day','\uD83C\uDDF2\uD83C\uDDFE',1.05,['my']);add(8,9,'National Day','\uD83C\uDDF8\uD83C\uDDEC',1.1,['sg']);
  add(3,23,'Pakistan Day','\uD83C\uDDF5\uD83C\uDDF0',1,['pk']);add(8,14,'Independence Day','\uD83C\uDDF5\uD83C\uDDF0',1.1,['pk']);add(3,26,'Independence Day','\uD83C\uDDE7\uD83C\uDDE9',1.05,['bd']);
  add(12,16,'Victory Day','\uD83C\uDDE7\uD83C\uDDE9',1.05,['bd']);add(7,23,'Revolution Day','\uD83C\uDDEA\uD83C\uDDEC',1,['eg']);add(10,6,'Armed Forces Day','\uD83C\uDDEA\uD83C\uDDEC',1,['eg']);
+ // v97: more national days
+ add(5,15,'Independence Day','🇵🇾',1.1,['py']);add(8,25,'Independence Day','🇺🇾',1.1,['uy']);add(9,30,'Botswana Day','🇧🇼',1.05,['bw']);add(3,21,'Independence Day','🇳🇦',1.1,['na']);add(7,6,'Independence Day','🇲🇼',1.1,['mw']);add(6,30,'Independence Day','🇨🇩',1.1,['cd']);add(6,26,'Independence Day','🇲🇬',1.1,['mg']);add(10,4,'Independence Day','🇱🇸',1.05,['ls']);add(2,24,'Independence Day','🇪🇪',1.05,['ee']);add(11,18,'Proclamation Day','🇱🇻',1.05,['lv']);add(2,16,'Restoration of the State Day','🇱🇹',1.05,['lt']);add(3,3,'Liberation Day','🇧🇬',1.05,['bg']);add(2,15,'Statehood Day','🇷🇸',1.05,['rs']);add(6,25,'Statehood Day','🇸🇮',1.05,['si']);add(5,26,'Independence Day','🇬🇪',1.1,['ge']);add(9,21,'Independence Day','🇦🇲',1.1,['am']);add(4,27,'Independence Day','🇹🇬',1.05,['tg']);add(8,1,'Independence Day','🇧🇯',1.05,['bj']);add(8,17,'Independence Day','🇬🇦',1.05,['ga']);add(8,15,'Independence Day','🇨🇬',1.05,['cg']);
  add(3,2,'Adwa Victory Day','\uD83C\uDDEA\uD83C\uDDF9',1.05,['et']);add(9,11,'Ethiopian New Year','\uD83C\uDDEA\uD83C\uDDF9',1.1,['et']);add(4,18,'Independence Day','\uD83C\uDDFF\uD83C\uDDFC',1.1,['zw']);
  add(10,24,'Independence Day','\uD83C\uDDFF\uD83C\uDDF2',1.1,['zm']);add(7,1,'Independence Day','\uD83C\uDDF7\uD83C\uDDFC',1.1,['rw']);add(7,4,'Liberation Day','\uD83C\uDDF7\uD83C\uDDFC',1.05,['rw']);
  add(8,10,'Independence Day','\uD83C\uDDEA\uD83C\uDDE8',1.1,['ec']);add(7,5,'Independence Day','\uD83C\uDDFB\uD83C\uDDEA',1.1,['ve']);add(8,6,'Independence Day','\uD83C\uDDE7\uD83C\uDDF4',1.1,['bo']);
@@ -4111,11 +4120,11 @@ function build(){
   for(const dz of[-1.5,1.5]){B(g,.12,2.8,1.4,-21,1.4,cz+dz,0x3a3d40);FU.push({x:JX-21,z:JZ+cz+dz,w:.2,d:1.4})}
   B(g,.1,.1,1.6,-21,2.6,cz,0x3a3d40);S(g,2.2,.6,1,-26.8,cz+1.2,i===2?0x4a6a9a:0x6b6f74);B(g,.5,.6,.5,-27.4,.3,cz-1.4,0xcfd2d4);
   sign(g,i===2?'CELL 3 · YOURS':'CELL '+(i+1),-20.8,3,cz,1.8,i===2?'#7a4a1f':'#444',Math.PI/2)}
- S(g,7,2.8,.2,-24.5,15.6,0x9a9a96);stn(-23.5,5.6,'bunk','🛏️ SLEEP IN YOUR BUNK · E');
+ S(g,7,2.8,.2,-24.5,15.6,0x9a9a96);stn(-23.5,5.6,'bunk','🛏️ SLEEP IN YOUR BUNK · E');B(g,1.3,1.3,.05,-27.9,.9,1.7,0x6b6258);stn(-26.9,1.7,'dig','⛏️ DIG AT THE WALL · E');
  sign(g,'CELL BLOCK',-24.5,3.2,-9.7,4,'#444');
  // cafeteria
  sign(g,'CAFETERIA',15,3.1,-9.7,4,'#2a6f4a');S(g,14,1,1.2,15,-8.2,0x9a968d);B(g,14,.06,1.2,15,1.03,-8.2,0x333638);
- for(let a=0;a<8;a++)B(g,.6,.08,.45,9+a*1.7,1.1,-8.2,0xc9c9c4);stn(15,-6.4,'meal','🍽️ GET A MEAL · E');person(g,12,-9.3,0xf4f4f0);person(g,18,-9.3,0xf4f4f0);
+ for(let a=0;a<8;a++)B(g,.6,.08,.45,9+a*1.7,1.1,-8.2,0xc9c9c4);stn(15,-6.4,'meal','🍽️ GET A MEAL · E');stn(10.5,-6.4,'spoon','🥄 SNEAK A SPOON · E');person(g,12,-9.3,0xf4f4f0);person(g,18,-9.3,0xf4f4f0);
  for(const x of[7,15,23])for(const z of[-3,0.8]){S(g,3,.8,1,x,z,0xb8a37a);B(g,3,.4,.3,x,.2,z-.8,0x7d6a48);B(g,3,.4,.3,x,.2,z+.8,0x7d6a48)}
  // gym
  sign(g,'GYM',15,3.1,4.4,2.4,'#7a2a2a');
@@ -4142,30 +4151,39 @@ function camc(){cam.position.x=clamp(cam.position.x,JX-HW+.3,JX+HW-.3);cam.posit
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const hud=document.createElement('div');hud.style.cssText='display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:7;background:rgba(20,38,79,.9);color:#fff;border:2px solid #fff;border-radius:10px;padding:6px 12px;font:800 14px sans-serif;text-align:center;pointer-events:none';document.body.appendChild(hud);
 const bt=document.createElement('button');bt.id='jailBtn';bt.style.cssText='display:none;background:#14264f;color:#fff;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800';document.getElementById('actStack').appendChild(bt);
+const jb={spoon:0,digs:0,key:0},NEED=20;
+const gdist=()=>{let m=99;for(const o of GD){const d=Math.hypot(P.position.x-o.m.position.x,P.position.z-o.m.position.z);if(d<m)m=d}return m};
+function caught(t){ae('stat','jail_caught',1);end+=180000;jb.spoon=0;jb.digs=0;jb.key=0;sv();sy('🚨 '+t+' +3 minutes on your sentence and your escape supplies were taken.')}
 const sv=()=>{try{localStorage.setItem('gc_jail',JSON.stringify({end,why,x:st.x,z:st.z,yaw:st.yaw}))}catch(e){}};
-function enter(secs,reason,paid){if(room||window.HIN)return;build();end=Date.now()+secs*1000;why=reason;st={x:P.position.x,z:P.position.z,yaw:yaw};sv();
+function enter(secs,reason,paid){if(room||window.HIN)return;jb.spoon=jb.digs=jb.key=0;build();end=Date.now()+secs*1000;why=reason;st={x:P.position.x,z:P.position.z,yaw:yaw};sv();
  window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+HD-1.8);yaw=Math.PI;pitch=0;try{gcSfx('door')}catch(e){}
  if(paid!=null)sy('⛓️ Booked for '+reason+'. Fine $'+paid+'. Sentence: '+fmt(secs*1000)+'. Activities are open: cafeteria, gym, yard, chapel and more.')}
-function release(){if(!room)return;window.HIN=null;P.position.set(st.x,0,st.z);yaw=st.yaw;sc.remove(room);room.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()});room=null;st=null;hud.style.display='none';bt.style.display='none';try{localStorage.removeItem('gc_jail');gcSfx('door')}catch(e){}
- ae('stat','jail_terms',1);sy('🔓 You served your time and were released. Stay out of trouble!')}
+function release(esc){if(!room)return;window.HIN=null;P.position.set(st.x,0,st.z);yaw=st.yaw;sc.remove(room);room.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()});room=null;st=null;hud.style.display='none';bt.style.display='none';try{localStorage.removeItem('gc_jail');gcSfx('door')}catch(e){}
+ if(esc){ae('stat','jail_escapes',1);try{if(POL.mode>0){POL.wanted=Math.max(POL.wanted,2);POL.loseT=0;POL.catchT=0;dispatch()}}catch(e){}sy('🏃 You escaped from jail! The police are searching for you.')}else{ae('stat','jail_terms',1);sy('🔓 You served your time and were released. Stay out of trouble!')}}
 const LINES={gym:['You lift until your arms shake. Strong!','A guard nods: "Good form."','You run a few miles going nowhere.'],yard:['You breathe the fresh air in the yard.','Swish! Nothing but net.','You do a set of pull-ups.'],study:['The chaplain reads from the Gospel of John with a few inmates. You pray together.','"God can change anyone, no matter where they are." A quiet Bible study.'],read:['You read a worn paperback from the library.'],tv:['You watch the news with the other inmates.'],cards:['You win a hand of cards. Nobody bets anything real.'],chat:['"Don\'t end up back here, friend," says an inmate.','An inmate asks what you did. You tell him honestly.','"Pray for me?" an inmate whispers. You do.']},STAT={gym:'jail_gym',yard:'jail_yard',study:'jail_study',read:'jail_acts',tv:'jail_acts',cards:'jail_acts',chat:'jail_acts'};
 function act(s){if(!room||!s)return;const k=s.k;
  if(k==='door'){const l=end-Date.now();if(l<=0){release();return}const fee=Math.ceil(l/60000)*50;if(missionReward>=fee&&confirm('Pay bail of $'+fee+' to leave now? ('+fmt(l)+' left)')){missionReward-=fee;const fd=document.getElementById('funds');if(fd)fd.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&window.cpDirty();gcSfx('cash')}catch(e){}ae('stat','fines_paid',fee);ae('stat','jail_bail',1);release();return}sy('🧑‍✈️ Guard: Not yet. '+fmt(l)+' left on your sentence. Bail is $'+fee+' (50 per minute left).');return}
  if(Date.now()<(cd[k]||0)){sy('Give it a moment.');return}cd[k]=Date.now()+(k==='meal'?45000:7000);
  if(k==='meal'){if(window.gcFeedAll)gcFeedAll(70,70);ae('stat','jail_meals',1);sy('🍽️ You eat a tray of chicken, rice and veggies. Hunger and thirst restored.')}
  else if(k==='bunk'){if(window.gcRest)gcRest();sy('🛏️ You rest on your bunk. Energy is full again.')}
+ else if(k==='spoon'){if(jb.spoon){sy('You already have a spoon hidden in your sleeve.');return}if(gdist()<6){caught('A guard saw you pocket a spoon.');return}if(Math.random()<.4){jb.spoon=1;sy('🥄 You slipped a spoon up your sleeve. Find a quiet moment to dig in your cell.')}else sy('🥄 Too many eyes on you. Try again.')}
+ else if(k==='dig'){if(jb.digs>=NEED){if(!jb.key){sy('The tunnel ends at a locked steel grate. You need a guard keycard.');return}if(Math.random()<.1){caught('A searchlight caught you in the tunnel!');return}release(true);return}
+  if(!jb.spoon){sy('You scrape at the wall with your bare hands. You need something to dig with.');return}if(gdist()<9){caught('A guard heard the scraping.');return}
+  jb.digs++;sy('⛏️ You chip away at the wall ('+jb.digs+'/'+NEED+').'+(jb.digs>=NEED?' The tunnel is finished! Now you need a keycard to open the grate at the far end.':''))}
+ else if(k==='keycard'){if(jb.key){sy('You already have a keycard.');return}const o=s.g,dx=P.position.x-o.m.position.x,dz=P.position.z-o.m.position.z,behind=dx*Math.sin(o.m.rotation.y)+dz*Math.cos(o.m.rotation.y)<0;
+  if(behind&&Math.random()<.5){jb.key=1;sy('🗝️ You lifted a keycard from his belt. Nobody noticed.')}else caught(behind?'The guard felt your hand on his belt.':'The guard turned and saw you reaching for his belt.')}
  else if(k==='chat'){const I=[['Marcus','speeding and a crash'],['Dana','unpaid tickets'],['Eli','running from the police'],['Rosa','a hit and run she regrets'],['Tom','reckless driving'],['Jay','a bad night with a stolen car']],q=pk(I);let m={};const ky='gc_inmates_'+((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');try{m=JSON.parse(localStorage.getItem(ky))||{}}catch(e){}const n=(m[q[0]]||0)+1;m[q[0]]=n;try{localStorage.setItem(ky,JSON.stringify(m))}catch(e){}
   sy(n===1?'💬 '+q[0]+': "I am in for '+q[1]+'. Nice to meet you."':'💬 '+q[0]+': "Good to see you again! That is '+n+' times we have talked. '+pk(['Keep praying for me.','I think I am going to change.','Tell me more about your faith.'])+'"');ae('stat','inmate_chats',1);ae('max','inmates_met',Object.keys(m).length)}
  else{ae('stat',STAT[k],1);sy(pk(LINES[k]))}}
 bt.onclick=()=>act(cur);
 const old=window.cpInteract;window.cpInteract=function(){if(room){act(cur);return true}return old?old.apply(this,arguments):false};
-setInterval(()=>{if(!room){bt.style.display='none';return}const l=end-Date.now();hud.style.display='block';hud.textContent='⛓️ '+why+' · '+(l>0?fmt(l)+' left':'Sentence served: go to the front door')+'';
- let b=null,bd=2.4;for(const s of ST){const d=Math.hypot(P.position.x-s.x,P.position.z-s.z);if(d<bd){bd=d;b=s}}cur=b;
- if(b){bt.style.display='block';bt.textContent=b.k==='door'?(l<=0?'🔓 GET RELEASED · E':'🚪 PAY BAIL $'+Math.ceil(l/60000)*50+' · E'):b.l}else bt.style.display='none';
+setInterval(()=>{if(!room){bt.style.display='none';return}const l=end-Date.now();hud.style.display='block';hud.textContent='⛓️ '+why+' · '+(l>0?fmt(l)+' left':'Sentence served: go to the front door')+(jb.spoon||jb.digs||jb.key?' · 🥄'+(jb.spoon?'✓':'✗')+' ⛏️'+jb.digs+'/'+NEED+' 🗝️'+(jb.key?'✓':'✗'):'');
+ let b=null,bd=2.4;for(const s of ST){const d=Math.hypot(P.position.x-s.x,P.position.z-s.z);if(d<bd){bd=d;b=s}}if(!b)for(const o of GD){const d=Math.hypot(P.position.x-o.m.position.x,P.position.z-o.m.position.z);if(d<1.8){b={k:'keycard',l:'🗝️ LIFT KEYCARD · E',g:o,x:o.m.position.x,z:o.m.position.z};break}}cur=b;
+ if(b){bt.style.display='block';bt.textContent=b.k==='door'?(l<=0?'🔓 GET RELEASED · E':'🚪 PAY BAIL $'+Math.ceil(l/60000)*50+' · E'):(b.k==='dig'&&jb.digs>=NEED?'🕳️ CRAWL THROUGH THE TUNNEL · E':b.l)}else bt.style.display='none';
  if(l<=0&&!cd.done){cd.done=1;sy('✅ Sentence served! Walk to the front door and press E to be released.')}},250);
 setInterval(()=>{if(!room)return;for(const o of GD){const t=o.pts[o.i],p=o.m.position,dx=t[0]-p.x,dz=t[1]-p.z,d=Math.hypot(dx,dz);if(d<.3)o.i=(o.i+1)%o.pts.length;else{p.x+=dx/d*.09;p.z+=dz/d*.09;o.m.rotation.y=Math.atan2(dx,dz)}}},60);
 window.gcJailGo=(lvl,paid,reason)=>{try{const secs=[300,450,600][Math.max(0,Math.min(2,lvl-1))];cd={};enter(secs,reason||'Reckless driving',paid);return !!room}catch(e){return false}};
-setTimeout(()=>{try{const j=JSON.parse(localStorage.getItem('gc_jail')||'null');if(j&&j.end>Date.now()&&!room&&!window.HIN&&typeof P!=='undefined'){build();end=j.end;why=j.why;st={x:j.x,z:j.z,yaw:j.yaw};window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+HD-1.8);yaw=Math.PI;pitch=0;sy('⛓️ You are still serving your sentence.')}else if(j)localStorage.removeItem('gc_jail')}catch(e){}},5000);
+(function rj(){const sm=document.getElementById('startMenu');if(sm&&sm.style.display!=='none'){setTimeout(rj,1000);return}setTimeout(()=>{try{const j=JSON.parse(localStorage.getItem('gc_jail')||'null');if(j&&j.end>Date.now()&&!room&&!window.HIN&&typeof P!=='undefined'){build();end=j.end;why=j.why;st={x:j.x,z:j.z,yaw:j.yaw};window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+HD-1.8);yaw=Math.PI;pitch=0;sy('⛓️ You are still serving your sentence.')}else if(j)localStorage.removeItem('gc_jail')}catch(e){}},1500)})();
 })();
 </script>
 <script>
@@ -4354,6 +4372,45 @@ pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')
 addEventListener('keydown',e=>{if(e.code==='Escape')pop.style.display='none'});
 window.gcSmuggle=()=>{load();render();pop.style.display='flex'};
 window.gcSmugNews=c=>{load();if(!R[c])return'';const t=R[c][0],L=lvl(S.tr[c]||0);return'<div class="nw1">\uD83D\uDD6F\uFE0F Church under pressure: <b style="display:inline">'+esc(R[c][1])+'</b><br>'+esc(NOTE[t])+(L?' You know believers here (trust level '+L+').':'')+'</div>'};
+})();
+</script>
+<script>
+// ================= v97 SMALL UPDATES: coin hunt (a coin from the country you stand in) and picnic; both give a little energy (gcLeisure) =================
+(function(){
+const sy=t=>{try{say(t)}catch(e){}},ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}},jr=t=>{try{if(window.gcJrAdd)gcJrAdd(t)}catch(e){}};
+const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k+uid()))||{}}catch(e){return{}}},wr=(k,v)=>{try{localStorage.setItem(k+uid(),JSON.stringify(v))}catch(e){}};
+const free=()=>{if(window.HIN||(typeof drv!=='undefined'&&drv)||paused||over){sy('Stand outside on foot first.');return false}return true};
+const flag=cc=>{try{return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)))}catch(e){return''}};
+const cname=cc=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(cc.toUpperCase())||cc.toUpperCase()}catch(e){return cc.toUpperCase()}};
+let busy=0,cd=0,pb=0,pcd=0;
+// COIN HUNT: stand still 6 s, find a coin from the country you are in. d = {countryCode: count}; rare coins are counted in stat coin_rare.
+window.gcCoins=()=>{if(busy||!free())return;if(Date.now()<cd){sy('Give it a few seconds.');return}
+ const cc=(typeof placeCC!=='undefined'&&placeCC)||'';if(!cc){sy('Wait for the place name to load at the top of the screen, then search for coins.');return}
+ busy=1;const x0=P.position.x,z0=P.position.z;sy('🪙 Searching the ground for coins...');
+ setTimeout(()=>{busy=0;cd=Date.now()+15000;if(Math.hypot(P.position.x-x0,P.position.z-z0)>3){sy('You wandered off. Stay in one spot while you search.');return}
+  const x=Math.random(),t=x<.6?0:x<.9?1:2,d=rd('gc_coins_'),fresh=!d[cc];d[cc]=(d[cc]||0)+1;wr('gc_coins_',d);
+  const what=['a worn coin','an old coin','a rare silver coin'][t],nm=cname(cc);
+  ae('stat','coin_looks',1);if(t===2)ae('stat','coin_rare',1);ae('max','coin_types',Object.keys(d).length);try{gcLeisure(5);gcSfx('ding')}catch(e){}
+  if(fresh)jr('Found my first coin from '+nm+'.');
+  sy('🪙 You found '+what+' from '+flag(cc)+' '+nm+'. '+(fresh?'New country! ':'')+Object.keys(d).length+' countr'+(Object.keys(d).length===1?'y':'ies')+' in your collection. (+5 energy)')},6000)};
+// PICNIC: $5 basket, daytime, dry, stand still 8 s: +25 hunger, +25 thirst, +15 energy.
+const PL=['You share a sandwich and say a quiet thank-you prayer.','Lemonade and fresh fruit on a blanket. A good, slow afternoon.','\"Come and dine,\" Jesus told His friends by the sea. John 21:12','A little rest in the sun, and you feel ready for the day.'];
+window.gcPicnic=()=>{try{if(pb||!free())return;if(Date.now()<pcd){sy('Give it a moment.');return}
+ if(!(tod>=9&&tod<19)){sy('Picnics are best in the daytime, between 9 AM and 7 PM.');return}
+ if(typeof wxCur!=='undefined'&&wxCur&&wxCur.rain>.2){sy('Too rainy for a picnic.');return}
+ if(missionReward<5){sy('A picnic basket costs $5, and your wallet is a little short.');return}
+ pb=1;const x0=P.position.x,z0=P.position.z;sy('🧺 You spread out a blanket and open the basket...');
+ setTimeout(()=>{pb=0;if(Math.hypot(P.position.x-x0,P.position.z-z0)>3){sy('You left your blanket behind. Stay in one spot for your picnic.');return}
+  if(missionReward<5){sy('Your wallet is too low for the basket now.');return}pcd=Date.now()+30000;
+  missionReward-=5;const f=document.getElementById('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&window.cpDirty()}catch(e){}
+  try{gcFeedAll(25,25);gcLeisure(15);gcSfx('cash')}catch(e){}
+  const p=rd('gc_picnic_'),n=(p.n||0)+1;p.n=n;wr('gc_picnic_',p);ae('stat','picnics',1);if(n===1)jr('Had my first picnic and thanked God for the day.');
+  sy('🧺 '+PL[Math.floor(Math.random()*PL.length)]+' (-$5, +25 hunger and thirst, +15 energy)')},8000)}catch(e){pb=0}};
+// the Nature log also lists the coin collection
+const oN=window.gcNature;
+if(oN)window.gcNature=function(){oN.apply(this,arguments);try{const p=document.getElementById('natPop'),card=p&&p.firstElementChild;if(!card)return;const d=rd('gc_coins_'),ks=Object.keys(d).sort((a,b)=>cname(a).localeCompare(cname(b)));
+ const h=document.createElement('div');h.innerHTML='<h3 style="margin:10px 0 4px">🪙 Coins ('+ks.length+' countries)</h3><div style="font-size:13px;margin:2px 0">'+(ks.length?ks.map(k=>flag(k)+' '+cname(k)+(d[k]>1?' ×'+d[k]:'')).join(' · '):'None yet. Menu > World > Coin hunt.')+'</div>';card.insertBefore(h,card.querySelector('p'))}catch(e){}};
 })();
 </script>
 </body></html>

@@ -23,7 +23,7 @@ Ideas from the time-system brainstorm that are not built yet (the first version 
 - [ ] **Offline church time**: decide whether bills and offerings keep running by the real date while the game is closed (with a cap so a missed week doesn't punish the player).
 - [ ] **Holiday world look**: v70 puts 50% more pedestrians out on any holiday. Still to do: trees or decorations on other buildings (v38 added Christmas lights on houses you own). (Workplaces already close on Christmas Day, New Year's Day, Thanksgiving and Easter.)
 - [ ] **Ministry events**: Easter egg hunt for neighborhood kids, Thanksgiving food drive, Christmas outreach.
-- [ ] **More countries' holidays**: v34 added Japan, Spain, Argentina, Colombia, South Africa, the Netherlands and Poland to the starter set (see `build()` in the Calendar block). v39 added Ireland, Sweden, Norway, Portugal, Chile, Peru, Ukraine, Greece, Indonesia, Jamaica, Uganda and Tanzania. v44 added Austria, Belgium, Switzerland, Denmark, Finland, Czechia, Hungary, Romania, Turkey, Vietnam, Thailand, Malaysia, Singapore, Pakistan, Bangladesh, Egypt, Ethiopia, Zimbabwe, Zambia, Rwanda, Ecuador, Venezuela, Bolivia, the Dominican Republic, Panama, Haiti, and a shared Sept 15 Independence Day for Guatemala, Costa Rica, Honduras, El Salvador and Nicaragua. Still to do: more countries and their variable holidays.
+- [ ] **More countries' holidays**: v34 added Japan, Spain, Argentina, Colombia, South Africa, the Netherlands and Poland to the starter set (see `build()` in the Calendar block). v39 added Ireland, Sweden, Norway, Portugal, Chile, Peru, Ukraine, Greece, Indonesia, Jamaica, Uganda and Tanzania. v44 added Austria, Belgium, Switzerland, Denmark, Finland, Czechia, Hungary, Romania, Turkey, Vietnam, Thailand, Malaysia, Singapore, Pakistan, Bangladesh, Egypt, Ethiopia, Zimbabwe, Zambia, Rwanda, Ecuador, Venezuela, Bolivia, the Dominican Republic, Panama, Haiti, and a shared Sept 15 Independence Day for Guatemala, Costa Rica, Honduras, El Salvador and Nicaragua. v97 added Paraguay, Uruguay, Botswana, Namibia, Malawi, DR Congo, Madagascar, Lesotho, Estonia, Latvia, Lithuania, Bulgaria, Serbia, Slovenia, Georgia, Armenia, Togo, Benin, Gabon and the Republic of the Congo (one national day each). Still to do: more countries and their variable holidays.
 - [ ] **Weekly missions**: a full weekly mission board and more weekday-specific bonuses (v43 added a starred weekly mission with a streak).
 
 ## Jobs follow-ups
@@ -226,11 +226,11 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 - [ ] **Relaxing pastimes**:
   - [ ] Bird watching with a bird list.
   - [ ] Stargazing at night away from city lights.
-  - [ ] A picnic in a park.
+  - [x] A picnic in a park (v97: MENU > World > Picnic, $5; a park is not needed yet).
   - [ ] Playing a board game or cards with a neighbor.
   - [ ] Reading on a bench, and a library with books you can read for a little bonus (ties into Libraries).
   - [ ] Photography missions (photo mode already exists): take pictures of wonders, animals and sunsets for a gallery.
-  - [ ] Collecting shells, rocks or coins for a collection page.
+  - [x] Collecting rocks (v93) and coins (v97) for a collection page (Nature log). Shells are still to do.
   - [ ] Fireworks and parades on holidays (ties into the calendar).
 - [ ] **Leisure rewards and balance**: a "Rest and play" bonus that refills the energy bar and calms stress, a leisure score in the Journal, and a small cost (license, bait, a day pass) so money matters. Leisure should never be required to progress.
 - [ ] **Leisure as ministry**: invite someone to fish, hike or play with you and talk, a Friday night game night at your house, a church camping trip, and outreach at a local park or ball field.
@@ -238,6 +238,7 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 
 ## Done
 
+- [x] **v97 small updates**: (1) Coin hunt (MENU > World): stand still 6 seconds and find a coin from the country you are standing in (worn, old or a rare silver coin); the Nature log lists your coins by country. (2) Picnic (MENU > World): $5 basket, daytime and dry weather, stand still 8 seconds for +25 hunger, +25 thirst and +15 energy. (3) Twenty more national days in the calendar. (4) Jail: you can no longer teleport, use the minimap, spawn vehicles or ride with a player while jailed; a hard escape was added (sneak a spoon, dig 20 times, lift a guard keycard, crawl out with a 90% chance at the end; getting caught adds 3 minutes and resets everything); the police speed limits went up to 34 m/s for cars and 40 m/s for motorcycles. New achievements: Penny Pincher, Coins from Everywhere, Silver Lining, Blanket and Basket, Great Escape, Busted.
 - [x] **v85 collisions and police**: you can now run into people and cars. Driving into a pedestrian knocks them down (they get up after 5 seconds) and driving into a car bounces you off; walking into people or cars pushes you out of the way. Police cruisers patrol the roads: speed near one and you are pulled over for a $75 ticket; hit a person or a car and you are WANTED (1 to 3 stars) and police chase you; if they catch you, you are arrested (fine, vehicle impounded, a short hold, then released). Lose them by outrunning them or hiding in a building. MENU > Settings > Police: ON, LENIENT (tickets only) or OFF. Budget screen has a Fines row. 7 new achievements.
 
 - [x] **v79 more holidays**: Yom Kippur and Sukkot (Israel, US), Buddha's Birthday (South Korea), Songkran, Apr 13 (Thailand, Laos, Cambodia, Myanmar) and Nowruz, Mar 21 (Iran, Afghanistan, Tajikistan, Azerbaijan, Uzbekistan, Kazakhstan, Kyrgyzstan, Iraq) are in the calendar, the news board and church-day crowds. Yom Kippur, Sukkot and Buddha's Birthday use the 2025 to 2030 date table; Songkran and Nowruz are fixed dates for any year. They do not close shops. 5 new news-board travel achievements.
