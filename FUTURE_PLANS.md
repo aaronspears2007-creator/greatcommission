@@ -193,6 +193,7 @@ Two linked features. The first is the risk and the law; the second is a place to
   - [ ] Add jail and prison to the building types (the map already tags police stations, jails and prisons in `BZ`; give them their own look, a fence or wall and a gate, and a name on the minimap).
   - [ ] A walkable jail interior like the shops and workplaces: a front desk, a visitor room, a row of cells, a chapel or common room, and a yard. Same gray interior style and light rules as the other interiors (use `gcAmb()` and the `HIN` interior flag).
   - [ ] Visiting hours, shown on the building, that follow each country's own days.
+  - [ ] The jail's Uno table (station `cards`, v100) is a short simulated line for now; make it the real playable Uno game from the Relaxing pastimes list.
   - [ ] Being arrested sends you to the nearest jail with a timer (a short game-time stay, with a way to pay bail or wait it out). While inside you can talk to other inmates and a chaplain.
 - [ ] **Jail ministry**
   - [ ] Apply to be a volunteer jail chaplain at a jail (a new job or ministry track next to the job system), with a schedule and a background check step.
@@ -206,14 +207,14 @@ Two linked features. The first is the risk and the law; the second is a place to
 
 Things to do between missions, for fun and for ministry. Many tie into existing systems: hunger and thirst (Needs), the Pack, grocery stores and the bank, energy and resting, the calendar and seasons, and wildlife from the Pets and animals idea. Each new activity should come with achievements (see DEVELOPMENT_NOTES.md).
 
-- [ ] **Fishing**
+- [ ] **Fishing** (first version built in v102, see Done; the items below are what is still to do)
   - [ ] Buy a rod, bait and a fishing license at a bait or sporting goods shop (new shop types). Cast from any dock, pier, riverbank or lakeshore, or from a jet ski or boat.
   - [ ] A small cast-wait-bite-reel mini game that works on a phone (tap to cast, tap when the float dips). Fish type and size depend on the water, region and time of day (dawn and dusk bite best), season and weather.
   - [ ] Keep fish in the Pack: eat them (cook at home, v71), sell them at a market, or give them away to a hungry person or a family. Catch and release for a "Gentle Hands" achievement.
   - [ ] Fishing rules: seasons, size limits and licenses that differ by country, which ties in with the police (a ticket for fishing without a license).
   - [ ] Fishing buddies: invite a neighbor or another player to fish and talk. Quiet time at the water is a good place to share your faith and to pray.
   - [ ] Achievements: first catch, species caught, biggest fish, fish given away.
-- [ ] **Hunting**
+- [ ] **Hunting** (first version built in v102 with a free photo safari, see Done; the items below are what is still to do)
   - [ ] Hunting license and a hunter safety class (a short quiz) before you can hunt. Buy gear at a sporting goods shop.
   - [ ] Hunting seasons by animal and region, with legal areas (public land, not near houses or towns) and bag limits. Hunting out of season or in the wrong place is a crime the police can ticket (ties into the v85 police).
   - [ ] Wildlife that fits each region (deer, rabbits, birds, boar) that moves and notices you; needs the Pets and animals / wildlife system first. Approach quietly, upwind, and wait.
@@ -227,9 +228,10 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
   - [ ] Bird watching with a bird list.
   - [ ] Stargazing at night away from city lights.
   - [x] A picnic in a park (v97: MENU > World > Picnic, $5; a park is not needed yet).
-  - [ ] Playing a board game or cards with a neighbor.
+  - [x] Playing Uno with a neighbor, first version (v99; renamed to Uno in v100: MENU > World > Play Uno with a neighbor). It is only a quick simulated game, a 50% win after 8 seconds. A board game and a game night at your house are still to do.
+  - [ ] **Real, playable Uno** (requested v100, to build later): a real game, not a 50% roll. Build a deck (4 colors with numbers 0 to 9, plus Skip, Reverse and Draw Two, and Wild and Wild Draw Four), deal 7 cards, a draw pile and a discard pile, matching by color or number, the action cards, the Uno call when you have one card left (and a penalty if you forget), and a winner screen. Phone-friendly: a hand of tappable cards along the bottom, big readable colors, a colorblind-friendly symbol on each card (ties into the Colorblind palette). Opponents: a neighbor NPC (a simple AI that plays a legal card and sometimes forgets to call Uno), 2 to 4 players. Use it in the same three places: Play Uno with a neighbor (conversation after the game, rest bonus, stats and achievements already in place), the jail card table (inmates, with the same station `cards` in the jail block) and later multiplayer (friends at the same table, 2 to 8 players over the WebSocket relay). Keep the card art original (simple colors and numbers) and keep it friendly and age-appropriate.
   - [ ] Reading on a bench, and a library with books you can read for a little bonus (ties into Libraries).
-  - [ ] Photography missions (photo mode already exists): take pictures of wonders, animals and sunsets for a gallery.
+  - [x] Photography missions, first version (v98: 8 photo challenges, MENU > World > Photo challenges). Still to do: wonders, animals and churches as subjects, and a gallery.
   - [x] Collecting rocks (v93) and coins (v97) for a collection page (Nature log). Shells are still to do.
   - [ ] Fireworks and parades on holidays (ties into the calendar).
 - [ ] **Leisure rewards and balance**: a "Rest and play" bonus that refills the energy bar and calms stress, a leisure score in the Journal, and a small cost (license, bait, a day pass) so money matters. Leisure should never be required to progress.
@@ -237,6 +239,8 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 - [ ] **Multiplayer**: fish or hike together, share a campfire, and shared catches on a leaderboard (positive, team-friendly stats only).
 
 ## Done
+
+- v105: real elevation (hills, mountains, slopes) for ground, buildings, roads, water, trees, player, vehicles, planes and NPCs.
 
 - [x] **v97 small updates**: (1) Coin hunt (MENU > World): stand still 6 seconds and find a coin from the country you are standing in (worn, old or a rare silver coin); the Nature log lists your coins by country. (2) Picnic (MENU > World): $5 basket, daytime and dry weather, stand still 8 seconds for +25 hunger, +25 thirst and +15 energy. (3) Twenty more national days in the calendar. (4) Jail: you can no longer teleport, use the minimap, spawn vehicles or ride with a player while jailed; a hard escape was added (sneak a spoon, dig 20 times, lift a guard keycard, crawl out with a 90% chance at the end; getting caught adds 3 minutes and resets everything); the police speed limits went up to 34 m/s for cars and 40 m/s for motorcycles. New achievements: Penny Pincher, Coins from Everywhere, Silver Lining, Blanket and Basket, Great Escape, Busted.
 - [x] **v85 collisions and police**: you can now run into people and cars. Driving into a pedestrian knocks them down (they get up after 5 seconds) and driving into a car bounces you off; walking into people or cars pushes you out of the way. Police cruisers patrol the roads: speed near one and you are pulled over for a $75 ticket; hit a person or a car and you are WANTED (1 to 3 stars) and police chase you; if they catch you, you are arrested (fine, vehicle impounded, a short hold, then released). Lose them by outrunning them or hiding in a building. MENU > Settings > Police: ON, LENIENT (tickets only) or OFF. Budget screen has a Fines row. 7 new achievements.
@@ -339,3 +343,38 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 
 - [x] Bible smuggling: restricted-country table with checkpoints, buying and hiding Bibles, suspicion, fines or a short hold (follows the Police setting), hidden churches shown as blue lanterns after you earn trust, thank-you letters, journal, news board and prayer list lines, and 10 achievements.
 - Still to do: a real bookstore shop type, putting Bibles in the Pack, Garage compartments per vehicle, stricter police in restricted countries (see the Police item), and visiting jailed believers (see Jail ministry).
+
+## Done in v98
+
+- [x] Photo challenges for photo mode (sunrise, golden hour, starry night, storm, snow, fog, on the road, from the sky) and pastime rows in the Journal's By the numbers page. Still to do: a leisure score line with a goal, photo subjects near wonders and churches, a photo gallery.
+
+## Done in v99
+
+- [x] Two more photo challenges (at a wonder, with people) and cards with a neighbor. Still to do: photo subjects at churches and animals, a gallery, a board game and game night at your house.
+
+## Done in v100
+
+- [x] The card game with a neighbor and the jail's card table are now Uno (names, messages and achievements). A real, playable Uno is added to the plans (see Relaxing pastimes and the jail items).
+
+## Done in v101
+
+- [x] Crashing into a vehicle and stopping gives a ticket due in 3 days (MENU > World > Tickets) instead of jail. Still to do: a stronger result for overdue tickets (for example a lower credit score or a warrant), tickets for other small offenses, and showing tickets in the Budget screen.
+
+## Done in v102
+
+- [x] **Fishing, first version** (MENU > World > Fishing): buy a rod ($25), bait (10 for $5) and a 7-day license ($10) in the panel; stand on a shore, dock or bank near water (the game checks `inWater` within 9 m), cast, and tap REEL when the float dips (a 1.3 s window; dawn and dusk bite sooner). 12 kinds of fish in three tiers (common, uncommon, rare) with a weight each; fish under 0.5 lb must be released. Keep a fish (it goes to the Pack as an ingredient to cook at home: Fish and rice, Grilled fish with vegetables), release it, give it to a hungry person (orange marker) or donate it to the food bank. Casting without a license asks first and then gives a ticket ($60, due in 3 days). Achievements: Reel Deal, Anglers Log, The Big One, Gentle Hands, Fish for the Hungry, Food Bank Hero. Still to do: a bait or sporting goods shop building, a dock or boat to cast from, seasons and size limits by country, fishing buddies and the share-your-faith conversation at the water, and selling fish at a market.
+- [x] **Safari and hunting, first version** (MENU > World > Safari and hunting): a free photo safari (the default for everyone; stand still 9 s with nobody within 25 m; 13 kinds of animals in three tiers, +5 energy). Hunting is optional and off until turned on: a 3-question hunter safety class, a 7-day license ($15) and gear ($40), then Go hunting (10 s still; no people within 60 m; open seasons by month for deer, rabbit and turkey; 3 animals a day; a success chance that grows with skill). Hunting out of season (after a warning) or too close to people gives a ticket ($150 or $200, due in 3 days). Game meat goes to the Pack (Game stew) or to the food bank. Kept non-graphic. Achievements: Photo Safari, Wildlife Watcher, Safety First, Provider. Still to do: wildlife you see moving in the world, regions with different animals, legal areas on the map (public land), a skills and tracking level page, and the Pets and animals system this should share.
+
+## Done in v104
+
+- [x] **Wildlife, first version**: region-specific animals that walk the world (see DEVELOPMENT_NOTES v104). 17 regions, 70 animals, at most 4 at a time, field guide in the Nature log, 7 new achievements and a wildlife photo challenge.
+
+## Wildlife follow-ups
+
+- [ ] **Sync animals in multiplayer** so nearby players see the same animals (a seeded spawn per area would be enough).
+- [ ] **Animals in the water and sky**: fish and dolphins in the sea, seabirds on coasts, flocks overhead; water animals (capybara, buffalo, seals) that wade in.
+- [ ] **Farm and pet animals** near farmland and houses (cows, horses, dogs on walks) using the same models.
+- [ ] **Animal sounds** (birdsong near birds, howls at night, a hoof beat when they run) through the SFX table.
+- [ ] **Wildlife tied to missions and the photo safari**: let the Photo safari frame the real animals nearby instead of random ones.
+- [ ] **Finer regions**: split big regions (Sahara vs. savanna, US Southwest vs. Northeast, mountains and rainforest) using the map's tree and water density.
+

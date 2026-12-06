@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 import overpass from "./netlify/functions/overpass.mjs";
+import terrain from "./netlify/functions/terrain.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -39,6 +40,12 @@ const server = http.createServer(async (req, res) => {
       res.end(Buffer.from(await r.arrayBuffer()));
     } catch (e) { res.writeHead(500, { "content-type": "application/json" }); res.end(JSON.stringify({ error: String(e.message || e) })); }
     return;
+  }
+
+  if (url.pathname === "/.netlify/functions/terrain") {
+    const r = await terrain(new Request("http://localhost" + req.url));
+    res.writeHead(r.status, Object.fromEntries(r.headers));
+    return res.end(Buffer.from(await r.arrayBuffer()));
   }
 
   if (url.pathname === "/health") { res.writeHead(200); return res.end("ok"); }
