@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementByI
 <div class="mg"><button class="mh" type="button">⛅ World</button><div class="pg"><button data-m="wx">⛅ Time &amp; Weather</button><button data-d="toggle">🌪️ Disasters: RARE</button><button data-d="quake">🌍 Test earthquake</button><button data-d="tornado">🌪️ Test tornado</button><button data-d="fire">🔥 Test wildfire</button><button data-d="blizzard">❄️ Test blizzard</button><button data-a="npc">👥 NPCs on / off (N)</button><button data-a="stars">🌠 Stargaze</button><button data-a="birds">🐦 Watch birds</button><button data-a="rocks">🪨 Hunt for rocks</button><button data-a="nature">📖 Nature log</button><button data-a="quiet">📖 Quiet time</button><button data-a="fireworks">🎆 Fireworks</button><button data-a="coins">🪙 Coin hunt</button><button data-a="shells">🐚 Hunt for shells</button><button data-a="pets">🐾 Pets</button><button data-a="camp">⛺ Camp out</button><button data-a="picnic">🧺 Picnic</button><button data-a="photochal">📸 Photo challenges</button><button data-a="cards">🃏 Play Uno with a neighbor (real game)</button><button data-a="unoonline">🃏 Play Uno online (other players)</button><button data-a="tickets">🎫 Tickets</button><button data-a="fish">🎣 Fishing</button><button data-a="wild">🦌 Safari &amp; hunting</button></div></div>
 <div class="mg"><button class="mh" type="button">⚙️ Settings</button><div class="pg"><button data-a="sound">🔊 Sound: ON</button><button data-a="sfxvol">🔊 Effects volume: MEDIUM</button><button data-a="music">🎵 Music: ON</button><button data-a="musicvol">🔉 Music volume: MEDIUM</button><button data-a="low">🪶 Low graphics: OFF</button><button data-a="intlight">💡 Interior light: NORMAL</button><button data-a="txtsize">🔤 Text size: NORMAL</button><button data-a="hcontrast">◐ High contrast: OFF</button><button data-a="colorblind">🎨 Colorblind palette: OFF</button><button data-a="reduce">🌀 Reduced motion: OFF</button><button data-a="howto">❓ How to play</button><button data-a="backup">💾 Backup &amp; restore</button><button data-a="hud">🙈 Hide / show HUD</button><button data-a="hv_top">🧾 Info panel: SHOWN</button><button data-a="hv_funds">💵 Wallet: SHOWN</button><button data-a="hv_needs">❤️ Needs &amp; fuel: SHOWN</button><button data-a="hv_mis">📋 Mission text: SHOWN</button><button data-a="hv_mini">🗺️ Minimap: SHOWN</button><button data-a="hv_ach">🏆 Achievement bar: SHOWN</button><button data-a="photo">📷 Photo mode</button><button data-a="police">🚓 Police: ON</button><button data-a="full">⛶ Fullscreen</button><button data-a="refresh">🔄 Refresh game</button><button data-a="level">👀 Look level</button></div></div></div></div>
 <div id="actPop" class="pop"><div class="popCard"><h2>Actions <button class="x" data-close>Close</button></h2>
-<div class="pg"><button data-a="interact">🤝 Interact / Church</button><button data-a="veh">🚪 Enter / Exit vehicle</button><button data-a="mission">📋 Mission office</button><button data-a="job">💼 My job</button><button data-a="emote">😀 Emote</button><button data-a="greet">👋 Greet locals</button></div></div></div>
+<div class="pg"><button data-a="interact">🤝 Interact / Church</button><button data-a="veh">🚪 Enter / Exit vehicle</button><button data-a="mission">📋 Mission office</button><button data-a="job">💼 My job</button><button data-a="biz">🏪 My business</button><button data-a="gps">🧭 GPS</button><button data-a="emote">😀 Emote</button><button data-a="greet">👋 Greet locals</button></div></div></div>
 
 
 <button id="mpToggle" type="button">MULTIPLAYER · OFF</button>
@@ -314,7 +314,7 @@ const gridAdd=p=>gridEach(p,k=>{let a=grid.get(k);if(!a)grid.set(k,a=[]);a.push(
 const gridDel=p=>gridEach(p,k=>{const a=grid.get(k);if(!a)return;const i=a.indexOf(p);if(i>=0)a.splice(i,1);if(!a.length)grid.delete(k)});
 function inPoly(p,x,z){let c=false;const q=p.pts;for(let i=0,j=q.length-2;i<q.length;j=i,i+=2)if((q[i+1]>z)!==(q[j+1]>z)&&x<(q[j]-q[i])*(z-q[i+1])/(q[j+1]-q[i+1])+q[i])c=!c;return c}
 function hit(x,z){const a=grid.get(gk(Math.floor(x/GC),Math.floor(z/GC)));if(!a)return false;for(const p of a){if(x<p.x0-.7||x>p.x1+.7||z<p.z0-.7||z>p.z1+.7)continue;
- if(p.isChurch&&p.door){const q=p.pts,n=q.length/2,d=p.door;for(let i=0;i<n;i++){const j=(i+1)%n,ax=q[i*2],az=q[i*2+1],bx=q[j*2],bz=q[j*2+1],dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz;if(l2<1e-8)continue;const t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l2));if(i===d.edgeIndex&&t>=d.t0-.65/Math.sqrt(l2)&&t<=d.t1+.65/Math.sqrt(l2))continue;const ex=ax+t*dx,ez=az+t*dz;if(Math.hypot(x-ex,z-ez)<.38)return true}continue}
+ if(p.isChurch&&p.door){const q=p.pts,n=q.length/2,d=p.door;for(let i=0;i<n;i++){const j=(i+1)%n,ax=q[i*2],az=q[i*2+1],bx=q[j*2],bz=q[j*2+1],dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz;if(l2<1e-8)continue;const t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l2));if(i===d.edgeIndex&&d.open&&t>=d.t0-.65/Math.sqrt(l2)&&t<=d.t1+.65/Math.sqrt(l2))continue;const ex=ax+t*dx,ez=az+t*dz;if(Math.hypot(x-ex,z-ez)<.38)return true}continue}
  if(x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&inPoly(p,x,z))return true}return false}
 const blocked=(x,z,r)=>window.HIN?window.HIN.blk(x,z,r):hit(x,z)||(r>0&&(hit(x+r,z)||hit(x-r,z)||hit(x,z+r)||hit(x,z-r)));
 function structH(x,z){const a=grid.get(gk(Math.floor(x/GC),Math.floor(z/GC)));let m=0;if(a)for(const p of a){if(!p.h||x<p.x0||x>p.x1||z<p.z0||z>p.z1)continue;if(inPoly(p,x,z))m=Math.max(m,(p.by||0)+p.h)}return m}
@@ -437,9 +437,9 @@ function buildRoads(RD,loc,inCh,ch){
    if(!a[2]&&inCh(a[0],a[1])&&nseg<9000)for(let i=0;i<8;i++){const a0=i/8*6.2832,a1=(i+1)/8*6.2832;tri(a,[a[0]+Math.cos(a0)*hw,a[1]+Math.sin(a0)*hw],[a[0]+Math.cos(a1)*hw,a[1]+Math.sin(a1)*hw],y,cl)}}}
  if(pos.length){const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));gm.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));gm.computeVertexNormals();ch.rmesh=new THREE.Mesh(gm,rmat);sc.add(ch.rmesh)}}
 const onBridge=(x,z)=>{for(const c of chunks.values())if(c.bpolys)for(const p of c.bpolys)if(x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&inPoly(p,x,z))return true;return false};
-function freeVis(ch){if(ch.rmesh){sc.remove(ch.rmesh);ch.rmesh.geometry.dispose();ch.rmesh=null}if(ch.mesh){sc.remove(ch.mesh);ch.mesh.geometry.dispose();ch.mesh=null}if(ch.wmesh){sc.remove(ch.wmesh);ch.wmesh.geometry.dispose();ch.wmesh=null}
+function freeVis(ch){try{if(window.GCD)GCD.free(ch)}catch(e){}if(ch.rmesh){sc.remove(ch.rmesh);ch.rmesh.geometry.dispose();ch.rmesh=null}if(ch.mesh){sc.remove(ch.mesh);ch.mesh.geometry.dispose();ch.mesh=null}if(ch.wmesh){sc.remove(ch.wmesh);ch.wmesh.geometry.dispose();ch.wmesh=null}
 (ch.lods||[]).forEach(l=>{sc.remove(l);l.levels.forEach(v=>v.object.children.forEach(m=>{m.geometry.dispose();if(m.dispose)m.dispose()}))});ch.lods=[]}
-function buildChunk(ch,els){const pos=[],col=[];let YO=0,nwin=0; // YO: ground height under the feature being built (every structure is lifted onto the terrain)
+function buildChunk(ch,els){let pos=[],col=[];let YO=0,nwin=0; // YO: ground height under the feature being built (every structure is lifted onto the terrain)
 const tri=(a,b,c,cl)=>{pos.push(a[0],a[1]+YO,a[2],b[0],b[1]+YO,b[2],c[0],c[1]+YO,c[2]);for(let i=0;i<3;i++)col.push(cl[0],cl[1],cl[2])};
 const quad=(a,b,c,d,cl)=>{tri(a,b,c,cl);tri(a,c,d,cl)};
 function add(ring,id,t){if(!ring||ring.length<4)return;let pts=ring.map(q=>[lx(q.lon),lz(q.lat)]);
@@ -468,13 +468,23 @@ if(bk==='church'&&ar<10000&&n>=3){let di=-1,dl=Infinity;for(let i=0;i<n;i++){con
  for(const q of pts){const dd=(q[0]-mx)*ix+(q[1]-mz)*iz,ss=(q[0]-mx)*ux+(q[1]-mz)*uz;depth=Math.max(depth,dd);sideMin=Math.min(sideMin,ss);sideMax=Math.max(sideMax,ss)}
  churchDoor={edgeIndex:di,t0,t1,x:mx,z:mz,outX:ox,outZ:oz,inX:ix,inZ:iz,ux,uz,width:dw,wallYaw:Math.atan2(uz,ux),depth,span:sideMax-sideMin};}}
 const pl={by:YO,bk:bk||null,nm:nm||null,pts:pts.flat(),x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs_),z1:Math.max(...zs_),isChurch:bk==='church',door:churchDoor,h:h,hid:id,home:!churchDoor&&bk!=='church'&&ar>=35&&ar<700&&h<=12&&(bk==='house'||bk==='town'||bk==='mobile'||(!bk&&(isHouseTag||(bt==='yes'&&ar>=60&&ar<450))))};
+// v117: houses face the street. The front is the wall whose outward side looks at the nearest street (falls back to the longest wall).
+const hl=!churchDoor&&(bk==='house'||bk==='town'||bk==='mobile'||pl.home);const dk=/^(fuel|conv|groc|shop|mall|hard|pharm|strip|food|diner|fast|coffee|bank)$/.test(bk||''),fr=hl||dk;let fe=-1;
+if(fr){const eo=i=>{const a=pts[i],b=pts[(i+1)%n],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);let ox=dz/l,oz=-dx/l;if(ox*((a[0]+b[0])/2-cx)+oz*((a[1]+b[1])/2-cz)<0){ox=-ox;oz=-oz}return[a,dx,dz,l,ox,oz]};
+ const nr=mw=>{let bd=1e9,bx=0,bz=0;const ci=Math.floor(cx/RCS),cj=Math.floor(cz/RCS),seen=new Set();for(let u1=-4;u1<=4;u1++)for(let v1=-4;v1<=4;v1++){const arr=RSEG.get(rk(ci+u1,cj+v1));if(!arr)continue;for(const sg of arr){if(seen.has(sg))continue;seen.add(sg);if(!sg[8]||sg[4]<mw)continue;let u=(cx-sg[0])*sg[5]+(cz-sg[1])*sg[6];u=Math.max(0,Math.min(sg[7],u));const px=sg[0]+sg[5]*u,pz=sg[1]+sg[6]*u,d=Math.hypot(cx-px,cz-pz);if(d<bd){bd=d;bx=px;bz=pz}}}return bd<64&&bd>.5?[(bx-cx)/bd,(bz-cz)/bd]:null};
+ const rd=nr(3)||nr(0);
+ if(rd){let bs=.2;for(let i=0;i<n;i++){const[a,dx,dz,l,ox,oz]=eo(i);if(!(l>=5))continue;const sc_=ox*rd[0]+oz*rd[1]+l*.002;if(sc_>bs){bs=sc_;fe=i}}}
+ if(fe<0){let el_=0;for(let i=0;i<n;i++){const l=Math.hypot(pts[(i+1)%n][0]-pts[i][0],pts[(i+1)%n][1]-pts[i][1]);if(l>el_){el_=l;fe=i}}}
+ pl.fe=fe;
+ if(fe>=0&&(dk||pl.home)){const a=pts[fe],b=pts[(fe+1)%n],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;let ox=dz/l,oz=-dx/l;if(ox*(mx-cx)+oz*(mz-cz)<0){ox=-ox;oz=-oz}pl.fd={x:mx,z:mz,ox:ox,oz:oz,ux:dx/l,uz:dz/l,w:dk?1.5:1.0,k:dk?'shop':'home'}}}
 for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];if(churchDoor&&i===churchDoor.edgeIndex){const dx=b[0]-a[0],dz=b[1]-a[1],p0=[a[0]+dx*churchDoor.t0,a[1]+dz*churchDoor.t0],p1=[a[0]+dx*churchDoor.t1,a[1]+dz*churchDoor.t1],dh=Math.min(2.45,h-.5);
  quad([a[0],0,a[1]],[p0[0],0,p0[1]],[p0[0],h,p0[1]],[a[0],h,a[1]],w);quad([p1[0],0,p1[1]],[b[0],0,b[1]],[b[0],h,b[1]],[p1[0],h,p1[1]],w);
  if(dh<h)quad([p0[0],dh,p0[1]],[p1[0],dh,p1[1]],[p1[0],h,p1[1]],[p0[0],h,p0[1]],w);
  }else quad([a[0],0,a[1]],[b[0],0,b[1]],[b[0],h,b[1]],[a[0],h,a[1]],w)}
 if(fd>.45)for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];quad([a[0],-fd,a[1]],[b[0],-fd,b[1]],[b[0],0,b[1]],[a[0],0,a[1]],w)}   // foundation skirt down the slope
 if(!churchDoor&&bk!=='church'&&(!bk||/^(house|town|mobile|apt|shop|groc|conv|gov|library|community|barn)$/.test(bk))&&h>=2.6){const gcol=[.42,.6,.74],fcol=[.95,.95,.92];for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<4)continue;let ox=dz/l,oz=-dx/l;if(ox*((a[0]+b[0])/2-cx)+oz*((a[1]+b[1])/2-cz)<0){ox=-ox;oz=-oz}const ux=dx/l,uz=dz/l;
- for(let y=1.1;y+1.5<h&&y<42&&nwin<7000;y+=3.2){for(let s2=1.4;s2+1.2<l-.8;s2+=3.3){const x0=a[0]+ux*s2+ox*.05,z0=a[1]+uz*s2+oz*.05,x1=x0+ux*1.1,z1=z0+uz*1.1;nwin++;quad([x0-ux*.1,y-.1,z0-uz*.1],[x1+ux*.1,y-.1,z1+uz*.1],[x1+ux*.1,y+1.4,z1+uz*.1],[x0-ux*.1,y+1.4,z0-uz*.1],fcol);quad([x0+ox*.02,y,z0+oz*.02],[x1+ox*.02,y,z1+oz*.02],[x1+ox*.02,y+1.2,z1+oz*.02],[x0+ox*.02,y+1.2,z0+oz*.02],gcol)}}}}
+ const hs_=hl&&pl.fe>=0;if(hs_&&i===pl.fe){if(!bk||/^(house|town|mobile)$/.test(bk)){const m0=l/2,dc=[.32,.18,.1];quad([a[0]+ux*(m0-.5)+ox*.06,0,a[1]+uz*(m0-.5)+oz*.06],[a[0]+ux*(m0+.5)+ox*.06,0,a[1]+uz*(m0+.5)+oz*.06],[a[0]+ux*(m0+.5)+ox*.06,2.3,a[1]+uz*(m0+.5)+oz*.06],[a[0]+ux*(m0-.5)+ox*.06,2.3,a[1]+uz*(m0-.5)+oz*.06],dc);if(l>=6.5&&h>=3.2){const x0=a[0]+ux*(m0-3.2)+ox*.05,z0=a[1]+uz*(m0-3.2)+oz*.05,x1=x0+ux*1.1,z1=z0+uz*1.1;quad([x0-ux*.1,1.0,z0-uz*.1],[x1+ux*.1,1.0,z1+uz*.1],[x1+ux*.1,2.5,z1+uz*.1],[x0-ux*.1,2.5,z0-uz*.1],fcol);quad([x0+ox*.02,1.1,z0+oz*.02],[x1+ox*.02,1.1,z1+oz*.02],[x1+ox*.02,2.4,z1+oz*.02],[x0+ox*.02,2.4,z0+oz*.02],gcol)}}continue}
+ for(let y=1.1;y+1.5<h&&y<42&&nwin<7000;y+=3.2){for(let s2=hs_?2.6:1.4;s2+1.2<l-.8;s2+=hs_?7.2:3.3){const x0=a[0]+ux*s2+ox*.05,z0=a[1]+uz*s2+oz*.05,x1=x0+ux*1.1,z1=z0+uz*1.1;nwin++;quad([x0-ux*.1,y-.1,z0-uz*.1],[x1+ux*.1,y-.1,z1+uz*.1],[x1+ux*.1,y+1.4,z1+uz*.1],[x0-ux*.1,y+1.4,z0-uz*.1],fcol);quad([x0+ox*.02,y,z0+oz*.02],[x1+ox*.02,y,z1+oz*.02],[x1+ox*.02,y+1.2,z1+oz*.02],[x0+ox*.02,y+1.2,z0+oz*.02],gcol)}}}}
 const houseish=/^(yes|house|residential|detached|semidetached_house|terrace|bungalow|mobile_home|static_caravan)$/.test(bt)&&(!bk||/^(barn|shed|church|house|town|mobile)$/.test(bk));
 if(n===4&&ar<400&&houseish&&h<9){let q=pts;if(Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])<Math.hypot(q[2][0]-q[1][0],q[2][1]-q[1][1]))q=[q[1],q[2],q[3],q[0]];
 const rh=2+r*1.5,A=[(q[1][0]+q[2][0])/2,h+rh,(q[1][1]+q[2][1])/2],Bp=[(q[3][0]+q[0][0])/2,h+rh,(q[3][1]+q[0][1])/2],P_=i=>[q[i][0],h,q[i][1]];
@@ -491,7 +501,7 @@ if(bk==='church'&&ar<10000){const th=Math.max(4.5,Math.min(9,h*.3)),gold=[.94,.8
  if(churchDoor){const d=churchDoor,stone=[.72,.67,.57],woodDoor=[.29,.16,.08],woodLight=[.47,.29,.15],floorWood=[.38,.39,.41],pewWood=[.35,.22,.12],white=[.88,.85,.76];
  // Real opening in the front wall, with a stone frame and double doors folded open at the sides.
  const postOff=d.width/2,postY=2.55;box(d.x-d.ux*postOff,.02,d.z-d.uz*postOff,.2,postY,.28,stone,d.wallYaw);box(d.x+d.ux*postOff,.02,d.z+d.uz*postOff,.2,postY,.28,stone,d.wallYaw);box(d.x,postY-.14,d.z,d.width+.28,.22,.3,stone,d.wallYaw);
- const panelYaw=Math.atan2(d.inZ,d.inX);for(const side of [-1,1]){const hx=d.x+d.ux*side*(postOff-.08)+d.inX*.38,hz=d.z+d.uz*side*(postOff-.08)+d.inZ*.38;box(hx,.12,hz,.7,2.12,.12,woodDoor,panelYaw);box(hx+d.inX*.05,1.08,hz+d.inZ*.05,.08,.12,.16,[.78,.62,.28],panelYaw)}
+ const _sp=pos,_sc=col;pos=[];col=[];   // v118: everything below is the inside; it is stored, not drawn, until the door is opened
  // Warm wooden sanctuary floor follows the real church footprint.
  const floorTri=THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],q[1])),[]);floorTri.forEach(t3=>tri([pts[t3[0]][0],.055,pts[t3[0]][1]],[pts[t3[1]][0],.055,pts[t3[1]][1]],[pts[t3[2]][0],.055,pts[t3[2]][1]],floorWood));
  // Pews face the altar, leaving a clear central aisle.
@@ -512,11 +522,13 @@ if(bk==='church'&&ar<10000){const th=Math.max(4.5,Math.min(9,h*.3)),gold=[.94,.8
  }
  // Altar and an interior cross at the far end of the sanctuary.
  const ad=Math.max(3.8,d.depth-2.5),ax=d.x+d.inX*ad,az=d.z+d.inZ*ad;box(ax,.12,az,2.35,.78,.9,woodLight,d.wallYaw);box(ax,.9,az,2.5,.1,1.02,white,d.wallYaw);const cxr=d.x+d.inX*Math.max(3.1,d.depth-1.05),czr=d.z+d.inZ*Math.max(3.1,d.depth-1.05);box(cxr,2.05,czr,.2,2.0,.22,gold,d.wallYaw);box(cxr,3.4,czr,1.12,.18,.22,gold,d.wallYaw);
+ pl.ib={pos:pos,col:col};pos=_sp;col=_sc;
  }}
 
 // ---- Category-specific detail pass (v2): oriented to the building's longest wall ("front"), low-poly props that make each place recognisable ----
 const bw=Math.max(4,Math.min(36,Math.max(...xs)-Math.min(...xs))),bd=Math.max(4,Math.min(36,Math.max(...zs_)-Math.min(...zs_)));
 let ei=0,el=0;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>el){el=l;ei=i}}
+if(fr&&pl.fe>=0){ei=pl.fe;el=Math.hypot(pts[(ei+1)%n][0]-pts[ei][0],pts[(ei+1)%n][1]-pts[ei][1])}
 const EA=pts[ei],EB=pts[(ei+1)%n],fl=Math.max(el,2),fux=(EB[0]-EA[0])/fl,fuz=(EB[1]-EA[1])/fl,fmx=(EA[0]+EB[0])/2,fmz=(EA[1]+EB[1])/2;let fox=fuz,foz=-fux;if(fox*(fmx-cx)+foz*(fmz-cz)<0){fox=-fox;foz=-foz}
 const yaw=Math.atan2(fuz,fux),F=(s,d)=>[fmx+fux*s+fox*d,fmz+foz*d+fuz*s];
 const FB=(s,d,y,sx,sy,sd,c)=>{const p=F(s,d);if(onRd(p[0],p[1],.5))return;box(p[0],y,p[1],sx,sy,sd,c,yaw)};                       // box on the front frame: sx along wall, sd outward
@@ -531,7 +543,7 @@ const vbus=(s,d,c)=>{const p=F(s,d);if(onRd(p[0],p[1],5))return;box(p[0],.5,p[1]
 const lot=(s0,s1,d0,d1,n_)=>{const sw=s1-s0,dd=d1-d0,p=F((s0+s1)/2,(d0+d1)/2);for(const [ss,dq] of[[s0,d0],[s1,d0],[s0,d1],[s1,d1],[(s0+s1)/2,d0],[(s0+s1)/2,d1]]){const q=F(ss,dq);if(onRd(q[0],q[1],.8))return}box(p[0],0,p[1],sw,.07,dd,asph,yaw);for(let k=0;k<=n_;k++){const q=F(s0+sw*k/n_,(d0+d1)/2);box(q[0],.07,q[1],.12,.02,dd*.7,white,yaw)}};
 const cars=(s0,d,k,sp)=>{const cc=[[.7,.12,.1],[.15,.25,.6],[.85,.85,.85],[.15,.15,.17],[.55,.55,.58],[.2,.45,.3]];for(let j=0;j<k;j++)if(hs(id+j*7)>.35)car(s0+j*sp,d,cc[Math.floor(hs(id+j*3)*6)],1.5708)};
 const awning=(c,c2,hh,dp)=>{hh=hh||3.1;dp=dp||1.5;const sw=fw*2*.85;for(let k=0;k<8;k++){FB(-sw/2+(k+.5)*sw/8,dp/2,hh,sw/8,.12,dp,k%2?c2:c)}};
-const store=(c,c2,dr)=>{FQ(-fw*.9,fw*.9,.5,2.7,glass);FQ(-.9,.9,0,2.4,dark,.09);if(c)awning(c,c2||white)};
+const store=(c,c2,dr)=>{if(pl.fd&&fw*.9>1.2){FQ(-fw*.9,-.8,.5,2.7,glass);FQ(.8,fw*.9,.5,2.7,glass);FQ(-.75,.75,0,2.4,dark,.09)}else{FQ(-fw*.9,fw*.9,.5,2.7,glass);FQ(-.9,.9,0,2.4,dark,.09)}if(c)awning(c,c2||white)};
 const ribbons=(gap,wc,ww)=>{const hh=Math.min(h,60);for(let y=1.4;y<hh-1;y+=gap)FQ(-fl*.42,fl*.42,y,y+(gap>3?1.5:1.1),wc||glass)};
 const pole=(s,d,hg,pw,ph,c,c2)=>{FC(s,d,0,hg,.22,.22,metal,6);FB(s,d,hg,pw,ph,.5,c);if(c2)FB(s,d+.28,hg+ph*.25,pw*.8,ph*.5,.1,c2)};
 const flag=(s,d,hg)=>{FC(s,d,0,hg||9,.1,.1,metal,5);FB(s+.9,d,(hg||9)-1.6,1.8,1.1,.05,[.75,.12,.15]);FB(s+.9,d+.02,(hg||9)-1.0,1.8,.3,.05,white)};
@@ -540,9 +552,10 @@ const roofSign=(c)=>{RB(0,0,h,Math.min(7,bw*.6),1.4,.5,c)};
 const tree=(s,d)=>{FC(s,d,0,1.6,.18,.18,[.35,.22,.12],5);FC(s,d,1.3,3.8,1.4,.1,[.15,.42,.2],6)};
 const tankc=[.82,.84,.86];
 
-if(bk==='fuel'){const cw=Math.min(14,Math.max(8,fl*.9));FB(0,7,4.3,cw,.45,7,signCol);FB(0,7,4.75,cw,.1,7.1,white);for(const sx of[-cw*.4,cw*.4])for(const dd of[4.6,9.4])FB(sx,dd,0,.35,4.3,.35,metal);
- for(let j=-1;j<=1;j+=2)for(let k=0;k<2;k++)FB(j*cw*.22,7,0,.9,1.35,.55,k?red:white),FB(j*cw*.22,7,1.35,.9,.4,.6,dark);FB(-cw*.22+.02,7,1.5,.1,.1,.1,signCol);
- pole(fl*.45,10.5,7.5,2.6,2.6,signCol,yel);FB(0,12,0,0,0,0,dark);store(signCol,white);ribbons(99);FB(0,1.5,0,fl*.8,.08,3,[.55,.55,.55])}
+if(bk==='fuel'){let rc=0;for(let q=2;q<=16;q++){const p_=F(0,q);if(onRd(p_[0],p_[1],1.2)){rc=q;break}}   // v118: the shop front looks at the road; if the road is close, squeeze the forecourt in front of the shop
+ const kf=rc?Math.max(.35,Math.min(1,(rc-1.6)/11.5)):1,Dd=v=>v*kf,cw=Math.min(14,Math.max(8,fl*.9));FB(0,Dd(7),4.3,cw,.45,Dd(7),signCol);FB(0,Dd(7),4.75,cw,.1,Dd(7.1),white);for(const sx of[-cw*.4,cw*.4])for(const dd of[4.6,9.4])FB(sx,Dd(dd),0,.35,4.3,.35,metal);
+ for(let j=-1;j<=1;j+=2)for(let k=0;k<2;k++)FB(j*cw*.22,Dd(7),0,.9,1.35,.55,k?red:white),FB(j*cw*.22,Dd(7),1.35,.9,.4,.6,dark);FB(-cw*.22+.02,Dd(7),1.5,.1,.1,.1,signCol);
+ pole(fl*.45,rc?Math.max(1.8,Math.min(Dd(10.5),rc-1.8)):10.5,7.5,2.6,2.6,signCol,yel);FB(0,12,0,0,0,0,dark);store(signCol,white);ribbons(99);FB(0,Math.max(1,Dd(1.5)),0,fl*.8,.08,Math.max(1.6,Dd(3)),[.55,.55,.55])}
 if(bk==='conv'){store(signCol,white);pole(fl*.4,5,6,1.8,1.8,signCol,white);FB(-fw*.6,.7,0,1.6,1.1,.6,[.7,.85,.95]);FB(fw*.6,.7,0,1.2,.8,.6,[.2,.25,.3]);lot(-fw,fw,3,8,4);cars(-fw*.7,5.6,3,fw*.7)}
 if(bk==='groc'||bk==='shop'||bk==='mall'||bk==='strip'||bk==='hard'||bk==='pharm'){store(signCol,white);
  FB(0,.3,3.4,Math.min(10,fw*1.2),.3,.8,[.6,.58,.55]);lot(-fw,fw,3,9,Math.round(fw/1.4));cars(-fw*.8,6,5,fw*.4);
@@ -618,7 +631,7 @@ if(bk==='apt'||bk==='town'){const bal=bk==='apt';if(bal){for(let y=3.6;y<Math.mi
  if(bal){lot(-fw,fw,5,11,5);cars(-fw*.8,8,4,fw*.55)}}
 if(bk==='office'||bk==='sky'){ribbons(bk==='sky'?3.6:3.3,[.18,.34,.5]);FB(0,3.5,3.4,fw*.8,.35,5,[.45,.5,.55]);FB(-fw*.3,3.5,0,.4,3.4,.4,metal);FB(fw*.3,3.5,0,.4,3.4,.4,metal);FQ(-fw*.5,fw*.5,.1,3.3,[.15,.3,.45],.1);
  RB(bw*.15,-bd*.1,h,bw*.35,2.4,bd*.35,[.55,.55,.58]);RB(-bw*.2,bd*.1,h,2,1.4,2,[.5,.5,.52]);if(bk==='sky'||h>60){RB(0,0,h,.3,Math.min(30,h*.2)+8,.3,metal);RB(0,0,h+Math.min(30,h*.2)+7,.4,1,.4,red)}}
-if(bk==='house'||bk==='mobile'){const hm=bk==='house';door([.32,.18,.1]);FB(0,.15,0,1.6,.25,1.6,[.6,.58,.55]);for(const j of[-1,1])FQ(j*fl*.28-.7,j*fl*.28+.7,1.1,2.2,[.45,.62,.75],.08);
+if(bk==='house'||bk==='mobile'){const hm=bk==='house';door([.32,.18,.1]);FB(0,.15,0,1.6,.25,1.6,[.6,.58,.55]);FQ(-fl*.28-.7,-fl*.28+.7,1.1,2.2,[.45,.62,.75],.08);
  if(hm){FB(fl*.3,.1,0,3,.05,0,white);FB(fl*.3,3.5,0,fl*.33,2.4,.2,[.9,.9,.88]);FQ(fl*.3-1.4,fl*.3+1.4,0,2.3,[.8,.8,.78],.1);FB(fl*.3,8.5,.1,3,.05,6,[.35,.35,.37]);RB(bw*.25,-bd*.1,h+1.2,.8,2,.8,[.55,.3,.25]);tree(-fl*.38,5);if(hs(id+4)>.5)car(fl*.3,9,[.4,.4,.45],1.5708)}
  else{FQ(-fl*.46,fl*.46,0,.7,[.4,.4,.38],.1);FB(fl*.2,.2,0,3,.5,2,[.55,.45,.35])}}
 if(bk==='barn'){FQ(-2,2,0,h*.7,[.9,.88,.8],.1);FQ(-2,0,0,h*.7,[.5,.12,.1],.12);FB(0,0,h*.7,.2,.2,.2,white);const sx=cx+fux*bw*.45,sz=cz+fuz*bw*.45;cyl(sx,sz,0,h*1.5,2.1,2.1,[.72,.72,.7],10);cyl(sx,sz,h*1.5,h*1.5+1.8,2.1,0,[.35,.4,.45],10);for(let j=0;j<3;j++)FB(-fw*.5+j*1.6,2.5,0,1.5,1.2,1.5,[.85,.72,.3])}
@@ -677,7 +690,8 @@ function signals(x,z){const near=segNear(x,z,22).filter(q=>q.d<q.s[4]+5);if(!nea
  // opposite corners: one pole serves road A, the other road B (poles of the other two corners if clear)
  for(const [sa,sb] of[[1,1],[-1,-1],[1,-1],[-1,1]]){const ax=A.px+nA[0]*hwA*sa+nB[0]*hwB*sb*.0+(B.px-A.px)+nB[0]*hwB*sb,az=A.pz+nA[1]*hwA*sa+(B.pz-A.pz)+nB[1]*hwB*sb;
   if(sa===sb)arm(ax,az,-nA[0]*sa,-nA[1]*sa,hwA+A.s[4]*.2,uyA);else arm(ax,az,-nB[0]*sb,-nB[1]*sb,hwB+B.s[4]*.2,uyB)}}
-function canopy(x,z){YO=gH(x,z);[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(o=>box(x+o[0]*5,0,z+o[1]*3,.3,5,.3,C.silver));box(x,5,z,12.5,.5,8,C.red);[-2.5,2.5].forEach(o=>box(x+o,0,z,.8,1.3,.6,C.yel))}
+function canopy(x,z){YO=gH(x,z);let rt=0;const ns=segNear(x,z,40);if(ns.length){const sg=ns[0].s;rt=Math.atan2(sg[6],sg[5])}const cs=Math.cos(rt),sn=Math.sin(rt),Q=(a,b)=>[x+a*cs-b*sn,z+a*sn+b*cs];   // v118: long side parallel to the road
+[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(o=>{const q=Q(o[0]*5,o[1]*3);box(q[0],0,q[1],.3,5,.3,C.silver)});box(x,5,z,12.5,.5,8,C.red,rt);[-2.5,2.5].forEach(o=>{const q=Q(o,0);box(q[0],0,q[1],.8,1.3,.6,C.yel,rt)})}
 function fountain(cx,cz,rg){YO=gH(cx,cz);let ring_=rg;if(!ring_){ring_=[];for(let i=0;i<12;i++)ring_.push([cx+Math.cos(i/12*6.2832)*2.6,cz+Math.sin(i/12*6.2832)*2.6])}
 const n=ring_.length;for(let i=0;i<n;i++){const q1=ring_[i],q2=ring_[(i+1)%n];quad([q1[0],0,q1[1]],[q2[0],0,q2[1]],[q2[0],.7,q2[1]],[q1[0],.7,q1[1]],C.stone);tri([cx,.55,cz],[q1[0],.55,q1[1]],[q2[0],.55,q2[1]],C.wat)}
 cyl(cx,cz,0,.9,.5,.5,C.stone,8);cyl(cx,cz,.9,3.4,.18,.07,C.jet,6);cyl(cx,cz,1.8,3,1.2,.1,C.jet,8);
@@ -771,18 +785,19 @@ for(const cp of ch.churches){if(cp.doorX!==undefined)continue;const x=cp.x,z=cp.
  quad([x0,0,z1],[x1,0,z1],[x1,h,z1],[x0,h,z1],wall);quad([x0,0,z0],[x0,0,z1],[x0,h,z1],[x0,h,z0],wall);quad([x1,0,z1],[x1,0,z0],[x1,h,z0],[x1,h,z1],wall);
  tri([x0,h,z0],[x1,h,z0],[x,h+2,z0],wall);tri([x1,h,z1],[x0,h,z1],[x,h+2,z1],wall);
  quad([x0,h,z0],[x,h+2,z0],[x,h+2,z1],[x0,h,z1],roof);quad([x,h+2,z0],[x1,h,z0],[x1,h,z1],[x,h+2,z1],roof);
- const shape=THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],q[1])),[]);shape.forEach(t=>tri([pts[t[0]][0],.055,pts[t[0]][1]],[pts[t[1]][0],.055,pts[t[1]][1]],[pts[t[2]][0],.055,pts[t[2]][1]],floor));
- // Door frame and open double leaves.
+ // Door frame (the real leaves are added by the door system).
  box(x0+w/2-doorW/2,.02,z0,.18,2.55,.28,C.stone);box(x0+w/2+doorW/2,.02,z0,.18,2.55,.28,C.stone);box(x,.0+2.42,z0,doorW+.25,.2,.3,C.stone);
- const doorYaw=Math.PI/2;for(const side of [-1,1]){const hx=x+side*(doorW/2-.08),hz=z0+.38;box(hx,.12,hz,.72,2.12,.12,wood,doorYaw)}
+ const _sp=pos,_sc=col;pos=[];col=[];   // v118: the inside is stored, not drawn, until the door is opened
+ const shape=THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],q[1])),[]);shape.forEach(t=>tri([pts[t[0]][0],.055,pts[t[0]][1]],[pts[t[1]][0],.055,pts[t[1]][1]],[pts[t[2]][0],.055,pts[t[2]][1]],floor));
  // Simple pew rows leave the front-right corner clear for a separate church office.
  for(let zz=z0+4;zz<z1-5;zz+=2.8)for(const side of [-1,1]){if(side===1&&zz<z0+10)continue;box(x+side*2.65,.12,zz,2.5,.38,.62,brown,0);box(x+side*2.65,.48,zz,2.5,.12,.13,[.47,.29,.15],0)}
  // Church office: mission desk, computer, filing cabinet, visitor chair, partition and mission board.
  const officeX=x+2.65,officeZ=z0+6.3;box(officeX,.08,officeZ,3.25,.08,4.2,[.24,.19,.13]);box(x+2.65,0,z0+8.35,3.35,2.35,.16,wall);box(x+1.02,0,z0+6.9,.16,2.15,2.9,wall);
  box(officeX,.62,officeZ+.95,1.85,.16,.82,brown);box(officeX,.82,officeZ+1.15,.72,.48,.12,C.dark);box(officeX,1.07,officeZ+1.15,.76,.055,.14,[.88,.82,.64]);box(officeX-.25,.12,officeZ-.05,.65,.42,.62,brown);box(officeX+1.12,.05,officeZ+.2,.62,1.45,.72,[.3,.2,.12]);box(officeX,1.35,z0+8.2,2.45,1.05,.12,[.12,.22,.18]);box(officeX,1.45,z0+8.12,1.95,.68,.035,[.88,.82,.64]);box(officeX,2.15,z0+8.05,.16,.82,.12,gold);box(officeX,2.62,z0+8.05,.62,.13,.12,gold);
  box(x,.12,z1-3,2.4,.78,.9,brown);box(x,.9,z1-3,2.5,.1,1.02,[.88,.85,.76]);box(x,2.2,z1-1.7,.2,2,.22,gold);box(x,3.55,z1-1.7,1.1,.18,.22,gold);
+ pl.ib={pos:pos,col:col};pos=_sp;col=_sc;
  box(x,h+.45,z,2.4,1.8,2.4,wall);cyl(x,z,h+1.1,h+4.3,1.25,0,roof,4,.785);box(x,h+4.6,z,.35,2.5,.35,gold);box(x,h+6.4,z,1.6,.35,.35,gold);
- Object.assign(cp,{doorX:x,doorZ:z0,outX:0,outZ:-1,inX:0,inZ:1,insideX:x,insideZ:z0+1.8,poly:pl,doorWidth:doorW,officeX,officeZ,officeYaw:0});pl.door={edgeIndex:0,t0:.4,t1:.6};YO=0;gridAdd(pl);ch.polys.push(pl);
+ Object.assign(cp,{doorX:x,doorZ:z0,outX:0,outZ:-1,inX:0,inZ:1,insideX:x,insideZ:z0+1.8,poly:pl,doorWidth:doorW,officeX,officeZ,officeYaw:0});pl.door={edgeIndex:0,t0:.4,t1:.6,x:x,z:z0,outX:0,outZ:-1,inX:0,inZ:1,ux:1,uz:0,width:doorW,wallYaw:0};YO=0;gridAdd(pl);ch.polys.push(pl);
 }
 // vegetation along rivers/streams (after the loop so buildings and water are known)
 RIP.forEach(([p,hw])=>{for(let k=0;k<p.length-1;k++){const a=p[k],b=p[k+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.5)continue;const ux=-(b[1]-a[1])/l,uz=(b[0]-a[0])/l;
@@ -1053,7 +1068,7 @@ $('mpName').value='Missionary-'+MP_ID.slice(0,4);
  const showIn=on=>{$('authOut').style.display=on?'flex':'none';$('authIn').style.display=on?'none':'flex';document.querySelectorAll('.profBar').forEach(b=>b.style.display=on?'none':'flex')};
  let rec=/type=recovery/.test(location.hash);function showRec(){$('authRec').style.display='flex';msg('Choose a new password for your account.');lock(true)}
  // ---- v42 cloud save: everything saved per account (wallet and churches, houses, garage, job, calendar streak, daily mission, saved spots, church membership) is copied to profiles.save so it follows the account to any device ----
- const CPRE=['gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
+ const CPRE=['gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
  const cloudSnap=id=>{const d={};CPRE.forEach(p=>{try{const v=localStorage.getItem(p+'u'+id);if(v!==null)d[p]=v}catch(e){}});return d};
  async function cloudPull(id){try{const c=sb();if(!c)return;const r=await c.from('profiles').select('save').eq('id',id).maybeSingle();if(r.error){cloudOK=false;console.warn('[cloud save] pull failed',r.error.message);return}
   const sv=r.data&&r.data.save;if(sv&&sv.d&&sv.t){let lt=0;try{lt=+localStorage.getItem('gc_cloudt_'+id)||0}catch(e){}
@@ -1360,11 +1375,34 @@ F.push(['fueleff','World','Thrifty Tank','fuel_eff',[1,4,10,20],0,0,'n','Buy {} 
 F.push(['canbuy','World','Spare Can','cans_bought',[1,5,20],0,0,'n','Buy {} fuel cans at gas stations']);
 F.push(['planefill','World','Wheels Up','plane_fills',[1,5,20],0,0,'n','Refuel your airplane {} times at airports']);
 F.push(['canuse','World','Roadside Rescue','cans_used',[1,5,20],0,0,'n','Refuel a vehicle from a fuel can {} times']);
+F.push(['doorsopen','World','Come On In','doors_swung',[1,10,50,250,1000],0,0,'n','Open {} real doors to step inside a building']);
+F.push(['churchdoors','Churches','Open Doors','church_doors',[1,10,50,200],0,0,'n','Open the door of a church {} times']);
 F.push(['autogive','Churches','Faithful Tither','church_autogive',[10,50,250,1000],0,0,'n','Give ${} to your church automatically from savings']);
 F.push(['goalset','World','Setting a Goal','goal_set',[1,5,20],0,0,'n','Set a monthly giving goal {} times']);
 F.push(['goalmet','World','Goal Reached','goal_met',[1,3,12],0,0,'n','Reach your monthly giving goal {} times']);
 F.push(['cbmode','World','Colors for Everyone','cb_toggles',[1,5],0,0,'n','Switch the colorblind palette {} times']);
 F.push(['nightin','World','Cozy Evening','night_in',[60,600,3600],0,0,'n','Spend {} seconds inside buildings at night']);
+F.push(['wkgoal','Jobs','Goal Getter','job_goal',[1,5,20,50],0,0,'n','Meet your manager\u2019s shift goal {} times']);
+F.push(['wkboss','Jobs','Team Player','job_boss',[1,10,40],0,0,'n','Talk with your manager {} times on shift']);
+F.push(['wkphone','Jobs','Phone Duty','job_t_phone',[1,10,50],0,0,'n','Handle {} phone calls on shift']);
+F.push(['wktrash','Jobs','Taking Out the Trash','job_t_trash',[1,10,50],0,0,'n','Take out the trash {} times on shift']);
+F.push(['wkcash','Jobs','Cash Counter','job_t_cash',[1,10,50],0,0,'n','Count the cash drawer {} times on shift']);
+F.push(['wkrush','Jobs','Rush Hour Pro','job_t_rush',[1,10,50],0,0,'n','Finish {} rush orders on shift']);
+F.push(['wkcomp','Jobs','Customer Whisperer','job_t_complaint',[1,10,50],0,0,'n','Win back {} unhappy customers on shift']);
+F.push(['wkinv','Jobs','Inventory Pro','job_t_inventory',[1,10,50],0,0,'n','Finish {} inventory counts on shift']);
+F.push(['wkdep','Jobs','Bank Run','job_t_deposit',[1,10,50],0,0,'n','Get {} bank deposits ready on shift']);
+F.push(['wkpap','Jobs','Paper Pusher','job_t_paper',[1,10,50],0,0,'n','Finish {} rounds of paperwork on shift']);
+F.push(['bizown','Business','Owner','biz_own',[1,2,3,4,6],0,0,'n','Own {} businesses at once']);
+F.push(['bizinc','Business','Profit Maker','biz_income',[1000,5000,20000,50000,100000,250000,500000,1000000],0,0,'n','Collect ${} in business profit']);
+F.push(['bizup','Business','Upgrader','biz_up',[1,5,10,25],0,0,'n','Buy {} business upgrades']);
+F.push(['bizhire','Business','Hiring Manager','biz_hire',[1,5,15,40],0,0,'n','Hire {} workers']);
+F.push(['bizlvl','Business','Rising Brand','biz_lvl',[2,4,6,8,10],0,0,'n','Grow a business to level {}']);
+F.push(['bizevt','Business','Problem Solver','biz_evt',[1,5,15,40],0,0,'n','Handle {} business events']);
+F.push(['bizmkt','Business','Ad Campaign','biz_mkt',[1,5,15],0,0,'n','Run {} marketing campaigns']);
+F.push(['bizrep','Business','Beloved Local','biz_rep',[75,90,100],0,0,'n','Reach {} reputation at a business']);
+F.push(['bizsell','Business','Smart Exit','biz_sell',[1,3],0,0,'n','Sell {} businesses']);
+F.push(['gpsuse','World','Navigator','gps_uses',[1,5,20,50],0,0,'n','Start the GPS {} times']);
+F.push(['gpsarr','World','Right on Time','gps_arrive',[1,10,30,100],0,0,'n','Arrive at {} GPS destinations']);
 F.push(['meta','Collector','Collector','ach',[5,10,25,50,75,100,150,200,250,300,400,500,600,700,800,900,950,990,999,1050,1100,1125],0,0,'n','Unlock {} other achievements']);
 // v113: every achievement pays cash by difficulty: $25 at the first tier, +17% per tier (about $2,300 at tier 30), capped at $6,000. Short families (5 tiers or fewer, mostly one-off goals) count each tier as harder; the 7 Wonders pay $500.
 const payFor=(i,cnt,id)=>{if(id==='wonder0')return 500;const e=cnt<=5?i*4+3:i;let v=Math.min(6000,25*Math.pow(1.17,e));return v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50};
@@ -1491,7 +1529,8 @@ $('acceptMission').onclick=acceptSelectedMission;$('activityBtn').onclick=mInter
 function closestChurchDoor(maxD=6){let best=null,bd=maxD;chunks.forEach(c=>(c.churches||[]).forEach(p=>{if(p.doorX===undefined)return;const ox=p.doorX+p.outX*1.15,oz=p.doorZ+p.outZ*1.15,d=Math.hypot(ox-P.position.x,oz-P.position.z);if(d<bd){bd=d;best=p}}));return best}
 function interactChurch(){if(paused||over)return;if(drv){say('Exit your vehicle before entering a church');return}
  if(insideChurch){if(atChurchOffice()){openMissions();return}const c=insideChurch;P.position.x=c.doorX+c.outX*2.25;P.position.z=c.doorZ+c.outZ*2.25;yaw=Math.atan2(c.outX,c.outZ);insideChurch=null;$('missionBtn').style.display='none';say('You left '+(c.name||'the church'));return}
- const c=closestChurchDoor(7);if(!c){say('Walk up to a church entrance first');return}insideChurch=c;P.position.x=c.insideX;P.position.z=c.insideZ;yaw=Math.atan2(c.inX,c.inZ);pitch=0;say('Welcome to '+(c.name||'the church')+'. Find the mission office desk.')}
+ const c=closestChurchDoor(7);if(!c){say('Walk up to a church entrance first');return}
+ if(window.GCD&&c.poly&&!c._gt){GCD.gate(c.poly,()=>{c._gt=1;try{interactChurch()}finally{c._gt=0}});return}insideChurch=c;P.position.x=c.insideX;P.position.z=c.insideZ;yaw=Math.atan2(c.inX,c.inZ);pitch=0;say('Welcome to '+(c.name||'the church')+'. Find the mission office desk.')}
 function updateChurchPrompt(){const mb=$('missionBtn');if(drv){mb.style.display='none';return}mb.style.display=insideChurch&&atChurchOffice()?'block':'none'}
 // input
 const K={};let wRun=false,lastWT=0;addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;K[e.code]=1;if(e.code==='KeyW'&&!e.repeat){const t=performance.now();if(t-lastWT<350)wRun=true;lastWT=t}
@@ -1709,7 +1748,8 @@ function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/in
 function drawMini(){const s=130/WIN;mc.fillStyle='#1b2a1b';mc.fillRect(0,0,130,130);
 base.tiles.forEach(t=>{if(!t.mesh)return;const w=base.size*s;mc.drawImage(t.mesh.material.map.image,(t.mesh.position.x-P.position.x)*s+65-w/2,(t.mesh.position.z-P.position.z)*s+65-w/2,w,w)});
 mc.fillStyle='#f00';
-const cbm=document.body&&document.body.classList.contains('cb');vs.forEach(v=>{const px=(v.g.position.x-P.position.x)*s+65,pz=(v.g.position.z-P.position.z)*s+65;if(cbm&&v.t==='ski'){mc.fillStyle='#56b4e9';mc.beginPath();mc.arc(px,pz,3,0,7);mc.fill()}else{mc.fillStyle=v.t==='ski'?'#4cf':(cbm?'#f0e442':'#fd0');mc.fillRect(px-2,pz-2,4,4)}});if(mission){const mx0=(mission.dest.x-P.position.x)*s+61,mz0=(mission.dest.z-P.position.z)*s+61;if(cbm){mc.fillStyle='#fff';mc.fillRect(mx0-1,mz0-1,9,9);mc.fillStyle='#cc79a7'}else mc.fillStyle='#ffd447';mc.fillRect(mx0,mz0,7,7)}mc.fillStyle='#fff';mc.beginPath();mc.arc(65,65,3,0,7);mc.fill()}
+const cbm=document.body&&document.body.classList.contains('cb');vs.forEach(v=>{const px=(v.g.position.x-P.position.x)*s+65,pz=(v.g.position.z-P.position.z)*s+65;if(cbm&&v.t==='ski'){mc.fillStyle='#56b4e9';mc.beginPath();mc.arc(px,pz,3,0,7);mc.fill()}else{mc.fillStyle=v.t==='ski'?'#4cf':(cbm?'#f0e442':'#fd0');mc.fillRect(px-2,pz-2,4,4)}});if(mission){const mx0=(mission.dest.x-P.position.x)*s+61,mz0=(mission.dest.z-P.position.z)*s+61;if(cbm){mc.fillStyle='#fff';mc.fillRect(mx0-1,mz0-1,9,9);mc.fillStyle='#cc79a7'}else mc.fillStyle='#ffd447';mc.fillRect(mx0,mz0,7,7)}if(window.gcGpsXZ){const g=gcGpsXZ();if(g){let gx=(g.x-P.position.x)*s+65,gz=(g.z-P.position.z)*s+65;const gdx=gx-65,gdz=gz-65,gd=Math.hypot(gdx,gdz);if(gd>58){gx=65+gdx/gd*58;gz=65+gdz/gd*58}mc.fillStyle='#2cf';mc.beginPath();mc.arc(gx,gz,4.5,0,7);mc.fill();mc.strokeStyle='#fff';mc.lineWidth=1.5;mc.stroke()}}
+mc.fillStyle='#fff';mc.beginPath();mc.arc(65,65,3,0,7);mc.fill()}
 // loop
 let last=performance.now(),zn=0,tu=0;
 function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(over||paused){R.render(sc,cam);return}
@@ -1987,7 +2027,7 @@ const veh={car:()=>spawnVeh('car'),moto:()=>spawnVeh('moto'),ski:()=>spawnVeh('s
 const toggleP=id=>{const p=$$(id);p.style.display=p.style.display==='block'?'none':'block'};
 const ll=()=>toLL(P.position.x,P.position.z);
 const acts={char:()=>openCustomization(),map:()=>$$('tp').click(),interact:()=>{if(!mInteract()&&!(window.cpInteract&&window.cpInteract()))interactChurch()},veh:()=>toggleVeh(),run:()=>toggleRun(),
- mission:()=>$$('missionBtn').click(),job:()=>window.gcJob&&gcJob(),plant:()=>cpPlant(),pack:()=>window.gcPack&&gcPack(),prayers:()=>window.gcPrayers&&gcPrayers(),smuggle:()=>window.gcSmuggle&&gcSmuggle(),sound:()=>gcSoundToggle(),sfxvol:()=>gcSfxVol(),music:()=>gcMusicToggle(),musicvol:()=>gcMusicVol(),manage:()=>cpOpen(),calendar:()=>gcCal(),photo:()=>gcPhoto(),emote:()=>gcEmote(),greet:()=>gcGreet(),low:()=>gcLow(),intlight:()=>gcIntLight(),txtsize:()=>gcTxtSize(),hcontrast:()=>gcHC(),colorblind:()=>window.gcCB&&gcCB(),reduce:()=>gcReduce(),howto:()=>gcHowTo(),journal:()=>window.gcJournal&&gcJournal(),letters:()=>window.gcLetters&&gcLetters(),news:()=>window.gcNews&&gcNews(),backup:()=>gcBackup(),share:()=>gcShare(),savespot:()=>gcSave(),spots:()=>gcSpots(),stars:()=>window.gcStars&&gcStars(),birds:()=>window.gcBirds&&gcBirds(),rocks:()=>window.gcRocks&&gcRocks(),nature:()=>window.gcNature&&gcNature(),quiet:()=>window.gcQuiet&&gcQuiet(),fireworks:()=>window.gcFireworks&&gcFireworks(),coins:()=>window.gcCoins&&gcCoins(),shells:()=>window.gcShells&&gcShells(),pets:()=>window.gcPets&&gcPets(),camp:()=>window.gcCamp&&gcCamp(),picnic:()=>window.gcPicnic&&gcPicnic(),photochal:()=>window.gcPhotoLog&&gcPhotoLog(),cards:()=>window.gcCards&&gcCards(),unoonline:()=>window.gcUnoOnline&&gcUnoOnline(),tickets:()=>window.gcTickets&&gcTickets(),fish:()=>window.gcFishing&&gcFishing(),wild:()=>window.gcWild&&gcWild(),sethome:()=>{hSync();home=ll();try{localStorage.setItem(homeK,JSON.stringify(home))}catch(e){}say('Home set here')},home:()=>{hSync();if(!home)say('No home set yet — use "Set home here"');else teleport(home[0],home[1])},
+ mission:()=>$$('missionBtn').click(),job:()=>window.gcJob&&gcJob(),biz:()=>window.gcBiz&&gcBiz(),gps:()=>window.gcGps&&gcGps(),plant:()=>cpPlant(),pack:()=>window.gcPack&&gcPack(),prayers:()=>window.gcPrayers&&gcPrayers(),smuggle:()=>window.gcSmuggle&&gcSmuggle(),sound:()=>gcSoundToggle(),sfxvol:()=>gcSfxVol(),music:()=>gcMusicToggle(),musicvol:()=>gcMusicVol(),manage:()=>cpOpen(),calendar:()=>gcCal(),photo:()=>gcPhoto(),emote:()=>gcEmote(),greet:()=>gcGreet(),low:()=>gcLow(),intlight:()=>gcIntLight(),txtsize:()=>gcTxtSize(),hcontrast:()=>gcHC(),colorblind:()=>window.gcCB&&gcCB(),reduce:()=>gcReduce(),howto:()=>gcHowTo(),journal:()=>window.gcJournal&&gcJournal(),letters:()=>window.gcLetters&&gcLetters(),news:()=>window.gcNews&&gcNews(),backup:()=>gcBackup(),share:()=>gcShare(),savespot:()=>gcSave(),spots:()=>gcSpots(),stars:()=>window.gcStars&&gcStars(),birds:()=>window.gcBirds&&gcBirds(),rocks:()=>window.gcRocks&&gcRocks(),nature:()=>window.gcNature&&gcNature(),quiet:()=>window.gcQuiet&&gcQuiet(),fireworks:()=>window.gcFireworks&&gcFireworks(),coins:()=>window.gcCoins&&gcCoins(),shells:()=>window.gcShells&&gcShells(),pets:()=>window.gcPets&&gcPets(),camp:()=>window.gcCamp&&gcCamp(),picnic:()=>window.gcPicnic&&gcPicnic(),photochal:()=>window.gcPhotoLog&&gcPhotoLog(),cards:()=>window.gcCards&&gcCards(),unoonline:()=>window.gcUnoOnline&&gcUnoOnline(),tickets:()=>window.gcTickets&&gcTickets(),fish:()=>window.gcFishing&&gcFishing(),wild:()=>window.gcWild&&gcWild(),sethome:()=>{hSync();home=ll();try{localStorage.setItem(homeK,JSON.stringify(home))}catch(e){}say('Home set here')},home:()=>{hSync();if(!home)say('No home set yet — use "Set home here"');else teleport(home[0],home[1])},
  where:()=>{const c=ll();say(c[0].toFixed(5)+', '+c[1].toFixed(5))},
  copy:()=>{const c=ll(),t=c[0].toFixed(6)+', '+c[1].toFixed(6);try{navigator.clipboard.writeText(t).then(()=>say('Copied '+t),()=>say(t))}catch(e){say(t)}},
  level:()=>{pitch=0;say('Looking level')},
@@ -2332,6 +2372,76 @@ function upd(){let p;try{p=P.position}catch(e){return}
 setInterval(upd,700);setTimeout(upd,300);
 window.SEVEN_WONDERS=WON;
 })();
+// ================= DOORS (v118): real doors that open; church insides only exist while the door is open =================
+// Churches (mapped, point-mapped and planted), owned houses, stores (grocery, convenience, gas station, bank) and the workplace you are hired at get a real door on the wall that faces the street.
+// A door is a leaf (double for churches) that swings, plus a frame on houses and shops. Press E at the door: it opens, then you step in. It closes by itself when you walk away.
+// Church insides (pl.ib, stored by buildChunk) only become a mesh when the door opens and are removed again when it has closed. Off-map rooms (house, store, workplace) were already built on entry.
+// Tuning: SW = seconds a door takes to swing, RANGE = how close a door must be to get built, OUT = how far you walk from a church door before it closes.
+window.GCD=(()=>{
+const SW=.45,RANGE=60,OUT=4.5;
+const MT={},mt=c=>MT[c]||(MT[c]=new THREE.MeshLambertMaterial({color:c})),BG=new THREE.BoxGeometry(1,1,1),act=new Set(),DS=new Map();
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
+function bx(g,w,h,d,x,y,z,c){const m=new THREE.Mesh(BG,mt(c));m.scale.set(w,h,d);m.position.set(x,y+h/2,z);g.add(m);return m}
+function apply(c){const e=c.ang*c.ang*(3-2*c.ang);for(const q of c.piv)q.p.rotation.y=e*c.max*(c.out?1:-1)*q.dir}
+// A door leaf controller. root: local +X runs along the wall, local +Z points into the building. out=true swings outward (doors laid over a solid wall), otherwise inward.
+function leaf(parent,o){
+ const root=new THREE.Group();root.position.set(o.x,o.y,o.z);root.rotation.y=o.yaw;parent.add(root);
+ const w=o.w,h=o.h,out=!!o.out,zl=out?-.12:0,th=.08,piv=[];
+ const mk=(hx,dir,lw)=>{const p=new THREE.Group();p.position.set(hx,0,zl);root.add(p);bx(p,lw-.04,h-.03,th,dir*lw/2,.02,0,o.col||0x5a3a22);
+  if(o.glass)bx(p,Math.max(.2,lw-.3),h*.42,th+.02,dir*lw/2,h*.4,0,o.glass);
+  bx(p,.07,.07,th+.1,dir*(lw-.12),h*.45,0,0xd4b25a);piv.push({p,dir})};
+ if(o.dbl){mk(-w/2,1,w/2);mk(w/2,-1,w/2)}else mk(-w/2,1,w);
+ if(o.frame){const f=o.frame,zf=zl-.03;bx(root,.1,h+.1,.16,-w/2-.05,0,zf,f);bx(root,.1,h+.1,.16,w/2+.05,0,zf,f);bx(root,w+.2,.1,.16,0,h,zf,f);bx(root,w,h,.02,0,0,-.05,0x16120e)}   // dark doorway behind the leaf
+ const c={root,piv,ang:0,tgt:0,out,max:o.max||1.7,onShut:null,
+  open(){if(this.tgt!==1){this.tgt=1;act.add(this);try{gcSfx('dooropen')}catch(e){}}},
+  close(){if(this.tgt!==0){this.tgt=0;act.add(this)}},
+  set(v){this.ang=this.tgt=v;apply(this);act.delete(this)},
+  dispose(){act.delete(this);if(root.parent)root.parent.remove(root)}};
+ apply(c);return c}
+setInterval(()=>{if(!act.size)return;for(const c of Array.from(act)){const st=.04/SW;if(c.ang<c.tgt)c.ang=Math.min(c.tgt,c.ang+st);else c.ang=Math.max(c.tgt,c.ang-st);apply(c);if(c.ang===c.tgt){act.delete(c);if(c.tgt===0&&c.onShut){try{c.onShut()}catch(e){}}}}},40);
+// ---- doors on chunk buildings (pl.door on churches, pl.fd on houses, stores and workplaces) ----
+function frame(pl){const isC=!!(pl.isChurch&&pl.door&&pl.door.x!==undefined),q=isC?pl.door:pl.fd;if(!q||q.x===undefined)return null;
+ let ox=isC?q.outX:q.ox,oz=isC?q.outZ:q.oz,ux=q.ux,uz=q.uz;if(ox*uz-oz*ux<0){ux=-ux;uz=-uz}   // local +X must satisfy outward=(uz,-ux)
+ return{k:isC?'church':q.k,x:q.x,z:q.z,ox,oz,ux,uz,w:isC?q.width:q.w,by:pl.by||0,h:isC?Math.min(2.4,(pl.h||10)-.6):2.25}}
+function can(pl,f){if(f.k==='church')return true;if(pl.home)return !!(window.gcHomeOwned&&gcHomeOwned(pl));
+ if(/^(groc|conv|fuel|bank)$/.test(pl.bk||''))return true;const j=window.gcJobInfo&&gcJobInfo();return !!(j&&String(pl.hid)===j.id)}
+const dcol=pl=>{try{return window.gcHomeDoorCol?gcHomeDoorCol(pl):null}catch(e){return null}};
+function load(s){const ib=s.pl.ib;if(!ib||s.intM)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(ib.pos),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(ib.col),3));g.computeVertexNormals();s.intM=new THREE.Mesh(g,bmat);sc.add(s.intM)}
+function unload(s){if(s.intM){sc.remove(s.intM);s.intM.geometry.dispose();s.intM=null}}
+function mk(pl,f){const ch=f.k==='church',col=ch?0x4a2a14:f.k==='home'?(dcol(pl)||0x6b4a2e):0x2f3d4a;
+ const ctl=leaf(sc,{x:f.x,y:f.by,z:f.z,yaw:Math.atan2(-f.uz,f.ux),w:f.w-(ch?.24:0),h:f.h,dbl:ch,out:!ch,col,glass:f.k==='shop'?0x8fb8d4:0,frame:ch?0:(f.k==='home'?0xf0ece4:0xe9e9e6),max:ch?1.7:1.6});
+ const s={pl,f,ctl,open:false,hold:false,gp:false,intM:null,col:f.k==='home'?dcol(pl):null};
+ ctl.onShut=()=>{s.open=false;if(ch&&pl.door)pl.door.open=false;unload(s)};return s}
+function kill(s){try{s.ctl.dispose()}catch(e){}unload(s);if(s.f.k==='church'&&s.pl.door)s.pl.door.open=false}
+function openIt(s,instant){s.open=true;if(s.f.k==='church'){s.pl.door.open=true;load(s)}if(instant)s.ctl.set(1);else s.ctl.open()}
+function scan(){
+ if(window.HIN||typeof P==='undefined'||typeof chunks==='undefined')return;   // inside an off-map room: leave the doors as they are
+ const px=P.position.x,pz=P.position.z,seen=new Set();
+ chunks.forEach(ch=>{for(const pl of ch.polys||[]){const q=(pl.isChurch&&pl.door&&pl.door.x!==undefined)?pl.door:pl.fd;if(!q||q.x===undefined||Math.abs(q.x-px)>RANGE||Math.abs(q.z-pz)>RANGE)continue;
+  const f=frame(pl);if(!f||!can(pl,f))continue;seen.add(pl);let s=DS.get(pl);
+  if(s&&s.f.k==='home'&&dcol(pl)!==s.col){kill(s);DS.delete(pl);s=null}
+  if(!s)DS.set(pl,mk(pl,f))}});
+ DS.forEach((s,pl)=>{if(!seen.has(pl)){kill(s);DS.delete(pl)}});
+ DS.forEach(s=>{const f=s.f,d=Math.hypot(f.x-px,f.z-pz);
+  if(f.k==='church'){const ins=inPoly(s.pl,px,pz);if(ins&&!s.open)openIt(s,true);else if(s.open&&!s.hold&&!ins&&d>OUT&&s.ctl.tgt===1)s.ctl.close()}
+  else if(s.open&&!s.hold&&d>3.6&&s.ctl.tgt===1)s.ctl.close()})}
+setInterval(()=>{try{scan()}catch(e){}},350);
+// Opens the door of building pl, then runs cb. o.tp: first walk the player to the front of the door (used by off-map rooms, which teleport you in anyway).
+function gate(pl,cb,o){o=o||{};let s=DS.get(pl);if(!s){try{scan()}catch(e){}s=DS.get(pl)}if(!s){cb();return}
+ if(s.gp)return;const f=s.f;if(s.open&&s.ctl.ang>.85){cb();return}
+ s.gp=true;s.hold=true;
+ if(o.tp){P.position.x=f.x+f.ox*1.5;P.position.z=f.z+f.oz*1.5;yaw=Math.atan2(-f.ox,-f.oz);pitch=0}   // face the door while it opens
+ openIt(s);ae('stat','doors_swung',1);if(f.k==='church')ae('stat','church_doors',1);
+ setTimeout(()=>{s.gp=false;s.hold=false;if(o.tp)yaw=Math.atan2(f.ox,f.oz);cb()},430)}   // you leave facing away from the door
+function free(ch){const set=new Set(ch.polys||[]);DS.forEach((s,pl)=>{if(set.has(pl)){kill(s);DS.delete(pl)}})}
+// ---- on-screen prompt for church doors (houses, stores and workplaces already have their own buttons) ----
+const stack=document.getElementById('actStack');let btn=null;
+if(stack){btn=document.createElement('button');btn.id='doorBtn';btn.style.cssText='display:none;background:#5a3b1a;color:#fff;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800';stack.appendChild(btn);btn.onclick=()=>{try{interactChurch()}catch(e){}}}
+setInterval(()=>{if(!btn)return;let t='';try{if(!window.HIN&&!insideChurch&&!drv&&!paused&&!over){const c=closestChurchDoor(3.4);if(c&&c.poly){const s=DS.get(c.poly);t=s&&s.open&&s.ctl.ang>.85?'\u26EA GO INSIDE \u00B7 E':'\uD83D\uDEAA OPEN DOOR \u00B7 E'}}}catch(e){}
+ if(t){if(btn.textContent!==t)btn.textContent=t;btn.style.display='block'}else btn.style.display='none'},250);
+return{leaf,gate,free,scan,state:DS};
+})();
+
 // ================= CHURCH PLANTING v2: door-to-door invites, visitors, real interior, Sundays, offerings, self-sufficiency =================
 (()=>{
 // ---- tuning (all easy to change) ----
@@ -2392,32 +2502,43 @@ function load(){CL.forEach(dispose);CL=[];curKey=key();let d=null;try{d=JSON.par
 function prism(w,h,l,mat){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);s.lineTo(-w/2,0);const g=new THREE.ExtrudeGeometry(s,{depth:l,bevelEnabled:false});g.translate(0,0,-l/2);return new THREE.Mesh(g,mat)}
 function build(c){const g=new THREE.Group(),bx=(w,h,d,x,y,z,col,em)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),Lm(col,em));m.position.set(x,y+h/2,z);g.add(m);return m};
  const WALL=0x555a60,WE=0x16130e,WOOD=0x514638,GOLD=0xffd447;
- bx(10.8,.08,14.8,0,.01,0,0x454a50,0x1a120a);
  bx(.4,4.5,14.8,-5.2,0,0,WALL,WE);bx(.4,4.5,14.8,5.2,0,0,WALL,WE);bx(10.8,4.5,.4,0,0,-7.2,WALL,WE);
  bx(4.2,4.5,.4,-3.3,0,7.2,WALL,WE);bx(4.2,4.5,.4,3.3,0,7.2,WALL,WE);bx(2.4,1.8,.4,0,2.7,7.2,WALL,WE);
  const roof=prism(11.8,3.4,15.6,Lm(0x7a3b2a));roof.position.y=4.5;g.add(roof);
- const ceil=prism(10.6,3.0,14.6,Lm(0x454a50,0x1d1a14,THREE.BackSide));ceil.position.y=4.5;g.add(ceil);
  bx(3,3,3,0,6.6,5.2,0xf4ecd6,WE);const sp=new THREE.Mesh(new THREE.ConeGeometry(2.1,3.5,4),Lm(0x5b2f22));sp.position.set(0,11.35,5.2);sp.rotation.y=Math.PI/4;g.add(sp);
  bx(.25,1.5,.25,0,13.1,5.2,GOLD,0x4a3a08);bx(1,.25,.25,0,13.85,5.2,GOLD,0x4a3a08);
  bx(2.2,.04,1.2,0,.09,8,0x5a3a2a);bx(3.2,.12,1.4,0,0,8.1,0xb9ad94);
  for(const s of[-1,1])for(const z of[-4.5,-1.5,1.5,4.5])bx(.5,1.5,1,s*5.2,1.3,z,0x6fa8dc,0x203a55);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=160;c.cv=cv;c.cx=cv.getContext('2d');c.tex=new THREE.CanvasTexture(cv);
+ const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:c.tex,transparent:true,depthTest:false}));lab.scale.set(10,3.1,1);lab.position.y=16.8;g.add(lab);
+ c.g=g;g.visible=false;sc.add(g);label(c);mkDoor(c)}
+function buildInt(c){if(c.ig||!c.g)return;const ig=new THREE.Group(),bx=(w,h,d,x,y,z,col,em)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),Lm(col,em));m.position.set(x,y+h/2,z);ig.add(m);return m};   // v118: the inside only exists while the door is open
+ const WOOD=0x514638,GOLD=0xffd447;
+ bx(10.8,.08,14.8,0,.01,0,0x454a50,0x1a120a);
+ const ceil=prism(10.6,3.0,14.6,Lm(0x454a50,0x1d1a14,THREE.BackSide));ceil.position.y=4.5;ig.add(ceil);
  bx(1.7,.03,10.5,0,.09,1.65,0x8b1a1a,0x2a0808);bx(10,.15,3.4,0,.09,-5.3,0x7a5a38,0x1a120a);bx(1.7,.03,3.2,0,.24,-5.3,0x8b1a1a,0x2a0808);
  bx(1,1.1,.7,0,.24,-5.9,WOOD,0x140d06);bx(1.15,.1,.85,0,1.34,-5.9,0x4a321c);bx(1.8,.85,.7,0,.24,-4.5,0xa8a498,0x1a1a18);
  bx(.28,3,.1,0,1.3,-6.95,GOLD,0x6b5510);bx(1.5,.28,.1,0,2.5,-6.95,GOLD,0x6b5510);
  for(const s of[-1,1])for(let r=0;r<6;r++){const z=5-r*1.5,x=s*3.1;bx(3.4,.1,.55,x,.42,z,WOOD,0x140d06);bx(3.4,.55,.08,x,.52,z+.3,WOOD,0x140d06);bx(.1,.42,.5,x-1.5,0,z,WOOD);bx(.1,.42,.5,x+1.5,0,z,WOOD)}
  bx(.5,.95,.5,-2.4,0,6.2,WOOD);bx(.7,.2,.7,-2.4,.95,6.2,GOLD,0x4a3a08);bx(.08,1.1,1.5,-4.95,1.0,5.4,0xc9a46a,0x1a1408);
- const cv=document.createElement('canvas');cv.width=512;cv.height=160;c.cv=cv;c.cx=cv.getContext('2d');c.tex=new THREE.CanvasTexture(cv);
- const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:c.tex,transparent:true,depthTest:false}));lab.scale.set(10,3.1,1);lab.position.y=16.8;g.add(lab);
- c.g=g;g.visible=false;sc.add(g);label(c)}
+ c.ig=ig;c.g.add(ig)}
+function dropInt(c){if(!c.ig)return;const ig=c.ig;c.ig=null;c.g.remove(ig);ig.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});dropCong(c);dropFig(c.pg);c.pg=null;c.pn=null;dropFig(c.vg);c.vg=null;c.vn=null}
+// real church door (v118): double leaves in the doorway at church-local (0, 7.2); E opens it, it closes when you walk away
+const WALLS_C=[[-5.4,-5.0,-7.4,7.4],[5.0,5.4,-7.4,7.4],[-5.4,5.4,-7.4,-7.0],[-5.4,-1.2,7.0,7.4],[1.2,5.4,7.0,7.4],[-1.2,1.2,7.0,7.4]];
+function mkDoor(c){if(c.dl||!window.GCD||!c.g)return;c.dl=GCD.leaf(c.g,{x:0,y:0,z:7.2,yaw:Math.PI,w:2.2,h:2.65,dbl:true,out:false,col:0x4a2a14,max:1.7});c.dOpen=false;c.dl.onShut=()=>{c.dOpen=false;dropInt(c)}}
+function doorPos(c){return[c.x+Math.sin(c.ry)*7.2,c.z+Math.cos(c.ry)*7.2]}
+function nearDoor(r){let b=null,bd=r;for(const c of CL){if(!c.g||!c.g.visible)continue;const q=doorPos(c),d=Math.hypot(q[0]-P.position.x,q[1]-P.position.z);if(d<bd){bd=d;b=c}}return b}
+function openDoor(c,instant){if(!c.dl)mkDoor(c);if(!c.dl)return;c.dOpen=true;buildInt(c);if(instant)c.dl.set(1);else{c.dl.open();ae('stat','doors_swung',1);ae('stat','church_doors',1)}}
+
 function label(c){const x=c.cx;x.clearRect(0,0,512,160);x.fillStyle='rgba(60,35,15,.9)';x.fillRect(4,4,504,152);x.strokeStyle=c.self?'#ffd447':'#f1d9a6';x.lineWidth=6;x.strokeRect(4,4,504,152);x.textAlign='center';x.fillStyle='#fff';x.font='bold 44px system-ui';x.fillText(c.name,256,64,480);x.font='bold 36px system-ui';x.fillStyle=c.self?'#ffd447':'#bfe8c9';x.fillText((c.self?'\u2605 ':'')+c.members+' members',256,122);c.tex.needsUpdate=true;c.lm=c.members;c.ls=c.self}
-function dispose(c){if(!c.g)return;sc.remove(c.g);c.g.traverse(o=>{if(o.isMesh&&o.geometry)o.geometry.dispose();if(o.material){if(o.material.map&&o.isSprite)o.material.map.dispose();o.material.dispose()}})}
+function dispose(c){if(!c.g)return;if(c.dl){try{c.dl.dispose()}catch(e){}c.dl=null}c.ig=null;sc.remove(c.g);c.g.traverse(o=>{if(o.isMesh&&o.geometry)o.geometry.dispose();if(o.material){if(o.material.map&&o.isSprite)o.material.map.dispose();o.material.dispose()}})}
 function place(c){const x=lx(c.lon),z=lz(c.lat);c.x=x;c.z=z;const d=Math.hypot(x-P.position.x,z-P.position.z);c.g.visible=d<3500;if(c.g.visible){c.g.position.set(x,gH(x,z),z);c.g.rotation.y=c.ry}}
 // walls (church-local x/z rectangles) so you can't walk through them, but you can walk in through the doorway
 const WALLS=[[-5.4,-5.0,-7.4,7.4],[5.0,5.4,-7.4,7.4],[-5.4,5.4,-7.4,-7.0],[-5.4,-1.2,7.0,7.4],[1.2,5.4,7.0,7.4]];
 function toLocal(c,x,z){const dx=x-c.x,dz=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry);return[dx*co-dz*si,dx*si+dz*co]}
 function inside(c,x,z){const l=toLocal(c,x,z);return Math.abs(l[0])<5&&Math.abs(l[1])<7}
 function collide(c){if(drv||!c.g.visible)return;const dx=P.position.x-c.x,dz=P.position.z-c.z;if(dx*dx+dz*dz>400)return;const co=Math.cos(c.ry),si=Math.sin(c.ry);let a=dx*co-dz*si,b=dx*si+dz*co;const R=.55;
- for(let it=0;it<2;it++)for(const[x0,x1,z0,z1]of WALLS){const nx=clamp(a,x0,x1),nz=clamp(b,z0,z1),ex=a-nx,ez=b-nz,d2=ex*ex+ez*ez;if(d2>=R*R)continue;
+ for(let it=0;it<2;it++)for(const[x0,x1,z0,z1]of(c.dOpen||!c.dl?WALLS:WALLS_C)){const nx=clamp(a,x0,x1),nz=clamp(b,z0,z1),ex=a-nx,ez=b-nz,d2=ex*ex+ez*ez;if(d2>=R*R)continue;
   if(d2<1e-8){const m=[a-x0,x1-a,b-z0,z1-b],k=m.indexOf(Math.min(...m));if(k===0)a=x0-R;else if(k===1)a=x1+R;else if(k===2)b=z0-R;else b=z1+R}else{const d=Math.sqrt(d2),f=(R-d)/d;a+=ex*f;b+=ez*f}}
  P.position.x=c.x+a*co+b*si;P.position.z=c.z-a*si+b*co}
 // ---------- people inside: pastor, volunteer, congregation ----------
@@ -2428,7 +2549,7 @@ function seats(){const L=[];for(const s of[-1,1])for(let r=0;r<6;r++)for(const k
 function buildCong(c){const n=Math.min(44,c.att+c.vshow.length),S=seats();const seat=S.slice(0,36).sort(()=>Math.random()-.5),st=S.slice(36);const L=seat.concat(st).slice(0,n);c.cong=new THREE.Group();c.g.add(c.cong);
  L.forEach(p=>{const f=fig(pick([0xc0392b,0x2e8b57,0xe0b020,0x8e44ad,0xdddddd,0x1abc9c,0x3b6ea5,0xb05a7a]));f.position.set(p[0],p[2]?-.1:0,p[1]);f.rotation.y=Math.PI;if(p[2]){f.lL.rotation.x=-1.45;f.lR.rotation.x=-1.45;f.aL.rotation.x=-.5;f.aR.rotation.x=-.5}c.cong.add(f)})}
 function dropCong(c){if(!c.cong)return;const g=c.cong;c.cong=null;g.children.slice().forEach(dropFig);c.g.remove(g)}
-function figures(c,T){if(!c.g.visible)return;
+function figures(c,T){if(!c.g.visible||!c.ig)return;
  if(c.pastor){if(c.pn!==c.pastor){dropFig(c.pg);c.pg=fig(0x3a2a55);c.pg.position.set(0,.24,-6.45);c.pg.add(tag('Pastor '+c.pastor,'#ffd447'));c.g.add(c.pg);c.pn=c.pastor}}else if(c.pg){dropFig(c.pg);c.pg=null;c.pn=null}
  if(c.pg){c.pg.aR.rotation.x=c.sv?-1.2+Math.sin(T*2.2)*.35:-.1;c.pg.aL.rotation.x=c.sv?-.5:-.1}
  if(c.vol&&!c.pastor){if(c.vn!==c.vol){dropFig(c.vg);c.vg=fig(0x3a7a55);c.vg.position.set(-3.6,.24,-4.3);c.vg.add(tag(c.vol+' (volunteer)','#8fe3a8'));c.g.add(c.vg);c.vn=c.vol}}else if(c.vg){dropFig(c.vg);c.vg=null;c.vn=null}
@@ -2551,20 +2672,20 @@ addEventListener('keydown',e=>{if(e.code==='Escape')close()});
 const btn=document.createElement('button');btn.id='cpBtn';btn.style.cssText='display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);z-index:6;background:#7a5a1e;color:#fff;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800';document.getElementById('actStack').appendChild(btn);
 const hud=document.createElement('div');hud.style.cssText='font-size:12px;color:#ffe9b0;max-width:290px';$('top').appendChild(hud);
 btn.onclick=()=>window.cpInteract();
-window.cpInteract=()=>{if(paused||over||drv||isOpen())return false;if(insideC()){open();return true}const h=nearHome(3.4);if(h&&CL.length){knock(h);return true}if(nearChurch(18)){open();return true}return false};
+window.cpInteract=()=>{if(paused||over||drv||isOpen())return false;if(insideC()){open();return true}const dc=nearDoor(3.6);if(dc&&dc.dl&&!dc.dOpen){openDoor(dc);return true}const h=nearHome(3.4);if(h&&CL.length){knock(h);return true}if(nearChurch(18)){open();return true}return false};
 window.cpCount=()=>CL.length;window.cpPlant=plant;window.cpOpen=open;window.cpDirty=()=>{dirty=true;save()};
 window.cpTick=dt=>{
  if(key()!==curKey){if(curKey)save();load()}
  const T=performance.now()/1000;
  schT-=dt;if(schT<=0){schT=.25;try{SCH=schedule()}catch(e){SCH=null}}
- for(const c of CL){place(c);if(c.lm!==c.members||c.ls!==c.self)label(c);collide(c);
+ for(const c of CL){place(c);if(c.lm!==c.members||c.ls!==c.self)label(c);if(!c.dl)mkDoor(c);if(c.dl&&c.g.visible){const q=doorPos(c),dd=Math.hypot(q[0]-P.position.x,q[1]-P.position.z),ins=inside(c,P.position.x,P.position.z);if(!c.dOpen&&ins)openDoor(c,true);else if(c.dOpen&&!ins&&dd>5&&c.dl.tgt===1)c.dl.close()}collide(c);
   if(SCH){const ak=SCH.act?SCH.key:'';if(c.sv&&c.sk!==ak)finishService(c);if(!c.sv&&ak&&c.ls!==ak)startService(c,SCH.act,ak)}
   if(c.sv&&c.g.visible&&inside(c,P.position.x,P.position.z))c.pa=(c.pa||0)+dt;figures(c,T)}
  for(let i=RES.length-1;i>=0;i--){RES[i].t-=dt;if(RES[i].t<=0){dropRes(RES[i]);RES.splice(i,1)}}
  saveT-=dt;if(saveT<=0){saveT=5;if(dirty)save()}
  uiT-=dt;if(uiT<=0){uiT=1;if(isOpen())render()}
  mkT-=dt;if(mkT<=0){mkT=.5;markers()}
- btnT-=dt;if(btnT<=0){btnT=.25;let t='';if(!drv&&!paused&&!isOpen()){if(!insideC()&&CL.length&&nearHome(3.4))t='\ud83d\udeaa KNOCK \u00b7 E'}btn.style.display=t?'block':'none';if(t)btn.textContent=t}
+ btnT-=dt;if(btnT<=0){btnT=.25;let t='';if(!drv&&!paused&&!isOpen()){const dc_=!insideC()&&CL.length?nearDoor(3.6):null;if(dc_&&dc_.dl&&!dc_.dOpen)t='\ud83d\udeaa OPEN CHURCH DOOR \u00b7 E';else if(!insideC()&&CL.length&&nearHome(3.4))t='\ud83d\udeaa KNOCK \u00b7 E'}btn.style.display=t?'block':'none';if(t)btn.textContent=t}
  hudT-=dt;if(hudT<=0){hudT=.5;let b=null,bd=1e12;for(const c of CL){const d=Math.hypot(c.x-P.position.x,c.z-P.position.z);if(d<bd){bd=d;b=c}}
   hud.textContent=b?'\u26ea '+b.name+' \u00b7 '+b.members+' members \u00b7 $'+b.treasury+' \u00b7 '+(b.sv?'SERVICE NOW':(SCH&&SCH.next?SCH.next.day+' in '+fmtIn(SCH.mins):''))+(b.vol&&!b.pastor?' \u00b7 pastor ready!':''):''}};
 addEventListener('pagehide',()=>{if(CL.length)save()});
@@ -2876,6 +2997,7 @@ function price(p){return Math.round((PRICE_BASE+area(p)*PRICE_PER_M2)*mkt(p)/500
 function tier(p){const a=area(p);for(const t of TIERS)if(a<=t[0])return t[1];return 'Mansion'}
 function refund(p,o){return Math.round(((o&&o.price)||price(p))*.6/50+((o&&o.spent)||0)*.3/50)*50}
 function distTo(p,x,z){if(inPoly(p,x,z))return 0;let bd=1e9;const q=p.pts;for(let i=0,n=q.length;i<n;i+=2){const j=(i+2)%n,ax=q[i],az=q[i+1],dx=q[j]-ax,dz=q[j+1]-az,l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l2));bd=Math.min(bd,Math.hypot(x-(ax+dx*t),z-(az+dz*t)))}return bd}
+window.gcHomeOwned=p=>{try{load();return owned[hkey(p)]||null}catch(e){return null}};window.gcHomeDoorCol=p=>{try{load();const o=owned[hkey(p)];return o&&o.dec&&okc(o.dec.ed)?hx(o.dec.ed):null}catch(e){return null}};   // v118: the door system asks who owns a house and what colour its door is painted
 function nearestHome(r){let b=null,bd=r;const x=P.position.x,z=P.position.z;chunks.forEach(ch=>{for(const p of ch.polys||[]){if(!p.home)continue;if(x<p.x0-r||x>p.x1+r||z<p.z0-r||z>p.z1+r)continue;const d=distTo(p,x,z);if(d<bd){bd=d;b=p}}});return b}
 const funds=()=>Math.floor(missionReward);
 function setFunds(d){missionReward=Math.max(0,missionReward+d);const f=document.getElementById('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);if(window.cpDirty)window.cpDirty()}
@@ -2963,6 +3085,7 @@ let hl={a:null,p:[],off:false};
 function atDoor(){return window.HIN&&Math.abs(P.position.x-CX)<1.6&&P.position.z>CZ+HD-1.4}
 function enter(p){
  if(drv){say('Get out of your vehicle first');return}
+ if(window.GCD&&!p._gt){GCD.gate(p,()=>{p._gt=1;try{enter(p)}finally{p._gt=0}},{tp:1});return}   // v118: the front door swings open first
  let seed=0;const k=hkey(p);for(let i=0;i<k.length;i++)seed=(seed*31+k.charCodeAt(i))>>>0;
  load();build(seed,(owned[k]||{}).dec);
  state={x:P.position.x,z:P.position.z,yaw:yaw,p:p,seed:seed,out:{x:P.position.x,z:P.position.z}};
@@ -3026,6 +3149,7 @@ function mkB(){const P=[],C=[];let c=[1,1,1];return{col(h){c=[((h>>16)&255)/255,
 function bxf(B,x,y0,z,sx,sy,sd,u,n){const hx2=sx/2,hd=sd/2,Cn=(i,j)=>[x+u[0]*hx2*i+n[0]*hd*j,z+u[1]*hx2*i+n[1]*hd*j],y1=y0+sy,V=(c,y)=>[c[0],y,c[1]],a=Cn(-1,-1),b=Cn(1,-1),c=Cn(1,1),d=Cn(-1,1);
  B.qd(V(a,y1),V(b,y1),V(c,y1),V(d,y1));B.qd(V(a,y0),V(b,y0),V(b,y1),V(a,y1));B.qd(V(b,y0),V(c,y0),V(c,y1),V(b,y1));B.qd(V(c,y0),V(d,y0),V(d,y1),V(c,y1));B.qd(V(d,y0),V(a,y0),V(a,y1),V(d,y1))}
 function frameOf(p){const q=p.pts,n=q.length/2;let ei=0,el=0;for(let i=0;i<n;i++){const j=(i+1)%n,l=Math.hypot(q[2*j]-q[2*i],q[2*j+1]-q[2*i+1]);if(l>el){el=l;ei=i}}
+ if(p.fe>=0&&p.fe<n){ei=p.fe;const j=(ei+1)%n;el=Math.hypot(q[2*j]-q[2*ei],q[2*j+1]-q[2*ei+1])}
  const j=(ei+1)%n,ax=q[2*ei],az=q[2*ei+1],bx_=q[2*j],bz=q[2*j+1],fl=Math.max(el,2),ux=(bx_-ax)/fl,uz=(bz-az)/fl,mx=(ax+bx_)/2,mz=(az+bz)/2,cx=(p.x0+p.x1)/2,cz=(p.z0+p.z1)/2;let ox=uz,oz=-ux;if(ox*(mx-cx)+oz*(mz-cz)<0){ox=-ox;oz=-oz}
  return{fl,u:[ux,uz],n:[ox,oz],m:[mx,mz]}}
 function mkPaint(p,d){const B=mkB(),L=mkB(),q=p.pts,n=q.length/2,h=p.h||4,fr=frameOf(p),F=(s,dd)=>[fr.m[0]+fr.u[0]*s+fr.n[0]*dd,fr.m[1]+fr.u[1]*s+fr.n[1]*dd],x=d.x||{};
@@ -3034,7 +3158,7 @@ function mkPaint(p,d){const B=mkB(),L=mkB(),q=p.pts,n=q.length/2,h=p.h||4,fr=fra
  const band=(o,y0,y1)=>{for(const e of edges)B.qd([e.ax+e.nx*o,y0,e.az+e.nz*o],[e.bx+e.nx*o,y0,e.bz+e.nz*o],[e.bx+e.nx*o,y1,e.bz+e.nz*o],[e.ax+e.nx*o,y1,e.az+e.nz*o])};
  if(okc(d.ew)){B.col(hx(d.ew));band(.035,0,h)}
  if(okc(d.et)){B.col(hx(d.et));band(.06,0,.4);band(.06,Math.max(.5,h-.35),h)}
- if(okc(d.ed)){B.col(hx(d.ed));const a=F(-.9,.11),b=F(.9,.11);B.qd([a[0],0,a[1]],[b[0],0,b[1]],[b[0],2.3,b[1]],[a[0],2.3,a[1]]);B.col(0xd9b13a);const k=F(.62,.13);bxf(B,k[0],1.0,k[1],.12,.12,.08,fr.u,fr.n)}
+ if(okc(d.ed)){B.col(hx(d.ed));const a=F(-.5,.11),b=F(.5,.11);B.qd([a[0],0,a[1]],[b[0],0,b[1]],[b[0],2.3,b[1]],[a[0],2.3,a[1]]);B.col(0xd9b13a);const k=F(.32,.13);bxf(B,k[0],1.0,k[1],.12,.12,.08,fr.u,fr.n)}
  if(okc(d.er)||okc(d.ew)){
   if(p.rq){const r=p.rq,H=p.rrh,P_=i=>[r[i][0],h,r[i][1]],Av=[(r[1][0]+r[2][0])/2,h+H,(r[1][1]+r[2][1])/2],Bv=[(r[3][0]+r[0][0])/2,h+H,(r[3][1]+r[0][1])/2],up=v=>[v[0],v[1]+.05,v[2]];
    if(okc(d.er)){B.col(hx(d.er));B.qd(up(P_(0)),up(P_(1)),up(Av),up(Bv));B.qd(up(P_(2)),up(P_(3)),up(Bv),up(Av))}
@@ -3084,7 +3208,6 @@ function drender(){const p=dHome;if(!p){dp.style.display='none';return}load();co
  h+='<div class="dr"><b>Extras</b>';for(const[k,lab,b]of XTRA[dTab]){const c=dcost(p,b);h+='<div class="tg" style="margin-top:6px"><span>'+lab+(x[k]?' \u2705':'')+'</span><button data-x2="'+k+'" data-b="'+b+'">'+(x[k]?'Remove':'Buy $'+c.toLocaleString())+'</button></div>'}h+='</div>';
  document.getElementById('decBody').innerHTML=h}
 function openDec(){const p=decTarget();if(!p){say('Stand next to a house you own (or go inside it) to decorate it');return}dHome=p;drender();dp.style.display='flex'}
-db.onclick=openDec;
 dp.addEventListener('click',e=>{if(e.target===dp||e.target.closest('[data-x]')){dp.style.display='none';return}const t=e.target.closest('[data-t]');if(t){dTab=t.dataset.t;drender();return}const sw=e.target.closest('i[data-k]');if(sw){const v=sw.dataset.v;setPaint(sw.dataset.k,v===''?null:v,+sw.dataset.b||0);return}const x2=e.target.closest('[data-x2]');if(x2)toggleX(x2.dataset.x2,+x2.dataset.b||0)});
 dp.addEventListener('change',e=>{const i=e.target.closest('input[type=color]');if(i)setPaint(i.dataset.k,i.value.toLowerCase(),+i.dataset.b||0)});
 addEventListener('keydown',e=>{if(e.code==='Escape')dp.style.display='none'});
@@ -3092,7 +3215,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape')dp.style.display='none'});
 // ----- UI -----
 const bb=document.createElement('button');bb.id='houseBtn';bb.style.cssText='display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 198px);z-index:5;background:#1f5a3a;color:white;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800';document.getElementById('actStack').appendChild(bb);
 const sb=document.createElement('button');sb.id='sellBtn';sb.style.cssText='display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 144px);z-index:5;background:#7a3b1b;color:white;border:2px solid #fff;border-radius:9px;padding:8px 12px;font-weight:800;font-size:13px';document.getElementById('actStack').appendChild(sb);sb.onclick=()=>{if(cur)sell(cur)};
-const db=document.createElement('button');db.id='decBtn';db.textContent='\uD83C\uDFA8 DECORATE';db.style.cssText='display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 252px);z-index:5;background:#6a3a8a;color:white;border:2px solid #fff;border-radius:9px;padding:10px 12px;font-weight:800;font-size:13px';document.getElementById('actStack').appendChild(db);
+const db=document.createElement('button');db.id='decBtn';db.textContent='\uD83C\uDFA8 DECORATE';db.style.cssText='display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 252px);z-index:5;background:#6a3a8a;color:white;border:2px solid #fff;border-radius:9px;padding:10px 12px;font-weight:800;font-size:13px';document.getElementById('actStack').appendChild(db);db.onclick=openDec;
 let cur=null,mode='';
 function refreshBtn(){
  let t='',m='';
@@ -3141,14 +3264,14 @@ const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const hr=h=>((h%12)||12)+(h>=12?' PM':' AM');
-let rc=0,J=null,H={shifts:0},cool={},curKey='',S=null,TK=null,T0=performance.now(),panelBiz=null;window.gcOnShift=()=>!!S;
+let tab='me',rc=0,J=null,H={shifts:0},cool={},curKey='',S=null,TK=null,T0=performance.now(),panelBiz=null;window.gcOnShift=()=>!!S;
 const key=()=>'gc_job_'+((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
 const cat=k=>k==='store'?'store':'restaurant';
 const title=j=>LAD[j.kind][j.rank];
 function load(){curKey=key();J=null;H={shifts:0};S=null;TK=null;
  try{const d=JSON.parse(localStorage.getItem(curKey));if(d&&typeof d==='object'){
   H.shifts=Math.max(0,Math.floor(+(d.h&&d.h.shifts)||0));const o=d.job;
-  if(o&&o.id&&LAD[o.kind])J={id:String(o.id),name:String(o.name||'Business').slice(0,40),kind:o.kind,bk:KIND[o.bk]?o.bk:'shop',rank:clamp(Math.floor(+o.rank||0),0,MAXR),pts:Math.max(0,+o.pts||0),shifts:Math.max(0,Math.floor(+o.shifts||0)),earned:Math.max(0,Math.floor(+o.earned||0)),lat:+o.lat||0,lon:+o.lon||0}}}catch(e){}
+  if(o&&o.id&&LAD[o.kind])J={id:String(o.id),name:String(o.name||'Business').slice(0,40),kind:o.kind,bk:KIND[o.bk]?o.bk:'shop',rank:clamp(Math.floor(+o.rank||0),0,MAXR),pts:Math.max(0,+o.pts||0),shifts:Math.max(0,Math.floor(+o.shifts||0)),earned:Math.max(0,Math.floor(+o.earned||0)),lat:+o.lat||0,lon:+o.lon||0,...extra(o)}}}catch(e){}
  hud()}
 function save(){try{localStorage.setItem(curKey||key(),JSON.stringify({v:1,job:J,h:H}))}catch(e){}}
 function addMoney(d){missionReward=Math.max(0,missionReward+d);const f=$('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);if(window.cpDirty)window.cpDirty()}
@@ -3161,11 +3284,12 @@ const CLOSED=/^(Christmas Day|New Year.s Day|Thanksgiving|Easter Sunday|Chinese 
 const holClosed=()=>{try{const i=window.gcDateInfo&&gcDateInfo();return i?i.hols.find(x=>CLOSED.test(x.n)):null}catch(e){return null}};
 const isOpen=h=>!holClosed()&&tod>=h[0]&&tod<h[1];
 const mul=()=>window.gcRewardMul?gcRewardMul():1;
+window.gcBizHere=()=>{const p=nearBiz(14);return(p&&KIND[p.bk])?info(p):null};window.gcJobInfo=()=>J?{id:J.id,rank:J.rank,name:J.name}:null; // v115: the business module reads the workplace you stand at and your job
 // ---------- applying, quitting ----------
 function apply(){if(!panelBiz)return;if(J){say('You already have a job. Quit it before applying somewhere else.');return}
  const b=info(panelBiz),cd=cool[b.id];if(cd&&Date.now()<cd){say('They said to check back later — try again in '+Math.ceil((cd-Date.now())/1000)+'s');render();return}
  const chance=Math.min(.95,.6+Math.min(.3,H.shifts*.02));
- if(Math.random()<chance){J={id:b.id,name:b.name,kind:b.kind,bk:b.bk,rank:0,pts:0,shifts:0,earned:0,lat:b.lat,lon:b.lon};ae('stat','job_hire',1);ae('max','job_rank',1);save();hud();
+ if(Math.random()<chance){J={id:b.id,name:b.name,kind:b.kind,bk:b.bk,rank:0,pts:0,shifts:0,earned:0,lat:b.lat,lon:b.lon,...extra({})};ae('stat','job_hire',1);ae('max','job_rank',1);save();hud();
   banner('YOU’RE HIRED!','You are now a '+title(J)+' at '+J.name+' — tap WORK here (or press E or Y) to start a shift',5500)}
  else{cool[b.id]=Date.now()+90000;say('“Thanks for applying — we’ve gone with another candidate.” Try again in a minute, or apply somewhere else.')}
  render()}
@@ -3175,14 +3299,16 @@ function quit(){if(!J)return;if(!window.confirm('Quit your job as '+title(J)+' a
 function start(len){if(!J||S)return;len=[240,420,720].includes(+len)?+len:SHIFT;const p=nearBiz(14);if(!p||String(p.hid)!==J.id){say('Go to '+J.name+' to start your shift');return}
  const h=KIND[J.bk][1];if(!isOpen(h)){say(holClosed()?J.name+' is closed for '+holClosed().n:J.name+' is closed right now — open '+hr(h[0])+' to '+hr(h[1]));render();return}
  if(drv){say('Get out of your vehicle first');return}if(window.HIN){say('Leave the building you are in first');return}
- S={t:0,len:len,done:0,missed:0,tips:0,next:2,tasks:[],hold:null,brk:null,breaks:0,rest:0};TK=null;pop.style.display='none';enterWP();banner('SHIFT STARTED','Do the tasks on your list at the right stations (press E). Clock out at the door.',5500);hud()}
+ const go=()=>{S={t:0,len:len,done:0,missed:0,tips:0,next:2,tasks:[],hold:null,brk:null,breaks:0,rest:0,tcnt:{},big:0,goal:makeGoal(len),chat:25};TK=null;pop.style.display='none';enterWP();banner('SHIFT STARTED',WP.boss.nm+' says the goal for a bonus today: '+goalTxt()+'. Do the tasks at the right stations (E). Clock out at the door.',6500);hud()};   // v118: the workplace door swings open first
+ if(window.GCD&&!p._gt)GCD.gate(p,()=>{p._gt=1;try{go()}finally{p._gt=0}},{tp:1});else go()}
 function end(early){if(!S||!J)return;const tot=S.done+S.missed,perf=tot?S.done/tot:.8,frac=clamp(S.t/S.len,0,1),m=mul(),sc_=(S.len/SHIFT)*(S.len>SHIFT?1.1:1);
- const base=Math.round(PAY[J.rank]*frac*sc_*(.6+.4*perf)*m),pay=base+S.tips,pts=Math.round((4+perf*6)*frac*(S.len/SHIFT));
+ const base=Math.round(PAY[J.rank]*frac*sc_*(.6+.4*perf)*m),gm=!early&&goalMet(),bonus=gm?Math.round(PAY[J.rank]*.3*sc_*m):0,pay=base+S.tips+bonus,pts=Math.round((4+perf*6)*frac*(S.len/SHIFT))+(gm?3:0);
  addMoney(pay);J.pts+=pts;J.shifts++;J.earned+=pay;H.shifts++;
+ for(const k in S.tcnt)J.tc[k]=(J.tc[k]||0)+S.tcnt[k];J.tips+=S.tips;J.secs+=Math.floor(S.t);J.best=Math.max(J.best,pay);if(tot>=3&&!S.missed)J.perf++;if(gm)J.gm++;J.brk+=S.breaks;J.log.unshift({d:Date.now(),len:S.len,done:S.done,miss:S.missed,pay,gm:gm?1:0,early:early?1:0,r:J.rank});J.log.length=Math.min(J.log.length,8);if(gm)ae('stat','job_goal',1);try{window.gcBizShift&&gcBizShift(J.id,tot>=3&&!S.missed)}catch(e){}
  ae('stat','job_shift',1);ae('stat','job_earn',pay);if(S.done)ae('stat','job_task',S.done);if(tot>=3&&!S.missed)ae('stat','job_perfect',1);
  let promo=0;while(J.rank<MAXR&&J.pts>=PTS[J.rank+1]){J.rank++;promo++;ae('stat','job_promo',1);ae('max','job_rank',J.rank+1);if(J.rank===MAXR)ae('stat','job_top',1)}
  const tips=S.tips;S=null;TK=null;showTask();leaveWP();save();hud();
- try{gcSfx('bell')}catch(e){};banner(early?'SHIFT CUT SHORT':'SHIFT COMPLETE','You earned $'+pay+(tips?' (including $'+tips+' in tips)':'')+(m>1?' · bonus pay today':''),4500);
+ try{gcSfx('bell')}catch(e){};banner(early?'SHIFT CUT SHORT':'SHIFT COMPLETE','You earned $'+pay+(tips||bonus?' ('+(tips?'$'+tips+' in tips':'')+(tips&&bonus?' + ':'')+(bonus?'$'+bonus+' goal bonus':'')+')':'')+(!early&&!gm?' · goal missed':'')+(m>1?' · bonus pay today':''),4500);
  if(promo)setTimeout(()=>banner('PROMOTED!','You are now a '+title(J)+' — $'+PAY[J.rank]+' base pay per shift',6500),4700);
  if(pop.style.display==='flex')render()}
 function showTask(){tb.style.display=TK?'block':'none';if(TK)tb.textContent='🛍️ '+TK.label+' · T'}
@@ -3198,10 +3324,25 @@ function hud(){if(!J){hd.textContent='Job: none — apply at a store or restaura
 // ---------- panel ----------
 const pop=document.createElement('div');pop.id='jobPop';pop.className='pop';pop.innerHTML='<div class="popCard" style="width:min(460px,100%)"><h2>💼 Jobs <button class="x" data-x>Close</button></h2><div id="jobBody"></div></div>';document.body.appendChild(pop);
 const css=document.createElement('style');css.textContent='#jobPop .jc{background:#1d2f2a;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.45}#jobPop .jbar{height:8px;border-radius:5px;background:#0006;margin:6px 0;overflow:hidden}#jobPop .jbar i{display:block;height:100%;background:linear-gradient(90deg,#7fd49a,#ffd447)}#jobPop .ok{color:#8ff0a8}#jobPop .no{color:#ff9a8a}';document.head.appendChild(css);
-function render(){const nb=nearBiz(14);let h='<div style="font-size:12px;opacity:.85">Wallet: <b>$'+Math.floor(missionReward).toLocaleString()+'</b> · Church missions are volunteer work and don’t pay — jobs are how you earn money.</div>';
+const fmtT=sec=>sec>=3600?(sec/3600).toFixed(1)+' h':Math.round(sec/60)+' min';
+function tabsBar(){return J?'<div class="pg" style="margin:6px 0">'+[['me','📋 My job'],['duties','🧰 Duties'],['career','🪜 Career'],['rec','📊 Records']].map(([k,t])=>'<button data-t="'+k+'"'+(tab===k?' style="background:#35664d"':'')+'>'+t+'</button>').join('')+'</div>':''}
+function taskRow(k){const D=TD[k];return'<div style="margin-top:6px"><b>'+D.lab+'</b> <span style="opacity:.75;font-size:12px">· tip about $'+Math.max(1,Math.round(PAY[J.rank]*D.tip))+' · '+D.pat+' s to respond</span><br><span style="font-size:12px;opacity:.9">'+D.steps(J.kind).map(x=>esc(x[1])).join(' → ')+'</span></div>'}
+function renderDuties(){const r=J.rank,mine=Object.keys(TD).filter(k=>TD[k].min<=r),later=Object.keys(TD).filter(k=>TD[k].min>r);
+ let h='<div class="jc"><b>What you do as '+esc(title(J))+'</b><br>'+esc(DESC[J.kind])+'<br><span style="opacity:.8;font-size:12px">Up to '+maxT()+' tasks can be on your list at once. Every finished task earns a tip. A task you miss counts against a perfect shift.</span></div>';
+ h+='<div class="jc"><b>Your tasks now</b>'+mine.map(taskRow).join('')+'</div>';
+ if(later.length)h+='<div class="jc"><b>Coming with promotions</b>'+later.map(k=>'<div style="margin-top:6px;opacity:.85">🔒 <b>'+TD[k].lab+'</b> · from '+esc(LAD[J.kind][TD[k].min])+'</div>').join('')+'</div>';
+ return h+'<div class="jc"><b>Every shift</b><br>• Your manager sets a goal. Meet it for a bonus and extra promotion points.<br>• Talk to your manager for the goal and a tip. Coworkers chat as you work.<br>• Take up to 2 breaks in the break room to refresh.<br>• Clock out at the door. Leaving early pays only for the time worked and no goal bonus.</div>'}
+function renderCareer(){let h='<div class="jc"><b>Career ladder at '+esc(J.name)+'</b><br><span style="font-size:12px;opacity:.8">'+Math.floor(J.pts)+' promotion points. Finish shifts, keep up with tasks and meet goals to earn more.</span></div>';
+ for(let i=0;i<=MAXR;i++){const cur=i===J.rank,nw=Object.keys(TD).filter(k=>TD[k].min===i).map(k=>TD[k].lab);h+='<div class="jc" style="'+(cur?'border:2px solid #ffd447;':i<J.rank?'opacity:.7;':'')+'"><b>'+(i<J.rank?'✔ ':cur?'➤ ':'🔒 ')+(i+1)+'. '+esc(LAD[J.kind][i])+'</b> · $'+PAY[i]+' base pay · '+PTS[i]+' points<br><span style="font-size:12px;opacity:.9">'+RDESC[i]+(nw.length?'<br>New: '+nw.join(', '):'')+'</span></div>'}return h}
+function renderRecords(){const T=Object.keys(TD).map(k=>[TD[k].lab,J.tc[k]||0]).filter(x=>x[1]);
+ let h='<div class="jc"><b>Your record at '+esc(J.name)+'</b><br>Shifts worked: <b>'+J.shifts+'</b> · time on shift: <b>'+fmtT(J.secs)+'</b><br>Total earned: <b>$'+J.earned.toLocaleString()+'</b> (tips $'+J.tips.toLocaleString()+')<br>Best shift: <b>$'+J.best+'</b> · perfect shifts: <b>'+J.perf+'</b> · goals met: <b>'+J.gm+'</b> · breaks: <b>'+J.brk+'</b></div>';
+ h+='<div class="jc"><b>Tasks finished</b>'+(T.length?'<br>'+T.map(x=>x[0]+': <b>'+x[1]+'</b>').join(' · '):'<br><span style="opacity:.8">Nothing yet. Start a shift!</span>')+'</div>';
+ h+='<div class="jc"><b>Recent shifts</b>'+(J.log.length?J.log.map(x=>'<div style="margin-top:5px;font-size:12px">'+new Date(x.d).toLocaleDateString()+' · '+Math.round(x.len/60)+' min · '+x.done+' done, '+x.miss+' missed · <b>$'+x.pay+'</b>'+(x.gm?' · 🎯 goal met':'')+(x.early?' · left early':'')+'</div>').join(''):'<br><span style="opacity:.8">No shifts yet.</span>')+'</div>';return h}
+function render(){if(J&&tab!=='me'){$('jobBody').innerHTML=tabsBar()+(tab==='duties'?renderDuties():tab==='career'?renderCareer():renderRecords());return}renderMe()}
+function renderMe(){const nb=nearBiz(14);let h='<div style="font-size:12px;opacity:.85">Wallet: <b>$'+Math.floor(missionReward).toLocaleString()+'</b> · Church missions are volunteer work and don’t pay — jobs are how you earn money.</div>';
  if(J){const r=J.rank,top=r>=MAXR,nx=top?0:PTS[r+1],pr=top?100:Math.round((J.pts-PTS[r])/(nx-PTS[r])*100),hs=KIND[J.bk][1],here=nb&&String(nb.hid)===J.id,op=isOpen(hs);
   h+='<div class="jc"><b>Your job</b><br>'+esc(title(J))+' at <b>'+esc(J.name)+'</b><br><span style="opacity:.8">Rank '+(r+1)+' of '+(MAXR+1)+' · $'+PAY[r]+' base pay per shift · '+J.shifts+' shifts · earned $'+J.earned.toLocaleString()+'</span>'
-  +'<div class="jbar"><i style="width:'+pr+'%"></i></div><span style="font-size:12px">'+(top?'You are at the top of the ladder.':'Next: <b>'+esc(LAD[J.kind][r+1])+'</b> ($'+PAY[r+1]+') — '+Math.floor(J.pts)+' / '+nx+' points. Finish shifts and keep up with tasks to earn points. Choose a short (4 min), standard (7 min) or long (12 min, +10% pay) shift.')+'</span>'
+  +'<div style="font-size:12px;margin:6px 0 2px;opacity:.9">'+esc(DESC[J.kind])+'</div><div class="jbar"><i style="width:'+pr+'%"></i></div><span style="font-size:12px">'+(top?'You are at the top of the ladder.':'Next: <b>'+esc(LAD[J.kind][r+1])+'</b> ($'+PAY[r+1]+') — '+Math.floor(J.pts)+' / '+nx+' points. Finish shifts and keep up with tasks to earn points. Choose a short (4 min), standard (7 min) or long (12 min, +10% pay) shift.')+'</span>'
   +'<div style="font-size:12px;margin-top:4px">Hours: '+hr(hs[0])+' – '+hr(hs[1])+' · <span class="'+(op?'ok':'no')+'">'+(op?'open now':(holClosed()?'closed for '+esc(holClosed().n):'closed now'))+'</span></div>'
   +'<div class="pg" style="margin-top:8px">'+(S?'<button disabled>On shift…</button>':['<button data-a="start" data-l="240"'+(here&&op?'':' style="opacity:.55"')+'>▶ Short · 4 min</button>','<button data-a="start" data-l="420"'+(here&&op?'':' style="opacity:.55"')+'>▶ Standard · 7 min</button>','<button data-a="start" data-l="720"'+(here&&op?'':' style="opacity:.55"')+'>▶ Long · 12 min (+10% pay)</button>'].join(''))+'<button data-a="quit">Quit job</button></div>'
   +(!S&&!here?'<div style="font-size:11px;opacity:.75;margin-top:4px">Walk to '+esc(J.name)+' to start a shift.</div>':'')+'</div>'}
@@ -3211,9 +3352,10 @@ function render(){const nb=nearBiz(14);let h='<div style="font-size:12px;opacity
   h+='<div class="jc"><b>'+esc(b.name)+'</b> <span style="opacity:.75">· '+esc(b.base)+'</span><br>Hiring: <b>'+esc(LAD[b.kind][0])+'</b> · $'+PAY[0]+' per shift, with ten ranks to climb, all the way up to '+esc(LAD[b.kind][MAXR])+'<br><span style="font-size:12px">Hours: '+hr(b.hours[0])+' – '+hr(b.hours[1])+' · <span class="'+(op?'ok':'no')+'">'+(op?'open now':(holClosed()?'closed for '+esc(holClosed().n):'closed now'))+'</span></span>'
   +(J?'<div class="no" style="margin-top:6px">You already work at '+esc(J.name)+'. Quit that job first to apply here.</div>':'<div class="pg" style="margin-top:8px"><button data-a="apply"'+(cd?' style="opacity:.55"':'')+'>📝 Apply for this job</button></div>'+(cd?'<div style="font-size:11px;opacity:.75;margin-top:4px">They asked you to check back later.</div>':''))+'</div>'}
  else if(!J&&!b)h+='<div class="jc">Walk up to a store, gas station, café or restaurant and press E to apply.</div>';
- $('jobBody').innerHTML=h}
-function open(p){panelBiz=p||null;if(p)ae('stat','job_visits',1);render();pop.style.display='flex'}
-pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')){pop.style.display='none';return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(a==='apply')apply();else if(a==='start')start(b.dataset.l);else if(a==='quit')quit()});
+ if(b&&window.gcBizBtn)h+=window.gcBizBtn(b);
+ $('jobBody').innerHTML=tabsBar()+h}
+function open(p){panelBiz=p||null;if(p)tab='me';if(p)ae('stat','job_visits',1);render();pop.style.display='flex'}
+pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')){pop.style.display='none';return}const tt=e.target.closest('[data-t]');if(tt){tab=tt.dataset.t;render();return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(a==='apply')apply();else if(a==='start')start(b.dataset.l);else if(a==='quit')quit();else if(a==='bizbuy'){window.gcBizBuy&&gcBizBuy(panelBiz&&KIND[panelBiz.bk]?info(panelBiz):null)}else if(a==='bizopen'){pop.style.display='none';window.gcBiz&&gcBiz()}});
 addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.code==='Escape')pop.style.display='none';if(e.code==='KeyT'&&!e.repeat)wpAct();if(e.code==='KeyY'&&!e.repeat&&!S&&!drv&&!window.HIN&&!paused&&!over&&pop.style.display!=='flex'){const p=nearBiz(7);if(p)open(p)}});
 window.gcJob=()=>open((!S&&!window.HIN&&nearBiz(14))||null);
 // E key: the existing house / church actions first, then workplaces
@@ -3237,6 +3379,36 @@ const STP={store:{serve:[['reg','Ring up the customer'],['prep','Fetch their ite
  rest:{serve:[['reg','Take their order'],['prep','Cook it in the kitchen'],['reg','Serve the plate']],mess:['Grab a bus tub','Clear the table']},
  fast:{serve:[['reg','Take their order'],['prep','Cook at the grill'],['reg','Hand out the meal']],mess:['Grab a tray','Wipe the table']},
  coffee:{serve:[['reg','Take their order'],['prep','Pull the espresso'],['reg','Serve the drink']],mess:['Grab a rag','Wipe up the spill']}};
+// ---------- v114: task types, shift goals, manager and coworkers, My Job records ----------
+// TD = every task type: lab (name), w (how often), pat (seconds to respond), tip (share of base pay), min (rank that unlocks it), spot (uses a floor spot), big (counts for the "special jobs" goal),
+// steps(kind) = [station, text] in order (prep steps take HOLD seconds). Add a type here and it appears in shifts, in My Job > Duties and in the records.
+const KW={store:{back:'the stockroom'},rest:{back:'the kitchen'},fast:{back:'the grill area'},coffee:{back:'the espresso bar'}};
+const TD={
+ serve:{lab:'Customer',w:34,pat:75,tip:.025,vis:'cust',min:0,steps:k=>STP[k].serve,done:'Nice work!',miss:'A customer gave up waiting and left'},
+ mess:{lab:'Mess',w:14,pat:60,tip:.025,vis:'mess',spot:1,min:0,steps:k=>[['bin',STP[k].mess[0]],['spot',STP[k].mess[1]]],done:'Nice work!',miss:'The mess sat too long — a customer complained'},
+ stock:{lab:'Delivery',w:12,pat:90,tip:.035,vis:'box',spot:1,min:0,steps:k=>[['prep',STK[k][0]],['spot',STK[k][1]]],done:'Nice work!',miss:'The delivery sat in the way too long — the manager noticed'},
+ trash:{lab:'Trash',w:8,pat:80,tip:.02,vis:'bag',spot:1,min:0,steps:k=>[['spot','Tie up the full trash bag'],['bin','Carry it out to the back']],done:'Taken care of!',miss:'The trash overflowed — somebody noticed the smell'},
+ phone:{lab:'Phone call',w:8,pat:55,tip:.03,vis:'reg',col:0xdd3333,min:0,steps:k=>[['reg','Answer the phone'],['prep','Look up the answer in '+KW[k].back],['reg','Call them back with the answer']],done:'Caller helped!',miss:'The phone rang out — a caller hung up'},
+ cash:{lab:'Cash drawer',w:8,pat:80,tip:.04,vis:'reg',col:0x2a9a3a,min:1,steps:k=>[['reg','Count the cash drawer'],['prep','Put the extra cash in the safe ('+KW[k].back+')'],['reg','Close and lock the drawer']],done:'The drawer balances!',miss:'The cash drawer was left uncounted — the manager noticed'},
+ rush:{lab:'Rush order',w:8,pat:50,tip:.05,vis:'cust',min:2,big:1,steps:k=>[['reg','Take the big rush order'],['prep','Fill it fast in '+KW[k].back],['reg','Hand it over']],done:'Rush order out the door!',miss:'The rush order was late — the customer left angry'},
+ complaint:{lab:'Complaint',w:7,pat:70,tip:.06,vis:'cust',min:2,big:1,steps:k=>[['reg','Listen to the unhappy customer'],['prep','Fix the problem in '+KW[k].back],['reg','Apologize and make it right']],done:'Customer won back!',miss:'An unhappy customer walked out'},
+ inventory:{lab:'Inventory',w:7,pat:110,tip:.06,vis:'clip',spot:1,min:3,big:1,steps:k=>[['prep','Count the stock in '+KW[k].back],['spot','Check the numbers on the shelf'],['reg','Enter the counts on the computer']],done:'Inventory done!',miss:'The inventory count never got finished'},
+ deposit:{lab:'Bank deposit',w:6,pat:90,tip:.055,vis:'reg',col:0xd9a800,min:4,big:1,steps:k=>[['reg','Count the day’s deposit'],['prep','Seal the bank bag in the office'],['bin','Carry it to the drop box']],done:'Deposit ready!',miss:'The bank deposit was not ready in time'},
+ paper:{lab:'Paperwork',w:6,pat:100,tip:.06,vis:'reg',col:0xeeeeee,min:5,big:1,steps:k=>[['reg','Review the time sheets'],['prep','Approve the schedule in the office'],['reg','Post it for the team']],done:'Paperwork signed!',miss:'The schedule never got posted'}};
+const DESC={store:'You keep the store running: ring up customers, fetch items from the stockroom, restock shelves, answer the phone and keep the floor clean and safe.',rest:'You look after guests: take orders, cook and serve plates, clear tables, answer the phone and keep the kitchen supplied.',fast:'Fast, friendly counter work: take orders, cook at the grill, hand out meals, keep the lobby clean and keep the line moving.',coffee:'Drinks and conversation: pull espresso, take orders, wipe the bar, keep the pastry case full and learn the regulars.'};
+const RDESC=['You are learning the basics and doing the front-line tasks.','You are trusted with more of the counter work.','You help run the shift: rush orders and complaints land on your list.','You help manage: inventory counts and the first of the manager duties.','You handle the money side: the bank deposit is yours.','You run the place: paperwork, and shifts get busier (4 tasks at once).','You oversee several locations. Bigger pay and bigger bonuses.','You lead a whole region.','You direct the operations.','You are at the top of the company.'];
+const BN=['Ms. Patel','Mr. Brooks','Ms. Garcia','Mr. Nguyen','Ms. Johnson','Mr. Kim','Ms. Rossi','Mr. Okafor'],CN=['Alex','Sam','Jordan','Riley','Casey','Morgan','Taylor','Jamie'];
+const BTIP={store:['Greet every customer within a few seconds.','Keep the shelves full and the floor dry.','Check the stockroom between rushes.'],rest:['Keep the tables turning and the plates hot.','A clean table is a happy table.','Check the kitchen before it backs up.'],fast:['Keep the line moving and smile.','Wipe the counter before it gets sticky.','Watch the grill, it gets busy fast.'],coffee:['Learn the regulars’ drinks.','Wipe the bar between orders.','Keep the pastry case full.']};
+const CLINES=['Busy day, huh?','I could use a coffee.','Thanks for covering that one.','Did you see the weather out there?','Almost time for a break!','That last customer was so nice.','I’m saving up for a car.','Great work today.'];
+const num=v=>Math.max(0,Math.floor(+v||0));
+function extra(o){o=o||{};const tc={};if(o.tc&&typeof o.tc==='object')for(const k in TD)if(o.tc[k])tc[k]=num(o.tc[k]);const lg=Array.isArray(o.log)?o.log.slice(0,8).filter(x=>x&&typeof x==='object').map(x=>({d:num(x.d),len:num(x.len),done:num(x.done),miss:num(x.miss),pay:num(x.pay),gm:x.gm?1:0,early:x.early?1:0,r:num(x.r)})):[];return{tc,tips:num(o.tips),secs:num(o.secs),best:num(o.best),perf:num(o.perf),gm:num(o.gm),brk:num(o.brk),log:lg}}
+const maxT=()=>J&&J.rank>=5?4:TASK_MAX;
+function makeGoal(len){const f=len/420,r=J.rank,a=[{k:'tasks',n:Math.max(3,Math.round(5*f)),t:'Finish {n} tasks'},{k:'clean',n:Math.max(3,Math.round(4*f)),t:'Finish {n} tasks without missing any'},{k:'tips',n:Math.max(5,Math.round(PAY[r]*.2*f/5)*5),t:'Earn ${n} in tips'}];if(r>=2)a.push({k:'big',n:2,t:'Finish {n} special jobs (rush orders, complaints and more)'});return a[Math.floor(Math.random()*a.length)]}
+function goalCur(){const g=S.goal;return g.k==='tasks'?S.done:g.k==='clean'?(S.missed?0:S.done):g.k==='tips'?S.tips:S.big}
+const goalMet=()=>!!(S&&S.goal&&goalCur()>=S.goal.n&&(S.goal.k!=='clean'||!S.missed));
+function goalTxt(){const g=S.goal,c=goalCur();return g.t.replace('{n}',g.n)+(g.k==='clean'&&S.missed?' ✖ missed one':' ('+Math.min(c,g.n)+'/'+g.n+')')}
+function talkBoss(){const n=WP.boss.nm;S.bt=(S.bt||0)+1;ae('stat','job_boss',1);const L=BTIP[J.kind];say('💬 '+n+': “'+(S.bt%2?'Today’s goal: '+goalTxt()+'. Meet it for a bonus.':J.rank>=3&&S.bt%4===0?'You’re running the floor today. I trust you.':L[Math.floor(Math.random()*L.length)])+'”');try{gcSfx('click')}catch(e){}}
+function coLine(){const n=WP.co[Math.floor(Math.random()*WP.co.length)];say('🧑‍🤝‍🧑 '+n+': “'+CLINES[Math.floor(Math.random()*CLINES.length)]+'”')}
 let WP=null;
 const wbox=(g,w,h,d,x,y,z,c,e)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c,emissive:e||0}));m.position.set(x,y,z);g.add(m);return m};
 function wlbl(g,t,x,y,z){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const c=cv.getContext('2d');c.fillStyle='rgba(20,20,20,.8)';c.fillRect(0,0,256,64);c.fillStyle='#fff';c.font='bold 28px system-ui';c.textAlign='center';c.fillText(t,128,43,240);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));s.scale.set(2.8,.7,1);s.position.set(WX+x,y,WZ+z);g.add(s)}
@@ -3248,13 +3420,15 @@ function buildWP(){const L=LAY[J.kind],g=new THREE.Group(),HW=RW/2,HD=RD/2,fur=[
  for(const[w,h,d,x,z,c]of L.f){wbox(g,w,h,d,WX+x,h/2,WZ+z,c);fur.push({x:WX+x,z:WZ+z,w,d})}
  for(const[w,h,d,x,z,c]of[[1.8,.8,1,7.2,4.7,0x8b6b4a],[.8,1.7,.8,8.3,3,0x9a9ea2],[.5,.9,.5,6.1,3.9,0x6b4a2b]]){wbox(g,w,h,d,WX+x,h/2,WZ+z,c);fur.push({x:WX+x,z:WZ+z,w,d})}
  wbox(g,.35,.08,.35,WX+7.2,.84,WZ+4.7,0xb0b0b0);wlbl(g,'BREAK ROOM',BRK[0],2.4,BRK[1]);
+  let hs=0;for(const ch of J.id)hs=(hs*31+ch.charCodeAt(0))>>>0;const boss={x:WX+.5,z:WZ-5.2,nm:BN[hs%8]},c1=(hs>>3)%8,c2=(hs>>6)%8===c1?(c1+1)%8:(hs>>6)%8,co=[CN[c1],CN[c2]];
+  const ppl=(x,z,c)=>{wbox(g,.5,.8,.3,x,.85,z,c);wbox(g,.45,.5,.28,x,.25,z,0x2b2f3a);wbox(g,.3,.3,.3,x,1.4,z,0xd6a27c)};ppl(boss.x,boss.z,0x14264f);fur.push({x:boss.x,z:boss.z,w:.8,d:.8});wlbl(g,'MANAGER',.5,2.3,-5.2);ppl(WX-8,WZ-1.6,0xe8821e);fur.push({x:WX-8,z:WZ-1.6,w:.8,d:.8});ppl(WX-6.9,WZ+4.6,0x2a9a3a);fur.push({x:WX-6.9,z:WZ+4.6,w:.8,d:.8});
  g.add(gcAmb());
  for(const[lx,lz]of[[-4,-2],[4,-2],[-4,2.5],[4,2.5]]){const l=new THREE.PointLight(0xc4cbd2,.22,12);l.position.set(WX+lx,3,WZ+lz);g.add(l);wbox(g,.8,.06,.8,WX+lx,RH-.03,WZ+lz,0x777e85,0x15191e)}
  wlbl(g,J.name.slice(0,22),0,2.8,-HD+.3);wlbl(g,'EXIT  \u25BC',0,2.9,HD-.3);
  [['reg',0],['prep',1],['bin',2]].forEach(([k,i])=>{wlbl(g,L.n[i],L[k][0],3.0,L[k][1])});
  const cube=(k,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.35,.35,.35),new THREE.MeshBasicMaterial({color:0xffe14d}));m.position.set(WX+x,y,WZ+z);m.visible=false;g.add(m);mk[k]=m};
  cube('reg',L.reg[0],2.3,L.reg[1]);cube('prep',L.prep[0],2.3,L.prep[1]);cube('bin',L.bin[0],2.3,L.bin[1]);L.spots.forEach((s,i)=>cube('s'+i,s[0],L.sy+1,s[1]));
- sc.add(g);WP={g,fur,mk}}
+ sc.add(g);WP={g,fur,mk,boss,co}}
 function wblk(x,z,r){const HW=RW/2,HD=RD/2;if(x<WX-HW+.3+r||x>WX+HW-.3-r||z<WZ-HD+.3+r||z>WZ+HD-.3-r){if(!(Math.abs(x-WX)<1&&z>WZ+HD-.9&&z<WZ+HD+1.2))return true}
  if(WP)for(const f of WP.fur)if(Math.abs(x-f.x)<f.w/2+r&&Math.abs(z-f.z)<f.d/2+r)return true;return false}
 function wcam(){cam.position.x=Math.max(WX-RW/2+.3,Math.min(WX+RW/2-.3,cam.position.x));cam.position.z=Math.max(WZ-RD/2+.3,Math.min(WZ+RD/2-.3,cam.position.z));cam.position.y=Math.max(.4,Math.min(RH-.3,cam.position.y))}
@@ -3265,30 +3439,30 @@ const wb=document.createElement('button');wb.style.cssText='display:none;positio
 function stPos(t,s){const L=LAY[J.kind];return s==='spot'?L.spots[t.si]:L[s]}
 function wpPick(){const px=P.position.x,pz=P.position.z;if(Math.abs(px-WX)<1.6&&pz>WZ+RD/2-1.5)return{door:1};let best=null;
  for(const t of S.tasks){const q=stPos(t,t.steps[t.step][0]);if(Math.hypot(WX+q[0]-px,WZ+q[1]-pz)<SR&&(!best||t.left<best.left))best=t}
- if(!best&&Math.hypot(WX+BRK[0]-px,WZ+BRK[1]-pz)<SR)return{brk:1};return{best}}
-function newTask(){const L=LAY[J.kind],st=STP[J.kind],used=S.tasks.filter(t=>t.si!==undefined).map(t=>t.si),free=[0,1,2].filter(i=>!used.includes(i));
- const rr=Math.random(),type=(rr<.55||!free.length)?'serve':(rr<.8?'mess':'stock'),t={type,step:0,left:type==='stock'?90:PAT[type]};
- if(type==='serve'){const q=S.tasks.filter(x=>x.type==='serve').length,m=new THREE.Group();t.steps=st.serve;
-  wbox(m,.55,1,.35,0,.5,0,[0x3b6ea5,0xa5533b,0x4b8a4b,0x8a4b8a][Math.floor(Math.random()*4)]);wbox(m,.4,.4,.4,0,1.2,0,0xf0c9a0);m.position.set(WX+L.reg[0]-1.2+q*1.1,0,WZ+L.reg[1]+1.7);WP.g.add(m);t.m=m}
- else if(type==='stock'){t.si=free[Math.floor(Math.random()*free.length)];const sk=STK[J.kind];t.steps=[['prep',sk[0]],['spot',sk[1]]];t.m=wbox(WP.g,.9,.7,.9,WX+L.spots[t.si][0],L.sy+.35,WZ+L.spots[t.si][1],0xb08850)}
- else{t.si=free[Math.floor(Math.random()*free.length)];t.steps=[['bin',st.mess[0]],['spot',st.mess[1]]];t.m=wbox(WP.g,1,.04,1,WX+L.spots[t.si][0],L.sy,WZ+L.spots[t.si][1],0x7a3b1f)}
- S.tasks.push(t)}
+ if(!best&&WP.boss&&Math.hypot(WP.boss.x-px,WP.boss.z-pz)<SR)return{boss:1};if(!best&&Math.hypot(WX+BRK[0]-px,WZ+BRK[1]-pz)<SR)return{brk:1};return{best}}
+function pickType(free){const r=J.rank,L=[];let tot=0;for(const k in TD){const D=TD[k];if(D.min>r||(D.spot&&!free.length))continue;L.push([k,D.w]);tot+=D.w}let x=Math.random()*tot;for(const[k,w]of L)if((x-=w)<=0)return k;return'serve'}
+function newTask(){const L=LAY[J.kind],used=S.tasks.filter(t=>t.si!==undefined).map(t=>t.si),free=[0,1,2].filter(i=>!used.includes(i)),type=pickType(free),D=TD[type],t={type,step:0,left:D.pat,steps:D.steps(J.kind)},m=new THREE.Group();
+  if(D.spot)t.si=free[Math.floor(Math.random()*free.length)];
+  if(D.vis==='cust'){const q=S.tasks.filter(x=>TD[x.type].vis==='cust').length;wbox(m,.55,1,.35,0,.5,0,[0x3b6ea5,0xa5533b,0x4b8a4b,0x8a4b8a][Math.floor(Math.random()*4)]);wbox(m,.4,.4,.4,0,1.2,0,0xf0c9a0);m.position.set(WX+L.reg[0]-1.2+q*1.1,0,WZ+L.reg[1]+1.7)}
+  else if(D.vis==='reg'){const q=S.tasks.filter(x=>TD[x.type].vis==='reg').length;wbox(m,.32,.22,.32,0,0,0,D.col);m.position.set(WX+L.reg[0]-.8+q*.6,1.12,WZ+L.reg[1])}
+  else{const sp=L.spots[t.si];m.position.set(WX+sp[0],L.sy,WZ+sp[1]);if(D.vis==='box')wbox(m,.9,.7,.9,0,.35,0,0xb08850);else if(D.vis==='mess')wbox(m,1,.04,1,0,0,0,0x7a3b1f);else if(D.vis==='bag')wbox(m,.55,.7,.55,0,.35,0,0x22262a);else wbox(m,.7,.12,.5,0,.7,0,0x3a6ab0)}
+  WP.g.add(m);t.m=m;S.tasks.push(t)}
 function dropTask(t){WP.g.remove(t.m);S.tasks=S.tasks.filter(x=>x!==t);if(S.hold&&S.hold.t===t)S.hold=null}
-function advance(t){t.step++;if(t.step>=t.steps.length){S.done++;if(t.type==='stock')ae('stat','job_stock',1);const tip=Math.max(1,Math.round(PAY[J.rank]*(t.type==='stock'?.035:.025)*mul()));S.tips+=tip;dropTask(t);say('✅ Nice work! +$'+tip+' tip');try{gcSfx('cash')}catch(e){}}else{say('Next: '+t.steps[t.step][1]);try{gcSfx('ding')}catch(e){}}}
-function wpAct(){if(!S||!WP)return false;const k=wpPick();if(k.door){end(true);return true}if(S.hold||S.brk)return true;
+function advance(t){t.step++;const D=TD[t.type];if(t.step>=t.steps.length){S.done++;S.tcnt[t.type]=(S.tcnt[t.type]||0)+1;if(D.big)S.big++;if(t.type==='stock')ae('stat','job_stock',1);ae('stat','job_t_'+t.type,1);const tip=Math.max(1,Math.round(PAY[J.rank]*D.tip*mul()));S.tips+=tip;dropTask(t);say('✅ '+D.done+' +$'+tip+' tip');try{gcSfx('cash')}catch(e){}}else{say('Next: '+t.steps[t.step][1]);try{gcSfx('ding')}catch(e){}}}
+function wpAct(){if(!S||!WP)return false;const k=wpPick();if(k.door){end(true);return true}if(S.hold||S.brk)return true;if(k.boss){talkBoss();return true}
  if(k.brk){if(S.breaks>=BRK_MAX){say('You already used your breaks this shift');return true}S.brk={p:0};say('Taking a break\u2026');return true}
  if(!k.best){say('Nothing to do here — check your task list');return true}
  if(k.best.steps[k.best.step][0]==='prep'){S.hold={t:k.best,p:0};say('Preparing…')}else advance(k.best);return true}
-function wpTick(dt){const px=P.position.x,pz=P.position.z;
+function wpTick(dt){const px=P.position.x,pz=P.position.z;if((S.chat-=dt)<=0){S.chat=rnd(35,60);coLine()}
  if(S.rest>0)S.rest=Math.max(0,S.rest-dt);
- for(const t of S.tasks.slice())if((t.left-=dt*(S.rest>0?.7:1))<=0){S.missed++;dropTask(t);try{gcSfx('buzz')}catch(e){};say(t.type==='serve'?'A customer gave up waiting and left':t.type==='stock'?'The delivery sat in the way too long — the manager noticed':'The mess sat too long — a customer complained')}
+ for(const t of S.tasks.slice())if((t.left-=dt*(S.rest>0?.7:1))<=0){S.missed++;dropTask(t);try{gcSfx('buzz')}catch(e){};say(TD[t.type].miss)}
  if(S.brk){if(Math.hypot(WX+BRK[0]-px,WZ+BRK[1]-pz)>SR+.8){S.brk=null;say('You stepped away \u2014 break cancelled')}else if((S.brk.p+=dt)>=BRK_T){S.brk=null;S.breaks++;S.rest=REST_T;S.tasks.forEach(t=>t.left+=10);try{gcSfx('ding')}catch(e){};try{achEvent('stat','breaks',1)}catch(e){};say('\u2615 Refreshed! Customers wait longer for a minute')}}
  if(S.hold){const q=stPos(S.hold.t,'prep');if(Math.hypot(WX+q[0]-px,WZ+q[1]-pz)>SR+.8){S.hold=null;say('You stepped away — prep cancelled')}else if((S.hold.p+=dt)>=HOLD){const t=S.hold.t;S.hold=null;advance(t)}}
- if((S.next-=dt)<=0){if(S.tasks.length<TASK_MAX){newTask();S.next=rnd(9,15)}else S.next=3}
+ if((S.next-=dt)<=0){if(S.tasks.length<maxT()){newTask();S.next=rnd(9,15)}else S.next=3}
  const need={};for(const t of S.tasks){const s=t.steps[t.step][0];need[s==='spot'?'s'+t.si:s]=1}
  for(const k in WP.mk)WP.mk[k].visible=!!need[k];
- const lf=Math.max(0,Math.ceil(S.len-S.t));wl.innerHTML='<b>TASKS · '+Math.floor(lf/60)+':'+String(lf%60).padStart(2,'0')+' left</b><br>'+(S.tasks.map(t=>'• '+(t.type==='serve'?'Customer':t.type==='stock'?'Delivery':'Mess')+': '+t.steps[t.step][1]+' ('+Math.ceil(t.left)+'s)').join('<br>')||'No tasks right now…')+(S.hold?'<br>⏳ Preparing '+Math.round(S.hold.p/HOLD*100)+'%':'')+(S.brk?'<br>☕ Break '+Math.round(S.brk.p/BRK_T*100)+'%':S.rest>0?'<br>😌 Refreshed '+Math.ceil(S.rest)+'s':'')+'<br><span style="opacity:.7">Clock out: door + E</span>';wl.style.display='block';
- const k=wpPick(),lab=k.door?'🚪 CLOCK OUT · E':k.best?'✋ '+k.best.steps[k.best.step][1]+' · E':k.brk?(S.breaks>=BRK_MAX?'':'☕ TAKE A BREAK · E ('+(BRK_MAX-S.breaks)+' left)'):'';wb.style.display=lab?'block':'none';if(lab)wb.textContent=lab}
+ const lf=Math.max(0,Math.ceil(S.len-S.t));wl.innerHTML='<b>TASKS · '+Math.floor(lf/60)+':'+String(lf%60).padStart(2,'0')+' left</b><br>🎯 '+goalTxt()+'<br>'+(S.tasks.map(t=>'• '+TD[t.type].lab+': '+t.steps[t.step][1]+' ('+Math.ceil(t.left)+'s)').join('<br>')||'No tasks right now…')+(S.hold?'<br>⏳ Preparing '+Math.round(S.hold.p/HOLD*100)+'%':'')+(S.brk?'<br>☕ Break '+Math.round(S.brk.p/BRK_T*100)+'%':S.rest>0?'<br>😌 Refreshed '+Math.ceil(S.rest)+'s':'')+'<br><span style="opacity:.7">Clock out: door + E</span>';wl.style.display='block';
+ const k=wpPick(),lab=k.door?'🚪 CLOCK OUT · E':k.best?'✋ '+k.best.steps[k.best.step][1]+' · E':k.boss?'💬 TALK TO '+WP.boss.nm.toUpperCase()+' · E':k.brk?(S.breaks>=BRK_MAX?'':'☕ TAKE A BREAK · E ('+(BRK_MAX-S.breaks)+' left)'):'';wb.style.display=lab?'block':'none';if(lab)wb.textContent=lab}
 // ---------- clock ----------
 setInterval(()=>{const n=performance.now(),dt=Math.min(1,(n-T0)/1000);T0=n;
  try{if(key()!==curKey)load();if(typeof paused==='undefined'||paused)return;
@@ -3299,7 +3473,7 @@ setInterval(()=>{const n=performance.now(),dt=Math.min(1,(n-T0)/1000);T0=n;
   hud();
   let t='';if(!S&&!drv&&!over&&!window.HIN&&pop.style.display!=='flex'){const p=nearBiz(7);if(p){const k=['groc','conv','fuel'].includes(p.bk)?'Y':'E',mine=J&&J.id===String(p.hid);t=(mine?'💼 WORK':'💼 JOBS')+(mine&&!isOpen(KIND[p.bk][1])?' (closed)':'')+' · '+k}}
   jb.style.display=t?'block':'none';if(t)jb.textContent=t;
-  if(pop.style.display==='flex'&&!S&&(++rc%4===0))render()}catch(e){}},250);
+  if(pop.style.display==='flex'&&!S&&(tab==='me'||!J)&&(++rc%4===0))render()}catch(e){}},250);
 addEventListener('pagehide',save);
 load();
 })();
@@ -3689,7 +3863,7 @@ bp.addEventListener('click',e=>{const lb=e.target.closest('[data-lb]'),lp=e.targ
  bankRender()});
 // v73: full budget screen. Lifetime income from jobs and spending by category, read from the achievement counters (gcStat); missionary support from the giving record.
 function budgetHTML(){const g=k=>window.gcStat?Math.round(gcStat(k)):0;gvLoad();
- const rows=[['🛒 Groceries',g('grocery_spent')],['⛽ Gas',g('gas_spent')],['🚓 Fines',g('fines_paid')],['🛏️ Hotels and motels',g('hotel_spent')],['🔧 Garage',g('garage_spent')],['🏠 Houses',g('house_spent')],['⛪ Offerings ($25 each)',g('offerings_given')*25],['🌍 Missionary support',gv.total||0]];
+ const rows=[['🛒 Groceries',g('grocery_spent')],['⛽ Gas',g('gas_spent')],['🚓 Fines',g('fines_paid')],['🛏️ Hotels and motels',g('hotel_spent')],['🔧 Garage',g('garage_spent')],['🏠 Houses',g('house_spent')],['🏪 Business (buying, upgrades, staff)',g('biz_spent')],['⛪ Offerings ($25 each)',g('offerings_given')*25],['🌍 Missionary support',gv.total||0]];
  const tot=rows.reduce((t,r)=>t+r[1],0),inc=g('job_earn'),t=Date.now();if(t-budT>60000){budT=t;ae('stat','budget_views',1)}
  return'<div style="margin:10px 0 4px;font-size:12px;letter-spacing:1px;color:#a9d8b8;font-weight:900">FULL BUDGET (SINCE YOU STARTED)</div><div style="font-size:13px;margin-bottom:4px">Income from jobs <b>$'+inc.toLocaleString()+'</b> &nbsp;·&nbsp; Spending <b>$'+tot.toLocaleString()+'</b></div>'
   +rows.map(r=>{const pc=tot?Math.round(r[1]/tot*100):0;return'<div style="font-size:12px;margin:3px 0"><div style="display:flex;justify-content:space-between"><span>'+r[0]+'</span><span>$'+r[1].toLocaleString()+' · '+pc+'%</span></div><div style="height:6px;background:#0006;border-radius:3px"><div style="height:6px;width:'+pc+'%;background:#8fc7a1;border-radius:3px"></div></div></div>'}).join('')}
@@ -3843,6 +4017,7 @@ function enter(p){
  if(drv){say('Get out of your vehicle first');return}
  if(window.HIN){return}
  if(!openNow(p.bk)){const h=hrs(p.bk),bc=p.bk==='bank'?bankClosed():null;if(bc)ae('stat','bank_closed',1);say((p.nm||'The store')+' is '+(bc?bc.m:'closed. Open '+hr(h[0])+' to '+hr(h[1])));return}
+ if(window.GCD&&!p._gt){GCD.gate(p,()=>{p._gt=1;try{enter(p)}finally{p._gt=0}},{tp:1});return}   // v118: the door swings open first
  build(p.bk);storeName=p.nm||NAMES[p.bk]||'Store';
  state={out:{x:P.position.x,z:P.position.z},yaw:yaw};
  window.HIN={blk,cam:camClamp,store:1};
@@ -5530,5 +5705,165 @@ window.gcUnoMsg=m=>{try{if(!m)return;
  }
 }catch(e){console.warn('[uno]',e)}};
 }catch(e){}})();
+</script>
+<script>
+// ================= v115 BUSINESS: buy the shop you work at (or any store, cafe or restaurant), hire staff, upgrade it, set prices and collect the profit =================
+// MENU > My business. Buy from the JOBS panel at any store, gas station, cafe or restaurant. Profit builds up in real time (even while the game is closed) up to a limit; open the manager to collect it.
+// Tuning: PRICE (what each kind of place costs; sales per hour at the start are PRICE/50), UP (upgrades), EV (random events), LV (profit needed for each level), MAXB (businesses you can own), calc() (the money formula).
+(()=>{
+const $=id=>document.getElementById(id);
+const PRICE={coffee:9000,conv:12000,fast:14000,diner:15000,shop:16000,strip:16000,food:22000,hard:24000,fuel:26000,groc:30000,pharm:34000,mall:40000};
+const LV=[0,2000,6000,14000,28000,50000,85000,140000,220000,350000],MAXB=6,MAXUP=5,HR=36e5;
+const UP=[['equip','🍳 Equipment','+18% sales each'],['seat','🪑 Seating & decor','+14% sales each'],['sign','📣 Signage & ads','+12% sales each'],['safe','🔐 Back-office safe','holds 4 more hours of profit'],['deliv','🚚 Delivery service','+15% sales each (needs level 3)']];
+const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}},sfx=n=>{try{gcSfx(n)}catch(e){}},sy=t=>{try{say(t)}catch(e){}},jr=t=>{try{window.gcJrAdd&&gcJrAdd(t)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=n=>'$'+Math.floor(n).toLocaleString(),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>Math.max(0,+v||0);
+let D={bz:[]},ck='',sel=null,rc=0,full={};
+const key=()=>'gc_biz_'+uid();
+function clean(o){if(!o||!o.id||!PRICE[o.bk])return null;const u=o.up||{};return{id:String(o.id),name:String(o.name||'Business').slice(0,40),kind:String(o.kind||'store'),bk:o.bk,base:String(o.base||'Business').slice(0,30),lvl:cl(Math.floor(+o.lvl||1),1,10),bought:num(o.bought),last:num(o.last)||Date.now(),pend:num(o.pend),staff:cl(Math.floor(+o.staff||0),0,8),price:cl(Math.floor(+o.price||2),1,3),rep:cl(+o.rep||50,0,100),earned:num(o.earned),spent:num(o.spent),
+ up:{equip:cl(u.equip|0,0,MAXUP),seat:cl(u.seat|0,0,MAXUP),sign:cl(u.sign|0,0,MAXUP),safe:cl(u.safe|0,0,MAXUP),deliv:cl(u.deliv|0,0,MAXUP)},mkt:num(o.mkt),slow:num(o.slow),evt:o.evt&&typeof o.evt.i==='number'?{i:o.evt.i|0}:null,evtAt:num(o.evtAt)||Date.now()+2*HR,log:Array.isArray(o.log)?o.log.slice(0,8).map(x=>String(x).slice(0,140)):[]}}
+function load(){ck=key();D={bz:[]};try{const d=JSON.parse(localStorage.getItem(ck));if(d&&Array.isArray(d.bz))D.bz=d.bz.map(clean).filter(Boolean).slice(0,MAXB)}catch(e){}sel=D.bz[0]?D.bz[0].id:null}
+function save(){try{localStorage.setItem(ck||key(),JSON.stringify({v:1,bz:D.bz}));window.cpDirty&&cpDirty()}catch(e){}}
+const BASE=b=>PRICE[b.bk]/50,lvlOf=b=>{let l=1;for(let i=0;i<LV.length;i++)if(b.earned>=LV[i])l=i+1;return l},maxStaff=b=>Math.min(8,2+b.lvl);
+const capH=b=>8+4*b.up.safe,upCost=(b,k)=>Math.round(BASE(b)*6*Math.pow(2,b.up[k])/50)*50,hireCost=b=>Math.round(BASE(b)*2/10)*10;
+function calc(b){const B=BASE(b),now=Date.now(),lv=1+.12*(b.lvl-1),st=1+.6*b.staff,eq=1+.18*b.up.equip,se=1+.14*b.up.seat,sg=1+.12*b.up.sign,dl=1+.15*b.up.deliv;
+ const pm=b.price===1?1.25:b.price===2?1:.6+.004*b.rep,mg=b.price===1?.45:b.price===2?.6:.78,rp=.7+.6*b.rep/100,mk=now<b.mkt?1.4:1,sl=now<b.slow?.7:1,ch=1+.05*Math.min(4,D.bz.length-1);
+ const rev=B*lv*st*eq*se*sg*dl*pm*rp*mk*sl*ch,gross=rev*mg,wage=b.staff*B*.18;return{rev,gross,wage,net:Math.max(0,gross-wage),ch}}
+function accrue(b){const now=Date.now();let dt=(now-b.last)/HR;if(dt<=0){b.last=now;return}dt=Math.min(dt,24);const r=calc(b).net,cap=r*capH(b);b.pend=Math.max(b.pend,Math.min(b.pend+r*dt,cap));b.rep=cl(b.rep+dt*(({1:.8,2:.25,3:-.2})[b.price]+.12*b.staff),0,100);b.last=now;
+ if(!b.evt&&now>=b.evtAt)newEvt(b)}
+const wallet=()=>Math.floor(missionReward);
+function setW(){const f=$('funds');if(f)f.textContent='Wallet: $'+wallet();try{window.cpDirty&&cpDirty()}catch(e){}}
+function spend(a,b){a=Math.round(a);if(wallet()<a){sy('You need '+fm(a)+' for that.');return false}missionReward-=a;setW();ae('stat','biz_spent',a);if(b)b.spent+=a;sfx('cash');return true}
+function logb(b,t){b.log.unshift(new Date().toLocaleDateString()+' · '+t);b.log.length=Math.min(b.log.length,8)}
+// ---- events
+const EV=[
+ {t:'🧑‍⚕️ Health inspector',d:'An inspector is walking through today.',c:(b,B)=>[['🧽 Deep clean first ('+fm(B*2)+')',()=>spend(B*2,b)?(b.rep=cl(b.rep+8,0,100),'The inspector is impressed. Reputation up.'):null],['🤞 Hope for the best',()=>Math.random()<.6?(b.rep=cl(b.rep+3,0,100),'You passed with no trouble.'):(b.pend=Math.max(0,b.pend-B*4),b.rep=cl(b.rep-10,0,100),'You failed the inspection. A fine of '+fm(B*4)+' came out of the register and reputation dropped.')]]},
+ {t:'📦 Big catering order',d:'A company wants a very large order.',c:(b,B)=>[['✅ Accept it',()=>{if(b.staff>=2){b.pend+=B*5;return'Your team handled it. +'+fm(B*5)+' in the register.'}b.pend+=B*2;b.rep=cl(b.rep-3,0,100);return'You were short-staffed. +'+fm(B*2)+' but the customer was not happy.'}],['No thanks',()=>'You politely declined.']]},
+ {t:'🔧 Equipment breakdown',d:'Something important stopped working.',c:(b,B)=>[['🔧 Repair it now ('+fm(B*3)+')',()=>spend(B*3,b)?'All fixed and running again.':null],['🩹 Patch it up',()=>Math.random()<.5?'The patch holds.':(b.slow=Date.now()+4*HR,'It broke again. Sales are down for 4 hours.')]]},
+ {t:'📰 Local reviewer',d:'A food and shop reviewer stops in.',c:(b,B)=>[['🙂 Welcome them in',()=>b.rep>=55?(b.rep=cl(b.rep+10,0,100),'A glowing review! Reputation up.'):(b.rep=cl(b.rep-5,0,100),'The review was lukewarm. Reputation dipped.')],['🙈 Ignore it',()=>'Nothing happened.']]},
+ {t:'🤝 A neighbor in need',d:'Someone nearby could use a little help.',c:(b,B)=>[['🍞 Donate to them ('+fm(B)+')',()=>spend(B,b)?(b.rep=cl(b.rep+6,0,100),jr('My business helped a neighbor in need.'),'They are very thankful. Reputation up.'):null],['Not now',()=>'Maybe next time.']]},
+ {t:'💵 Raise request',d:'One of your workers asks for a raise.',need:b=>b.staff>=1,c:(b,B)=>[['💵 Give a raise ('+fm(B)+')',()=>spend(B,b)?(b.rep=cl(b.rep+2,0,100),'Your worker is happy and stays.'):null],['❌ Refuse',()=>Math.random()<.4?(b.staff--,'Your worker quit. Staff is down by one.'):'They grumble but stay.']]}];
+function newEvt(b){const ok=EV.map((e,i)=>i).filter(i=>!EV[i].need||EV[i].need(b));b.evt={i:ok[Math.floor(Math.random()*ok.length)]};b.evtAt=Date.now()+(3+Math.random()*3)*HR;sy('🏪 News from '+b.name+': tap MENU > My business')}
+function doEvt(b,ci){const e=EV[b.evt.i],ch=e.c(b,BASE(b))[ci];if(!ch)return;const r=ch[1]();if(r===null)return;b.evt=null;logb(b,e.t.replace(/^\S+\s/,'')+': '+r);ae('stat','biz_evt',1);sy('🏪 '+r);save()}
+// ---- actions
+function collect(b){accrue(b);const a=Math.floor(b.pend);if(a<1){sy('Nothing to collect yet.');return}b.pend-=a;missionReward+=a;setW();b.earned+=a;ae('max','biz_rep',Math.floor(b.rep));ae('stat','biz_income',a);sfx('cash');logb(b,'Collected '+fm(a));
+ const l=lvlOf(b);if(l>b.lvl){b.lvl=l;ae('max','biz_lvl',l);try{banner('BUSINESS LEVEL '+l,b.name+' is growing! You can hire more staff and it earns more.',5000)}catch(e){}jr(b.name+' grew to level '+l+'.')}save()}
+function buy(inf){if(!inf||!PRICE[inf.bk]){sy('Stand at a store, gas station, café or restaurant to buy it.');return}if(D.bz.length>=MAXB){sy('You can own up to '+MAXB+' businesses. Sell one first.');return}
+ if(D.bz.some(x=>x.id===inf.id)){open(inf.id);return}let cost=PRICE[inf.bk],ji=window.gcJobInfo&&gcJobInfo(),disc=ji&&ji.id===inf.id&&ji.rank>=2;if(disc)cost=Math.round(cost*.9);
+ if(!confirm('Buy '+inf.name+' for '+fm(cost)+(disc?' (10% employee discount)':'')+'?'))return;if(wallet()<cost){sy('You need '+fm(cost)+' (you have '+fm(wallet())+').');return}
+ missionReward-=cost;setW();ae('stat','biz_spent',cost);sfx('cash');const now=Date.now();const b=clean({id:inf.id,name:inf.name,kind:inf.kind,bk:inf.bk,base:inf.base,lvl:1,bought:now,last:now,pend:0,staff:0,price:2,rep:50,earned:0,spent:cost,up:{},evtAt:now+2*HR});D.bz.push(b);sel=b.id;logb(b,'Bought for '+fm(cost));
+ ae('stat','biz_buy',1);ae('max','biz_own',D.bz.length);jr('I bought '+inf.name+' and became a business owner.');try{banner('YOU OWN A BUSINESS!',inf.name+' is yours. Hire staff, upgrade it and collect the profit.',6000)}catch(e){}save();const jp=$('jobPop');if(jp)jp.style.display='none';open(b.id)}
+function sell(b){const v=Math.round(b.spent*.7)+Math.floor(b.pend);if(!confirm('Sell '+b.name+' for '+fm(v)+'? You lose its level, staff and upgrades.'))return;missionReward+=v;setW();sfx('cash');D.bz=D.bz.filter(x=>x!==b);sel=D.bz[0]?D.bz[0].id:null;ae('stat','biz_sell',1);jr('I sold '+b.name+'.');save()}
+// ---- panel
+const pop=document.createElement('div');pop.id='bizPop';pop.className='pop';pop.innerHTML='<div class="popCard" style="width:min(480px,100%)"><h2>🏪 My businesses <button class="x" data-x>Close</button></h2><div id="bizBody"></div></div>';document.body.appendChild(pop);
+const css=document.createElement('style');css.textContent='#bizPop .jc{background:#1d2f2a;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.45}#bizPop .jbar{height:8px;border-radius:5px;background:#0006;margin:5px 0;overflow:hidden}#bizPop .jbar i{display:block;height:100%;background:linear-gradient(90deg,#7fd49a,#ffd447)}#bizPop .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#bizPop button.on{background:#35664d}#bizPop button:disabled{opacity:.5}';document.head.appendChild(css);
+const bar=(v,m)=>'<div class="jbar"><i style="width:'+cl(v/m*100,0,100)+'%"></i></div>';
+const btn=(t,a,x,extra)=>'<button data-a="'+a+'"'+(x!==undefined?' data-k="'+x+'"':'')+(extra||'')+'>'+t+'</button>';
+function render(){const body=$('bizBody'),cd=pop.querySelector('.popCard'),st=cd?cd.scrollTop:0;let h='<div style="font-size:12px;opacity:.85">Wallet: <b>'+fm(wallet())+'</b> · '+D.bz.length+' of '+MAXB+' businesses'+(D.bz.length>1?' · chain bonus +'+Math.round(Math.min(4,D.bz.length-1)*5)+'% sales':'')+'</div>';
+ if(D.bz.length)h+='<div class="row">'+D.bz.map(b=>'<button data-a="sel" data-k="'+esc(b.id)+'"'+(b.id===sel?' class="on"':'')+'>'+esc(b.name.slice(0,16))+(b.evt?' ❗':'')+'</button>').join('')+'</div>';
+ const b=D.bz.find(x=>x.id===sel);
+ if(!b){h+='<div class="jc"><b>Own a business</b><br>Walk up to a store, gas station, café or restaurant, open JOBS (E or Y) and choose <b>Buy</b>. You can buy the place you work at (10% off from the second rank). Then hire staff, upgrade it, set prices and collect the profit. Profit keeps building while the game is closed, up to a limit, so check back.</div>'}
+ else{accrue(b);const c=calc(b),cap=c.net*capH(b),B=BASE(b),nx=b.lvl<10?LV[b.lvl]:0,pr=b.lvl>=10?100:Math.round((b.earned-LV[b.lvl-1])/(nx-LV[b.lvl-1])*100);
+  h+='<div class="jc"><b>'+esc(b.name)+'</b> <span style="opacity:.75">· '+esc(b.base)+' · level '+b.lvl+(b.lvl>=10?' (max)':'')+'</span>'+bar(pr,100)+'<span style="font-size:12px;opacity:.85">'+(b.lvl>=10?'Top level.':'Next level at '+fm(nx)+' collected ('+fm(b.earned)+' so far).')+'</span>'
+   +'<div style="margin-top:6px">⭐ Reputation: <b>'+Math.round(b.rep)+'</b> / 100'+bar(b.rep,100)+'</div>'
+   +'<div style="font-size:12px">Sales '+fm(c.rev)+'/h · Wages '+fm(c.wage)+'/h · <b>Profit '+fm(c.net)+'/h</b>'+(Date.now()<b.mkt?' · 📣 campaign on':'')+(Date.now()<b.slow?' · 🔧 slowed':'')+'</div></div>';
+  h+='<div class="jc"><b>Register</b>: '+fm(b.pend)+' of '+fm(cap)+bar(b.pend,cap||1)+'<div class="row">'+btn('💰 Collect '+fm(b.pend),'collect',undefined,b.pend<1?' disabled':'')+'</div>'+(b.pend>=cap-1&&cap>0?'<div style="font-size:12px;color:#ffd77a;margin-top:4px">The register is full. Profit stops building until you collect.</div>':'')+'</div>';
+  if(b.evt){const e=EV[b.evt.i],cs=e.c(b,B);h+='<div class="jc" style="border:2px solid #ffd447"><b>'+e.t+'</b><br>'+e.d+'<div class="row">'+cs.map((x,i)=>btn(esc(x[0]),'evt',i)).join('')+'</div></div>'}
+  h+='<div class="jc"><b>Prices</b><div class="row">'+[[1,'Low (more customers, builds reputation)'],[2,'Fair'],[3,'Premium (best with high reputation)']].map(([k,t])=>btn(t,'price',k,b.price===k?' class="on"':'')).join('')+'</div></div>';
+  h+='<div class="jc"><b>Staff</b>: '+b.staff+' of '+maxStaff(b)+' <span style="opacity:.75">(each adds sales, costs '+fm(B*.18)+'/h)</span><div class="row">'+btn('➕ Hire · '+fm(hireCost(b)),'hire',undefined,b.staff>=maxStaff(b)?' disabled':'')+btn('➖ Let one go','fire',undefined,b.staff<1?' disabled':'')+'</div></div>';
+  h+='<div class="jc"><b>Upgrades</b>'+UP.map(([k,t,d])=>{const lv=b.up[k],lock=k==='deliv'&&b.lvl<3;return'<div style="margin-top:7px"><b>'+t+'</b> · level '+lv+'/'+MAXUP+'<br><span style="font-size:12px;opacity:.85">'+d+'</span><div class="row">'+(lv>=MAXUP?'<span style="opacity:.8">Maxed</span>':btn(lock?'🔒 Level 3 needed':'⬆ Upgrade · '+fm(upCost(b,k)),'up',k,lock?' disabled':''))+'</div></div>'}).join('')+'</div>';
+  h+='<div class="jc"><b>Marketing</b><br><span style="font-size:12px;opacity:.85">A 6 hour campaign: +40% sales.</span><div class="row">'+btn('📣 Run a campaign · '+fm(B*4),'mkt',undefined,Date.now()<b.mkt?' disabled':'')+'</div></div>';
+  h+='<div class="jc"><b>History</b>'+(b.log.length?b.log.map(x=>'<div style="font-size:12px;margin-top:3px">'+esc(x)+'</div>').join(''):'<br>Nothing yet.')+'<div class="row">'+btn('Sell this business · '+fm(b.spent*.7+b.pend),'sell')+'</div></div>'}
+ const here=window.gcBizHere&&gcBizHere();if(here&&!D.bz.some(x=>x.id===here.id)&&D.bz.length<MAXB)h+='<div class="jc"><b>'+esc(here.name)+'</b> is right here and for sale: <b>'+fm(PRICE[here.bk])+'</b><div class="row">'+btn('🏪 Buy it','buyhere')+'</div></div>';
+ body.innerHTML=h;if(cd)cd.scrollTop=st}
+function open(id){if(id)sel=id;render();pop.style.display='flex'}
+pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')){pop.style.display='none';return}const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,k=t.dataset.k,b=D.bz.find(x=>x.id===sel);
+ if(a==='sel'){sel=k}else if(a==='buyhere'){buy(window.gcBizHere&&gcBizHere());return}else if(!b)return;
+ else if(a==='collect')collect(b);
+ else if(a==='price'){b.price=+k;save()}
+ else if(a==='hire'){accrue(b);if(b.staff<maxStaff(b)&&spend(hireCost(b),b)){b.staff++;ae('stat','biz_hire',1);logb(b,'Hired a worker');save()}}
+ else if(a==='fire'){if(b.staff>0){accrue(b);b.staff--;logb(b,'Let a worker go');save()}}
+ else if(a==='up'){accrue(b);const c=upCost(b,k);if(b.up[k]<MAXUP&&spend(c,b)){b.up[k]++;ae('stat','biz_up',1);logb(b,'Upgraded '+k+' to level '+b.up[k]);save()}}
+ else if(a==='mkt'){accrue(b);if(Date.now()>=b.mkt&&spend(BASE(b)*4,b)){b.mkt=Date.now()+6*HR;ae('stat','biz_mkt',1);logb(b,'Ran a marketing campaign');save()}}
+ else if(a==='evt'){accrue(b);if(b.evt)doEvt(b,+k)}
+ else if(a==='sell')sell(b);
+ render()});
+addEventListener('keydown',e=>{if(e.code==='Escape')pop.style.display='none'});
+window.gcBiz=()=>open();window.gcBizBuy=buy;window.gcBizOwn=id=>D.bz.some(x=>x.id===id);
+window.gcBizBtn=b=>{if(!b||!PRICE[b.bk])return'';if(D.bz.some(x=>x.id===b.id))return'<div class="jc">🏪 <b>You own this business.</b><div class="pg" style="margin-top:6px"><button data-a="bizopen">Open the manager</button></div></div>';return'<div class="jc"><b>Own it</b><br>Buy '+esc(b.name)+' for <b>'+fm(PRICE[b.bk])+'</b>, then hire staff, upgrade it and collect the profit.<div class="pg" style="margin-top:6px"><button data-a="bizbuy">🏪 Buy this business</button></div></div>'};
+window.gcBizShift=(id,perfect)=>{const b=D.bz.find(x=>x.id===id);if(!b)return;accrue(b);b.rep=cl(b.rep+(perfect?6:3),0,100);logb(b,'You worked a shift here'+(perfect?' (perfect)':''));save();sy('🏪 Your hands-on shift at your own business raised its reputation.')};
+// every second: add up profit, tell the player when a register is full, and reload when the account changes
+setInterval(()=>{try{if(key()!==ck)load();if(typeof paused!=='undefined'&&paused&&pop.style.display!=='flex')return;for(const b of D.bz){accrue(b);const cap=calc(b).net*capH(b);if(cap>0&&b.pend>=cap-1){if(!full[b.id]){full[b.id]=1;sy('🏪 The register at '+b.name+' is full. Collect it in MENU > My business.')}}else full[b.id]=0}
+ rc++;if(pop.style.display==='flex'&&rc%4===0)render();if(rc%30===0)save()}catch(e){}},1000);
+addEventListener('pagehide',()=>{try{for(const b of D.bz)accrue(b);save()}catch(e){}});
+load();
+})();
+</script>
+<script>
+// ================= v116 GPS: MENU > GPS takes you to the nearest church, store, gas station, your house or your Home point =================
+// It looks first at the map around you, then asks the map server for a wider area (about 10 km). A blue beacon stands at the place, an arrow and distance sit at the top of the screen
+// (the arrow follows where the camera faces, on foot or in a vehicle), a blue dot shows on the minimap, and it switches off when you arrive. Far away? Tap Travel to jump there.
+// Tuning: KINDS (arrival distance), STORE (which map places count as a store), WQ (the wide search), SPEED (for the time estimate).
+(()=>{
+const $=id=>document.getElementById(id);
+const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
+const sy=t=>{try{say(t)}catch(e){}},ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KINDS={church:{r:14,nm:'Church'},store:{r:18,nm:'Store'},gas:{r:20,nm:'Gas station'},house:{r:20,nm:'Your house'},home:{r:20,nm:'Home'}};
+const STORE=['groc','conv','shop','mall','hard','pharm'];
+const WQ={church:'nwr["amenity"="place_of_worship"]["religion"="christian"];nwr["building"="church"]',gas:'nwr["amenity"="fuel"]',store:'nwr["shop"~"^(supermarket|convenience|general|department_store|mall|variety_store)$"]'};
+let dest=null,beam=null,busy=false,tk=0;
+const pos=()=>(typeof drv!=='undefined'&&drv&&drv.g)?drv.g.position:P.position;
+const xz=d=>({x:lx(d.lon),z:lz(d.lat)});
+const dist=d=>{const q=xz(d),p=pos();return Math.hypot(q.x-p.x,q.z-p.z)};
+const fmtD=m=>m>=1000?(m/1000).toFixed(m>=10000?0:1)+' km':Math.round(m/5)*5+' m';
+function eta(m){const v=(typeof drv!=='undefined'&&drv)?Math.max(8,Math.abs(drv.v||0)):4.5,s=m/v;return s<60?'under a minute':s<5400?'about '+Math.round(s/60)+' min':'about '+(s/3600).toFixed(1)+' h'}
+// ---- finding places
+function findLocal(k){const p0=pos();let best=null,bd=1e12;
+ if(k==='church')chunks.forEach(c=>(c.churches||[]).forEach(p=>{const x=p.doorX!==undefined?p.doorX+p.outX*2.2:p.x,z=p.doorZ!==undefined?p.doorZ+p.outZ*2.2:p.z;if(x===undefined)return;const d=Math.hypot(x-p0.x,z-p0.z);if(d<bd){bd=d;best={x,z,name:p.name||'Local church'}}}));
+ else chunks.forEach(ch=>{for(const p of ch.polys||[]){if(p.x0===undefined||!(k==='gas'?p.bk==='fuel':STORE.includes(p.bk)))continue;const x=(p.x0+p.x1)/2,z=(p.z0+p.z1)/2,d=Math.hypot(x-p0.x,z-p0.z);if(d<bd){bd=d;best={x,z,name:p.nm||(typeof BZ!=='undefined'&&BZ[p.bk]?BZ[p.bk][0]:KINDS[k].nm)}}}});
+ if(!best)return null;const ll=toLL(best.x,best.z);return{lat:ll[0],lon:ll[1],name:best.name}}
+async function findWide(k){const p0=pos(),ll=toLL(p0.x,p0.z),h=.045,bb=[ll[0]-h,ll[1]-h,ll[0]+h,ll[1]+h].map(v=>v.toFixed(6)).join(','),q='[out:json][timeout:8][bbox:'+bb+'];('+WQ[k]+';);out center 60;';let els=null;
+ try{const r=await fetch('/.netlify/functions/overpass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});if(r.ok){const j=await r.json();if(Array.isArray(j.elements))els=j.elements}}catch(e){}
+ if(!els&&typeof directFetch==='function'){try{els=await directFetch(q)}catch(e){}}
+ if(!els)return undefined;let best=null,bd=1e12;for(const el of els){const la=el.lat!==undefined?el.lat:el.center&&el.center.lat,lo=el.lon!==undefined?el.lon:el.center&&el.center.lon;if(la===undefined||lo===undefined)continue;const d=Math.hypot(lx(lo)-p0.x,lz(la)-p0.z);if(d<bd){bd=d;best={lat:la,lon:lo,name:(el.tags&&el.tags.name)||KINDS[k].nm}}}return best}
+function houseList(){const o=[];try{const h=JSON.parse(localStorage.getItem('gc_houses_'+uid())||'{}')||{};for(const k in h){const[a,b]=k.split(',').map(Number);if(isFinite(a)&&isFinite(b))o.push({lat:a/20000,lon:b/20000,name:'Your house'})}}catch(e){}return o}
+function homePt(){try{const v=JSON.parse(localStorage.getItem('gc_home_'+uid()));if(Array.isArray(v)&&isFinite(v[0])&&isFinite(v[1]))return{lat:v[0],lon:v[1],name:'Home'}}catch(e){}return null}
+const nearest=l=>l.reduce((b,x)=>(!b||dist(x)<dist(b))?x:b,null);
+// ---- guidance
+const hud=document.createElement('div');hud.id='gpsHud';hud.style.cssText='display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 46px);z-index:6;background:#101820e6;border:2px solid #2cf;border-radius:12px;padding:6px 10px;color:#fff;font:700 13px system-ui;align-items:center;gap:9px;max-width:min(360px,92vw)';
+hud.innerHTML='<svg id="gpsArr" width="38" height="38" viewBox="0 0 40 40" style="flex:none"><path d="M20 3 L34 35 L20 28 L6 35 Z" fill="#2cf" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div style="min-width:0;flex:1"><div id="gpsNm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="gpsDs" style="font-weight:600;font-size:12px;opacity:.9"></div></div><button id="gpsTv" style="display:none;padding:6px 8px;font-weight:800">Travel</button><button id="gpsX" style="padding:6px 9px;font-weight:800">✕</button>';
+document.body.appendChild(hud);
+function makeBeam(){beam=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,90,10),new THREE.MeshBasicMaterial({color:0x33ccff,transparent:true,opacity:.35,depthWrite:false}));sc.add(beam)}
+function stop(){dest=null;hud.style.display='none';if(beam){sc.remove(beam);beam.geometry.dispose();beam.material.dispose();beam=null}}
+function go(d,k){dest={lat:d.lat,lon:d.lon,name:d.name,r:KINDS[k].r,k};if(!beam)makeBeam();ae('stat','gps_uses',1);sy('🧭 GPS on: '+d.name+' · '+fmtD(dist(dest)))}
+hud.querySelector('#gpsX').onclick=()=>{stop();sy('GPS off')};
+hud.querySelector('#gpsTv').onclick=()=>{if(!dest)return;if(confirm('Travel to '+dest.name+' now? ('+fmtD(dist(dest))+' away)')){const d=dest;try{teleport(d.lat,d.lon)}catch(e){}}};
+const d3=new THREE.Vector3();
+setInterval(()=>{try{if(!dest){return}if(window.HIN){hud.style.display='none';return}hud.style.display='flex';const q=xz(dest),p=pos(),d=Math.hypot(q.x-p.x,q.z-p.z);
+ if(beam){beam.position.set(q.x,(typeof gH==='function'?gH(q.x,q.z):0)+45,q.z)}
+ cam.getWorldDirection(d3);const h=Math.atan2(d3.x,d3.z),dx=q.x-p.x,dz=q.z-p.z,f=dx*Math.sin(h)+dz*Math.cos(h),r=-dx*Math.cos(h)+dz*Math.sin(h),a=Math.atan2(r,f);
+ const ar=$('gpsArr');if(ar)ar.style.transform='rotate('+a+'rad)';
+ if(d<dest.r){const n=dest.name;stop();ae('stat','gps_arrive',1);try{banner('YOU HAVE ARRIVED',n,3500)}catch(e){}return}
+ if((tk++%3)===0){$('gpsNm').textContent='🧭 '+dest.name;$('gpsDs').textContent=fmtD(d)+' · '+eta(d);$('gpsTv').style.display=d>5000?'block':'none'}}catch(e){}},150);
+window.gcGpsXZ=()=>dest&&!window.HIN?xz(dest):null;
+// ---- panel
+const pop=document.createElement('div');pop.id='gpsPop';pop.className='pop';pop.innerHTML='<div class="popCard" style="width:min(420px,100%)"><h2>🧭 GPS <button class="x" data-x>Close</button></h2><div id="gpsBody"></div></div>';document.body.appendChild(pop);
+const css=document.createElement('style');css.textContent='#gpsPop button.g{display:block;width:100%;text-align:left;margin-top:8px;padding:13px;font:800 15px system-ui;border-radius:10px;border:2px solid #fff;background:#1b4f7a;color:#fff}#gpsPop button.g small{display:block;font-weight:500;opacity:.85;font-size:12px;margin-top:2px}#gpsPop button.g.off{opacity:.55}#gpsPop .jc{background:#1d2f2a;border-radius:10px;padding:10px;margin:8px 0;font-size:13px}';document.head.appendChild(css);
+function render(msg){const hs=houseList(),hm=homePt();const B=(k,t,sub,off)=>'<button class="g'+(off?' off':'')+'" data-k="'+k+'">'+t+(sub?'<small>'+sub+'</small>':'')+'</button>';
+ $('gpsBody').innerHTML='<div style="font-size:12px;opacity:.85">Pick a place. A blue arrow, a distance and a beacon will guide you, and a blue dot shows on the minimap.</div>'+(dest?'<div class="jc">Going to <b>'+esc(dest.name)+'</b> · '+fmtD(dist(dest))+'</div>':'')+(msg?'<div class="jc">'+esc(msg)+'</div>':'')
+ +B('church','⛪ Nearest church')+B('store','🛒 Nearest store','Grocery, convenience, shops and malls')+B('gas','⛽ Nearest gas station')
+ +B('house','🏠 My house',hs.length?(hs.length>1?'Nearest of your '+hs.length+' houses':'You own 1 house'):'You do not own a house yet',!hs.length&&!hm)+(hm?B('home','📍 Home point','The spot you set with MENU > Set home here'):'')+(dest?B('stop','⛔ Stop GPS'):'')}
+function open(){render();pop.style.display='flex'}
+pop.addEventListener('click',async e=>{if(e.target===pop||e.target.closest('[data-x]')){pop.style.display='none';return}const b=e.target.closest('[data-k]');if(!b||busy)return;const k=b.dataset.k;
+ if(k==='stop'){stop();render('GPS is off.');return}
+ if(k==='house'){const hs=houseList();if(hs.length){go(nearest(hs),'house');pop.style.display='none';return}const hm=homePt();if(hm){go(hm,'home');pop.style.display='none';return}render('You do not own a house yet and no Home point is set. Buy a house, or use MENU > Set home here.');return}
+ if(k==='home'){const hm=homePt();if(hm){go(hm,'home');pop.style.display='none'}return}
+ busy=true;render('🔎 Looking for the nearest '+KINDS[k].nm.toLowerCase()+'…');try{let r=findLocal(k);if(!r){r=await findWide(k);if(r===undefined){render('Could not reach the map server to search. Check your connection and try again.');return}}
+  if(!r){render('No '+KINDS[k].nm.toLowerCase()+' found within about 10 km. Try again after moving.');return}go(r,k);pop.style.display='none'}finally{busy=false}});
+addEventListener('keydown',e=>{if(e.code==='Escape')pop.style.display='none'});
+window.gcGps=open;window.gcGpsStop=stop;
+})();
 </script>
 </body></html>

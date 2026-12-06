@@ -28,7 +28,7 @@ Ideas from the time-system brainstorm that are not built yet (the first version 
 
 ## Jobs follow-ups
 
-- [ ] **Workplace interiors with real shift tasks, longer shifts** (requested; first version built in v30: every store, restaurant, fast-food place and cafe has an interior you walk into on shift, a 7-minute shift, customers and messes with multi-step tasks at stations, and clocking out at the door). v78 added delivery and restocking tasks. Still to do: more task types per business (cash drawer), the boss and coworkers as NPCs, unique layouts per business type (gas station, pharmacy, hardware store), and sounds.
+- [ ] **Workplace interiors with real shift tasks, longer shifts** (requested; first version built in v30: every store, restaurant, fast-food place and cafe has an interior you walk into on shift, a 7-minute shift, customers and messes with multi-step tasks at stations, and clocking out at the door). v78 added delivery and restocking tasks. v114 added 8 more task types (trash, phone, cash drawer, rush, complaint, inventory, deposit, paperwork) that unlock with rank, a manager with shift goals, two coworkers, and a My Job page (duties, career ladder, records). Still to do: unique layouts per business type (gas station, pharmacy, hardware store), moving coworkers you can talk to, and sounds.
 
 ## Sound follow-ups
 
@@ -68,6 +68,8 @@ Savings accounts arrived in v50.
 - [ ] **Bank NPCs**: a teller to talk to, and bank hours that follow each country's own bank holidays (v57 closes banks on Sundays and common holidays).
 
 ## Interiors and lighting follow-ups
+
+- [ ] **More doors** (v118 built doors for churches, owned houses, stores and your workplace): doors and walk-in insides for restaurants, libraries, schools, hospitals and other buildings.
 
 v52 toned the interiors down from near-white to gray.
 
@@ -123,7 +125,7 @@ v52 toned the interiors down from near-white to gray.
 
 ## Economy follow-ups
 
-- [ ] **Own a business**: buy a shop you used to work at, hire NPC workers, set prices and earn income.
+- [x] **Own a business** (v115): buy a shop, hire staff, upgrade it, set prices, run campaigns, handle events and collect profit that builds in real time (MENU > My business). Still to do: walk into your own business as the owner, name it, choose what it sells, and customers who actually appear in the building.
 - [ ] **Property market**: house prices that change by country and neighborhood, and renting out a house you own.
 - [ ] **Budget screen follow-ups** (first version built in v73, see Done): income other than jobs (selling a house, interest), this month vs. all time, and a spending goal.
 
@@ -386,3 +388,7 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 - [x] Uno online: real Uno against other players in multiplayer (2 to 8 players, server-run so hands stay private, UNO call and catch, turn timer, reconnect grace). MENU > World > Play Uno online.
 - [ ] Uno follow-ups: bots to fill an empty seat, a spectator view, table chat or emotes, keeping a running score across rounds (first to 500), a house rule for stacking Draw Two and Draw Four, and using the online engine for the jail card table.
 
+## GPS follow-ups
+
+- [x] MENU > GPS to the nearest church, store, gas station, your house or Home (v116).
+- [ ] Turn-by-turn directions that follow real roads (needs a road graph), more places (hospital, bank, school, airport), search by name, and saved favorite places.
