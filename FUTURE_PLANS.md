@@ -129,7 +129,7 @@ v52 toned the interiors down from near-white to gray.
 
 ## Life in the world follow-ups
 
-- [ ] **Pets and animals**: adopt a dog or cat that follows you, with food from the store; wildlife that fits each region.
+- [x] **Pets and animals** (v111: adopt a dog or cat that follows you on foot; wildlife came in v104). Still to do: pet food sold in stores, pets that come into houses and vehicles, pets in multiplayer, more kinds of pets.
 - [ ] **Farming and gardens**: a garden at your house and community gardens that give food to share.
 - [ ] **Sports and recreation**: a park, basketball court or soccer field for meeting people, and a gym.
 - [ ] **Libraries, schools and post offices** as enterable buildings, each with a small activity.
@@ -193,7 +193,7 @@ Two linked features. The first is the risk and the law; the second is a place to
   - [ ] Add jail and prison to the building types (the map already tags police stations, jails and prisons in `BZ`; give them their own look, a fence or wall and a gate, and a name on the minimap).
   - [ ] A walkable jail interior like the shops and workplaces: a front desk, a visitor room, a row of cells, a chapel or common room, and a yard. Same gray interior style and light rules as the other interiors (use `gcAmb()` and the `HIN` interior flag).
   - [ ] Visiting hours, shown on the building, that follow each country's own days.
-  - [ ] The jail's Uno table (station `cards`, v100) is a short simulated line for now; make it the real playable Uno game from the Relaxing pastimes list.
+  - [x] The jail's Uno table (station `cards`) now opens the real playable Uno game, and every other jail station is a small game too (v113).
   - [ ] Being arrested sends you to the nearest jail with a timer (a short game-time stay, with a way to pay bail or wait it out). While inside you can talk to other inmates and a chaplain.
 - [ ] **Jail ministry**
   - [ ] Apply to be a volunteer jail chaplain at a jail (a new job or ministry track next to the job system), with a schedule and a background check step.
@@ -221,7 +221,7 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
   - [ ] Keep it non-graphic and age-friendly: no gore, and a clear safety side (never aim near people, a safety check before you carry a weapon).
   - [ ] Game meat goes to the Pack or to a food drive (a good ministry use), with a skills and tracking level that grows.
   - [ ] A camera version (photo safari): photograph animals instead of hunting, which works with photo mode and has its own achievements. Offer it as the default for kids.
-- [ ] **Camping and hiking**: trails and a campsite with a tent and campfire, sleep outdoors to rest (energy), cook over the fire, see the stars, and make a campfire devotion with a friend or a youth group.
+- [ ] **Camping and hiking** (first version built in v111: MENU > World > Camp out, a 30-second campfire night that restores energy; see Done). Still to do: trails and real campsites in the 3D world, a tent you can walk to, cooking over the fire, and a campfire devotion with a friend or youth group.
 - [ ] **Boating and sailing**: rent a canoe, rowboat or sailboat at a marina or dock (ties into fuel for boats and the More vehicles item).
 - [ ] **Sports and games**: pickup basketball, soccer, golf, bowling, tennis, and a pool or beach to swim in. Invite neighbors and make friends. A church league or tournament.
 - [ ] **Relaxing pastimes**:
@@ -229,7 +229,7 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
   - [ ] Stargazing at night away from city lights.
   - [x] A picnic in a park (v97: MENU > World > Picnic, $5; a park is not needed yet).
   - [x] Playing Uno with a neighbor, first version (v99; renamed to Uno in v100: MENU > World > Play Uno with a neighbor). It is only a quick simulated game, a 50% win after 8 seconds. A board game and a game night at your house are still to do.
-  - [ ] **Real, playable Uno** (requested v100, to build later): a real game, not a 50% roll. Build a deck (4 colors with numbers 0 to 9, plus Skip, Reverse and Draw Two, and Wild and Wild Draw Four), deal 7 cards, a draw pile and a discard pile, matching by color or number, the action cards, the Uno call when you have one card left (and a penalty if you forget), and a winner screen. Phone-friendly: a hand of tappable cards along the bottom, big readable colors, a colorblind-friendly symbol on each card (ties into the Colorblind palette). Opponents: a neighbor NPC (a simple AI that plays a legal card and sometimes forgets to call Uno), 2 to 4 players. Use it in the same three places: Play Uno with a neighbor (conversation after the game, rest bonus, stats and achievements already in place), the jail card table (inmates, with the same station `cards` in the jail block) and later multiplayer (friends at the same table, 2 to 8 players over the WebSocket relay). Keep the card art original (simple colors and numbers) and keep it friendly and age-appropriate.
+  - [ ] **Real, playable Uno** (requested v100, to build later): a real game, not a 50% roll. Build a deck (4 colors with numbers 0 to 9, plus Skip, Reverse and Draw Two, and Wild and Wild Draw Four), deal 7 cards, a draw pile and a discard pile, matching by color or number, the action cards, the Uno call when you have one card left (and a penalty if you forget), and a winner screen. Phone-friendly: a hand of tappable cards along the bottom, big readable colors, a colorblind-friendly symbol on each card (ties into the Colorblind palette). Opponents: a neighbor NPC (a simple AI that plays a legal card and sometimes forgets to call Uno), 2 to 4 players. Use it in the same three places: Play Uno with a neighbor (conversation after the game, rest bonus, stats and achievements already in place), the jail card table (inmates, with the same station `cards` in the jail block) and multiplayer (friends at the same table, 2 to 8 players: DONE in v112 as Uno online). Keep the card art original (simple colors and numbers) and keep it friendly and age-appropriate.
   - [ ] Reading on a bench, and a library with books you can read for a little bonus (ties into Libraries).
   - [x] Photography missions, first version (v98: 8 photo challenges, MENU > World > Photo challenges). Still to do: wonders, animals and churches as subjects, and a gallery.
   - [x] Collecting rocks (v93) and coins (v97) for a collection page (Nature log). Shells are still to do.
@@ -239,6 +239,10 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 - [ ] **Multiplayer**: fish or hike together, share a campfire, and shared catches on a leaderboard (positive, team-friendly stats only).
 
 ## Done
+
+- [x] **v111 small updates**: (1) Pets: MENU > World > Pets, adopt a dog ($40) or cat ($30), name it, and it walks with you (hidden while you drive or go indoors). Feed it ($3) about every 8 hours, pat it once a minute (+3 energy), call it to you, rename it, or say goodbye. (2) Camp out: after 5:30 PM, a 30-second campfire game (keep the fire above 15% with logs, roast marshmallows) that restores up to 45 energy; your pet joins you. 8 new achievements.
+
+- [x] **v109 small updates**: (1) Animal sounds from the wildlife (louder when closer, none past about 110 m). (2) Shell hunt (MENU > World > Hunt for shells): needs a shore within about 14 m; tap shells before the wave takes them; 16 kinds in three tiers; listed in the Nature log. (3) Weekly rest-and-play goal (5 moments per Monday-to-Sunday week) and a leisure score at the top of the Journal. 6 new achievements.
 
 - v105: real elevation (hills, mountains, slopes) for ground, buildings, roads, water, trees, player, vehicles, planes and NPCs.
 
@@ -374,7 +378,11 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 - [ ] **Sync animals in multiplayer** so nearby players see the same animals (a seeded spawn per area would be enough).
 - [ ] **Animals in the water and sky**: fish and dolphins in the sea, seabirds on coasts, flocks overhead; water animals (capybara, buffalo, seals) that wade in.
 - [ ] **Farm and pet animals** near farmland and houses (cows, horses, dogs on walks) using the same models.
-- [ ] **Animal sounds** (birdsong near birds, howls at night, a hoof beat when they run) through the SFX table.
+- [x] **Animal sounds** (v109: birdsong near birds, howls and squeaks at night, hooves when they bolt, grunts from heavy animals). Still to do: more distinct voices per species.
 - [ ] **Wildlife tied to missions and the photo safari**: let the Photo safari frame the real animals nearby instead of random ones.
 - [ ] **Finer regions**: split big regions (Sahara vs. savanna, US Southwest vs. Northeast, mountains and rainforest) using the map's tree and water density.
+
+## Done in v112
+- [x] Uno online: real Uno against other players in multiplayer (2 to 8 players, server-run so hands stay private, UNO call and catch, turn timer, reconnect grace). MENU > World > Play Uno online.
+- [ ] Uno follow-ups: bots to fill an empty seat, a spectator view, table chat or emotes, keeping a running score across rounds (first to 500), a house rule for stacking Draw Two and Draw Four, and using the online engine for the jail card table.
 

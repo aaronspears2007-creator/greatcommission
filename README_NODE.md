@@ -26,3 +26,8 @@ Add this line in index.html before the multiplayer script and host only server.m
 2. Render dashboard > New > Blueprint > pick the repo. It reads render.yaml and deploys.
 3. Supabase > Authentication > URL Configuration: set Site URL and add Redirect URL
    https://YOUR-APP.onrender.com/**   (needed for email confirmation + forgot-password links).
+
+## Online Uno (v112)
+- Game rules run on the server in `uno.mjs`; keep it next to `server.mjs` when you deploy (on Render, push both files to the GitHub repo). It is not served to browsers.
+- The Netlify + Supabase build has no Uno online: it needs this Node server.
+

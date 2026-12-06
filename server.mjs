@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 import overpass from "./netlify/functions/overpass.mjs";
 import terrain from "./netlify/functions/terrain.mjs";
+import { unoMessage, unoDown, unoUp } from "./uno.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -70,6 +71,8 @@ const wss = new WebSocketServer({ server, path: "/ws", maxPayload: MAX_MSG_BYTES
 const players = new Map(); // id -> { ws, data }
 
 const send = (ws, obj) => { if (ws.readyState === 1) ws.send(JSON.stringify(obj)); };
+// deliver an Uno message to one connected player
+const unoSend = (pid, obj) => { const p = players.get(pid); if (p) send(p.ws, { t: "uno", p: obj }); };
 function broadcast(obj, exceptId) {
   const s = JSON.stringify(obj);
   for (const [id, p] of players) if (id !== exceptId && p.ws.readyState === 1) p.ws.send(s);
@@ -95,6 +98,7 @@ wss.on("connection", ws => {
       if (old && old.ws !== ws) old.ws.close(4000, "replaced");   // same player reconnecting / second tab
       players.set(id, { ws, data: null });
       send(ws, { t: "state", players: Object.fromEntries([...players].filter(([k, v]) => k !== id && v.data).map(([k, v]) => [k, v.data])) });
+      unoUp(id, unoSend);                // gives a returning player their Uno table back
       return;
     }
     if (!id) return; // must say hello first
@@ -107,11 +111,13 @@ wss.on("connection", ws => {
       broadcast({ t: "disaster", p: { ...m.p, from: id } }, id);
     } else if (m.t === "emote" && m.p) {
       broadcast({ t: "emote", p: { ...m.p, id } }, id);
+    } else if (m.t === "uno" && m.p && typeof m.p === "object") {
+      unoMessage(id, m.p, unoSend);      // online Uno: the server owns the game (see uno.mjs)
     }
   });
 
   ws.on("close", () => {
-    if (id && players.get(id)?.ws === ws) { players.delete(id); broadcast({ t: "leave", id }); }
+    if (id && players.get(id)?.ws === ws) { players.delete(id); broadcast({ t: "leave", id }); unoDown(id, unoSend); }
   });
   ws.on("error", () => {});
 });
