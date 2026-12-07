@@ -3,6 +3,15 @@
 A wish list of features to add over time. None of this is committed or scheduled.
 Pick items when there's time, and move finished ones to the "Done" section at the bottom.
 
+## Fix first (requested v119)
+
+Bugs and changes the player asked to be handled before new features.
+
+- [x] **Logins and account creation fail with a "limit exceeded" message** (v120, partly): the game now shows a clear message instead of the raw error (sign-up email limit, too many tries, email not confirmed, wrong password, already registered). The limit itself is set in the Supabase project, not in the game: the built-in email sender allows only a few emails per hour for all players together. Still to do in the Supabase dashboard (Authentication): set up a custom email sender (SMTP) and raise the email rate limit, or turn off "Confirm email" so sign-up needs no email. Not confirmed that this is the cause; the exact error text from a failing attempt would settle it.
+- [x] **Achievements are not paying money into the wallet** (v120): the payout called `addMoney`, which only exists inside the jobs block, so it never ran. It now pays the wallet directly, after the saved wallet has loaded so the saved amount cannot overwrite it. A one-time catch-up pays rewards for achievements already unlocked minus what was actually paid. Still to do: confirm on a real account.
+- [x] **Church missions: three different ones every day, and they pay** (v121): the mission desk lists three paid assignments each day (same three for every player that day, so friends can do them together), each pays once per day, and finishing all three pays a bonus. A seasonal mission is always one of the three when it is in season. v125 added the streak bonus for finishing all three on consecutive days. Still to do: pay for regular missions too, bigger pay for harder variants, and assignments tied to your church membership.
+- [x] **Starting a new job or shift sometimes glitches** (v120, partly): the exact symptom was not known, so this hardens the likely causes. A failed start no longer leaves you half on shift (it rolls back and says so), the start re-checks that you are on foot and outside, and a stuck "you are inside a building" state is cleared when you are standing outside. Still to do: if it still happens, note exactly what you see (does the button do nothing, does it say a message, does the screen freeze?).
+
 ## Wonders follow-ups
 
 - [ ] **Collision**: you can't walk through the models. Add climbable stairs on El Castillo and the Great Wall.
@@ -82,8 +91,8 @@ v52 toned the interiors down from near-white to gray.
 ## Character and health follow-ups
 
 - [ ] **Clothing and looks**: buy outfits in a clothing store, with the look visible on foot and in vehicles (the character's appearance already shows while riding).
-- [ ] **Getting sick and getting hurt**: colds in winter, injuries from crashes, with rest, medicine from a pharmacy or a doctor visit to recover.
-- [ ] **Hospital and clinic interiors**: visit someone as a ministry action, and pray with patients.
+- [x] **Getting sick and getting hurt** (v119): colds and injuries, with rest, pharmacy medicine or a doctor visit to recover. Still to do: more causes (falls, fire), flu and other illnesses, hospital bills as a debt.
+- [x] **Hospital and clinic interiors** (v119): walk-in hospital, clinic and pharmacy, with a ward to visit and pray with patients. Still to do: visit a named friend or church member, a chaplain job, more wards (children, maternity).
 - [ ] **Coat in blizzards**: weather already changes hunger and thirst (v55); still to do is needing a coat in cold and snow, with clothes from a clothing store.
 
 ## People and relationships follow-ups
@@ -183,6 +192,9 @@ Two linked features. The first is the risk and the law; the second is a place to
   - [x] Border and airport checks in restricted countries: a chance of being searched that depends on strictness, how many Bibles you carry, how you hid them and how suspicious you have been. Caught means the Bibles are taken and a fine, a warning or arrest.
   - [x] Deliver them to a secret church, a contact or a safe house, shown on the map only after you earn the contact (a trust level with local believers). Pay is a thank-you letter, not money; the reward is trust, journal lines and achievements.
   - [x] Journal, news board, prayer list and achievements for smuggling: first delivery, countries reached, Bibles delivered, close calls, and so on.
+  - [x] **Realistic smuggling** (requested v122, built v123: MENU > My Ministry > Bible smuggling). Pack Bibles into three hiding places (bag, seat, compartment), pick the reason for your trip (your visa papers), cross a real checkpoint with three guard questions and a search that opens each place in turn (some Bibles may be found and some not), slip across at night past a searchlight, or turn back. Hidden churches ask for a greeting and wait for a lookout's all-clear. Guards are more or less alert each day, and a face that was caught is watched for a week. Keeps the respectful tone.
+    - [ ] Still to do: a 3D checkpoint you walk or drive up to (barrier, booth, guard figure, a queue) instead of the full-screen scene; border roads and crossings you choose on the map; a real passport and visa system (the trip reason is only a story for now); guards that react to how you drive and what your vehicle looks like; a lookout and a time of day set for each church; a rumor board where believers warn of crackdowns ahead of time; smuggling by plane and boat with their own checks; multiplayer couriers who cross together.
+  - [x] **Arrow to the secret church** (requested v122, built v123): once you know believers in a country, an amber arrow (with the distance) points toward a hidden church whenever you carry Bibles there. It is only a rough direction beyond about 600 m, tighter inside that, exact under 150 m ("look for the blue lantern"), and it hides for 90 seconds after a search. It can be switched off in the smuggling panel. Church spots that are not on a real house are marked by a lantern of their own. Still to do: a smuggling place in the GPS menu, and a church location that moves if you are watched.
 - [ ] **Police and the law** (first version built in v85, see Done; the items below are what is still to do)
   - [ ] Still to do from v85: police on foot who step out of the cruiser, a siren sound, more laws (red lights, trespassing, flying low over cities), different laws per country, police that avoid buildings when chasing, and (done in v86: arrests now go to a jail, see Done) 
   - [ ] Police NPCs and patrol cars that exist in the world (more in cities, fewer in villages), with different laws per country (speed limits, running red lights, driving without fuel stops is fine, carrying banned items, entering closed areas, and so on).
@@ -223,6 +235,8 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
   - [ ] Keep it non-graphic and age-friendly: no gore, and a clear safety side (never aim near people, a safety check before you carry a weapon).
   - [ ] Game meat goes to the Pack or to a food drive (a good ministry use), with a skills and tracking level that grows.
   - [ ] A camera version (photo safari): photograph animals instead of hunting, which works with photo mode and has its own achievements. Offer it as the default for kids.
+  - [x] **Make hunting interactive, not a minigame** (requested v122, built v124: MENU > World > Safari and hunting > Go hunting). You hunt the real animals from the wildlife system. A card shows tracks that point toward the nearest animal (vague when far), and a wind arrow warns when your scent is blowing toward it. Crouch to be noticed later, raise your aim (the crosshair sways; hold your breath to steady it), and read the target's name and season before you take the shot. A safety check blocks shots near people, in your line of fire, near buildings and in the dark. A clean shot means walk up and recover it. A poor shot makes it run and you follow the trail before it is lost. Scope ($60) and camo ($35) upgrades. Kept non-graphic and the photo safari stays the default for kids.
+    - [ ] Still to do: calls and lures; real tracks and droppings on the ground; legal hunting zones on the map (public land) and a road safety rule; slow walking while crouched; hearing and smell cues; bows and other weapons with different ranges; hunting with a friend (one tracks, one waits) and sharing meat with a food drive; dawn and dusk spawn bonuses.
 - [ ] **Camping and hiking** (first version built in v111: MENU > World > Camp out, a 30-second campfire night that restores energy; see Done). Still to do: trails and real campsites in the 3D world, a tent you can walk to, cooking over the fire, and a campfire devotion with a friend or youth group.
 - [ ] **Boating and sailing**: rent a canoe, rowboat or sailboat at a marina or dock (ties into fuel for boats and the More vehicles item).
 - [ ] **Sports and games**: pickup basketball, soccer, golf, bowling, tennis, and a pool or beach to swim in. Invite neighbors and make friends. A church league or tournament.
@@ -391,4 +405,10 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 ## GPS follow-ups
 
 - [x] MENU > GPS to the nearest church, store, gas station, your house or Home (v116).
-- [ ] Turn-by-turn directions that follow real roads (needs a road graph), more places (hospital, bank, school, airport), search by name, and saved favorite places.
+- [x] More places (hospital or clinic, bank, school, post office, airport), search by name, and up to 8 saved favorite places (v125).
+- [ ] Turn-by-turn directions that follow real roads (needs a road graph), and sharing a saved place with a friend in multiplayer.
+
+## Done in v125
+
+- [x] **Church assignment streak**: finishing all three daily assignments on back-to-back days adds +$40 for each extra day in the streak (up to 7 extra days, +$280), shown at the mission desk and in the completion banner. Achievement: Faithful Every Day.
+- [x] **GPS upgrades**: hospital or clinic, bank, school, post office and airport (airports search about 20 km), search by name (maps already loaded first, then one wider request), and a star button on the GPS card to save up to 8 favorite places (kept per account and synced with the cloud save). Achievements: Bookmarked, Ask Around.
