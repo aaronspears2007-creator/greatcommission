@@ -157,14 +157,28 @@ document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementByI
 #planeHud #plExit{display:none!important}
 </style><div id="actStack"><button id="vehBtn">ENTER</button><button id="missionBtn" style="display:none;position:fixed;right:12px;bottom:18px;z-index:5;background:#236b45;color:white;border:2px solid #fff;border-radius:9px;padding:13px 16px;font-weight:800">MISSION OFFICE</button><button id="activityBtn" style="display:none;position:fixed;right:12px;bottom:78px;z-index:5;background:#b27b21;color:white;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800">COMPLETE ACTIVITY</button></div>
 <div id="planeHud"><button id="plClimb" type="button">▲<br>CLIMB<br>/ TAKEOFF</button><button id="plDive" type="button">▼<br>DESCEND</button><button id="plThr" type="button">THROTTLE<br>HOLD</button><button id="plBrk" type="button">BRAKE</button><button id="plExit" type="button">EXIT</button><div id="plInfo">--</div></div>
+
+<style>
+#mnFind{position:sticky;top:-1px;z-index:2;background:#14221f;padding:2px 0 8px}#mnQ{width:100%;box-sizing:border-box;font-size:16px;padding:11px 12px;border-radius:10px;border:2px solid #4c7a63;background:#0c1613;color:#fff}
+#mnRec{margin-top:6px}#mnRec small,#mnRes small{display:block;opacity:.75;font-size:11px;margin:2px 2px 3px}.mnc{display:inline-block;margin:2px 4px 2px 0;padding:7px 11px;border-radius:16px;background:#2b5240;border:1px solid #fff4;color:#fff;font-size:13px;cursor:pointer}.mnc:hover{background:#287b4b}
+#mnRes{display:none}#mnRes .mnr{display:flex;width:100%;text-align:left;margin:4px 0;padding:11px 12px;border-radius:10px;background:#1d332b;border:1px solid #fff3;color:#fff;font-size:14px;cursor:pointer;gap:8px;align-items:center}#mnRes .mnr i{margin-left:auto;font-style:normal;opacity:.6;font-size:11px}
+</style>
 <div id="menuPop" class="pop"><div class="popCard"><h2>Menu <button class="x" data-close>Close</button></h2>
-<div class="mg open"><button class="mh" type="button">🧭 Explore &amp; Travel</button><div class="pg"><button data-m="tp">🌍 Teleport</button><button data-a="home">🏠 Go home</button><button data-a="sethome">📍 Set home here</button><button data-a="savespot">📌 Save this spot</button><button data-a="spots">⭐ Saved spots</button><button data-a="copy">📋 Copy coordinates</button><button data-a="share">🔗 Copy share link</button></div></div>
-<div class="mg"><button class="mh" type="button">⛪ My Ministry</button><div class="pg"><button data-a="manage">⛪ My churches</button><button data-a="journal">📖 Journal</button><button data-a="prayers">🙏 Prayer list</button><button data-a="smuggle">📖 Bible smuggling</button><button data-a="letters">✉️ Letters home</button><button data-a="news">📰 News board</button><button data-a="plant">🌱 Plant a church</button><button data-a="calendar">📅 Calendar (L)</button><button data-m="mp">👥 Multiplayer</button></div></div>
-<div class="mg"><button class="mh" type="button">🚗 Vehicles &amp; Character</button><div class="pg"><button data-m="car">🚗 Car</button><button data-m="moto">🏍️ Bike</button><button data-m="ski">🚤 Jet Ski</button><button data-m="plane">✈️ Plane</button><button data-m="clearv">🧹 Remove vehicles</button><button data-a="garage">🔧 Garage (K)</button><button data-a="pack">🎒 Pack (eat &amp; drink)</button><button data-m="char">🧍 Character</button></div></div>
-<div class="mg"><button class="mh" type="button">⛅ World</button><div class="pg"><button data-m="wx">⛅ Time &amp; Weather</button><button data-d="toggle">🌪️ Disasters: RARE</button><button data-d="quake">🌍 Test earthquake</button><button data-d="tornado">🌪️ Test tornado</button><button data-d="fire">🔥 Test wildfire</button><button data-d="blizzard">❄️ Test blizzard</button><button data-a="npc">👥 NPCs on / off (N)</button><button data-a="stars">🌠 Stargaze</button><button data-a="birds">🐦 Watch birds</button><button data-a="rocks">🪨 Hunt for rocks</button><button data-a="nature">📖 Nature log</button><button data-a="quiet">📖 Quiet time</button><button data-a="fireworks">🎆 Fireworks</button><button data-a="coins">🪙 Coin hunt</button><button data-a="shells">🐚 Hunt for shells</button><button data-a="pets">🐾 Pets</button><button data-a="camp">⛺ Camp out</button><button data-a="picnic">🧺 Picnic</button><button data-a="photochal">📸 Photo challenges</button><button data-a="cards">🃏 Play Uno with a neighbor (real game)</button><button data-a="unoonline">🃏 Play Uno online (other players)</button><button data-a="tickets">🎫 Tickets</button><button data-a="fish">🎣 Fishing</button><button data-a="wild">🦌 Safari &amp; hunting</button></div></div>
-<div class="mg"><button class="mh" type="button">⚙️ Settings</button><div class="pg"><button data-a="sound">🔊 Sound: ON</button><button data-a="sfxvol">🔊 Effects volume: MEDIUM</button><button data-a="music">🎵 Music: ON</button><button data-a="musicvol">🔉 Music volume: MEDIUM</button><button data-a="low">🪶 Low graphics: OFF</button><button data-a="intlight">💡 Interior light: NORMAL</button><button data-a="txtsize">🔤 Text size: NORMAL</button><button data-a="hcontrast">◐ High contrast: OFF</button><button data-a="colorblind">🎨 Colorblind palette: OFF</button><button data-a="reduce">🌀 Reduced motion: OFF</button><button data-a="howto">❓ How to play</button><button data-a="backup">💾 Backup &amp; restore</button><button data-a="hud">🙈 Hide / show HUD</button><button data-a="hv_top">🧾 Info panel: SHOWN</button><button data-a="hv_funds">💵 Wallet: SHOWN</button><button data-a="hv_needs">❤️ Needs &amp; fuel: SHOWN</button><button data-a="hv_mis">📋 Mission text: SHOWN</button><button data-a="hv_mini">🗺️ Minimap: SHOWN</button><button data-a="hv_ach">🏆 Achievement bar: SHOWN</button><button data-a="photo">📷 Photo mode</button><button data-a="police">🚓 Police: ON</button><button data-a="full">⛶ Fullscreen</button><button data-a="refresh">🔄 Refresh game</button><button data-a="level">👀 Look level</button></div></div></div></div>
+<div id="mnFind"><input id="mnQ" type="search" placeholder="🔎 Find anything: fish, job, map, sound…" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="mnRec"></div><div id="mnRes"></div></div>
+<div id="mnGroups"><div class="mg open"><button class="mh" type="button">🧭 Travel &amp; Maps</button><div class="pg"><button data-m="tp">🌍 Teleport</button><button data-a="gps">🧭 GPS</button><button data-a="home">🏠 Go home</button><button data-a="sethome">📍 Set home here</button><button data-a="savespot">📌 Save this spot</button><button data-a="spots">⭐ Saved spots</button><button data-a="copy">📋 Copy coordinates</button><button data-a="share">🔗 Copy share link</button></div></div>
+<div class="mg"><button class="mh" type="button">⛪ Church &amp; Ministry</button><div class="pg"><button data-a="manage">⛪ My churches</button><button data-a="plant">🌱 Plant a church</button><button data-a="prayers">🙏 Prayer list</button><button data-a="letters">✉️ Letters home</button><button data-a="supply">📦 Supply runs</button><button data-a="smuggle">📖 Bible smuggling</button><button data-a="news">📰 News board</button><button data-a="calendar">📅 Calendar (L)</button><button data-a="journal">📖 Journal</button><button data-a="passport">🛂 Passport</button></div></div>
+<div class="mg"><button class="mh" type="button">🧍 Me &amp; My Stuff</button><div class="pg"><button data-m="char">🧍 Character</button><button data-a="phone">📱 Phone</button><button data-a="pack">🎒 Pack (eat &amp; drink)</button><button data-a="pets">🐾 Pets</button><button data-a="tickets">🎫 Tickets</button><button data-a="photochal">📸 Photo challenges</button><button data-a="photo">📷 Photo mode</button></div></div>
+<div class="mg"><button class="mh" type="button">🚗 Vehicles</button><div class="pg"><button data-m="car">🚗 Car</button><button data-m="moto">🏍️ Bike</button><button data-m="ski">🚤 Jet Ski</button><button data-m="plane">✈️ Plane</button><button data-a="garage">🔧 Garage (K)</button><button data-m="clearv">🧹 Remove vehicles</button></div></div>
+<div class="mg"><button class="mh" type="button">🌿 Outdoors &amp; Nature</button><div class="pg"><button data-a="fish">🎣 Fishing</button><button data-a="wild">🦌 Safari &amp; hunting</button><button data-a="camp">⛺ Camp out</button><button data-a="picnic">🧺 Picnic</button><button data-a="stars">🌠 Stargaze</button><button data-a="birds">🐦 Watch birds</button><button data-a="rocks">🪨 Hunt for rocks</button><button data-a="shells">🐚 Hunt for shells</button><button data-a="coins">🪙 Coin hunt</button><button data-a="nature">📖 Nature log</button><button data-a="quiet">📖 Quiet time</button><button data-a="fireworks">🎆 Fireworks</button></div></div>
+<div class="mg"><button class="mh" type="button">🃏 Games &amp; Friends</button><div class="pg"><button data-a="cards">🃏 Play Uno with a neighbor (real game)</button><button data-a="unoonline">🃏 Play Uno online (other players)</button><button data-m="mp">👥 Multiplayer</button></div></div>
+<div class="mg"><button class="mh" type="button">⛅ Weather &amp; World</button><div class="pg"><button data-m="wx">⛅ Time &amp; Weather</button><button data-d="toggle">🌪️ Disasters: RARE</button><button data-a="npc">👥 NPCs on / off (N)</button><button data-d="quake">🌍 Test earthquake</button><button data-d="tornado">🌪️ Test tornado</button><button data-d="fire">🔥 Test wildfire</button><button data-d="blizzard">❄️ Test blizzard</button></div></div>
+<div class="mg"><button class="mh" type="button">🔊 Sound &amp; Music</button><div class="pg"><button data-a="sound">🔊 Sound: ON</button><button data-a="sfxvol">🔊 Effects volume: MEDIUM</button><button data-a="music">🎵 Music: ON</button><button data-a="musicvol">🔉 Music volume: MEDIUM</button></div></div>
+<div class="mg"><button class="mh" type="button">🖥️ Screen, Text &amp; HUD</button><div class="pg"><button data-a="low">🪶 Low graphics: OFF</button><button data-a="intlight">💡 Interior light: NORMAL</button><button data-a="txtsize">🔤 Text size: NORMAL</button><button data-a="hcontrast">◐ High contrast: OFF</button><button data-a="colorblind">🎨 Colorblind palette: OFF</button><button data-a="reduce">🌀 Reduced motion: OFF</button><button data-a="level">👀 Look level</button><button data-a="hud">🙈 Hide / show HUD</button><button data-a="hv_top">🧾 Info panel: SHOWN</button><button data-a="hv_funds">💵 Wallet: SHOWN</button><button data-a="hv_needs">❤️ Needs &amp; fuel: SHOWN</button><button data-a="hv_mis">📋 Mission text: SHOWN</button><button data-a="hv_mini">🗺️ Minimap: SHOWN</button><button data-a="hv_ach">🏆 Achievement bar: SHOWN</button><button data-a="full">⛶ Fullscreen</button></div></div>
+<div class="mg"><button class="mh" type="button">⚙️ Help, Police &amp; Save</button><div class="pg"><button data-a="howto">❓ How to play</button><button data-a="suggest">💡 Suggest a feature</button><button data-a="bug">🐛 Report a bug</button><button data-a="police">🚓 Police: ON</button><button data-a="backup">💾 Backup &amp; restore</button><button data-a="refresh">🔄 Refresh game</button></div></div>
+</div></div></div>
+
 <div id="actPop" class="pop"><div class="popCard"><h2>Actions <button class="x" data-close>Close</button></h2>
-<div class="pg"><button data-a="interact">🤝 Interact / Church</button><button data-a="veh">🚪 Enter / Exit vehicle</button><button data-a="mission">📋 Mission office</button><button data-a="job">💼 My job</button><button data-a="biz">🏪 My business</button><button data-a="gps">🧭 GPS</button><button data-a="emote">😀 Emote</button><button data-a="greet">👋 Greet locals</button></div></div></div>
+<div class="pg"><button data-a="interact">🤝 Interact / Church</button><button data-a="veh">🚪 Enter / Exit vehicle</button><button data-a="mission">📋 Mission office</button><button data-a="job">💼 My job</button><button data-a="biz">🏪 My business</button><button data-a="emote">😀 Emote</button><button data-a="greet">👋 Greet locals</button></div></div></div>
 
 
 <button id="mpToggle" type="button">MULTIPLAYER · OFF</button>
@@ -1068,7 +1082,7 @@ $('mpName').value='Missionary-'+MP_ID.slice(0,4);
  const showIn=on=>{$('authOut').style.display=on?'flex':'none';$('authIn').style.display=on?'none':'flex';document.querySelectorAll('.profBar').forEach(b=>b.style.display=on?'none':'flex')};
  let rec=/type=recovery/.test(location.hash);function showRec(){$('authRec').style.display='flex';msg('Choose a new password for your account.');lock(true)}
  // ---- v42 cloud save: everything saved per account (wallet and churches, houses, garage, job, calendar streak, daily mission, saved spots, church membership) is copied to profiles.save so it follows the account to any device ----
- const CPRE=['gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
+ const CPRE=['gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
  const cloudSnap=id=>{const d={};CPRE.forEach(p=>{try{const v=localStorage.getItem(p+'u'+id);if(v!==null)d[p]=v}catch(e){}});return d};
  async function cloudPull(id){try{const c=sb();if(!c)return;const r=await c.from('profiles').select('save').eq('id',id).maybeSingle();if(r.error){cloudOK=false;console.warn('[cloud save] pull failed',r.error.message);return}
   const sv=r.data&&r.data.save;if(sv&&sv.d&&sv.t){let lt=0;try{lt=+localStorage.getItem('gc_cloudt_'+id)||0}catch(e){}
@@ -1278,6 +1292,24 @@ F.push(['petadopt','World','Best Friend','pet_adopt',[1],0,0,'n','Adopt a pet'])
 F.push(['petfed','World','Good Boy','pet_fed',[1,10,50,200],0,0,'n','Feed your pet {} times']);
 F.push(['petpat','World','Pat Pat','pet_pat',[1,10,50,200],0,0,'n','Pat your pet {} times']);
 F.push(['petwalk','World','Walkies','pet_walk',[1,10,50,200],0,0,'n','Walk {} x 100 m with your pet']);
+F.push(['regpaid','Missions','Thank-You Pay','reg_done',[1,10,50,200],0,0,'n','Finish {} regular missions that are not today\u2019s church assignments']);
+F.push(['regmoney','Missions','Small Wages','reg_money',[100,1000,10000],0,0,'n','Earn ${} from regular missions']);
+F.push(['petfoodbuy','World','Good Provider','petfood_used',[1,10,50],0,0,'n','Feed your pet with pet food from the store {} times']);
+F.push(['ppstamp','World','Stamp Collector','passport_stamps',[1,3,5,10,20,35,50],0,0,'n','Collect stamps from {} different countries in your passport']);
+F.push(['ppcross','World','Border Crosser','passport_cross',[1,5,15,50,150],0,0,'n','Cross into a country {} times']);
+F.push(['ppopen','World','Show Your Papers','passport_opens',[1,10],0,0,'n','Open your passport {} times']);
+F.push(['mnsearch','World','Quick Finder','menu_searches',[1,10,50,200],0,0,'n','Search the menu {} times']);
+F.push(['mnfind','World','Right Where I Need It','menu_finds',[1,10,50,200],0,0,'n','Open something from the menu search or the recently used chips {} times']);
+F.push(['suprun','Missions','Supply Runner','supply_runs',[1,5,15,40,100],0,0,'n','Deliver {} supply runs to villages']);
+F.push(['supkm','Missions','Long Haul','supply_km',[5,25,100,400,1500],0,0,'n','Carry supplies {} km in total']);
+F.push(['supfar','Missions','Far Fields','supply_far',[1,5,20],0,0,'n','Deliver supplies to {} far mission fields by plane']);
+F.push(['supmed','Missions','Medicine Courier','supply_med',[1,5,20],0,0,'n','Rush medicine to {} villages']);
+F.push(['suprain','Missions','Rain or Shine','supply_rain',[1,5,15],0,0,'n','Deliver supplies in rain, storm or snow {} times']);
+F.push(['phopen','World','Pocket Computer','phone_opens',[1,10,50,200],0,0,'n','Open your phone {} times']);
+F.push(['phapp','World','There Is an App for That','phone_apps',[1,10,50,200],0,0,'n','Open apps on your phone {} times']);
+F.push(['phmsg','World','You Have Mail','phone_msgs',[1,10,50,200],0,0,'n','Read {} text messages on your phone']);
+F.push(['bugsend','World','Bug Hunter','bugs_sent',[1,3,10],0,0,'n','Report {} bugs to the developer']);
+F.push(['sugsend','World','Good Idea','suggestions_sent',[1,5,15],0,0,'n','Send {} ideas for the game']);
 F.push(['petname','World','Naming Day','pet_named',[1],0,0,'n','Give your pet a new name']);
 F.push(['campout','World','Happy Camper','camp_out',[1,5,20],0,0,'n','Camp out {} nights']);
 F.push(['campkept','World','Keeper of the Flame','camp_kept',[1,5],0,0,'n','Keep the campfire burning all night {} times']);
@@ -1349,7 +1381,7 @@ F.push(['letter1','Missions','Dear Supporters','letters_sent',[1,5,25,100],0,0,'
 F.push(['lettergift','Missions','Faithful Partners','letters_gifts',[1,5,25,100],0,0,'n','Get {} replies with a gift from your supporters']);
 F.push(['stocker','Jobs','Stockroom Hero','job_stock',[1,10,50,200],0,0,'n','Finish {} delivery and restocking tasks on shift']);
 F.push(['jobvisit','Jobs','Job Hunter','job_visits',[1,5,25,100],0,0,'n','Open the jobs panel at a workplace {} times']);
-F.push(['jrank','Jobs','Climbing the Ladder','job_rank',[3,5,7,9,10],0,0,'n','Reach rank {} (of 10) at a job']);
+F.push(['jrank','Jobs','Climbing the Ladder','job_rank',[3,5,8,10,12,15,18,20],0,0,'n','Reach rank {} (of 20) at a job']);
 F.push(['hpaint','Houses','Fresh Coat','house_paint',[1,5,15,40,100],0,0,'n','Paint or recolor parts of your home {} times']);
 F.push(['hdecor','Houses','Interior Designer','house_decor_spent',[1000,5000,20000,60000,150000],0,0,'n','Spend ${} decorating your homes']);
 F.push(['hextra','Houses','Curb Appeal','house_extras',[1,3,5,7],0,0,'n','Add {} extras to your homes (fence, flower beds, plants and more)']);
@@ -1370,6 +1402,15 @@ F.push(['smugcalm','World','Steady Answers','smug_calm',[1,5,15],0,0,'n','Answer
 F.push(['smugabort','World','Wise as Serpents','smug_abort',[1,5],0,0,'n','Turn back from a border {} times to think again']);
 F.push(['smugsplit','World','Not All in One Place','smug_split',[1],0,0,'n','Cross a border with Bibles hidden in 3 different places']);
 F.push(['smugspot','World','Caught in the Light','smug_spotted',[1,3],0,0,'n','Be spotted by a patrol while crossing at night {} times']);
+F.push(['smugx','World','Border Scout','smug_xuniq',[1,3,8,15],0,0,'n','Cross at {} different crossing points']);
+F.push(['smugplan','World','Careful Planner','smug_plan',[1,5,15],0,0,'n','Plan a crossing in the risk planner and cross there {} times']);
+F.push(['smuglow','World','Choose Your Gate','smug_lowx',[1,5,15],0,0,'n','Get through a low-risk gate {} times']);
+F.push(['smughigh','World','Against the Odds','smug_hix',[1,3,8],0,0,'n','Get through a crossing rated high or extreme risk {} times']);
+F.push(['smuglane','World','Lane Reader','smug_lane',[1,5,15],0,0,'n','Pick the relaxed lane at a checkpoint {} times']);
+F.push(['smugnerve','World','Nerves of Steel','smug_nerve',[1,5,15],0,0,'n','Pass a checkpoint with your nerves under control {} times']);
+F.push(['smuggreen','World','Off the Road','smug_green',[1,5,15],0,0,'n','Cross an open border with no booth {} times']);
+F.push(['smugrisk','World','Know the Odds','smug_risk',[1,10,40],0,0,'n','Check the risk rating of {} border crossings']);
+F.push(['smugroom','World','The Side Room','smug_room',[1,3],0,0,'n','Keep your calm in the side room {} times']);
 F.push(['hunttrips','World','Out in the Field','hunt_trips',[1,5,20],0,0,'n','Go on {} real hunts']);
 F.push(['huntclean','World','Clean Shot','hunt_clean',[1,5,15,40],0,0,'n','Make {} clean, legal harvests with one good shot']);
 F.push(['hunttrack','World','On the Trail','hunt_track',[1,3,10],0,0,'n','Follow the trail and recover {} animals after a poor shot']);
@@ -1437,7 +1478,7 @@ F.push(['gpsname','World','Ask Around','gps_name',[1,5,20],0,0,'n','Find {} plac
 F.push(['gpsarr','World','Right on Time','gps_arrive',[1,10,30,100],0,0,'n','Arrive at {} GPS destinations']);
 F.push(['meta','Collector','Collector','ach',[5,10,25,50,75,100,150,200,250,300,400,500,600,700,800,900,950,990,999,1050,1100,1125],0,0,'n','Unlock {} other achievements']);
 // v113: every achievement pays cash by difficulty: $25 at the first tier, +17% per tier (about $2,300 at tier 30), capped at $6,000. Short families (5 tiers or fewer, mostly one-off goals) count each tier as harder; the 7 Wonders pay $500.
-const payFor=(i,cnt,id)=>{if(id==='wonder0')return 500;const e=cnt<=5?i*4+3:i;let v=Math.min(6000,25*Math.pow(1.17,e));return v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50};
+const payFor=(i,cnt,id)=>{if(id==='wonder0')return 500;const e=cnt<=5?i*4+3:i;let v=Math.min(2500,25*Math.pow(1.12,e));return v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50};
 const L=[];F.forEach(([id,g,title,stat,a,b,n,f,t])=>{const arr=Array.isArray(a)?a:geoR(a,b,n);arr.forEach((v,i)=>L.push({id:id+i,g,n:title+' · '+rank(i),d:t.replace('{}',fm[f](v)),s:stat,t:v,f,r:payFor(i,arr.length,id+i)}))});
 return {L,fm}})();
 (()=>{const LIST=ACH_DEFS.L,fm=ACH_DEFS.fm,ID={};LIST.forEach(a=>ID[a.id]=a);
@@ -1546,8 +1587,8 @@ function gcDailyDone(type){if(type.id!==gcDailyId())return;const o=gcDailyState(
  setTimeout(()=>{try{banner('DAILY MISSION DONE','Streak: '+o.streak+' day'+(o.streak===1?'':'s')+' · '+o.total+' total',4500)}catch(e){}},4700)}
 // ---- Daily church assignments (v121): three different paid missions every day, the same three for every player that day (so friends can do them together).
 // Each pays once per day; finishing all three pays a bonus. Tuning: DM_BASE (base pay per mission type), DM_BONUS (all-three bonus), the 0.9-1.25 spread in gcDMToday.
-const DM_STREAK=40,DM_STREAK_MAX=7; // v125: all-three streak bonus = $40 per extra day in a row, up to 7 extra days
-const DM_BASE={bibles:140,missionary:170,preach:120,tracts:160,build:260,aid:200,airlift:350,xmas:180,food:160,egg:150},DM_BONUS=200;
+const DM_STREAK=20,DM_STREAK_MAX=7; // v125: all-three streak bonus = $40 per extra day in a row, up to 7 extra days
+const DM_BASE={bibles:70,missionary:85,preach:60,tracts:80,build:130,aid:100,airlift:175,xmas:90,food:80,egg:75},DM_BONUS=100; // v126 economy: halved to sit next to the new job wages (an assignment is about as much work as a shift)
 function gcDMToday(){xmasSync();const k=gcDayKey();let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h>>>=0;
  const rnd=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296};
  const pool=missionTypes.map(m=>m.id);for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=pool[i];pool[i]=pool[j];pool[j]=t}
@@ -1561,6 +1602,11 @@ function gcDMComplete(type){const list=gcDMToday(),e=list.find(x=>x.id===type.id
  missionReward+=pay+bonus;try{localStorage.setItem(gcDMKey(),JSON.stringify(o));if(window.gcCloudSave)window.gcCloudSave()}catch(x){}
  try{achEvent('stat','dm_done',1);achEvent('stat','dm_money',pay+bonus);if(bonus)achEvent('stat','dm_all',1);if(sk)achEvent('max','dm_streak',sk);if(sb)achEvent('stat','dm_streakpay',sb)}catch(x){}try{if(window.cpDirty)window.cpDirty()}catch(x){}
  return{pay,bonus,n,sk,sb}}
+// v126: regular (not-assigned) missions pay a little too: 35% of the base pay the first time you finish that type each day, 15% after that
+function gcRegPay(type){try{const o=gcDMState();if(!o.reg||typeof o.reg!=='object')o.reg={};const id=type.id,c=o.reg[id]||0,mul=gcDMMul(),pay=Math.max(5,Math.round((DM_BASE[id]||150)*(c?.15:.35)*mul/5)*5);o.reg[id]=c+1;missionReward+=pay;
+ try{localStorage.setItem(gcDMKey(),JSON.stringify(o));if(window.gcCloudSave)window.gcCloudSave()}catch(x){}
+ try{achEvent('stat','reg_done',1);achEvent('stat','reg_money',pay)}catch(x){}try{if(window.cpDirty)window.cpDirty()}catch(x){}
+ return{pay,first:!c}}catch(e){return null}}
 function openMissions(){xmasSync();if(mission&&mission.steps[mission.i].t==='report'&&atChurchOffice()){completeMission();return}
  if(!atChurchOffice()){say('Visit the mission desk inside a church to manage assignments');return}
  const panel=$('missionPanel');panel.style.display='block';
@@ -2052,7 +2098,7 @@ function acceptSelectedMission(){
  const a0=yaw+1.2,pts={base:{x:base.x,z:base.z},A:freeSpot(base.x+Math.sin(a0)*150,base.z+Math.cos(a0)*150),B:freeSpot(base.x+Math.sin(a0+1.4)*300,base.z+Math.cos(a0+1.4)*300)};
  mission={type,base,pts,steps:MSTEPS[type.id](),i:0,st:null,fol:[],reward:Math.round((200+selectedMission*75)*(window.gcRewardMul?gcRewardMul():1))};
  $('missionPanel').style.display='none';mStart(0);banner('MISSION ACCEPTED',type.name+' — '+mission.steps.length+' steps',3000)}
-function completeMission(){if(!mission)return;try{gcSfx('fanfare')}catch(e){};try{gcDailyDone(mission.type)}catch(e){};try{gcWeeklyDone(mission.type)}catch(e){};achEvent('mission',mission.type.id,mission.reward);const name=mission.type.name,r=mission.reward,dm=(()=>{try{return gcDMComplete(mission.type)}catch(e){return null}})();mClearAll();mission=null;removeMissionMarker();$('funds').textContent='Wallet: $'+Math.floor(missionReward);updateMissionHud();banner('MISSION COMPLETE',dm?name+' \u2014 paid $'+dm.pay+(dm.bonus?' + $'+dm.bonus+' bonus for all three assignments today!'+(dm.sk>1?' \uD83D\uDD25 '+dm.sk+'-day streak (+$'+dm.sb+')':''):' \u00B7 '+dm.n+' of 3 assignments done today'):name+' \u2014 volunteer work, so no pay (do today\u2019s paid church assignments or get a job for income)',dm&&dm.bonus?6500:4500)}
+function completeMission(){if(!mission)return;try{gcSfx('fanfare')}catch(e){};try{gcDailyDone(mission.type)}catch(e){};try{gcWeeklyDone(mission.type)}catch(e){};achEvent('mission',mission.type.id,mission.reward);const name=mission.type.name,r=mission.reward,dm=(()=>{try{return gcDMComplete(mission.type)}catch(e){return null}})(),rg=dm?null:gcRegPay(mission.type);mClearAll();mission=null;removeMissionMarker();$('funds').textContent='Wallet: $'+Math.floor(missionReward);updateMissionHud();banner('MISSION COMPLETE',dm?name+' \u2014 paid $'+dm.pay+(dm.bonus?' + $'+dm.bonus+' bonus for all three assignments today!'+(dm.sk>1?' \uD83D\uDD25 '+dm.sk+'-day streak (+$'+dm.sb+')':''):' \u00B7 '+dm.n+' of 3 assignments done today'):(rg?name+' \u2014 paid $'+rg.pay+(rg.first?' (a small thank-you; today\u2019s three church assignments pay more)':' (a smaller thank-you for a repeat today)'):name+' \u2014 finished'),dm&&dm.bonus?6500:4500)}
 
 // ================= AIRLIFT MISSION + NAV ARROW =================
 missionTypes.push({id:'airlift',name:'Airlift: Aid Flight',desc:'Load aid at the church, follow the arrow to the nearest airport, take an airplane, and land anywhere near a distant mission field to deliver it.'});
@@ -2081,7 +2127,7 @@ const veh={car:()=>spawnVeh('car'),moto:()=>spawnVeh('moto'),ski:()=>spawnVeh('s
 const toggleP=id=>{const p=$$(id);p.style.display=p.style.display==='block'?'none':'block'};
 const ll=()=>toLL(P.position.x,P.position.z);
 const acts={char:()=>openCustomization(),map:()=>$$('tp').click(),interact:()=>{if(!mInteract()&&!(window.cpInteract&&window.cpInteract()))interactChurch()},veh:()=>toggleVeh(),run:()=>toggleRun(),
- mission:()=>$$('missionBtn').click(),job:()=>window.gcJob&&gcJob(),biz:()=>window.gcBiz&&gcBiz(),gps:()=>window.gcGps&&gcGps(),plant:()=>cpPlant(),pack:()=>window.gcPack&&gcPack(),prayers:()=>window.gcPrayers&&gcPrayers(),smuggle:()=>window.gcSmuggle&&gcSmuggle(),sound:()=>gcSoundToggle(),sfxvol:()=>gcSfxVol(),music:()=>gcMusicToggle(),musicvol:()=>gcMusicVol(),manage:()=>cpOpen(),calendar:()=>gcCal(),photo:()=>gcPhoto(),emote:()=>gcEmote(),greet:()=>gcGreet(),low:()=>gcLow(),intlight:()=>gcIntLight(),txtsize:()=>gcTxtSize(),hcontrast:()=>gcHC(),colorblind:()=>window.gcCB&&gcCB(),reduce:()=>gcReduce(),howto:()=>gcHowTo(),journal:()=>window.gcJournal&&gcJournal(),letters:()=>window.gcLetters&&gcLetters(),news:()=>window.gcNews&&gcNews(),backup:()=>gcBackup(),share:()=>gcShare(),savespot:()=>gcSave(),spots:()=>gcSpots(),stars:()=>window.gcStars&&gcStars(),birds:()=>window.gcBirds&&gcBirds(),rocks:()=>window.gcRocks&&gcRocks(),nature:()=>window.gcNature&&gcNature(),quiet:()=>window.gcQuiet&&gcQuiet(),fireworks:()=>window.gcFireworks&&gcFireworks(),coins:()=>window.gcCoins&&gcCoins(),shells:()=>window.gcShells&&gcShells(),pets:()=>window.gcPets&&gcPets(),camp:()=>window.gcCamp&&gcCamp(),picnic:()=>window.gcPicnic&&gcPicnic(),photochal:()=>window.gcPhotoLog&&gcPhotoLog(),cards:()=>window.gcCards&&gcCards(),unoonline:()=>window.gcUnoOnline&&gcUnoOnline(),tickets:()=>window.gcTickets&&gcTickets(),fish:()=>window.gcFishing&&gcFishing(),wild:()=>window.gcWild&&gcWild(),sethome:()=>{hSync();home=ll();try{localStorage.setItem(homeK,JSON.stringify(home))}catch(e){}say('Home set here')},home:()=>{hSync();if(!home)say('No home set yet — use "Set home here"');else teleport(home[0],home[1])},
+ mission:()=>$$('missionBtn').click(),job:()=>window.gcJob&&gcJob(),biz:()=>window.gcBiz&&gcBiz(),gps:()=>window.gcGps&&gcGps(),plant:()=>cpPlant(),pack:()=>window.gcPack&&gcPack(),prayers:()=>window.gcPrayers&&gcPrayers(),smuggle:()=>window.gcSmuggle&&gcSmuggle(),sound:()=>gcSoundToggle(),sfxvol:()=>gcSfxVol(),music:()=>gcMusicToggle(),musicvol:()=>gcMusicVol(),manage:()=>cpOpen(),calendar:()=>gcCal(),photo:()=>gcPhoto(),emote:()=>gcEmote(),greet:()=>gcGreet(),low:()=>gcLow(),intlight:()=>gcIntLight(),txtsize:()=>gcTxtSize(),hcontrast:()=>gcHC(),colorblind:()=>window.gcCB&&gcCB(),reduce:()=>gcReduce(),howto:()=>gcHowTo(),journal:()=>window.gcJournal&&gcJournal(),letters:()=>window.gcLetters&&gcLetters(),news:()=>window.gcNews&&gcNews(),passport:()=>window.gcPassport&&gcPassport(),phone:()=>window.gcPhone&&gcPhone(),supply:()=>window.gcSupply&&gcSupply(),suggest:()=>window.gcSuggest&&gcSuggest(),bug:()=>window.gcBug&&gcBug(),backup:()=>gcBackup(),share:()=>gcShare(),savespot:()=>gcSave(),spots:()=>gcSpots(),stars:()=>window.gcStars&&gcStars(),birds:()=>window.gcBirds&&gcBirds(),rocks:()=>window.gcRocks&&gcRocks(),nature:()=>window.gcNature&&gcNature(),quiet:()=>window.gcQuiet&&gcQuiet(),fireworks:()=>window.gcFireworks&&gcFireworks(),coins:()=>window.gcCoins&&gcCoins(),shells:()=>window.gcShells&&gcShells(),pets:()=>window.gcPets&&gcPets(),camp:()=>window.gcCamp&&gcCamp(),picnic:()=>window.gcPicnic&&gcPicnic(),photochal:()=>window.gcPhotoLog&&gcPhotoLog(),cards:()=>window.gcCards&&gcCards(),unoonline:()=>window.gcUnoOnline&&gcUnoOnline(),tickets:()=>window.gcTickets&&gcTickets(),fish:()=>window.gcFishing&&gcFishing(),wild:()=>window.gcWild&&gcWild(),sethome:()=>{hSync();home=ll();try{localStorage.setItem(homeK,JSON.stringify(home))}catch(e){}say('Home set here')},home:()=>{hSync();if(!home)say('No home set yet — use "Set home here"');else teleport(home[0],home[1])},
  where:()=>{const c=ll();say(c[0].toFixed(5)+', '+c[1].toFixed(5))},
  copy:()=>{const c=ll(),t=c[0].toFixed(6)+', '+c[1].toFixed(6);try{navigator.clipboard.writeText(t).then(()=>say('Copied '+t),()=>say(t))}catch(e){say(t)}},
  level:()=>{pitch=0;say('Looking level')},
@@ -3047,7 +3093,7 @@ function save(){try{localStorage.setItem(acctKey(),JSON.stringify(owned))}catch(
 function hkey(p){const c=toLL((p.x0+p.x1)/2,(p.z0+p.z1)/2);return Math.round(c[0]*20000)+','+Math.round(c[1]*20000)}
 function area(p){return Math.max(35,Math.round((p.x1-p.x0)*(p.z1-p.z0)*.6))}
 function mkt(p){let h=0;const k=hkey(p);for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return .85+(h%1000)/1000*.5}
-function price(p){return Math.round((PRICE_BASE+area(p)*PRICE_PER_M2)*mkt(p)/500)*500}
+function price(p){const a=area(p);return Math.round((PRICE_BASE+a*PRICE_PER_M2*(1+a/200))*mkt(p)/500)*500} // v126 economy: price grows faster than size (60 m2 about $28k, 140 m2 about $53k, 220 m2 about $89k, 400 m2 about $207k, times the local market 0.85 to 1.35)
 function tier(p){const a=area(p);for(const t of TIERS)if(a<=t[0])return t[1];return 'Mansion'}
 function refund(p,o){return Math.round(((o&&o.price)||price(p))*.6/50+((o&&o.spent)||0)*.3/50)*50}
 function distTo(p,x,z){if(inPoly(p,x,z))return 0;let bd=1e9;const q=p.pts;for(let i=0,n=q.length;i<n;i+=2){const j=(i+2)%n,ax=q[i],az=q[i+1],dx=q[j]-ax,dz=q[j+1]-az,l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l2));bd=Math.min(bd,Math.hypot(x-(ax+dx*t),z-(az+dz*t)))}return bd}
@@ -3304,12 +3350,13 @@ window.addEventListener('keydown',e=>{
 (()=>{
 const $=id=>document.getElementById(id);
 const SHIFT=420,LEAVE=90,TASK_WINDOW=7,TASK_GAP=[6,11];
-const LAD={store:['Cashier','Senior Cashier','Shift Supervisor','Assistant Manager','Store Manager','Senior Store Manager','District Manager','Regional Manager','Director of Operations','Vice President'],
- rest:['Busser','Server','Head Server','Shift Lead','General Manager','Area Manager','Regional Director','Director of Dining','Vice President','Franchise Partner'],
- fast:['Crew Member','Grill Cook','Shift Lead','Assistant Manager','Restaurant Manager','Area Supervisor','District Manager','Regional Director','Vice President','Franchise Owner'],
- coffee:['Barista','Senior Barista','Shift Lead','Assistant Manager','Café Manager','Area Manager','Regional Director','Head of Coffee','Vice President','Café Chain Owner']};
+const LAD={store:['Cashier','Senior Cashier','Shift Supervisor','Assistant Manager','Store Manager','Senior Store Manager','District Manager','Regional Manager','Director of Operations','Vice President','Senior Vice President','Executive Vice President','Chief Operating Officer','President','Chief Executive Officer','Board Member','Vice Chairman','Chairman of the Board','Founder','Retail Legend'],
+ rest:['Busser','Server','Head Server','Shift Lead','General Manager','Area Manager','Regional Director','Director of Dining','Vice President','Franchise Partner','Senior Franchise Partner','Multi-Unit Owner','Regional Franchisee','Hospitality Executive','Chief Operating Officer','President','Chief Executive Officer','Chairman','Restaurant Mogul','Dining Legend'],
+ fast:['Crew Member','Grill Cook','Shift Lead','Assistant Manager','Restaurant Manager','Area Supervisor','District Manager','Regional Director','Vice President','Franchise Owner','Multi-Unit Franchisee','Regional Franchise Owner','National Franchise Partner','Chief Operating Officer','President','Chief Executive Officer','Chairman','Board Member','Fast Food Mogul','Drive-Thru Legend'],
+ coffee:['Barista','Senior Barista','Shift Lead','Assistant Manager','Café Manager','Area Manager','Regional Director','Head of Coffee','Vice President','Café Chain Owner','Multi-City Owner','Regional Coffee Baron','National Coffee Executive','Chief Operating Officer','President','Chief Executive Officer','Chairman','Board Member','Coffee Mogul','Coffee Legend']};
 // v95: 10 ranks per ladder (the first five titles are unchanged so old saves keep their rank). MAXR is the top rank index.
-const PAY=[70,95,130,180,250,340,460,620,820,1100],PTS=[0,25,60,110,180,280,420,600,830,1120],MAXR=PAY.length-1;
+// v126 economy: 20 ranks. Base pay per 7-minute shift grows 17% a rank ($20 to about $395; with tips and goal bonuses a shift pays about twice the base). Points for a rank grow as 18 x (rank-1)^1.9, so rank 10 takes about 20 hours of shifts and rank 20 about 80 (a shift gives about 4 to 10 points).
+const PAY=Array.from({length:20},(_,i)=>Math.round(20*Math.pow(1.17,i))),PTS=Array.from({length:20},(_,i)=>i?Math.round(18*Math.pow(i,1.9)/5)*5:0),MAXR=PAY.length-1;
 const KIND={fuel:['store',[6,23]],conv:['store',[7,22]],groc:['store',[7,22]],shop:['store',[9,21]],mall:['store',[10,21]],hard:['store',[7,20]],pharm:['store',[8,21]],strip:['store',[9,21]],
  food:['rest',[11,23]],diner:['rest',[7,21]],fast:['fast',[7,23]],coffee:['coffee',[6,18]]};
 const TASKS={store:['Help a customer','Ring up a sale','Restock a shelf'],rest:['Take an order','Serve a table','Clear a table'],fast:['Take an order','Hand out a meal','Wipe a counter'],coffee:['Pull an espresso','Take an order','Wipe the bar']};
@@ -3403,7 +3450,7 @@ function renderMe(){const nb=nearBiz(14);let h='<div style="font-size:12px;opaci
  else h+='<div class="jc">You don’t have a job yet. You can only hold one job at a time.</div>';
  const b=panelBiz&&KIND[panelBiz.bk]?info(panelBiz):null;
  if(b&&!(J&&J.id===b.id)){const op=isOpen(b.hours),cd=cool[b.id]&&Date.now()<cool[b.id];
-  h+='<div class="jc"><b>'+esc(b.name)+'</b> <span style="opacity:.75">· '+esc(b.base)+'</span><br>Hiring: <b>'+esc(LAD[b.kind][0])+'</b> · $'+PAY[0]+' per shift, with ten ranks to climb, all the way up to '+esc(LAD[b.kind][MAXR])+'<br><span style="font-size:12px">Hours: '+hr(b.hours[0])+' – '+hr(b.hours[1])+' · <span class="'+(op?'ok':'no')+'">'+(op?'open now':(holClosed()?'closed for '+esc(holClosed().n):'closed now'))+'</span></span>'
+  h+='<div class="jc"><b>'+esc(b.name)+'</b> <span style="opacity:.75">· '+esc(b.base)+'</span><br>Hiring: <b>'+esc(LAD[b.kind][0])+'</b> · $'+PAY[0]+' per shift, with twenty ranks to climb, all the way up to '+esc(LAD[b.kind][MAXR])+'<br><span style="font-size:12px">Hours: '+hr(b.hours[0])+' – '+hr(b.hours[1])+' · <span class="'+(op?'ok':'no')+'">'+(op?'open now':(holClosed()?'closed for '+esc(holClosed().n):'closed now'))+'</span></span>'
   +(J?'<div class="no" style="margin-top:6px">You already work at '+esc(J.name)+'. Quit that job first to apply here.</div>':'<div class="pg" style="margin-top:8px"><button data-a="apply"'+(cd?' style="opacity:.55"':'')+'>📝 Apply for this job</button></div>'+(cd?'<div style="font-size:11px;opacity:.75;margin-top:4px">They asked you to check back later.</div>':''))+'</div>'}
  else if(!J&&!b)h+='<div class="jc">Walk up to a store, gas station, café or restaurant and press E to apply.</div>';
  if(b&&window.gcBizBtn)h+=window.gcBizBtn(b);
@@ -3450,7 +3497,7 @@ const TD={
  deposit:{lab:'Bank deposit',w:6,pat:90,tip:.055,vis:'reg',col:0xd9a800,min:4,big:1,steps:k=>[['reg','Count the day’s deposit'],['prep','Seal the bank bag in the office'],['bin','Carry it to the drop box']],done:'Deposit ready!',miss:'The bank deposit was not ready in time'},
  paper:{lab:'Paperwork',w:6,pat:100,tip:.06,vis:'reg',col:0xeeeeee,min:5,big:1,steps:k=>[['reg','Review the time sheets'],['prep','Approve the schedule in the office'],['reg','Post it for the team']],done:'Paperwork signed!',miss:'The schedule never got posted'}};
 const DESC={store:'You keep the store running: ring up customers, fetch items from the stockroom, restock shelves, answer the phone and keep the floor clean and safe.',rest:'You look after guests: take orders, cook and serve plates, clear tables, answer the phone and keep the kitchen supplied.',fast:'Fast, friendly counter work: take orders, cook at the grill, hand out meals, keep the lobby clean and keep the line moving.',coffee:'Drinks and conversation: pull espresso, take orders, wipe the bar, keep the pastry case full and learn the regulars.'};
-const RDESC=['You are learning the basics and doing the front-line tasks.','You are trusted with more of the counter work.','You help run the shift: rush orders and complaints land on your list.','You help manage: inventory counts and the first of the manager duties.','You handle the money side: the bank deposit is yours.','You run the place: paperwork, and shifts get busier (4 tasks at once).','You oversee several locations. Bigger pay and bigger bonuses.','You lead a whole region.','You direct the operations.','You are at the top of the company.'];
+const RDESC=['You are learning the basics and doing the front-line tasks.','You are trusted with more of the counter work.','You help run the shift: rush orders and complaints land on your list.','You help manage: inventory counts and the first of the manager duties.','You handle the money side: the bank deposit is yours.','You run the place: paperwork, and shifts get busier (4 tasks at once).','You oversee several locations. Bigger pay and bigger bonuses.','You lead a whole region.','You direct the operations.','You are an executive of the company.','You sit with the other executives and decide where the company goes.','You run the daily business of the whole company.','You are the face of the company.','You lead the company.','You have a seat on the board.','You help steer the board.','You chair the board.','You started it all, or you may as well have.','You are a legend in the business. There is nowhere higher to climb.'];
 const BN=['Ms. Patel','Mr. Brooks','Ms. Garcia','Mr. Nguyen','Ms. Johnson','Mr. Kim','Ms. Rossi','Mr. Okafor'],CN=['Alex','Sam','Jordan','Riley','Casey','Morgan','Taylor','Jamie'];
 const BTIP={store:['Greet every customer within a few seconds.','Keep the shelves full and the floor dry.','Check the stockroom between rushes.'],rest:['Keep the tables turning and the plates hot.','A clean table is a happy table.','Check the kitchen before it backs up.'],fast:['Keep the line moving and smile.','Wipe the counter before it gets sticky.','Watch the grill, it gets busy fast.'],coffee:['Learn the regulars’ drinks.','Wipe the bar between orders.','Keep the pastry case full.']};
 const CLINES=['Busy day, huh?','I could use a coffee.','Thanks for covering that one.','Did you see the weather out there?','Almost time for a break!','That last customer was so nice.','I’m saving up for a car.','Great work today.'];
@@ -3726,6 +3773,7 @@ const ITEMS=[
  {id:'pasta',n:'Pasta',e:'🍝',p:3,f:0,w:0,d:'food',ing:1},
  {id:'sauce',n:'Tomato sauce',e:'🥫',p:2,f:0,w:0,d:'food',ing:1},
  {id:'chicken',n:'Chicken',e:'🍗',p:6,f:0,w:0,d:'food',ing:1},
+ {id:'petfood',n:'Pet food (one meal)',e:'🦴',p:2,f:0,w:0,d:'food',ing:1},
  {id:'fish',n:'Fresh fish',e:'🐟',f:0,w:0,d:'food',ing:1,h:1},{id:'game',n:'Game meat',e:'🥩',f:0,w:0,d:'food',ing:1,h:1},
  {id:'omelet',n:'Vegetable omelet',e:'🍳',f:55,w:0,d:'food',h:1,in:[['eggs',2],['veg',1]]},
  {id:'eggsand',n:'Egg sandwich',e:'🥪',f:50,w:0,d:'food',h:1,in:[['eggs',1],['bread',1]]},
@@ -3882,24 +3930,25 @@ function openShop(dept){if(kind==='bank'){openBank();return}cart={};receipt='';t
 
 // ---------- bank account (v50) ----------
 // A savings account that is safe in the bank and earns interest: BANK_RATE per real day (up to BANK_DAYS days are paid at once). Saved per account or guest (gc_bank_...).
-const BANK_RATE=.005,BANK_DAYS=14,kBank=()=>'gc_bank_'+uid();
+const BANK_RATE=.001,BANK_CAP=50000,BANK_DAYS=14, // v126 economy: 0.1% a day on the first $50,000 (was 0.5% a day on everything)
+kBank=()=>'gc_bank_'+uid();
 let bk={bal:0,day:'',earned:0},bkFor='';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function bkLoad(){const u=uid();if(u===bkFor)return;bkFor=u;try{const o=JSON.parse(localStorage.getItem(kBank())||'null');bk=o&&typeof o.bal==='number'?{bal:o.bal,day:o.day||'',earned:o.earned||0}:{bal:0,day:'',earned:0}}catch(e){bk={bal:0,day:'',earned:0}}}
 function bkSave(){try{localStorage.setItem(kBank(),JSON.stringify(bk))}catch(e){}}
 function bkInterest(){bkLoad();const t=today();if(!bk.day){bk.day=t;bkSave();return 0}if(bk.day===t)return 0;
  const days=clamp(Math.round((new Date(t+'T12:00:00')-new Date(bk.day+'T12:00:00'))/864e5),0,BANK_DAYS);bk.day=t;
- if(days<1||bk.bal<1){bkSave();return 0}const nb=bk.bal*Math.pow(1+BANK_RATE,days),g=nb-bk.bal;bk.bal=nb;bk.earned=(bk.earned||0)+g;bkSave();
+ if(days<1||bk.bal<1){bkSave();return 0}const g=Math.min(bk.bal,BANK_CAP)*(Math.pow(1+BANK_RATE,days)-1),nb=bk.bal+g;bk.bal=nb;bk.earned=(bk.earned||0)+g;bkSave();
  const gi=Math.floor(g);if(gi>0)ae('stat','bank_interest',gi);return g}
 const bp=document.createElement('div');bp.id='bankPop';bp.className='pop';bp.innerHTML='<div class="popCard"><h2><span id="bankTitle">🏦 Bank</span> <button class="x" data-x>Close</button></h2><div id="bankBody"></div></div>';document.body.appendChild(bp);
 let bankNote='',budT=0;
 // v74: loans and credit score. One loan at a time, 8% in total interest, paid in 4 weekly installments collected when you visit the bank (wallet first, then savings).
 // A paid installment gives +10 credit, a missed one -25 and a $5 fee, paying the loan off +30. The score (300 to 850, starts at 600) sets how much you can borrow. Saved in gc_loan_<id>.
-const LOAN_OPTS=[100,250,500,1000,2000],LOAN_RATE=.08,LOAN_WEEKS=4,LOAN_FEE=5,kLoan=()=>'gc_loan_'+uid();
+const LOAN_OPTS=[100,250,500,1000,2500,5000],LOAN_RATE=.08,LOAN_WEEKS=4,LOAN_FEE=5,kLoan=()=>'gc_loan_'+uid();
 let ln={bal:0,inst:0,last:'',score:600,left:0},lnFor='';
 function lnLoad(){const u=uid();if(u===lnFor)return;lnFor=u;try{const o=JSON.parse(localStorage.getItem(kLoan())||'null');ln=o&&typeof o.score==='number'?{bal:o.bal||0,inst:o.inst||0,last:o.last||'',score:clamp(Math.round(o.score),300,850),left:o.left||0}:{bal:0,inst:0,last:'',score:600,left:0}}catch(e){ln={bal:0,inst:0,last:'',score:600,left:0}}}
 function lnSave(){try{localStorage.setItem(kLoan(),JSON.stringify(ln));if(window.cpDirty)window.cpDirty()}catch(e){}}
-const maxLoan=()=>clamp(Math.round((100+(ln.score-300)/550*1900)/50)*50,100,2000);
+const maxLoan=()=>clamp(Math.round((100+(ln.score-300)/550*4900)/50)*50,100,5000);
 const scoreName=v=>v<580?'Poor':v<670?'Fair':v<740?'Good':v<800?'Very good':'Excellent';
 function setScore(d){ln.score=clamp(ln.score+d,300,850);ae('max','credit_max',ln.score)}
 function lnTake(x){bkLoad();if(funds()+Math.floor(bk.bal)<x)return false;let r=x;const w=Math.min(funds(),r);if(w>0){setFunds(-w);r-=w}if(r>0){bk.bal-=r;bkSave()}return true}
@@ -3927,7 +3976,7 @@ function bankRender(){bkLoad();const bal=Math.floor(bk.bal),w=funds(),amts=[10,5
  $('bankTitle').textContent='🏦 '+storeName;
  const row=(lab,attr,list,have)=>'<div style="margin:10px 0 4px;font-size:12px;letter-spacing:1px;color:#a9d8b8;font-weight:900">'+lab+'</div><div class="stabs">'+list.map(a=>'<button '+attr+'="'+a+'"'+(a!=='all'&&a>have?' style="opacity:.45"':'')+'>'+(a==='all'?'All':'$'+a)+'</button>').join('')+'</div>';
  $('bankBody').innerHTML=(bankNote?'<div style="background:#2b5240;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px">'+bankNote+'</div>':'')
-  +'<div style="font-size:13px">Savings balance</div><div style="font-size:28px;font-weight:900;margin:2px 0 4px">$'+bal.toLocaleString()+'</div><div style="font-size:13px;opacity:.9">Wallet $'+w.toLocaleString()+' &nbsp; · &nbsp; Interest '+(BANK_RATE*100)+'% per day</div>'
+  +'<div style="font-size:13px">Savings balance</div><div style="font-size:28px;font-weight:900;margin:2px 0 4px">$'+bal.toLocaleString()+'</div><div style="font-size:13px;opacity:.9">Wallet $'+w.toLocaleString()+' &nbsp; · &nbsp; Interest '+(BANK_RATE*100)+'% per day on the first $'+BANK_CAP.toLocaleString()+'</div>'
   +row('DEPOSIT','data-dep',amts.concat('all'),w)+row('WITHDRAW','data-wd',amts.concat('all'),bal)
   +(gvLoad(),'<div style="margin:10px 0 4px;font-size:12px;letter-spacing:1px;color:#a9d8b8;font-weight:900">BUDGET</div><div style="font-size:13px;line-height:1.5">Net worth <b>$'+(w+bal).toLocaleString()+'</b> &nbsp;·&nbsp; Interest earned <b>$'+Math.floor(bk.earned||0).toLocaleString()+'</b> &nbsp;·&nbsp; Given to missionary <b>$'+gv.total.toLocaleString()+'</b></div>'+budgetHTML()+loanHTML()+'<div style="margin:10px 0 4px;font-size:12px;letter-spacing:1px;color:#a9d8b8;font-weight:900">SUPPORT A MISSIONARY (PER WEEK, FROM SAVINGS)</div><div class="stabs">'+GIVE_OPTS.map(a=>'<button data-give="'+a+'"'+(gv.amt===a?' class="on"':'')+'>'+(a?'$'+a:'Off')+'</button>').join('')+'</div><div style="font-size:12px;opacity:.85">Given so far: $'+gv.total.toLocaleString()+'</div>'+cgHtml())}
 // ---------- v64: automatic church giving and a monthly giving goal ----------
@@ -4374,7 +4423,7 @@ const jrEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const jp=document.createElement('div');jp.id='jrPop';jp.className='pop';
 jp.innerHTML='<div class="popCard how"><h2>\uD83D\uDCD6 Missionary journal <button class="x" data-x>Close</button></h2><div id="jrBody"></div></div>';document.body.appendChild(jp);
 function jrRender(){const g=k=>window.gcStat?gcStat(k):0,sn=k=>window.gcSetN?gcSetN(k):0,j=jrLoad();
- const rows=[['Missions finished','mis'],['Gospel tracts given','tracts_given'],['Doors knocked','cp_knock'],['People invited','cp_inv'],['Churches planted','cp_plant'],['Offerings given','offerings_given'],['Shifts worked','job_shift'],['Photos taken','photos']].concat([['Rest and play moments','leisure'],['Stargazing sessions','stargazes'],['Bird sightings','bird_looks'],['Kinds of birds','birds_types'],['Rock hunts','rock_looks'],['Kinds of rocks','rocks_types'],['Coin hunts','coin_looks'],['Countries of coins','coin_types'],['Quiet times','quiet_times'],['Picnics','picnics'],['Fireworks shows','fireworks'],['Photo challenges done','photo_types'],['Jail sentences served','jail_terms'],['Fish caught','fish_caught'],['Photo safaris','safari_looks'],['Animals hunted legally','hunt_success'],['Food bank donations','food_donated'],['Animals spotted','wild_seen'],['Shell hunts','shell_looks'],['Camping nights','camp_out'],['Marshmallows roasted','camp_marsh'],['Pets fed','pet_fed'],['Pet walks (x100 m)','pet_walk'],['Kinds of shells','shell_types'],['Animal sounds heard','ani_heard'],['Kinds of animals','wild_types']].filter(([l,k])=>g(k)>0)).map(([l,k])=>'<div class="jr1"><span>'+l+'</span><b>'+Math.round(g(k)).toLocaleString()+'</b></div>');
+ const rows=[['Missions finished','mis'],['Gospel tracts given','tracts_given'],['Doors knocked','cp_knock'],['People invited','cp_inv'],['Churches planted','cp_plant'],['Offerings given','offerings_given'],['Shifts worked','job_shift'],['Photos taken','photos']].concat([['Rest and play moments','leisure'],['Stargazing sessions','stargazes'],['Bird sightings','bird_looks'],['Kinds of birds','birds_types'],['Rock hunts','rock_looks'],['Kinds of rocks','rocks_types'],['Coin hunts','coin_looks'],['Countries of coins','coin_types'],['Quiet times','quiet_times'],['Picnics','picnics'],['Fireworks shows','fireworks'],['Photo challenges done','photo_types'],['Jail sentences served','jail_terms'],['Fish caught','fish_caught'],['Photo safaris','safari_looks'],['Animals hunted legally','hunt_success'],['Food bank donations','food_donated'],['Animals spotted','wild_seen'],['Shell hunts','shell_looks'],['Camping nights','camp_out'],['Marshmallows roasted','camp_marsh'],['Pets fed','pet_fed'],['Pet walks (x100 m)','pet_walk'],['Kinds of shells','shell_types'],['Animal sounds heard','ani_heard'],['Kinds of animals','wild_types'],['Passport stamps','passport_stamps'],['Pet food meals','petfood_used']].filter(([l,k])=>g(k)>0)).map(([l,k])=>'<div class="jr1"><span>'+l+'</span><b>'+Math.round(g(k)).toLocaleString()+'</b></div>');
  rows.push('<div class="jr1"><span>Wonders visited</span><b>'+sn('wonders')+' of 7</b></div>','<div class="jr1"><span>Countries greeted</span><b>'+sn('langs')+'</b></div>','<div class="jr1"><span>Places explored</span><b>'+sn('places')+'</b></div>');
  const fd=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
  document.getElementById('jrBody').innerHTML='<h3>BY THE NUMBERS</h3>'+rows.join('')+'<h3 style="margin-top:12px">MY DIARY</h3><div style="margin:6px 0"><button class="x" data-note>\u270D\uFE0F Write a note</button></div>'
@@ -4639,9 +4688,9 @@ const MNAME={bag:'In a bag',seat:'Under a seat',comp:'Hidden compartment'},MNOTE
 const BUYIN=new Set(['church','library','community','shop','mall','strip']);
 const key=()=>'gc_smug_'+((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
 let S=null,sk='';
-function blank(){return{b:0,m:'bag',comp:0,tr:{},d:{},su:0,cl:0,cg:0,tp:0,st:0,bt:0,cs:[],pr:{},last:'',v:2,pk:{bag:0,seat:0,comp:0},cv:'tour',ar:1,cov:0,wt:{},sp:{},hide:0}}
+function blank(){return{b:0,m:'bag',comp:0,tr:{},d:{},su:0,cl:0,cg:0,tp:0,st:0,bt:0,cs:[],pr:{},last:'',v:2,pk:{bag:0,seat:0,comp:0},cv:'tour',ar:1,cov:0,wt:{},sp:{},hide:0,x:{},sel:'',nt:1,rdy:{}}}
 function sync(){S.b=S.pk.bag+S.pk.seat+S.pk.comp}
-function load(){const k=key();if(k===sk&&S)return;sk=k;try{const o=JSON.parse(localStorage.getItem(k)||'null');S=Object.assign(blank(),o&&typeof o==='object'?o:{});S.tr=S.tr||{};S.d=S.d||{};S.pr=S.pr||{};S.wt=S.wt||{};S.sp=S.sp||{};S.cs=Array.isArray(S.cs)?S.cs:[];if(!CAP[S.m])S.m='bag';if(!STORY[S.cv])S.cv='tour';S.cov=Math.max(0,Math.min(9,Math.floor(+S.cov||0)));
+function load(){const k=key();if(k===sk&&S)return;sk=k;try{const o=JSON.parse(localStorage.getItem(k)||'null');S=Object.assign(blank(),o&&typeof o==='object'?o:{});S.tr=S.tr||{};S.d=S.d||{};S.pr=S.pr||{};S.wt=S.wt||{};S.sp=S.sp||{};S.x=S.x||{};S.rdy=S.rdy||{};if(typeof S.sel!=='string')S.sel='';S.cs=Array.isArray(S.cs)?S.cs:[];if(!CAP[S.m])S.m='bag';if(!STORY[S.cv])S.cv='tour';S.cov=Math.max(0,Math.min(9,Math.floor(+S.cov||0)));
  const old=Math.max(0,Math.floor(+S.b||0));S.pk=Object.assign({bag:0,seat:0,comp:0},S.pk&&typeof S.pk==='object'?S.pk:{});for(const q in CAP)S.pk[q]=Math.max(0,Math.min(CAP[q],Math.floor(+S.pk[q]||0)));
  if(!(S.pk.bag+S.pk.seat+S.pk.comp)&&old>0){let r=old;for(const q of [S.m,'bag','seat','comp']){const t=Math.min(r,CAP[q]-S.pk[q]);if(t>0){S.pk[q]+=t;r-=t}}}sync()}catch(e){S=blank()}}
 function save(){try{localStorage.setItem(key(),JSON.stringify(S));if(window.cpDirty)window.cpDirty()}catch(e){}}
@@ -4652,12 +4701,125 @@ function pay(x){missionReward=Math.max(0,missionReward-x);const f=$('funds');if(
 const police=()=>{try{const v=localStorage.getItem('gc_police');return v===null?2:Math.max(0,Math.min(2,+v||0))}catch(e){return 2}};
 const effM=()=>(typeof drv!=='undefined'&&drv&&S.m!=='bag')?S.m:'bag';
 function nameOf(c){return R[c]?R[c][1]:c.toUpperCase()}
+// ---------- v134: CROSSINGS (find where to cross, and how risky each place is) ----------
+// Each crossing: id, country you enter, name, where you come from, type, lat, lon, guards 1-5, traffic 1-5, equipment 1-5 (cameras, scanners, dogs), remoteness 1-5 (patrols on the open ground nearby).
+// Positions are approximate. Risk is worked out live in riskOf(): the country, the gate, today's guards, your load, how you hid it, your suspicion and your cover story.
+const XTY={road:['🚗','Road gate'],bridge:['🌉','Bridge'],rail:['🚆','Rail crossing'],pass:['⛰️','Mountain pass'],air:['✈️','Airport'],sea:['⛴️','Ferry or port']};
+const XRAW=[
+['dandong','kp','Friendship Bridge (Sinuiju)','China','bridge',40.113,124.392,5,2,4,1],
+['tumen','kp','Namyang rail bridge','China','rail',42.955,129.855,5,1,3,2],
+['youyi','cn','Friendship Pass (Youyi)','Vietnam','pass',21.997,106.725,4,5,4,1],
+['khunjerab','cn','Khunjerab Pass','Pakistan','pass',36.85,75.42,3,2,3,4],
+['ruili','cn','Muse–Ruili Gate','Myanmar','road',23.98,97.89,4,4,4,2],
+['khorgos','kz','Khorgos Gate','China','road',44.21,80.415,4,4,4,3],
+['torkham','af','Torkham Gate','Pakistan','road',34.1,71.09,4,5,2,3],
+['chaman','af','Spin Boldak Gate','Pakistan','road',30.96,66.4,3,5,2,4],
+['islamqala','af','Islam Qala','Iran','road',34.65,61.098,3,4,2,4],
+['hairatan','af','Hairatan Bridge','Uzbekistan','bridge',37.28,67.28,4,3,3,3],
+['termez','uz','Termez Friendship Bridge','Afghanistan','bridge',37.285,67.275,5,2,3,3],
+['gurbulak','ir','Gürbulak–Bazargan','Turkey','road',39.4,44.39,4,5,3,3],
+['astara','ir','Astara Gate','Azerbaijan','road',38.425,48.875,3,3,3,2],
+['mehran','ir','Mehran Gate','Iraq','road',33.117,46.15,3,3,2,3],
+['taftan','ir','Mirjaveh–Taftan','Pakistan','road',28.98,61.58,3,3,2,4],
+['sarakhs','ir','Sarakhs Crossing','Turkmenistan','road',36.53,61.15,3,2,2,3],
+['wagah','pk','Wagah Gate','India','road',31.604,74.573,5,2,3,1],
+['causeway','sa','King Fahd Causeway','Bahrain','bridge',26.2,50.3,5,5,5,1],
+['haditha','sa','Haditha Gate','Jordan','road',31.46,37.04,4,3,3,4],
+['batha','sa','Batha Gate','Qatar','road',24.11,51.59,4,3,3,4],
+['babhawa','sy','Bab al-Hawa','Turkey','road',36.2,36.66,3,3,2,3],
+['safwan','iq','Safwan Gate','Kuwait','road',30.1,47.73,4,3,3,3],
+['rasajdir','ly','Ras Ajdir','Tunisia','road',33.14,11.58,3,4,2,3],
+['emsaed','ly','Emsaed Gate','Egypt','road',31.59,25.12,3,3,2,4],
+['wajaale','so','Wajaale Gate','Ethiopia','road',9.6,43.33,2,4,1,4],
+['alwadiah','ye','Al-Wadiah Gate','Saudi Arabia','road',17.33,47.07,3,3,2,5],
+['metema','sd','Gallabat–Metema','Ethiopia','road',12.95,36.19,2,3,1,4],
+['rosso','mr','Rosso Ferry','Senegal','sea',16.51,-15.81,2,4,1,2],
+['friendbridge','la','Friendship Bridge (Vientiane)','Thailand','bridge',17.88,102.73,3,4,3,1],
+['boten','la','Boten Gate','China','road',21.19,101.69,3,3,2,3],
+['dansavanh','la','Dansavanh Gate','Vietnam','road',16.62,106.57,2,3,1,3],
+['mongcai','vn','Mong Cai Bridge','China','bridge',21.53,108.03,3,5,3,1],
+['mocbai','vn','Moc Bai Gate','Cambodia','road',11.65,106.1,3,4,2,2],
+['myawaddy','mm','Myawaddy Friendship Bridge','Thailand','bridge',16.7,98.51,3,4,2,2],
+['tachileik','mm','Tachileik Gate','Thailand','bridge',20.45,99.88,3,4,2,2],
+['tamu','mm','Tamu Gate','India','road',24.23,94.3,3,2,1,4],
+['phuentsholing','bt','Phuentsholing Gate','India','road',26.86,89.383,3,3,2,1],
+['birgunj','np','Birgunj–Raxaul','India','road',27.01,84.87,2,5,1,2],
+['sunauli','np','Sunauli Gate','India','road',27.45,83.46,2,4,1,2],
+['farap','tm','Farap Gate','Uzbekistan','road',39.23,63.59,4,2,2,4],
+['panji','tj','Panji Poyon','Afghanistan','bridge',37.24,69.1,3,2,1,3],
+['brest','by','Brest–Terespol','Poland','road',52.08,23.66,4,5,4,1],
+['kuznica','by','Bruzgi–Kuźnica','Poland','road',53.55,23.79,4,3,3,2],
+['tarajal','ma','Tarajal Gate (Ceuta)','Spain','road',35.89,-5.31,4,5,4,1],
+['benienzar','ma','Beni Enzar (Melilla)','Spain','road',35.27,-2.94,4,4,4,2],
+['taba','eg','Taba Gate','Israel','road',29.49,34.89,4,2,3,2],
+['sallum','eg','Sallum Gate','Libya','road',31.57,25.15,3,3,2,4],
+['hemingway','cu','Marina Hemingway','the sea','sea',23.083,-82.5,3,2,2,1],
+['male','mv','Malé Harbour','the sea','sea',4.175,73.51,3,3,3,1],
+['muara','bn','Muara Port','the sea','sea',5.03,115.07,3,3,4,1]];
+const AIR=[['kp','Pyongyang Sunan Airport',39.224,125.67],['af','Kabul Airport',34.566,69.212],['so','Mogadishu Airport',2.014,45.305],['ly','Tripoli Mitiga Airport',32.894,13.276],['ye','Aden Airport',12.83,45.029],['er','Asmara Airport',15.292,38.911],['ir','Tehran Imam Khomeini Airport',35.416,51.152],['sa','Riyadh King Khalid Airport',24.958,46.699],['mv','Velana Airport',4.192,73.529],['tm','Ashgabat Airport',37.987,58.361],['sy','Damascus Airport',33.411,36.516],['iq','Baghdad Airport',33.263,44.235],['sd','Khartoum Airport',15.59,32.553],['mr','Nouakchott Airport',18.31,-15.97],['dz','Algiers Airport',36.691,3.215],['uz','Tashkent Airport',41.258,69.281],['tj','Dushanbe Airport',38.543,68.825],['cn','Beijing Capital Airport',40.08,116.585],['la','Vientiane Wattay Airport',17.988,102.563],['mm','Yangon Airport',16.907,96.133],['bt','Paro Airport',27.403,89.425],['bn','Brunei Airport',4.944,114.928],['pk','Islamabad Airport',33.561,72.852],['vn','Hanoi Noi Bai Airport',21.221,105.807],['cu','Havana José Martí Airport',22.989,-82.409],['eg','Cairo Airport',30.122,31.406],['ma','Casablanca Mohammed V Airport',33.368,-7.59],['az','Baku Heydar Aliyev Airport',40.468,50.047],['np','Kathmandu Airport',27.697,85.359],['kz','Almaty Airport',43.352,77.04],['by','Minsk Airport',53.883,28.031]];
+const XC=XRAW.map(a=>({id:a[0],c:a[1],t:R[a[1]][0],n:a[2],fr:a[3],ty:a[4],la:a[5],lo:a[6],g:a[7],tr:a[8],tc:a[9],rm:a[10]}))
+ .concat(AIR.map(a=>{const t=R[a[0]][0];return{id:'ap_'+a[0],c:a[0],t,n:a[1],fr:'by air',ty:'air',la:a[2],lo:a[3],g:t>=3?4:3,tr:4,tc:t+2,rm:1}}));
+const mkG=(c,t,air)=>({id:'green',c,t,n:air?'Open airspace':'Open border (no booth)',fr:'',ty:'green',la:0,lo:0,g:1,tr:1,tc:1,rm:4,air:!!air});
+const mkA=(c,t)=>({id:'arr',c,t,n:'Arrival checkpoint',fr:'',ty:'arr',la:0,lo:0,g:3,tr:3,tc:3,rm:1});
+const DEG_=Math.PI/180;
+function hav(a,b,c,d){const p=(c-a)*DEG_,q=(d-b)*DEG_,k=Math.sin(p/2)**2+Math.cos(a*DEG_)*Math.cos(c*DEG_)*Math.sin(q/2)**2;return 12742000*Math.asin(Math.min(1,Math.sqrt(k)))}
+function findX(c,ll,rad,ty){let b=null,bd=rad;for(const x of XC){if(x.c!==c||(ty&&x.ty!==ty))continue;const d=hav(ll[0],ll[1],x.la,x.lo);if(d<bd){bd=d;b=x}}return b}
+const dayKey=()=>{const d=new Date();return d.getUTCFullYear()+'-'+d.getUTCMonth()+'-'+d.getUTCDate()};
+// daily happenings at each crossing (the same for every player on the same day)
+const EVS=[{k:'none',w:38,m:1},
+ {k:'queue',w:14,i:'🚚',t:'A long queue has built up and the guards are rushing.',m:.82},
+ {k:'shift',w:10,i:'🔄',t:'Shift change around 2 PM: tired guards, thinner checks.',m:1,hr:[14,15],hm:.7},
+ {k:'dogs',w:12,i:'🐕',t:'A new dog unit is working the gate today.',m:1.1,dog:1},
+ {k:'crack',w:10,i:'🚨',t:'Extra guards after an incident nearby.',m:1.35},
+ {k:'power',w:8,i:'💡',t:'Power cuts at night: lights and cameras are down after dark.',m:1,nm:.6},
+ {k:'storm',w:8,i:'⛈️',t:'Bad weather: guards stay inside their booths.',m:.88,nm:.8}];
+function evOf(x){const q=hh('ev'+x.id+dayKey())%100;let a=0;for(const e of EVS){a+=e.w;if(q<a)return e}return EVS[0]}
+const RK=[[.12,'LOW','🟢','#2ecc71'],[.25,'MODERATE','🟡','#f1c40f'],[.4,'HIGH','🟠','#e67e22'],[9,'EXTREME','🔴','#e74c3c']];
+const rk=v=>RK.find(r=>v<r[0]);
+const known=x=>lvl(S.tr[x.c]||0)>=1;
+// how sure the numbers are depends on the believers you know in that country (trust level 0 to 5)
+function bandTxt(x,v){const L=lvl(S.tr[x.c]||0),w=[14,10,7,4,2,0][L];if(!w)return Math.round(v*100)+'%';const off=((hh(x.id+dayKey())%7)-3)/3*w*.5,c=v*100+off;return Math.max(0,Math.round(c-w))+'–'+Math.min(99,Math.round(c+w))+'%'}
+const nightable=x=>x.ty==='road'||x.ty==='bridge'||x.ty==='pass'||x.ty==='green';
+function xParts(x,ev){const h=Math.floor(typeof tod==='number'?tod:12);return{gm:.8+.08*x.g,tm:.92+.06*x.tc,rm:1.12-.06*x.tr,em:(ev.hr&&h>=ev.hr[0]&&h<ev.hr[1])?ev.hm:ev.m}}
+function dogP(x,al,ev){return Math.min(1,x.tc*.1+(x.t>=3?.5:0)+(al[0]==='crackdown'?.4:0)+(ev.dog?.5:0))}
+function nightD(x,ev){return Math.max(.15,Math.min(.95,(.18+.1*x.t+.06*x.rm+.04*x.tc)*(ev.nm||1)))}
+const ndLabel=d=>d<.3?'Easy':d<.45?'Medium':d<.6?'Hard':'Brutal';
+function consq(t){const m=police();return m===0?'No police checks (your Police setting is off)':m===1?'A warning and the Bibles taken':'The Bibles taken and a fine up to $'+FINE[t]+(t>=3?', maybe a short hold':'')}
+// the risk of a crossing, worked out live. o.n = Bibles you plan to carry (default what you carry, or 20 to compare)
+function riskOf(x,o){
+ o=o||{};const t=x.t,n=Math.max(1,o.n!==undefined?o.n:(S.b>0?S.b:20)),foot=o.foot!==undefined?o.foot:onFoot(),al=alertOf(x.c),ev=evOf(x),P_=xParts(x,ev),F=[],kn=known(x);
+ const add=(i,tx,m,vis)=>{F.push({i,tx:m<.95?tx[0]:m>1.05?tx[2]:tx[1],m,v:vis!==false});return m};
+ const info=(i,tx)=>F.push({i,tx,m:.9,v:true});
+ let ch=SB[t];
+ ch*=add('👮',['Few guards on duty','Normal staffing','Many guards on duty'],P_.gm);
+ ch*=add('📷',['Little equipment here','Some cameras and scanners','Scanners, cameras and dogs'],P_.tm);
+ ch*=add('🚚',['Heavy traffic gives you cover','Normal traffic','A quiet gate: every traveller is noticed'],P_.rm);
+ ch*=add('📅',['Guards are relaxed today','A routine day','Guards are on high alert today'],al[2],kn);
+ ch*=add('🪪',['Your cover story suits this country','Your cover story is average here','Your cover story draws questions here'],STORY[S.cv].m[t-1]);
+ ch*=add('🎒',['','A small load','Carrying '+n+' Bibles draws attention'],1+Math.min(1,n/60));
+ ch*=add('🕵️',['','','Your suspicion is '+Math.round(S.su)+' out of 100'],1+S.su/100);
+ if(S.wt[x.c]&&Date.now()-S.wt[x.c]<6048e5)ch*=add('📸',['','','Guards here remember your face'],1.3);
+ if(typeof POL!=='undefined'&&POL.wanted>0)ch*=add('🚓',['','','The police are looking for you'],1.4);
+ if(foot&&n>CAP.bag)ch*=add('🥾',['','','Too many Bibles to carry on foot'],1.8);
+ if(ev.k!=='none')ch*=add(ev.i,[ev.t,ev.t,ev.t],P_.em,kn);
+ if(S.pk.comp>0&&!foot)info('🧰','Some Bibles sit in your hidden compartment, the hardest place to find');
+ if(S.cov>0)info('🧥','Cover items are packed over your bag and seats');
+ ch*=Math.pow(.78,o.good!==undefined?o.good:t);
+ info('🗣️','These numbers assume you keep your story straight at the gate');
+ ch=Math.max(.03,Math.min(.92,ch));
+ const dp=dogP(x,al,ev),sl=(S.b>0&&n===S.b&&!foot)?S.pk:(()=>{let q=n;const o2={bag:0,seat:0,comp:0};if(!foot){for(const k of(S.comp?['comp','seat','bag']:['seat','bag'])){const a=Math.min(q,CAP[k]);o2[k]=a;q-=a}}o2.bag+=q;return o2})();let miss=1,lost=0;
+ for(const k of ['bag','seat','comp']){const cnt=sl[k];if(!(cnt>0))continue;let p=DET[k]*(.7+.6*cnt/CAP[k])*(1+S.su/200)*(1+dp*(DOGF[k]-1));if(S.cov>0&&k!=='comp')p*=.7;p=Math.min(.95,p);miss*=1-p;lost+=cnt*p}
+ const pf=1-miss;
+ return{ch,pf,loss:ch*pf,exp:ch*lost,F,ev,al,dp,n,nd:nightable(x)?nightD(x,ev):null}}
+
 // ---------- crossing into a country ----------
 let noteT={},lastChk=0;
 function onEnter(c,prev,bk){
  if(!R[c])return;const t=R[c][0],nm=R[c][1],now=Date.now();
  if(!noteT[c]||now-noteT[c]>300000){noteT[c]=now;try{banner('ENTERING '+esc(nm.toUpperCase()),esc(NOTE[t]),6500)}catch(e){}}
- if(S.b>0&&prev&&prev!==c&&now-lastChk>45000){lastChk=now;setTimeout(()=>check(c,t,nm,bk),1800)}
+ if(S.b>0&&prev&&prev!==c&&now-lastChk>45000){lastChk=now;const q=pos(),ll=toLL(q.x,q.z),fly=!onFoot()&&drv.t==='plane',jump=!!bk&&hav(bk[0],bk[1],ll[0],ll[1])>30000;
+  const x=findX(c,ll,fly?15000:9000,fly?'air':null)||(jump?(findX(c,ll,15000,'air')||mkA(c,t)):mkG(c,t,fly));
+  setTimeout(()=>check(c,t,nm,bk,x),1800)}
 }
 
 // ---------- v123: the real crossing ----------
@@ -4675,12 +4837,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const pos=()=>(typeof drv!=='undefined'&&drv&&drv.g)?drv.g.position:P.position;
 const onFoot=()=>!(typeof drv!=='undefined'&&drv);
-let XO=null,XH=null,ctx=null,xbusy=0;
+let XO=null,XH=null,ctx=null,xbusy=0,lastX=null,lastRk=0,tmr=null;
+function clrT(){if(tmr){clearInterval(tmr);tmr=null}}
 function xo(){if(XO)return XO;const o=document.createElement('div');o.id='smgX';o.style.cssText='display:none;position:fixed;inset:0;z-index:13;background:rgba(4,8,14,.94);align-items:center;justify-content:center;padding:12px;overflow:auto';o.innerHTML='<div id="smgXc" style="width:min(480px,100%);background:#16222c;border:2px solid #fff;border-radius:14px;padding:14px;color:#fff;font:14px/1.5 system-ui"></div>';document.body.appendChild(o);
  const st=document.createElement('style');st.textContent='#smgXc h3{margin:0 0 8px;font-size:17px}#smgXc button{display:block;width:100%;text-align:left;margin-top:8px;padding:12px;border-radius:10px;border:2px solid #fff;background:#1d5a8a;color:#fff;font:800 14px system-ui}#smgXc button small{display:block;font-weight:500;opacity:.85;font-size:12px;margin-top:2px}#smgXc .pp{background:#0d151c;border-radius:8px;padding:8px;margin:6px 0}#smgXc .rx{opacity:.85;font-style:italic;margin-bottom:4px}';document.head.appendChild(st);
  o.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&XH)XH(b.dataset.a)});return XO=o}
-function xshow(h){const o=xo();o.style.display='flex';xbusy=1;$('smgXc').innerHTML=h}
-function endX(){if(XO)XO.style.display='none';xbusy=0;XH=null;ctx=null}
+function xshow(h){clrT();const o=xo();o.style.display='flex';xbusy=1;$('smgXc').innerHTML=h}
+function endX(){clrT();if(XO)XO.style.display='none';xbusy=0;XH=null;ctx=null}
 setInterval(()=>{if(xbusy&&typeof drv!=='undefined'&&drv)drv.v=0},100);
 const ring=[];
 function sChance(c,t,good,bad){
@@ -4692,42 +4855,103 @@ function sChance(c,t,good,bad){
  if(foot&&n>CAP.bag)ch*=1.8;
  ch*=Math.pow(.78,good)*Math.pow(1.3,bad);
  return Math.max(.03,Math.min(.92,ch))}
-function check(c,t,nm,bk){
+function check(c,t,nm,bk,x){
  load();if(S.b<=0||xbusy||ctx)return;
+ x=x||mkA(c,t);lastX=x;
  if(police()===0){passed(c,nm,true);return}
- const al=alertOf(c),foot=onFoot(),night=tod>=20||tod<5,st=STORY[S.cv];
- ctx={c,t,nm,good:0,bad:0,q:0,foot,al,back:bk&&!foot?bk:(bk||null),rx:''};
+ const al=alertOf(c),foot=onFoot(),night=tod>=20||tod<5,st=STORY[S.cv],ev=evOf(x),R0=riskOf(x,{n:S.b,foot}),cat=rk(R0.loss);lastRk=R0.loss;
+ ctx={c,t,nm,x,good:0,bad:0,q:0,foot,al,ev,dp:R0.dp,back:bk||null,rx:'',lm:1,bm:1,em:1,said:{},deck:[],plan:S.sel===x.id,room:0};
+ ctx.stress=Math.max(0,Math.min(100,Math.round(4+t*7+(al[0]==='crackdown'?10:0)+(ev.k==='crack'?8:0)+S.su/6-(ctx.plan?8:0)-(S.cov>0?3:0))));
  if(!foot&&S.pk.bag>0&&S.pk.seat>0&&S.pk.comp>0)ae('stat','smug_split',1);
- const tip=(S.tr[c]||0)>=1?'<div class="rx">A believer you know sends word: '+esc(al[1].toLowerCase())+'.</div>':'';
- xshow('<h3>\uD83D\uDEC2 Border \u00B7 '+esc(nm)+'</h3><div>'+(al[0]==='crackdown'?'Extra guards stand by the road and a dog strains on its leash.':al[0]==='quiet'?'The line is short and the guards look bored.':'A short line of vehicles waits at the barrier.')+'</div>'+tip+'<div class="pp">You carry <b>'+S.b+'</b> Bible'+(S.b===1?'':'s')+'. Your trip: <b>'+st.e+' '+esc(st.n)+'</b></div>'
-  +'<button data-a="go">\uD83D\uDEC2 Go through the checkpoint<small>Answer three questions. A search may follow.</small></button>'
-  +'<button data-a="quiet"'+(night?'':' style="opacity:.5"')+'>\uD83C\uDF19 Cross quietly at night<small>'+(night?'Slip across the border strip. No questions, but a patrol is a bigger risk.':'Only possible between 8 PM and 5 AM.')+'</small></button>'
-  +(ctx.back?'<button data-a="back" style="background:#5a3a1d">\u21A9 Turn back<small>Return to the other side and think again. You keep your Bibles.</small></button>':''));
- XH=a=>{if(a==='go')askQ();else if(a==='quiet'){if(night)quietGame();else say('Wait until after 8 PM')}else if(a==='back')turnBack()}}
-function turnBack(){const bk=ctx&&ctx.back,nm=ctx?ctx.nm:'';endX();lastChk=0;ae('stat','smug_abort',1);jr('Turned back at the border of '+nm+' to think again');
- if(bk){try{teleport(bk[0],bk[1])}catch(e){}say('You turned back. Your Bibles are still with you.')}else say('You pull back from the checkpoint. Your Bibles are still with you.')}
+ const kn=known(x),tip=kn?'<div class="rx">A believer you know sends word: '+esc(al[1].toLowerCase())+'.</div>':'',evl=(ev.k!=='none'&&(kn||x.ty!=='green'))?'<div class="rx">'+ev.i+' '+esc(ev.t)+'</div>':'';
+ const green=x.ty==='green',can=nightable(x),nd=can?nightD(x,ev):0;
+ let h='<h3>🛂 '+(XTY[x.ty]?XTY[x.ty][0]+' ':'')+esc(x.n)+' · '+esc(nm)+'</h3><div>'+esc(sceneTxt(x,al))+'</div>'+evl+tip
+  +'<div class="pp">You carry <b>'+S.b+'</b> Bible'+(S.b===1?'':'s')+'. Your trip: <b>'+st.e+' '+esc(st.n)+'</b>'+(ctx.plan?'<br>📍 You planned to cross here. You know your story well.':'')+'</div>'
+  +(green?'<div class="pp">No booth means no search, but patrols walk the line. Night dash: <b>'+ndLabel(nd)+'</b></div>':'<div class="pp">'+cat[2]+' Gate risk: <b>'+cat[1]+'</b> · about '+bandTxt(x,R0.loss)+' chance of losing Bibles'+(can?'<br>🌙 Night dash: <b>'+ndLabel(nd)+'</b>':'')+'</div>')+meter(ctx.stress);
+ if(!green)h+='<button data-a="go">🛂 Approach the gate<small>'+(['road','bridge','pass'].indexOf(x.ty)>=0?'Choose a lane, then answer '+(t+2)+' steps. A search may follow.':'Answer '+(t+2)+' steps. A search may follow.')+'</small></button>';
+ if(can)h+='<button data-a="quiet"'+(night||green?'':' style="opacity:.5"')+'>'+(green&&!night?'☀️ Dash across in daylight':'🌙 '+(green?'Dash across the border':'Cross quietly at night'))+'<small>'+(night?'Slip across the border strip. No questions, but a patrol is a bigger risk.':green?'Daylight makes it harder: faster patrols and more dashes.':'Only possible between 8 PM and 5 AM.')+'</small></button>';
+ if(ctx.back)h+='<button data-a="back" style="background:#5a3a1d">↩ Turn back<small>Return to the other side and think again. You keep your Bibles.</small></button>';
+ xshow(h);
+ XH=a=>{if(a==='go')lanes();else if(a==='quiet'){if(night||green)quietGame();else say('Wait until after 8 PM')}else if(a==='back')turnBack()}}
+function sceneTxt(x,al){
+ const T={road:'Barriers, a booth and a line of vehicles.',bridge:'A long bridge ends in a barrier and a glass booth.',rail:'The train stops at the border station. Officers walk the carriages.',pass:'A high pass. A lone barrier and a small hut sit in the wind.',air:'Passport control: rows of desks under bright lights, a camera over each one.',sea:'A ramp, a customs shed and uniformed men at the foot of it.',arr:'You are brought up to a border post.',green:x.air?'No airfield, no tower. Radar may still have seen you.':'No booth, no barrier: a fence line, a dirt track and a watchtower in the distance.'};
+ return T[x.ty]+' '+(al[0]==='crackdown'?'Extra guards stand by and a dog strains on its leash.':al[0]==='quiet'?'The guards look bored.':'')}
+function tbar(s){return(!s||!S.nt)?'':'<div style="height:8px;background:#0d151c;border-radius:5px;overflow:hidden;margin-top:10px"><div id="smgTbi" style="width:100%;height:100%;background:#4aa3ff"></div></div><div style="font-size:11px;opacity:.7">Answer before the bar runs out</div>'}
+function runT(s){clrT();if(!s||!S.nt)return;let l=s;tmr=setInterval(()=>{l-=.1;const e=$('smgTbi');if(e){e.style.width=Math.max(0,l/s*100)+'%';if(l/s<.3)e.style.background='#e74c3c'}if(l<=0){clrT();if(XH)XH('__t')}},100)}
+function meter(v){const col=v<35?'#2ecc71':v<65?'#f1c40f':'#e74c3c';return'<div style="margin-top:10px;font-size:12px">😰 Nerves <b>'+(v<35?'steady':v<65?'tense':v<85?'shaking':'about to break')+'</b> ('+Math.round(v)+')</div><div style="height:10px;background:#0d151c;border-radius:6px;overflow:hidden"><div style="width:'+Math.min(100,v)+'%;height:100%;background:'+col+'"></div></div>'}
+function lanes(){
+ const x=ctx.x;
+ if(['road','bridge','pass'].indexOf(x.ty)<0){buildDeck();askQ();return}
+ const K=[['relaxed',.8,['A guard scrolls on his phone and waves cars through.','The guard at the front barely looks up.']],['normal',1,['Papers, a nod, and the next car.','A guard checks each paper and compares the faces.']],['strict',1.3,['Every trunk is open and the guard has a clipboard.','Two guards stand here and talk to each car for minutes.']],['dog',1.2,['A handler walks a dog along the cars in this lane.','Claws click on the pavement: a dog works this lane.']]],
+  cls=shuf(K).slice(0,3),w=ctx.foot?'Window':'Lane';
+ xshow('<h3>🚧 '+esc(x.n)+'</h3><div>The line is moving. Watch the guards, then pick where to wait. You cannot change once you roll forward.</div>'+cls.map((k,i)=>'<button data-a="'+i+'">'+w+' '+'ABC'[i]+'<small>'+esc(k[2][Math.floor(Math.random()*2)])+'</small></button>').join('')+tbar(8)+meter(ctx.stress));
+ XH=a=>{clrT();let k;if(a==='__t'){k=cls[Math.floor(Math.random()*3)];ctx.stress=Math.min(100,ctx.stress+10);ctx.rx='You froze and the line pushed you into a lane.'}else k=cls[+a];
+  ctx.lm=k[1];if(k[0]==='dog')ctx.dp=1;if(k[0]==='relaxed'&&a!=='__t'){ae('stat','smug_lane',1);ctx.rx='A good lane. The guard is not paying much attention.'}else if(k[0]==='strict'&&a!=='__t')ctx.rx='This lane is slow. The guard is checking everything.';else if(k[0]==='dog'&&a!=='__t')ctx.rx='A dog is working this lane.';
+  buildDeck();askQ()};
+ runT(8)}
+function buildDeck(){
+ const t=ctx.t,x=ctx.x,total=t+2,need=total-1;
+ let qs=shuf(['stay','bag','where','know','phone','papers','cover'].concat(ctx.foot?[]:['vehicle']));
+ const evs=[];if(ctx.dp>=.5&&Math.random()<.8)evs.push('dogev');if(x.tr>=3&&Math.random()<.55)evs.push('nerv');if(t>=2&&x.g>=3&&wallet()>=40&&Math.random()<.5)evs.push('bribe');
+ const e2=shuf(evs).slice(0,Math.min(2,need-1)),mid=shuf(qs.slice(0,need-e2.length).concat(e2));
+ if(mid.indexOf('stay')>=0&&t>=2){const si=mid.indexOf('stay');let ri=mid.length-1;if(ri===si)ri--;if(ri>=0){mid.splice(ri,1);mid.push('cb')}}
+ ctx.deck=['purpose'].concat(mid)}
 function askQ(){
- if(ctx.q>=3){decide();return}
- const st=STORY[S.cv],ks=Object.keys(STORY).filter(k=>k!==S.cv),o=STORY[ks[Math.floor(Math.random()*ks.length)]],gift=(S.cv==='fam'||S.cv==='aid')?1:-1;
- const Q=[['\u201CWhat is the purpose of your visit?\u201D',[[st.why,1],[o.why,-1],['That is private',-1]]],
-  ['\u201CHow long will you stay?\u201D',[[st.stay,1],[o.stay,-1],['As long as I can',-1]]],
-  ['\u201CWhat is in your bag and your vehicle?\u201D',[['Just what I need for the trip',1],[S.cv==='fam'||S.cv==='aid'?'Gifts for friends':'Gifts and books for friends',gift],['Nothing at all',-1]]]][ctx.q];
- const opts=shuf(Q[1]);
- xshow('<h3>\uD83D\uDEC2 '+esc(ctx.nm)+' \u00B7 question '+(ctx.q+1)+' of 3</h3>'+(ctx.rx?'<div class="rx">'+esc(ctx.rx)+'</div>':'')+'<div class="pp">\uD83D\uDCC4 Your papers: <b>'+esc(st.paper)+'</b></div><div>\uD83D\uDC82 '+Q[0]+'</div>'+opts.map((x,i)=>'<button data-a="'+i+'">'+esc(cap1(x[0]))+'</button>').join(''));
- XH=a=>{const v=opts[+a][1];if(v>0)ctx.good++;else if(v<0)ctx.bad++;ctx.q++;ctx.rx=v>0?'The guard nods and stamps something.':v<0?'He frowns and writes a note.':'He raises an eyebrow, then moves on.';askQ()}}
+ if(ctx.stress>=100){ctx.rx='Your hands are shaking and the guard has noticed.';decide();return}
+ if(ctx.q>=ctx.deck.length){decide();return}
+ if(ctx.stress>=75&&!ctx.room){ctx.room=1;sideRoom();return}
+ STEP[ctx.deck[ctx.q]]()}
+// o: [text, v (1 good, 0 neutral, -1 bad), what happens, nerves change, optional function that can change all of that]
+function ask(body,opts,o){
+ o=o||{};const secs=o.secs!==undefined?o.secs:Math.max(5,11-ctx.t*1.5),op=o.shuf===false?opts:shuf(opts),st=STORY[S.cv];
+ xshow('<h3>🛂 '+esc(ctx.nm)+' · '+(o.noadv?'a side room':'step '+(ctx.q+1)+' of '+ctx.deck.length)+'</h3>'+(ctx.rx?'<div class="rx">'+esc(ctx.rx)+'</div>':'')+(o.papers===false?'':'<div class="pp">📄 Your papers: <b>'+esc(st.paper)+'</b></div>')+body+op.map((q,i)=>'<button data-a="'+i+'">'+esc(cap1(q[0]))+'</button>').join('')+tbar(secs)+meter(ctx.stress));
+ XH=a=>{clrT();let v,rx,ds;
+  if(a==='__t'){v=-1;rx='You hesitate too long. The guard stares at you.';ds=16}
+  else{const q=op[+a];v=q[1];rx=q[2]||(v>0?'The guard nods and stamps something.':v<0?'He frowns and writes a note.':'He raises an eyebrow, then moves on.');ds=q[3]!==undefined?q[3]:(v>0?-5:v<0?12:3);if(q[4]){const r=q[4]();if(r){v=r.v;rx=r.rx;ds=r.ds}}if(o.cb)o.cb(q)}
+  if(v>0)ctx.good++;else if(v<0)ctx.bad++;ctx.stress=Math.max(0,Math.min(100,ctx.stress+ds));ctx.rx=rx;if(!o.noadv)ctx.q++;
+  if(o.after)o.after(v);askQ()};
+ runT(secs)}
+const oth=()=>{const ks=Object.keys(STORY).filter(k=>k!==S.cv);return STORY[ks[Math.floor(Math.random()*ks.length)]]};
+const PLACE={tour:'A hotel in the capital',fam:'With my friend and his family',aid:'In the aid group\u2019s house',stu:'In the school dorm'};
+const KNOW={tour:'Nobody, I travel alone',fam:'My friend. His name is on my invitation',aid:'The aid group\u2019s staff',stu:'My teacher and my classmates'};
+const STEP={
+ purpose(){const st=STORY[S.cv],o=oth();ask('<div>👮 “What is the purpose of your visit?”</div>',[[st.why,1],[o.why,-1],['That is private',-1,'He stiffens. “Everyone has something to hide.”',16]])},
+ stay(){const st=STORY[S.cv],o=oth();ask('<div>👮 “How long will you stay?”</div>',[[st.stay,1],[o.stay,-1],['As long as I can',-1,'“As long as you can?” He writes that down.',16]],{cb:q=>{ctx.said.stay=q[0]}})},
+ bag(){const st=STORY[S.cv],gift=(S.cv==='fam'||S.cv==='aid')?1:-1;ask('<div>👮 “What is in your bag and your vehicle?”</div>',[['Just what I need for the trip',1],[(S.cv==='fam'||S.cv==='aid')?'Gifts for friends':'Gifts and books for friends',gift],['Nothing at all',-1,'He glances at your bag. “Nothing?”',16]])},
+ where(){ask('<div>👮 “Where will you sleep?”</div>',[[PLACE[S.cv],1],['A friend I met online',-1,'“Online? Who is he?”'],['I have not booked anything yet',-1,'“No booking? Then where will you sleep?”']])},
+ know(){ask('<div>👮 “Who do you know here?”</div>',[[KNOW[S.cv],1],['Some local Christians',-1,'His pen stops. “Christians? Which ones?”',24],['People I will meet',-1]])},
+ phone(){ask('<div>👮 “Hand me your phone.”</div>',[['Hand it over calmly',1,'He scrolls for a minute and gives it back.',-3],['Say it is broken',-1,'“Broken? Then it will not mind if I look.”',18],['Ask why he needs it',0,'“Just routine.” He glances at it and hands it back.',8]])},
+ cover(){ask('<div>👮 “Open the bag. Everything on the table.”</div>',[['Open it slowly and talk about the trip',1,'You chat while he looks. It all seems ordinary.',-4],[S.cov>0?'Pull out the clothes and snacks on top first':'Pull out whatever is on top',S.cov>0?1:-1,S.cov>0?'Ordinary things pile up on the table. He loses interest.':'There is nothing on top to hide anything. He digs deeper.',S.cov>0?-6:14],['Refuse to open it',-1,'“Then you are not going anywhere.”',24]])},
+ vehicle(){ask('<div>👮 “Whose vehicle is this?”</div>',[['It is mine. The registration is in the glove box',1],['A friend lent it to me',-1,'“Then where is the letter from your friend?”'],['I do not know. I just drive it',-1]])},
+ cb(){const st=STORY[S.cv],o=oth(),w=()=>ctx.said.stay&&ctx.said.stay!==st.stay?{v:-1,rx:'“That is not what you told me before.”',ds:22}:null;
+  ask('<div>👮 He flips back through his notes. “Remind me: how long will you stay?”</div>',[[st.stay,1,null,undefined,w],[o.stay,-1,null,undefined,w],['I already told you',0,'“Tell me again.” He waits.',10,w]])},
+ papers(){
+  const st=STORY[S.cv],d=new Date(),f=t=>t.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}),days=[7,5,21,120][['tour','fam','aid','stu'].indexOf(S.cv)],pu={tour:'Tourism',fam:'Family and friends',aid:'Aid work',stu:'Language study'},day=864e5;
+  const L=[['Entry date',f(d)],['Valid until',f(new Date(d.getTime()+days*day))],['Days allowed',String(days)],['Purpose',pu[S.cv]]],bad=Math.random()<.55?Math.floor(Math.random()*4):-1;
+  if(bad===0)L[0][1]=f(new Date(d.getTime()-6*day));else if(bad===1)L[1][1]=f(new Date(d.getTime()-2*day));else if(bad===2)L[2][1]=String(days+10);else if(bad===3){const o=oth(),k=Object.keys(STORY).find(q=>STORY[q]===o);L[3][1]=pu[k]}
+  const opts=L.map((r,i)=>[r[0]+': '+r[1],i===bad?1:-1,i===bad?'You spot the mistake and quietly point it out. He sighs but corrects it. At least you look honest.':'The guard’s finger lands on the line you missed.',i===bad?4:bad<0?10:16]);
+  opts.push(['Everything is in order',bad<0?1:-1,bad<0?'He checks and nods. Nothing wrong.':'He finds the mistake in seconds. “Is this a joke?”',bad<0?-6:22]);
+  ask('<div>👮 He holds out your papers. “Check them. Is anything wrong?”</div><div class="pp">Your visa says <b>'+esc(st.paper)+'</b>.<br>Entry date plus days allowed should equal Valid until. The purpose should match.</div>',opts,{shuf:false,papers:false,secs:Math.max(7,13-ctx.t*1.5)})},
+ dogev(){ask('<div>🐕 A handler leads a dog down the line. It slows beside your door.</div>',[['Stay still and breathe slowly',1,'The dog sniffs, then moves on. Your heart is pounding.',-8],['Look away and fidget',-1,'The handler glances at your hands.',14],['Step back from the vehicle',-1,'“Stay where you are!”',18]],{papers:false,secs:6})},
+ nerv(){ask('<div>🚨 A traveller two cars ahead is pulled out of line, pale and stammering. The guards look down the queue.</div>',[['Keep your eyes forward',1,'You wait. They take him inside.',-3],['Glance at him, then look away',0,'A guard notices you looking.',8],['Get out to help him',-1,'A guard shouts at you to get back in line.',20]],{papers:false,secs:6,after:()=>{ctx.em=Math.min(1.2,ctx.em*1.06)}})},
+ bribe(){const amt=Math.max(30,Math.round(FINE[ctx.t]*.12/10)*10);ask('<div>👮 “Some fees can make things go faster,” he says, rubbing two fingers together.</div><div class="rx">The believers you know say a bribe can open a door or close it for good.</div>',[['Politely decline',0,'He shrugs, a little colder.',6],['Pay $'+amt,0,'',0,()=>{if(wallet()<amt)return{v:-1,rx:'You do not have enough, and he notices.',ds:14};pay(amt);if(Math.random()<.6){ctx.bm=.55;return{v:1,rx:'The note disappears. His voice softens.',ds:-8}}return{v:-1,rx:'He smiles coldly. “Now I must look closer.”',ds:26}}],['Pretend you do not understand',0,'He waits, then waves it off.',4]],{papers:false,secs:8})}};
+function sideRoom(){
+ ask('<div>🚪 “Come with me.” A guard walks you to a small room with a table and a single lamp. He leaves you alone for a minute.</div>',[['Sit quietly and slow your breathing',1,'The minute passes. Your hands steady.',-22],['Pace and watch the door',-1,'A camera watches you from the corner.',10],['Pray quietly',1,'A quiet peace settles over you.',-20]],{noadv:true,papers:false,secs:9,after:v=>{if(v>0)ae('stat','smug_room',1)}})}
 function decide(){
- const ch=sChance(ctx.c,ctx.t,ctx.good,ctx.bad),c=ctx.c,nm=ctx.nm,n=S.b,good=ctx.good;
+ clrT();const c=ctx.c,t=ctx.t,nm=ctx.nm,n=S.b,x=ctx.x,p=xParts(x,ctx.ev);
+ let ch=sChance(c,t,ctx.good,ctx.bad)*p.gm*p.tm*p.rm*p.em*ctx.lm*ctx.bm*(1+ctx.stress/150)*ctx.em;
+ if(ctx.stress>=100)ch=Math.max(ch,.85);ch=Math.max(.03,Math.min(.95,ch));
  if(Math.random()<ch){search();return}
- if(good>=3)ae('stat','smug_calm',1);
+ if(ctx.bad===0&&ctx.good>=3)ae('stat','smug_calm',1);if(ctx.stress<25)ae('stat','smug_nerve',1);
  endX();passed(c,nm,false,n,ch>.4)}
 async function search(){
  const c=ctx.c,t=ctx.t,nm=ctx.nm,foot=ctx.foot,al=ctx.al,sl=foot?{bag:S.b,seat:0,comp:0}:{bag:S.pk.bag,seat:S.pk.seat,comp:S.pk.comp},ids=foot?['bag']:['bag','seat','comp'],L=[],lost={};
- const dog=t>=3||al[0]==='crackdown'||Math.random()<.2,NM={bag:'bag',seat:'seats',comp:'trunk and the underside'};
+ const dog=Math.random()<(ctx.dp!==undefined?ctx.dp:(t>=3||al[0]==='crackdown'?1:.2)),NM={bag:'bag',seat:'seats',comp:'trunk and the underside'};
  S.hide=Date.now()+90000;S.srch=(S.srch||0)+1;
  const draw=()=>xshow('<h3>\uD83D\uDD26 Searched at the border of '+esc(nm)+'</h3>'+(dog?'<div>\uD83D\uDC15 A dog sniffs around the vehicle.</div>':'')+L.map(x=>'<div style="margin-top:4px">'+x+'</div>').join(''));
  L.push((ctx.rx?esc(ctx.rx)+' ':'')+'\uD83D\uDC82 \u201CStep out. Open everything.\u201D');draw();
  for(const k of ids){await sleep(1500);if(!ctx)return;const n=sl[k];let hit=false;
-  if(n>0){let p=DET[k]*(.7+.6*n/CAP[k])*(1+S.su/200)*(dog?DOGF[k]:1);if(S.cov>0&&k!=='comp')p*=.7;hit=Math.random()<Math.min(.95,p)}
+  if(n>0){let p=DET[k]*(.7+.6*n/CAP[k])*(1+S.su/200)*(1+(ctx.stress||0)/250)*(dog?DOGF[k]:1);if(S.cov>0&&k!=='comp')p*=.7;hit=Math.random()<Math.min(.95,p)}
   if(hit){lost[k]=n;L.push('\uD83D\uDD34 The '+NM[k]+': '+n+' Bible'+(n===1?'':'s')+' found.')}else L.push('\uD83D\uDFE2 The '+NM[k]+(n>0?': he looks through it and moves on.':': nothing but ordinary things.'));draw()}
  if(S.cov>0)S.cov--;
  await sleep(1200);if(!ctx)return;
@@ -4735,22 +4959,26 @@ async function search(){
  if(tl>0){loseBibles(lost,foot);caught(c,t,nm,tl,S.b>0)}else{S.cl++;ae('stat','smug_close',1);passed(c,nm,false,S.b,true)}}
 function loseBibles(lost,foot){load();if(foot||lost.bag&&foot){S.pk={bag:0,seat:0,comp:0}}else for(const k in lost)S.pk[k]=Math.max(0,S.pk[k]-lost[k]);sync();save()}
 function quietGame(){
- const t=ctx.t,c=ctx.c,nm=ctx.nm;let bx=10,dir=1,done=0,spd=36+t*12,life=0,over=false;
- xshow('<h3>\uD83C\uDF19 Slipping across \u00B7 '+esc(nm)+'</h3><div>A searchlight sweeps the border strip. Tap <b>RUN</b> only while the light is far from you. Make 3 dashes.</div><div id="smgTr" style="position:relative;height:46px;background:#0d151c;border-radius:8px;margin:10px 0;overflow:hidden"><div id="smgBm" style="position:absolute;top:0;bottom:0;width:26%;background:rgba(255,240,170,.55);left:0"></div><div style="position:absolute;left:50%;top:7px;font-size:24px;transform:translateX(-50%)">\uD83D\uDEB6</div></div><div id="smgDs">Dashes: 0 / 3</div><button data-a="run">\uD83C\uDFC3 RUN</button><button data-a="x" style="background:#5a3a1d">\u21A9 Turn back</button>');
- const iv=setInterval(()=>{if(over)return;if(!ctx||!XO||XO.style.display==='none'){clearInterval(iv);return}life+=.03;bx+=dir*spd*.03;if(bx>=100){bx=100;dir=-1}if(bx<=0){bx=0;dir=1}const bm=$('smgBm');if(bm)bm.style.left=(bx-13)+'%';if(life>22){over=true;clearInterval(iv);spotted('You hesitated too long.')}},30);
- function spotted(why){const n=S.b;endX();loseBibles({bag:n},true);ae('stat','smug_spotted',1);caught(c,t,nm,n,false,1.5,why+' A patrol caught you in the light.')}
+ const t=ctx.t,c=ctx.c,nm=ctx.nm,x=ctx.x,day=!(tod>=20||tod<5),nd=Math.min(.98,nightD(x,ctx.ev)*(day?1.35:1)),need=3+(nd>=.55?1:0)+(day?1:0),bw=ctx.ev.k==='power'&&!day?15:day?20:26;
+ let bx=10,dir=1,done=0,spd=28+nd*70,life=0,over=false;
+ xshow('<h3>'+(day?'☀️ Dashing across':'🌙 Slipping across')+' · '+esc(nm)+'</h3><div>'+(day?'A patrol walks the line in daylight. Tap <b>RUN</b> only while the patrol is far from you.':'A searchlight sweeps the border strip. Tap <b>RUN</b> only while the light is far from you.')+' Make '+need+' dashes. Difficulty: <b>'+ndLabel(nd)+'</b>.</div><div id="smgTr" style="position:relative;height:46px;background:#0d151c;border-radius:8px;margin:10px 0;overflow:hidden"><div id="smgBm" style="position:absolute;top:0;bottom:0;width:'+bw+'%;background:rgba(255,240,170,.55);left:0"></div><div style="position:absolute;left:50%;top:7px;font-size:24px;transform:translateX(-50%)">🚶</div></div><div id="smgDs">Dashes: 0 / '+need+'</div><button data-a="run">🏃 RUN</button><button data-a="x" style="background:#5a3a1d">↩ Turn back</button>');
+ const iv=setInterval(()=>{if(over)return;if(!ctx||!XO||XO.style.display==='none'){clearInterval(iv);return}life+=.03;bx+=dir*spd*.03;if(bx>=100){bx=100;dir=-1}if(bx<=0){bx=0;dir=1}const bm=$('smgBm');if(bm)bm.style.left=(bx-bw/2)+'%';if(life>22){over=true;clearInterval(iv);spotted('You hesitated too long and a patrol caught you.')}},30);
+ function spotted(why){const n=S.b;endX();loseBibles({bag:n},true);ae('stat','smug_spotted',1);caught(c,t,nm,n,false,1.5,why)}
  XH=a=>{if(over)return;if(a==='x'){over=true;clearInterval(iv);turnBack();return}
-  if(a!=='run')return;if(Math.abs(bx-50)>=24){done++;spd*=1.18;const d=$('smgDs');if(d)d.textContent='Dashes: '+done+' / 3';if(done>=3){over=true;clearInterval(iv);endX();ae('stat','smug_quiet',1);passed(c,nm,false,S.b,false,'You crossed unseen in the dark.')}}
-  else{over=true;clearInterval(iv);spotted('The light swept over you.')}}}
+  if(a!=='run')return;if(Math.abs(bx-50)>=bw/2-1){done++;spd*=1.18;const d=$('smgDs');if(d)d.textContent='Dashes: '+done+' / '+need;if(done>=need){over=true;clearInterval(iv);endX();ae('stat','smug_quiet',1);passed(c,nm,false,S.b,false,day?'You slipped across while the patrol was looking elsewhere.':'You crossed unseen in the dark.')}}
+  else{over=true;clearInterval(iv);spotted(day?'The patrol saw you in the open and caught you.':'The searchlight swept over you and a patrol caught you.')}}}
+function recX(r){if(!lastX)return;if(lastX.id==='green'){if(r==='p')ae('stat','smug_green',1);return}if(lastX.id==='arr')return;
+ const h=S.x[lastX.id]=S.x[lastX.id]||{n:0,c:0};h.n++;if(r==='c')h.c++;ae('max','smug_xuniq',Object.keys(S.x).length);
+ if(r==='p'){if(lastRk<.12)ae('stat','smug_lowx',1);if(lastRk>=.25)ae('stat','smug_hix',1);if(S.sel===lastX.id)ae('stat','smug_plan',1)}}
 function passed(c,nm,skip,n,close,msg){
- load();n=n||S.b;S.tp++;S.st++;S.su=Math.min(100,S.su+6);ae('stat','smug_trip',1);ae('max','smug_streak',S.st);
+ load();n=n||S.b;recX('p');S.tp++;S.st++;S.su=Math.min(100,S.su+6);ae('stat','smug_trip',1);ae('max','smug_streak',S.st);
  if(!S.cs.includes(c)){S.cs.push(c);ae('max','smug_ctry',S.cs.length)}
  let intro='';if(!S.tr[c]){S.tr[c]=1;roughPt(c);intro=' A local believer finds you quietly and teaches you a greeting (see MENU > My Ministry > Bible smuggling). A hidden church is not far: follow the amber arrow.';ae('max','smug_trust',1);jr('A local believer in '+nm+' offered to help me deliver Bibles')}
- jr('Crossed into '+nm+' carrying '+n+' Bible'+(n===1?'':'s'));save();
+ jr('Crossed into '+nm+(lastX&&lastX.id!=='green'&&lastX.id!=='arr'?' at '+lastX.n:'')+' carrying '+n+' Bible'+(n===1?'':'s'));save();
  try{banner(msg?'SLIPPED ACROSS':close?'CLOSE CALL':'CHECKPOINT PASSED',esc(msg?msg+intro:close?'They went through your things and let you through.'+intro:'The guard waved you through.'+intro),6500)}catch(e){}
 }
 function caught(c,t,nm,n,partial,mult,why){
- load();S.st=0;S.cg++;S.su=Math.min(100,S.su+25);S.wt[c]=Date.now();S.hide=Date.now()+90000;ae('stat','smug_caught',1);const mode=police();let msg=(why?why+' ':'')+'The guards found '+n+' Bible'+(n===1?'':'s')+' and took '+(n===1?'it':'them')+'.'+(partial&&S.b>0?' The rest stayed hidden.':'');
+ load();recX('c');S.st=0;S.cg++;S.su=Math.min(100,S.su+25);S.wt[c]=Date.now();S.hide=Date.now()+90000;ae('stat','smug_caught',1);const mode=police();let msg=(why?why+' ':'')+'The guards found '+n+' Bible'+(n===1?'':'s')+' and took '+(n===1?'it':'them')+'.'+(partial&&S.b>0?' The rest stayed hidden.':'');
  if(mode>=2){const f=Math.min(Math.round(FINE[t]*(mult||1)),wallet());pay(f);msg+=' Fine: $'+f+'.';if(t>=3||(mult>1&&t>=2)){let held=false;try{held=!!(window.gcJailGo&&gcJailGo(2,f,'Carrying banned Bibles'))}catch(e){}if(held)msg+=' You were held for a short while.'}else msg+=' You were warned and sent on your way.'}
  else msg+=' You were given a warning and sent on your way.';
  jr('Bibles were taken at the border of '+nm+' ('+n+' lost)');save();try{banner('BIBLES TAKEN',esc(msg),7000)}catch(e){}
@@ -4837,12 +5065,50 @@ setInterval(()=>{try{if(typeof paused!=='undefined'&&paused)return;load();const 
 setInterval(()=>{try{load();if(S.su>0){S.su=Math.max(0,S.su-3);save()}}catch(e){}},60000);
 // ---------- panel ----------
 const pop=document.createElement('div');pop.id='smgPop';pop.className='pop';pop.innerHTML='<div class="popCard" style="width:min(480px,100%)"><h2>\uD83D\uDCD6 Bible smuggling <button class="x" data-x>Close</button></h2><div id="smgBody"></div></div>';document.body.appendChild(pop);
-const css=document.createElement('style');css.textContent='#smgPop .sr{background:#1f2a33;border-radius:10px;padding:9px 11px;margin:7px 0;font-size:13px;line-height:1.45}#smgPop .sr button{margin:4px 4px 0 0}#smgPop .on{outline:2px solid #ffd447}#smgPop small{opacity:.78;display:block}#smgPop .dim{opacity:.5}';document.head.appendChild(css);
+const css=document.createElement('style');css.textContent='#smgPop .sr{background:#1f2a33;border-radius:10px;padding:9px 11px;margin:7px 0;font-size:13px;line-height:1.45}#smgPop .sr button{margin:4px 4px 0 0}#smgPop .on{outline:2px solid #ffd447}#smgPop small{opacity:.78;display:block}#smgPop .dim{opacity:.5}#smgPop .xr{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border-radius:10px;border:2px solid #fff;background:#1d3a52;color:#fff;font:600 13px system-ui}#smgPop .xr small{opacity:.8}#smgPop .gg{height:8px;background:#0d151c;border-radius:5px;overflow:hidden;margin:6px 0 3px}#smgPop .gg i{display:block;height:100%}#smgPop .bd{font-size:12px}#smgPop .xbk{margin-bottom:4px}#smgPop select{padding:8px;border-radius:8px;background:#0f1a24;color:#fff;border:2px solid #8fb4d1;font:600 13px system-ui;margin-bottom:6px}#smgPop .fa{display:flex;gap:6px;font-size:13px;margin-top:4px;align-items:baseline}';document.head.appendChild(css);
 function nearBuy(){const x=P.position.x,z=P.position.z;let ok=false;chunks.forEach(ch=>{if(ok)return;for(const p of ch.polys||[]){if(!p.bk||!BUYIN.has(p.bk))continue;if(bdist(p,x,z)<14){ok=true;break}}});return ok}
 const cap=()=>CAP[S.m];
-function render(){
+// ---------- v134: the crossing planner (in the Bible smuggling panel) ----------
+const UI={v:'main',f:'',s:'near',id:'',m:8};let lastV='';
+const myLL=()=>{const q=pos();return toLL(q.x,q.z)};
+function dKm(m){return m<950?Math.max(10,Math.round(m/10)*10)+' m':m<9950?(m/1000).toFixed(1)+' km':Math.round(m/1000).toLocaleString()+' km'}
+const gauge=v=>'<div class="gg"><i style="width:'+Math.min(100,Math.round(v/.6*100))+'%;background:'+rk(v)[3]+'"></i></div>';
+const badge=(x,v)=>{const r=rk(v);return r[2]+' <b>'+r[1]+'</b> · about '+bandTxt(x,v)};
+function renderXL(){
+ const ll=myLL(),all=XC.map(x=>({x,r:riskOf(x),d:hav(ll[0],ll[1],x.la,x.lo)})),ctrs=[...new Set(XC.map(x=>x.c))].sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));
+ const L=all.filter(o=>!UI.f||o.x.c===UI.f),safest=L.slice().sort((a,b)=>a.r.loss-b.r.loss||a.d-b.d)[0];
+ L.sort(UI.s==='safe'?(a,b)=>a.r.loss-b.r.loss||a.d-b.d:(a,b)=>a.d-b.d);
+ let h='<button data-xb="1" class="xbk">← Back</button><div class="sr"><b>📍 Border crossings</b><small>Where you cross matters. Every crossing has its own guards, equipment and traffic, so the same Bibles can be fairly safe at one gate and a gamble at another. Ratings assume you carry '+(S.b>0?S.b+' Bibles':'20 Bibles (you carry none right now)')+'. Positions are approximate. Believers you know make the numbers sharper.</small></div>';
+ h+='<div class="sr">Show <select data-xf="1"><option value="">All countries</option>'+ctrs.map(c=>'<option value="'+c+'"'+(UI.f===c?' selected':'')+'>'+esc(nameOf(c))+'</option>').join('')+'</select><br><button data-xs="near" class="'+(UI.s==='near'?'on':'')+'">Nearest first</button><button data-xs="safe" class="'+(UI.s==='safe'?'on':'')+'">Safest first</button><small>🟢 low · 🟡 moderate · 🟠 high · 🔴 extreme: the chance of losing Bibles at the gate</small></div>';
+ if(safest)h+='<button class="xr" data-xi="'+safest.x.id+'">⭐ Safest'+(UI.f?' in '+esc(nameOf(UI.f)):' anywhere')+' today: <b>'+esc(safest.x.n)+'</b><small>'+esc(nameOf(safest.x.c))+' · '+dKm(safest.d)+' away</small><span class="bd">'+badge(safest.x,safest.r.loss)+'</span></button>';
+ L.slice(0,UI.m).forEach(o=>{const x=o.x,ty=XTY[x.ty];h+='<button class="xr" data-xi="'+x.id+'">'+ty[0]+' <b>'+esc(x.n)+'</b>'+(S.sel===x.id?' 📍':'')+'<small>'+esc(nameOf(x.c))+' · '+(x.fr?'from '+esc(x.fr)+' · ':'')+ty[1]+' · '+dKm(o.d)+' away</small>'+gauge(o.r.loss)+'<span class="bd">'+badge(x,o.r.loss)+'</span></button>'});
+ if(L.length>UI.m)h+='<button data-xm="1">Show more ('+(L.length-UI.m)+')</button>';
+ $('smgBody').innerHTML=h}
+function renderXD(){
+ const x=XC.find(q=>q.id===UI.id);if(!x){UI.v='xl';return renderXL()}
+ const r=riskOf(x),ll=myLL(),d=hav(ll[0],ll[1],x.la,x.lo),ty=XTY[x.ty],L=lvl(S.tr[x.c]||0),cat=rk(r.loss),H=S.x[x.id],dk=dayKey();S.rdy=S.rdy||{};
+ if(S.rdy[x.id]!==dk){S.rdy[x.id]=dk;ae('stat','smug_risk',1);save()}
+ const row=(a,b)=>'<div class="fa"><span style="flex:1">'+a+'</span><b>'+b+'</b></div>';
+ let h='<button data-xb="1" class="xbk">← All crossings</button><div class="sr"><b>'+ty[0]+' '+esc(x.n)+'</b>'+(S.sel===x.id?' 📍':'')+'<small>'+esc(nameOf(x.c))+' · '+(x.fr?'from '+esc(x.fr)+' · ':'')+ty[1]+' · '+dKm(d)+' away</small></div>';
+ h+='<div class="sr on" style="outline-color:'+cat[3]+'"><div style="font-size:18px">'+cat[2]+' <b>'+cat[1]+' RISK</b></div>'+gauge(r.loss)+'<small>About <b>'+bandTxt(x,r.loss)+'</b> chance of losing Bibles at this gate, assuming '+(S.b>0?S.b+' Bibles':'20 Bibles')+'.</small></div>';
+ h+='<div class="sr">'+row('Chance of a search',bandTxt(x,r.ch))+row('If searched: chance something is found',bandTxt(x,r.pf))+row('Bibles you could expect to lose','about '+Math.round(r.exp)+' of '+r.n)+row('If caught',esc(consq(x.t)))+row('Night dash',r.nd===null?'Not possible here':ndLabel(r.nd)+(known(x)?'':' (estimate)'))+row('How sure these numbers are',['Rough guess','Rough guess','Fair','Fair','Good','Sharp'][L])+(L<1?'<small>You do not know any believers in '+esc(nameOf(x.c))+' yet. Get across a border with Bibles and a local believer will find you, and the numbers (and today\u2019s guard mood) will sharpen.</small>':'')+'</div>';
+ h+='<div class="sr"><b>Today at this crossing</b>'+(known(x)?'<small>'+esc(r.al[1])+'.'+(r.ev.k!=='none'?' '+r.ev.i+' '+esc(r.ev.t):'')+'</small>':'<small>Unknown. Believers in '+esc(nameOf(x.c))+' can tell you what the guards are like each day.</small>')+'</div>';
+ const F=r.F.filter(f=>f.v&&f.tx);h+='<div class="sr"><b>Why this rating</b>'+F.map(f=>'<div class="fa"><span>'+f.i+'</span><span style="flex:1">'+esc(f.tx)+'</span><b style="color:'+(f.m>1.05?'#ff8a7a':f.m<.95?'#7be495':'#ccc')+'">'+(f.m>1.05?'▲ riskier':f.m<.95?'▼ safer':'●')+'</b></div>').join('')+'</div>';
+ const tips=[];if(!S.comp)tips.push('A hidden compartment ($'+COMP_COST+') makes Bibles much harder to find at any gate.');if(S.cov<=0)tips.push('Cover items ($'+COVER+') make bags and seats harder to search.');if(r.n>=40)tips.push('A smaller load draws less attention. Several trips can be safer than one big one.');if(S.su>=40)tips.push('Your suspicion is high. Wait for it to fade, or cross somewhere quiet.');
+ if(tips.length)h+='<div class="sr"><b>Ways to lower the risk</b>'+tips.map(t=>'<small>• '+esc(t)+'</small>').join('')+'</div>';
+ const alts=XC.filter(q=>q.c===x.c&&q.id!==x.id).map(q=>({q,r:riskOf(q),d:hav(ll[0],ll[1],q.la,q.lo)})).filter(o=>o.r.loss<r.loss-.03).sort((a,b)=>a.r.loss-b.r.loss).slice(0,2);
+ if(alts.length)h+='<div class="sr"><b>Safer ways into '+esc(nameOf(x.c))+'</b>'+alts.map(o=>'<button class="xr" data-xi="'+o.q.id+'">'+XTY[o.q.ty][0]+' <b>'+esc(o.q.n)+'</b><small>'+dKm(o.d)+' away</small><span class="bd">'+badge(o.q,o.r.loss)+'</span></button>').join('')+'</div>';
+ if(H)h+='<div class="sr">You have crossed here <b>'+H.n+'</b> time'+(H.n===1?'':'s')+(H.c?' and been caught <b>'+H.c+'</b>':'')+'.</div>';
+ h+='<button data-xgo="'+x.id+'">🧭 Guide me there (GPS)</button> <button data-xtp="'+x.id+'">🚀 Travel there now</button> <button data-xpl="'+x.id+'" class="'+(S.sel===x.id?'on':'')+'">'+(S.sel===x.id?'✖ Cancel my plan to cross here':'📍 Plan to cross here')+'</button><small style="margin-top:6px">A planned crossing steadies your nerves at the gate. Going there puts you on the border itself.</small>';
+ $('smgBody').innerHTML=h}
+function planBtn(){let n=null,b=1e12;const ll=myLL();for(const x of XC){const d=hav(ll[0],ll[1],x.la,x.lo);if(d<b){b=d;n=x}}
+ const pl=S.sel?XC.find(q=>q.id===S.sel):null;
+ return'<div class="sr"><button data-xo="1" style="width:100%;text-align:left;font-weight:800">📍 Find a crossing · risk check<small>See every border crossing with a risk rating, go there, and plan your route.'+(n?' Nearest to you: '+esc(n.n)+' ('+esc(nameOf(n.c))+', '+dKm(b)+'), '+rk(riskOf(n).loss)[2]+' '+rk(riskOf(n).loss)[1]+'.':'')+'</small></button>'+(pl?'<small>📍 Planned crossing: <b>'+esc(pl.n)+'</b> ('+esc(nameOf(pl.c))+')</small>':'')+'<button data-nt="1">Checkpoint timers: '+(S.nt?'on':'off')+'</button><small>Timers add pressure to guard questions. Turn them off if you want to take your time.</small></div>'}
+function render(){load();if(UI.v==='xl')renderXL();else if(UI.v==='xd')renderXD();else renderMain();const k=UI.v+UI.id;if(k!==lastV){lastV=k;const pc=pop.querySelector('.popCard');if(pc)pc.scrollTop=0}}
+function renderMain(){
  load();const c=cc(),inR=R[c],can=nearBuy(),pr=Math.round(PRICE*(window.gcFuelMul?(.7+.3*gcFuelMul()):1)),st=STORY[S.cv];
  let h='<div class="sr"><b>Serving the persecuted church</b><small>Bibles are carried quietly to believers who cannot get them. The reward is trust, letters and prayer, not money.</small></div>';
+ h+=planBtn();
  h+='<div class="sr">Carrying <b>'+S.b+'</b> Bible'+(S.b===1?'':'s')+' · Wallet <b>$'+wallet().toLocaleString()+'</b><br>Suspicion: <b>'+Math.round(S.su)+'</b> / 100 <small>It rises when you cross borders and are caught, and fades with time. Higher suspicion means more searches.</small></div>';
  h+='<div class="sr"><b>Where you are:</b> '+(inR?esc(inR[1])+' · '+['','low','high','very high'][inR[0]]+' risk<small>'+esc(NOTE[inR[0]])+'</small>'+((S.tr[c]||0)>=1?'<small>Believers say: '+esc(alertOf(c)[1].toLowerCase())+'.</small>':''):(c?esc(c.toUpperCase())+' · Bibles are not restricted here':'Unknown'))+'</div>';
  h+='<div class="sr"><b>Buy Bibles</b> ($'+pr+' each, they go into the place marked below)'+(can?'':'<small>Walk to a church, library, community centre or shop to buy Bibles.</small>')+'<br>'+[1,5,20].map(n=>'<button data-buy="'+n+'"'+(can?'':' class="dim"')+'>+'+n+' · $'+(n*pr)+'</button>').join('')+'</div>';
@@ -4853,14 +5119,25 @@ function render(){
  h+='<div class="sr">Crossings: <b>'+S.tp+'</b> · Close calls: <b>'+S.cl+'</b> · Bibles taken: <b>'+S.cg+'</b></div>';
  $('smgBody').innerHTML=h}
 pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')){pop.style.display='none';return}load();
+ if(e.target.closest('[data-xo]')){UI.v='xl';UI.m=8;render();return}
+ if(e.target.closest('[data-xb]')){UI.v=UI.v==='xd'?'xl':'main';render();return}
+ const xs=e.target.closest('[data-xs]');if(xs){UI.s=xs.dataset.xs;render();return}
+ const xi=e.target.closest('[data-xi]');if(xi){UI.id=xi.dataset.xi;UI.v='xd';render();return}
+ if(e.target.closest('[data-xm]')){UI.m+=8;render();return}
+ const xg=e.target.closest('[data-xgo]');if(xg){const x=XC.find(q=>q.id===xg.dataset.xgo);if(x&&window.gcGpsTo){window.gcGpsTo(x.la,x.lo,x.n);pop.style.display='none'}return}
+ const xt=e.target.closest('[data-xtp]');if(xt){const x=XC.find(q=>q.id===xt.dataset.xtp);if(x&&typeof teleport==='function'&&window.confirm('Travel to '+x.n+' now? You will arrive at the border itself.')){pop.style.display='none';teleport(x.la,x.lo)}return}
+ const xp=e.target.closest('[data-xpl]');if(xp){const id=xp.dataset.xpl,x=XC.find(q=>q.id===id);if(S.sel===id){S.sel=''}else{S.sel=id;if(x)jr('Planned to cross at '+x.n+' ('+nameOf(x.c)+')')}save();render();return}
+ if(e.target.closest('[data-nt]')){S.nt=S.nt?0:1;save();render();return}
  const b=e.target.closest('[data-buy]');if(b){if(!nearBuy()){say('Walk to a church, library, community centre or shop first');return}const n=+b.dataset.buy,pr=Math.round(PRICE*(window.gcFuelMul?(.7+.3*gcFuelMul()):1)),tot=n*pr;if(S.m==='comp'&&!S.comp){say('Build the hidden compartment first');return}if(S.pk[S.m]+n>CAP[S.m]){say(MNAME[S.m]+' holds '+(CAP[S.m]-S.pk[S.m])+' more. Pick another place.');return}if(wallet()<tot){say('That costs $'+tot+' and you have $'+wallet());return}pay(tot);S.pk[S.m]+=n;sync();S.bt+=n;ae('stat','smug_buy',n);save();try{gcSfx('cash')}catch(er){}render();return}
  const m=e.target.closest('[data-m]');if(m){const k=m.dataset.m;if(k==='comp'&&!S.comp){if(wallet()<COMP_COST){say('A hidden compartment costs $'+COMP_COST);return}if(!window.confirm('Install a hidden compartment for $'+COMP_COST+'?'))return;pay(COMP_COST);S.comp=1;ae('stat','smug_comp',1);jr('Had a hidden compartment built into my vehicle')}S.m=k;save();render();return}
  const mv=e.target.closest('[data-mv]');if(mv){const f=mv.dataset.mv,t=S.m,k=Math.min(S.pk[f],CAP[t]-S.pk[t]);if(f===t||k<=0)return;if(t==='comp'&&!S.comp){say('Build the hidden compartment first');return}S.pk[f]-=k;S.pk[t]+=k;sync();save();render();return}
  const cv=e.target.closest('[data-cv]');if(cv){S.cv=cv.dataset.cv;save();render();return}
  if(e.target.closest('[data-cov]')){if(S.cov>=9){say('You already have plenty of cover items');return}if(wallet()<COVER){say('A set costs $'+COVER);return}pay(COVER);S.cov=Math.min(9,S.cov+3);save();try{gcSfx('cash')}catch(er){}render();return}
  if(e.target.closest('[data-ar]')){S.ar=S.ar?0:1;save();render()}});
+pop.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.xf){UI.f=e.target.value;UI.m=8;render()}});
 addEventListener('keydown',e=>{if(e.code==='Escape')pop.style.display='none'});
-window.gcSmuggle=()=>{load();render();pop.style.display='flex'};
+window.gcSmuggle=()=>{load();UI.v='main';render();pop.style.display='flex'};
+window.gcSmugCross=()=>{load();UI.v='xl';UI.m=8;render();pop.style.display='flex'};
 window.gcSmugNews=c=>{load();if(!R[c])return'';const t=R[c][0],L=lvl(S.tr[c]||0);return'<div class="nw1">\uD83D\uDD6F\uFE0F Church under pressure: <b style="display:inline">'+esc(R[c][1])+'</b><br>'+esc(NOTE[t])+(L?' You know believers here (trust level '+L+'). They say: '+esc(alertOf(c)[1].toLowerCase())+'.':'')+'</div>'};
 })();
 </script>
@@ -5715,7 +5992,7 @@ function render(){const c=pop.firstElementChild;if(!c)return;let h='<h2 style="m
  else{const hg=Math.round(hunger()),hp=pet.pats||0,cd=Math.max(0,Math.ceil((patCd-Date.now())/1000));
   h+='<div style="font-size:18px;font-weight:800;margin:4px 0">'+emo()+' '+esc(pet.name)+'</div><div style="font-size:13px;opacity:.85">'+esc((COATS[pet.t][pet.c]||COATS[pet.t][0])[0])+' '+pet.t+' \u00B7 adopted '+new Date(pet.adopted).toLocaleDateString()+' \u00B7 '+hp+' pats</div>'
   +'<div style="font-size:13px;margin:8px 0 2px">Fullness '+hg+'%</div><div style="height:10px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden"><div style="height:100%;width:'+hg+'%;background:'+(hg<25?'#e0804a':'#6cc46c')+'"></div></div>'
-  +'<div style="margin:10px 0"><button data-act="feed" style="padding:10px 14px;font-weight:800;margin:3px">Feed $'+FOOD+'</button><button data-act="pat" style="padding:10px 14px;font-weight:800;margin:3px">Pat'+(cd?' ('+cd+'s)':'')+'</button><button data-act="call" style="padding:10px 14px;font-weight:800;margin:3px">Call here</button></div>'
+  +'<div style="margin:10px 0"><button data-act="feed" style="padding:10px 14px;font-weight:800;margin:3px">'+(window.gcPackGet&&gcPackGet('petfood')>0?'Feed (pet food x'+gcPackGet('petfood')+')':'Feed $'+FOOD)+'</button><button data-act="pat" style="padding:10px 14px;font-weight:800;margin:3px">Pat'+(cd?' ('+cd+'s)':'')+'</button><button data-act="call" style="padding:10px 14px;font-weight:800;margin:3px">Call here</button></div>'
   +'<div><button data-act="rename" style="padding:6px 12px;margin:3px">Rename</button><button data-act="release" style="padding:6px 12px;margin:3px">Say goodbye</button></div>'
   +'<p style="font-size:12px;opacity:.8;margin:8px 0 0">Your pet stays outside while you drive or go indoors, and waits for you.</p>'}
  c.innerHTML=h}
@@ -5724,7 +6001,7 @@ pop.addEventListener('click',e=>{if(e.target===pop||e.target.hasAttribute('data-
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.getAttribute('data-act');
  if(a==='adopt-dog'||a==='adopt-cat'){if(pet)return;const t=a==='adopt-dog'?'dog':'cat';if(!pay(PRICE[t]))return;let nm=window.prompt('Name your '+t,t==='dog'?'Buddy':'Mittens');nm=(nm||'').trim().slice(0,16)||(t==='dog'?'Buddy':'Mittens');
   pet={t,c:Math.floor(Math.random()*4),name:nm,fed:Date.now(),pats:0,adopted:Date.now()};wj('gc_pet_',pet);build();ae('stat','pet_adopt',1);jr('Adopted a '+t+' named '+nm+'.');sfx('ach');sy(emo()+' '+nm+' is yours now!')}
- else if(a==='feed'&&pet){if(hunger()>90){sy(pet.name+' is not hungry right now.');return}if(!pay(FOOD))return;pet.fed=Math.min(Date.now(),Math.max(pet.fed,Date.now()-(1-Math.min(1,(hunger()+45)/100))*HUNGER_HRS*3600e3));wj('gc_pet_',pet);ae('stat','pet_fed',1);sy(emo()+' '+pet.name+' enjoys the meal.')}
+ else if(a==='feed'&&pet){if(hunger()>90){sy(pet.name+' is not hungry right now.');return}{let pf=false;try{pf=window.gcPackGet&&gcPackGet('petfood')>0&&gcPackTake('petfood')}catch(e){}if(pf){ae('stat','petfood_used',1)}else if(!pay(FOOD))return}pet.fed=Math.min(Date.now(),Math.max(pet.fed,Date.now()-(1-Math.min(1,(hunger()+45)/100))*HUNGER_HRS*3600e3));wj('gc_pet_',pet);ae('stat','pet_fed',1);sy(emo()+' '+pet.name+' enjoys the meal.')}
  else if(a==='pat'&&pet){if(Date.now()<patCd)return;if(!pg||!pg.visible||Math.hypot(pp.x-P.position.x,pp.z-P.position.z)>7){sy(pet.name+' is not close enough. Tap Call here.');return}
   patCd=Date.now()+60000;pet.pats=(pet.pats||0)+1;wj('gc_pet_',pet);ae('stat','pet_pat',1);en(3);sy(emo()+' You pat '+pet.name+'. (+3 energy)')}
  else if(a==='call'&&pet){if(window.HIN||(typeof drv!=='undefined'&&drv)){sy('Step outside on foot first.');return}if(pg){toPlayer();pg.visible=true;pp.gone=0}sy(pet.name+' comes running.')}
@@ -5912,7 +6189,7 @@ function clean(o){if(!o||!o.id||!PRICE[o.bk])return null;const u=o.up||{};return
  up:{equip:cl(u.equip|0,0,MAXUP),seat:cl(u.seat|0,0,MAXUP),sign:cl(u.sign|0,0,MAXUP),safe:cl(u.safe|0,0,MAXUP),deliv:cl(u.deliv|0,0,MAXUP)},mkt:num(o.mkt),slow:num(o.slow),evt:o.evt&&typeof o.evt.i==='number'?{i:o.evt.i|0}:null,evtAt:num(o.evtAt)||Date.now()+2*HR,log:Array.isArray(o.log)?o.log.slice(0,8).map(x=>String(x).slice(0,140)):[]}}
 function load(){ck=key();D={bz:[]};try{const d=JSON.parse(localStorage.getItem(ck));if(d&&Array.isArray(d.bz))D.bz=d.bz.map(clean).filter(Boolean).slice(0,MAXB)}catch(e){}sel=D.bz[0]?D.bz[0].id:null}
 function save(){try{localStorage.setItem(ck||key(),JSON.stringify({v:1,bz:D.bz}));window.cpDirty&&cpDirty()}catch(e){}}
-const BASE=b=>PRICE[b.bk]/50,lvlOf=b=>{let l=1;for(let i=0;i<LV.length;i++)if(b.earned>=LV[i])l=i+1;return l},maxStaff=b=>Math.min(8,2+b.lvl);
+const BASE=b=>PRICE[b.bk]/80,lvlOf=b=>{let l=1;for(let i=0;i<LV.length;i++)if(b.earned>=LV[i])l=i+1;return l},maxStaff=b=>Math.min(8,2+b.lvl);
 const capH=b=>8+4*b.up.safe,upCost=(b,k)=>Math.round(BASE(b)*6*Math.pow(2,b.up[k])/50)*50,hireCost=b=>Math.round(BASE(b)*2/10)*10;
 function calc(b){const B=BASE(b),now=Date.now(),lv=1+.12*(b.lvl-1),st=1+.6*b.staff,eq=1+.18*b.up.equip,se=1+.14*b.up.seat,sg=1+.12*b.up.sign,dl=1+.15*b.up.deliv;
  const pm=b.price===1?1.25:b.price===2?1:.6+.004*b.rep,mg=b.price===1?.45:b.price===2?.6:.78,rp=.7+.6*b.rep/100,mk=now<b.mkt?1.4:1,sl=now<b.slow?.7:1,ch=1+.05*Math.min(4,D.bz.length-1);
@@ -5997,7 +6274,7 @@ const $=id=>document.getElementById(id);
 const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
 const sy=t=>{try{say(t)}catch(e){}},ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KINDS={church:{r:14,nm:'Church'},store:{r:18,nm:'Store'},gas:{r:20,nm:'Gas station'},house:{r:20,nm:'Your house'},home:{r:20,nm:'Home'},hosp:{r:22,nm:'Hospital or clinic'},bank:{r:18,nm:'Bank'},school:{r:22,nm:'School'},post:{r:16,nm:'Post office'},air:{r:45,nm:'Airport'},fav:{r:20,nm:'Saved place'},name:{r:20,nm:'Place'}};
+const KINDS={church:{r:14,nm:'Church'},store:{r:18,nm:'Store'},gas:{r:20,nm:'Gas station'},house:{r:20,nm:'Your house'},home:{r:20,nm:'Home'},hosp:{r:22,nm:'Hospital or clinic'},bank:{r:18,nm:'Bank'},school:{r:22,nm:'School'},post:{r:16,nm:'Post office'},air:{r:45,nm:'Airport'},cross:{r:60,nm:'Border crossing'},fav:{r:20,nm:'Saved place'},name:{r:20,nm:'Place'}};
 const BK={store:['groc','conv','shop','mall','hard','pharm'],gas:['fuel'],hosp:['hosp','clin'],bank:['bank'],school:['school','univ'],post:['post'],air:['air']}; // v125: which map building kinds count for each GPS choice
 const FARK=['air']; // wider search for these (airports are far apart)
 const STORE=['groc','conv','shop','mall','hard','pharm'];
@@ -6059,7 +6336,7 @@ const css=document.createElement('style');css.textContent='#gpsPop button.g{disp
 function favHtml(){const a=favs();if(!a.length)return'<div style="font-size:12px;opacity:.7;margin-top:10px">⭐ Tap the star on the GPS card to save a place here.</div>';return'<h3>⭐ Saved places</h3>'+a.map((f,i)=>'<div class="fr"><button class="g" data-k="fav:'+i+'">⭐ '+esc(f.name)+'<small>'+fmtD(dist(f))+' away</small></button><button class="rm" data-k="rm:'+i+'" title="Remove">✕</button></div>').join('')}
 function render(msg){const hs=houseList(),hm=homePt();const B=(k,t,sub,off)=>'<button class="g'+(off?' off':'')+'" data-k="'+k+'">'+t+(sub?'<small>'+sub+'</small>':'')+'</button>';
  $('gpsBody').innerHTML='<div style="font-size:12px;opacity:.85">Pick a place. A blue arrow, a distance and a beacon will guide you, and a blue dot shows on the minimap.</div>'+(dest?'<div class="jc">Going to <b>'+esc(dest.name)+'</b> · '+fmtD(dist(dest))+'</div>':'')+(msg?'<div class="jc">'+esc(msg)+'</div>':'')
- +B('church','⛪ Nearest church')+B('store','🛒 Nearest store','Grocery, convenience, shops and malls')+B('gas','⛽ Nearest gas station')+B('hosp','🏥 Nearest hospital or clinic')+B('bank','🏦 Nearest bank')+B('school','🏫 Nearest school')+B('post','📮 Nearest post office')+B('air','✈️ Nearest airport','Searches up to about 20 km')
+ +B('church','⛪ Nearest church')+B('store','🛒 Nearest store','Grocery, convenience, shops and malls')+B('gas','⛽ Nearest gas station')+B('hosp','🏥 Nearest hospital or clinic')+B('bank','🏦 Nearest bank')+B('school','🏫 Nearest school')+B('post','📮 Nearest post office')+B('air','✈️ Nearest airport','Searches up to about 20 km')+B('cross','📍 Border crossings','Smuggling: find a crossing and see its risk')
  +'<div class="sq"><input id="gpsQ" maxlength="40" placeholder="Search a place by name" value="'+esc(qtxt)+'"><button data-k="find">Search</button></div>'+favHtml()
  +B('house','🏠 My house',hs.length?(hs.length>1?'Nearest of your '+hs.length+' houses':'You own 1 house'):'You do not own a house yet',!hs.length&&!hm)+(hm?B('home','📍 Home point','The spot you set with MENU > Set home here'):'')+(dest?B('stop','⛔ Stop GPS'):'')}
 function open(){render();pop.style.display='flex'}
@@ -6071,12 +6348,13 @@ pop.addEventListener('click',async e=>{if(e.target===pop||e.target.closest('[dat
  if(k==='find'){const t=cleanName((pop.querySelector('#gpsQ')||{}).value);qtxt=t;if(t.length<2){render('Type at least 2 letters of a name.');return}busy=true;render('🔎 Searching for "'+t+'"…');try{let r=findLocalName(t);if(!r){r=await findByName(t);if(r===undefined){render('Could not reach the map server to search. Check your connection and try again.');return}}
   if(!r){render('Nothing named "'+t+'" found within about 10 km. Try another spelling or move closer.');return}ae('stat','gps_name',1);go(r,'name');pop.style.display='none'}finally{busy=false}return}
  if(k==='stop'){stop();render('GPS is off.');return}
+ if(k==='cross'){pop.style.display='none';if(window.gcSmugCross)gcSmugCross();return}
  if(k==='house'){const hs=houseList();if(hs.length){go(nearest(hs),'house');pop.style.display='none';return}const hm=homePt();if(hm){go(hm,'home');pop.style.display='none';return}render('You do not own a house yet and no Home point is set. Buy a house, or use MENU > Set home here.');return}
  if(k==='home'){const hm=homePt();if(hm){go(hm,'home');pop.style.display='none'}return}
  busy=true;render('🔎 Looking for the nearest '+KINDS[k].nm.toLowerCase()+'…');try{let r=findLocal(k);if(!r){r=await findWide(k);if(r===undefined){render('Could not reach the map server to search. Check your connection and try again.');return}}
   if(!r){render('No '+KINDS[k].nm.toLowerCase()+' found within about 10 km. Try again after moving.');return}go(r,k);pop.style.display='none'}finally{busy=false}});
 addEventListener('keydown',e=>{if(e.code==='Escape')pop.style.display='none'});
-window.gcGps=open;window.gcGpsStop=stop;
+window.gcGps=open;window.gcGpsStop=stop;window.gcGpsTo=(la,lo,nm)=>{go({lat:la,lon:lo,name:nm},'cross')};
 })();
 </script>
 <script>
@@ -6334,6 +6612,508 @@ setInterval(()=>{try{const n=performance.now(),dt=Math.min(.2,(n-lt)/1000);lt=n;
 window.gcHuntShop=()=>{const d=ld(),B=(k,t)=>'<button data-h="'+k+'" style="margin:4px 4px 0 0;padding:9px 12px;font-weight:800">'+t+'</button>';
  return d.gear?'<p style="font-size:12px;opacity:.85">Gear upgrades: a scope steadies your aim and reaches 100 m. Camo makes animals notice you later.'+(d.scope&&d.camo?' You have both.':'')+'</p>'+(d.scope?'':B('scope','Scope $60'))+(d.camo?'':B('camo','Camo $35')):''};
 window.gcHuntBuy=k=>{const d=ld(),p=k==='scope'?60:35;if(!d.gear||d[k])return;if(missionReward<p){sy('That costs $'+p+'.');return}missionReward-=p;const f=$('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);d[k]=1;sv(d);try{gcSfx('cash')}catch(e){}sy('You bought a '+(k==='scope'?'scope':'camo outfit')+'.')};
+})();
+</script>
+
+<script>
+// ================= v126 PASSPORT: a stamp for every country you walk, drive or fly into =================
+// Saved per account or guest as gc_passport_<id> = {s:{cc:{f:first time,l:last time,n:visits}}, last:cc}. The prefix is in CPRE so it syncs to the cloud.
+// Country comes from placeCC (the same reverse-lookup the shops and smuggling use). A country counts only after it is seen on two checks in a row (3 s apart),
+// so a border that flickers does not stamp twice, and a return visit only counts again after 10 minutes. Opened from MENU > My Ministry > Passport.
+(function(){
+const $=id=>document.getElementById(id);
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}},sy=t=>{try{say(t)}catch(e){}};
+const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
+const KEY='gc_passport_',AGAIN_MS=10*60*1000;
+let D=null,loadedFor='';
+function ld(){const u=uid();if(D&&loadedFor===u)return D;loadedFor=u;try{D=JSON.parse(localStorage.getItem(KEY+u))||{}}catch(e){D={}}if(!D.s||typeof D.s!=='object')D.s={};if(typeof D.last!=='string')D.last='';return D}
+function sv(){try{localStorage.setItem(KEY+uid(),JSON.stringify(D));if(window.cpDirty)window.cpDirty()}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DN=null;try{DN=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+const nameOf=cc=>{try{const n=DN&&DN.of(cc.toUpperCase());if(n&&n!==cc.toUpperCase())return n}catch(e){}return cc.toUpperCase()};
+const flag=cc=>{try{return String.fromCodePoint(0x1F1E6+cc.charCodeAt(0)-97,0x1F1E6+cc.charCodeAt(1)-97)}catch(e){return '\uD83C\uDF0D'}};
+const fd=t=>new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+const hue=cc=>{let h=0;for(let i=0;i<cc.length;i++)h=(h*31+cc.charCodeAt(i))%360;return h};
+const nStamps=()=>Object.keys(ld().s).length;
+// ---- watching for a new country
+let seen='',seenN=0;
+function check(){try{
+ if(typeof paused!=='undefined'&&paused)return;
+ const cc=(typeof placeCC==='string'?placeCC:'').toLowerCase();
+ if(!/^[a-z]{2}$/.test(cc)){seen='';seenN=0;return}
+ if(cc!==seen){seen=cc;seenN=1;return}
+ if(++seenN<2)return;
+ const d=ld();if(d.last===cc)return;
+ const now=Date.now(),e=d.s[cc];let isNew=false,cross=false;
+ if(!e){d.s[cc]={f:now,l:now,n:1};isNew=true;cross=!!d.last}
+ else if(now-e.l>=AGAIN_MS){e.n++;e.l=now;cross=true}
+ d.last=cc;sv();
+ if(cross)ae('stat','passport_cross',1);
+ if(isNew){ae('max','passport_stamps',nStamps());
+  try{window.gcJrAdd&&gcJrAdd('Got a new stamp in my passport: '+nameOf(cc))}catch(e){}
+  try{banner('PASSPORT STAMPED',flag(cc)+' '+nameOf(cc)+' \u2014 stamp number '+nStamps(),4200)}catch(e){sy('\uD83D\uDEC2 New passport stamp: '+flag(cc)+' '+nameOf(cc))}
+  try{gcSfx('ding')}catch(e){}}
+ }catch(e){}}
+setInterval(check,3000);
+// ---- the passport page
+const pop=document.createElement('div');pop.id='ppPop';pop.className='pop';
+pop.innerHTML='<div class="popCard how"><h2>\uD83D\uDEC2 Passport <button class="x" data-x>Close</button></h2><div id="ppBody"></div></div>';document.body.appendChild(pop);
+{const st=document.createElement('style');st.textContent='#ppBody .pps{display:inline-block;vertical-align:top;width:calc(50% - 8px);min-width:128px;margin:4px;padding:8px 6px;box-sizing:border-box;border-radius:10px;text-align:center;font-size:12px;line-height:1.35;background:#0004}#ppBody .pps .fl{font-size:34px;line-height:1.1}#ppBody .pps b{display:block;font-size:13px}';document.head.appendChild(st)}
+function render(){const d=ld(),list=Object.keys(d.s).sort((a,b)=>d.s[b].f-d.s[a].f),here=(typeof placeCC==='string'?placeCC:'').toLowerCase();
+ let h='<p style="font-size:13px;line-height:1.4;margin:0 0 8px">Every country you walk, drive, sail or fly into gets a stamp. Come back after a while and your visit count goes up. <b>'+list.length+'</b> '+(list.length===1?'stamp':'stamps')+' so far'+(here&&/^[a-z]{2}$/.test(here)?' \u00B7 you are in '+esc(nameOf(here))+' '+flag(here):'')+'.</p>';
+ if(!list.length)h+='<p style="font-size:13px;opacity:.85">No stamps yet. Stand in a place for a few seconds and the country name will appear at the top of the screen; the stamp follows.</p>';
+ else h+=list.map(cc=>{const e=d.s[cc],c='hsl('+hue(cc)+',55%,62%)';return '<div class="pps" style="border:2px dashed '+c+';transform:rotate('+(((hue(cc)%7)-3)*.6).toFixed(1)+'deg)"><div class="fl">'+flag(cc)+'</div><b>'+esc(nameOf(cc))+'</b>First visit '+esc(fd(e.f))+'<br>Visits: '+e.n+'</div>'}).join('');
+ document.getElementById('ppBody').innerHTML=h}
+pop.addEventListener('click',e=>{if(e.target===pop||e.target.hasAttribute('data-x'))pop.style.display='none'});
+window.gcPassport=()=>{check();render();pop.style.display='flex';ae('stat','passport_opens',1)};
+window.gcPassportN=nStamps;
+})();
+</script>
+
+<script>
+// ================= v126 MENU FINDER: a search box and "recently used" chips at the top of MENU =================
+// The menu groups are plain HTML (see #menuPop). The finder never moves a button: it lists clones that call the real button's click(),
+// so every label stays live (for example Sound: ON) and the ACTION popup's buttons (My job, My business, Mission office...) can be found too.
+// Recently used is the last 5 different buttons you used from MENU or ACTION, saved on this device only (gc_menurecent).
+(function(){
+const menu=document.getElementById('menuPop'),act=document.getElementById('actPop'),q=document.getElementById('mnQ'),res=document.getElementById('mnRes'),rec=document.getElementById('mnRec'),grp=document.getElementById('mnGroups');
+if(!menu||!q)return;
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
+const KW={tp:'travel teleport map world go',gps:'map navigate directions arrow route find nearest church store gas hospital bank',home:'house',sethome:'house',savespot:'bookmark place',spots:'bookmark places favorites',copy:'coordinates location',share:'link',
+ manage:'church churches',plant:'church new',prayers:'pray',letters:'mail write supporters',smuggle:'bible border secret',news:'holidays world',calendar:'date holiday',journal:'diary notes log',passport:'stamps countries visa travel',phone:'texts messages calendar map bank balance apps cell',supply:'deliver village food medicine bibles cargo air drop plane truck run',suggest:'idea feedback request tell developer contact',bug:'broken problem glitch crash error issue report fix stuck',inbox:'developer owner admin suggestions bugs reports read',
+ pack:'inventory food eat drink bag items',char:'appearance clothes look',pets:'dog cat animal',tickets:'fine police pay',photochal:'camera pictures',photo:'camera screenshot picture',
+ garage:'car upgrade paint fuel',clearv:'delete vehicles',fish:'fishing rod',wild:'hunting safari animals',camp:'tent fire',stars:'stargaze night sky',birds:'birdwatching',nature:'log guide field',cards:'uno game card',unoonline:'uno game card multiplayer friends',mp:'multiplayer friends online players',
+ wx:'weather time clock rain snow',toggle:'disaster',npc:'people pedestrians traffic',sound:'audio volume mute',sfxvol:'effects audio volume',music:'audio song',musicvol:'audio volume',low:'graphics performance phone lag',intlight:'brightness dark',txtsize:'font bigger larger',hcontrast:'accessibility contrast',colorblind:'accessibility colors',reduce:'accessibility motion shake',level:'camera view',hud:'hide ui screen',full:'screen',howto:'help guide tutorial controls',police:'law cops',backup:'save restore file',refresh:'reload restart',
+ mission:'church assignments paid',job:'work shift career apply',biz:'business shop owner',interact:'church door talk',veh:'car enter exit',emote:'wave',greet:'hello language'};
+const NO=/^(hv_|sfxvol|musicvol|sound$|music$|low$|intlight|txtsize|hcontrast|colorblind|reduce|police|hud$|level|full|refresh|toggle)/;
+const items=()=>{const o=[];[[menu,'Menu'],[act,'Actions']].forEach(([box,where])=>box.querySelectorAll('button[data-a],button[data-m],button[data-d]').forEach(b=>{const k=b.dataset.a||b.dataset.m||b.dataset.d;o.push({b,k:(b.dataset.a?'a:':b.dataset.m?'m:':'d:')+k,key:k,t:b.textContent.trim(),where})}));return o};
+const lab=t=>t.replace(/\s*[:(].*$/,'').trim()||t;
+function recent(){try{return JSON.parse(localStorage.getItem('gc_menurecent'))||[]}catch(e){return[]}}
+function remember(k,key,t){if(NO.test(key))return;const r=recent().filter(x=>x[0]!==k);r.unshift([k,lab(t)]);try{localStorage.setItem('gc_menurecent',JSON.stringify(r.slice(0,5)))}catch(e){}}
+function find(k){return items().find(x=>x.k===k)}
+function drawRec(){const r=recent().filter(x=>find(x[0]));rec.innerHTML=r.length&&!q.value.trim()?'<small>Recently used</small>'+r.map(x=>'<span class="mnc" data-k="'+x[0]+'">'+x[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join(''):''}
+function search(){const v=q.value.trim().toLowerCase();if(!v){res.style.display='none';res.innerHTML='';grp.style.display='';drawRec();return}
+ rec.innerHTML='';grp.style.display='none';res.style.display='block';
+ const words=v.split(/\s+/);
+ const hits=items().filter(x=>{const hay=(x.t+' '+(KW[x.key]||'')).toLowerCase();return words.every(w=>hay.indexOf(w)>=0)});
+ res.innerHTML=hits.length?'<small>'+hits.length+' found. Tap one to open it.</small>'+hits.map(x=>'<button type="button" class="mnr" data-k="'+x.k+'"><span>'+x.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><i>'+x.where+'</i></button>').join(''):'<small>Nothing matches "'+v.replace(/[&<>"]/g,'')+'". Try a shorter word, like job, map, fish or sound.</small>';
+ ae('stat','menu_searches',1)}
+function go(k){const x=find(k);if(!x)return;remember(x.k,x.key,x.t);if(!NO.test(x.key))ae('stat','menu_finds',1);x.b.click()}
+q.addEventListener('input',search);
+['keydown','keyup','keypress'].forEach(n=>q.addEventListener(n,e=>e.stopPropagation()));
+[rec,res].forEach(el=>el.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){q.value='';search();go(t.dataset.k)}}));
+// remember what you use from the normal buttons too (this runs after the game's own handler has closed the menu)
+[menu,act].forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('button[data-a],button[data-m],button[data-d]');if(!b||e.target.closest('#mnFind'))return;const key=b.dataset.a||b.dataset.m||b.dataset.d;remember((b.dataset.a?'a:':b.dataset.m?'m:':'d:')+key,key,b.textContent)}));
+// opening the menu starts clean, with the recent chips showing
+const mb=document.getElementById('menuBtn');if(mb)mb.addEventListener('click',()=>{q.value='';search()});
+drawRec();
+})();
+</script>
+
+<script>
+// ================= v127 SUGGESTIONS: players send feature ideas to the developer =================
+// MENU > Help, Police & Save > Suggest a feature. Each suggestion is one row in the Supabase table public.suggestions
+// (create it by running SUPABASE_SUGGESTIONS_SETUP.sql). Players can only insert; the owner reads them in Supabase > Table Editor.
+// If sending fails (offline, table missing) the text is kept in localStorage (gc_suggest_queue) and retried on the next open / page load.
+// Limits: 1000 characters, 1 send per 30 s and 5 per day on the device (gc_suggest_log); the database also caps 5 per player per hour.
+(function(){
+const $=id=>document.getElementById(id);
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
+const MAXLEN=1000,MINLEN=5,COOL_MS=30000,DAY_MAX=5,QK='gc_suggest_queue',LK='gc_suggest_log',VER='v134';
+const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const client=()=>{try{if(typeof mpClient!=='undefined'&&!mpClient&&window.supabase&&window.supabase.createClient)mpClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);return typeof mpClient!=='undefined'?mpClient:null}catch(e){return null}};
+const who=()=>{try{return (typeof acct!=='undefined'&&acct&&acct.name)?acct.name:(($('mpName')&&$('mpName').value)||'').trim().slice(0,20)||'guest'}catch(e){return 'guest'}};
+const pid=()=>{try{return String(typeof MP_ID!=='undefined'?MP_ID:'').slice(0,64)||null}catch(e){return null}};
+const recent=()=>rd(LK,[]).filter(t=>Date.now()-t<864e5);
+
+const pop=document.createElement('div');pop.id='sgPop';pop.className='pop';
+pop.innerHTML='<div class="popCard"><h2>💡 Suggest a feature <button class="x" data-x>Close</button></h2>'
+ +'<p style="font-size:13px;line-height:1.4;margin:0 0 8px">Got an idea to make the game better? Tell the developer. Every suggestion is read.</p>'
+ +'<select id="sgKind"><option value="feature">💡 A new feature or idea</option><option value="other">💬 Something else</option></select>'
+ +'<textarea id="sgText" rows="6" maxlength="'+MAXLEN+'" placeholder="Describe your idea. What should it do, and why would it be fun?"></textarea>'
+ +'<div id="sgCount">0 / '+MAXLEN+'</div>'
+ +'<input id="sgContact" type="text" maxlength="120" placeholder="Optional: how to reach you (email or name)" autocomplete="off">'
+ +'<button id="sgSend" type="button">SEND SUGGESTION</button><div id="sgMsg" role="status"></div></div>';
+document.body.appendChild(pop);
+{const st=document.createElement('style');st.textContent='#sgPop select,#sgPop textarea,#sgPop input{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;border-radius:10px;border:2px solid #4c7a63;background:#0c1613;color:#fff;font:inherit;font-size:16px}#sgPop textarea{resize:vertical;min-height:110px}#sgCount{text-align:right;font-size:11px;opacity:.7;margin:-4px 2px 6px}#sgSend{display:block;width:100%;min-height:46px;border:0;border-radius:10px;background:#2f8f5b;color:#fff;font-weight:900;font-size:14px;letter-spacing:1px;cursor:pointer}#sgSend:disabled{opacity:.5;cursor:default}#sgMsg{font-size:13px;line-height:1.4;margin-top:8px;min-height:18px}#sgMsg.ok{color:#9fe3b3}#sgMsg.er{color:#ffb0a0}';document.head.appendChild(st)}
+const T=$('sgText'),C=$('sgContact'),K=$('sgKind'),S=$('sgSend'),M=$('sgMsg'),N=$('sgCount');
+// typing must not move the player or trigger game hotkeys
+[T,C,K].forEach(el=>['keydown','keyup','keypress'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation())));
+const say_=(t,c)=>{M.textContent=t||'';M.className=c||''};
+T.addEventListener('input',()=>{N.textContent=T.value.length+' / '+MAXLEN});
+
+async function post(row){
+ const c=client();if(!c)throw new Error('offline');
+ const r=await c.from('suggestions').insert(row);
+ if(r&&r.error)throw new Error(r.error.message||'failed');
+}
+let flushing=false;
+async function flush(){
+ if(flushing)return;const q=rd(QK,[]);if(!q.length)return;flushing=true;
+ try{const left=[];for(const row of q){try{await post(row)}catch(e){left.push(row)}}
+  wr(QK,left.slice(0,10))}finally{flushing=false}}
+setTimeout(flush,8000);
+
+async function send(){
+ const text=T.value.trim();
+ if(text.length<MINLEN){say_('Please write a little more (at least '+MINLEN+' characters).','er');return}
+ const log=recent();
+ if(log.length&&Date.now()-log[log.length-1]<COOL_MS){say_('Please wait a few seconds before sending another one.','er');return}
+ if(log.length>=DAY_MAX){say_('You have sent '+DAY_MAX+' today. Thank you! Please try again tomorrow.','er');return}
+ const row={kind:K.value,message:text.slice(0,MAXLEN),contact:C.value.trim().slice(0,120)||null,username:who().slice(0,40),player_id:pid(),app_version:VER,device:(navigator.userAgent||'').slice(0,200)};
+ S.disabled=true;say_('Sending…');
+ let ok=false;
+ try{await post(row);ok=true}catch(e){
+  const q=rd(QK,[]);q.push(row);wr(QK,q.slice(-10));
+  say_('Could not send it right now. It is saved on this device and will be sent automatically next time.','er')}
+ log.push(Date.now());wr(LK,log);
+ if(ok){T.value='';N.textContent='0 / '+MAXLEN;say_('Sent! Thank you, the developer will read it.','ok');ae('stat','suggestions_sent',1);try{gcSfx('ding')}catch(e){}}
+ S.disabled=false}
+S.addEventListener('click',send);
+pop.addEventListener('click',e=>{if(e.target===pop||e.target.hasAttribute('data-x'))pop.style.display='none'});
+window.gcSuggest=()=>{say_('');pop.style.display='flex';flush();setTimeout(()=>{try{T.focus()}catch(e){}},50)};
+})();
+</script>
+
+<script>
+// ================= v128 BUG REPORTS: players report problems to the developer =================
+// MENU > Help, Police & Save > Report a bug. One row per report in the Supabase table public.bug_reports (SUPABASE_BUGS_SETUP.sql).
+// Same pattern as v127 suggestions: insert-only for players, owner reads in Supabase > Table Editor. Failed sends wait in gc_bug_queue and retry.
+// Each report also attaches what the game knows: version, screen size, position (lat, lon, country) and the last script errors seen on this device
+// (a ring buffer of 8, filled from the moment this block loads, and the player is told before sending). Limits: 30 s between sends, 5 a day, 1000 characters.
+(function(){
+const $=id=>document.getElementById(id);
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
+const MAXLEN=1000,MINLEN=5,COOL_MS=30000,DAY_MAX=5,QK='gc_bug_queue',LK='gc_bug_log',VER='v134';
+const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const client=()=>{try{if(typeof mpClient!=='undefined'&&!mpClient&&window.supabase&&window.supabase.createClient)mpClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);return typeof mpClient!=='undefined'?mpClient:null}catch(e){return null}};
+const who=()=>{try{return (typeof acct!=='undefined'&&acct&&acct.name)?acct.name:(($('mpName')&&$('mpName').value)||'').trim().slice(0,20)||'guest'}catch(e){return 'guest'}};
+const pid=()=>{try{return String(typeof MP_ID!=='undefined'?MP_ID:'').slice(0,64)||null}catch(e){return null}};
+const recent=()=>rd(LK,[]).filter(t=>Date.now()-t<864e5);
+const ERR=[];
+const addErr=t=>{t=String(t||'').replace(/\s+/g,' ').slice(0,240);if(!t)return;ERR.push(t);if(ERR.length>8)ERR.shift()};
+window.addEventListener('error',e=>addErr((e.message||'error')+(e.lineno?' @'+e.lineno+':'+(e.colno||0):'')));
+window.addEventListener('unhandledrejection',e=>addErr('promise: '+((e.reason&&e.reason.message)||e.reason)));
+const errText=()=>ERR.join(' | ').slice(0,1900);
+function place(){try{const c=toLL(P.position.x,P.position.z);return (+c[0]).toFixed(4)+','+(+c[1]).toFixed(4)+','+(typeof placeCC==='string'?placeCC:'')}catch(e){return ''}}
+
+const pop=document.createElement('div');pop.id='bgPop';pop.className='pop';
+pop.innerHTML='<div class="popCard"><h2>🐛 Report a bug <button class="x" data-x>Close</button></h2>'
+ +'<p style="font-size:13px;line-height:1.4;margin:0 0 8px">Something broken or not working right? Tell the developer what happened.</p>'
+ +'<textarea id="bgText" rows="4" maxlength="'+MAXLEN+'" placeholder="What went wrong?"></textarea>'
+ +'<textarea id="bgSteps" rows="3" maxlength="'+MAXLEN+'" placeholder="Optional: what were you doing when it happened? Can you make it happen again?"></textarea>'
+ +'<input id="bgContact" type="text" maxlength="120" placeholder="Optional: how to reach you (email or name)" autocomplete="off">'
+ +'<div id="bgInfo"></div>'
+ +'<button id="bgSend" type="button">SEND BUG REPORT</button><div id="bgMsg" role="status"></div></div>';
+document.body.appendChild(pop);
+{const st=document.createElement('style');st.textContent='#bgPop textarea,#bgPop input{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;border-radius:10px;border:2px solid #4c7a63;background:#0c1613;color:#fff;font:inherit;font-size:16px}#bgPop textarea{resize:vertical}#bgInfo{font-size:11px;line-height:1.4;opacity:.75;margin:0 0 10px;word-break:break-word}#bgSend{display:block;width:100%;min-height:46px;border:0;border-radius:10px;background:#b5532f;color:#fff;font-weight:900;font-size:14px;letter-spacing:1px;cursor:pointer}#bgSend:disabled{opacity:.5;cursor:default}#bgMsg{font-size:13px;line-height:1.4;margin-top:8px;min-height:18px}#bgMsg.ok{color:#9fe3b3}#bgMsg.er{color:#ffb0a0}';document.head.appendChild(st)}
+const T=$('bgText'),ST=$('bgSteps'),C=$('bgContact'),S=$('bgSend'),M=$('bgMsg'),I=$('bgInfo');
+[T,ST,C].forEach(el=>['keydown','keyup','keypress'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation())));
+const say_=(t,c)=>{M.textContent=t||'';M.className=c||''};
+const info=()=>{I.textContent='Also sent with the report: game version '+VER+', your screen size, where you are on the map'+(ERR.length?', and the last error'+(ERR.length>1?'s':'')+' the game saw.':'.')};
+async function post(row){
+ const c=client();if(!c)throw new Error('offline');
+ const r=await c.from('bug_reports').insert(row);
+ if(r&&r.error)throw new Error(r.error.message||'failed');
+}
+let flushing=false;
+async function flush(){
+ if(flushing)return;const q=rd(QK,[]);if(!q.length)return;flushing=true;
+ try{const left=[];for(const row of q){try{await post(row)}catch(e){left.push(row)}}wr(QK,left.slice(0,10))}finally{flushing=false}}
+setTimeout(flush,9000);
+async function send(){
+ const text=T.value.trim();
+ if(text.length<MINLEN){say_('Please describe the problem (at least '+MINLEN+' characters).','er');return}
+ const log=recent();
+ if(log.length&&Date.now()-log[log.length-1]<COOL_MS){say_('Please wait a few seconds before sending another one.','er');return}
+ if(log.length>=DAY_MAX){say_('You have sent '+DAY_MAX+' reports today. Thank you! Please try again tomorrow.','er');return}
+ const row={message:text.slice(0,MAXLEN),steps:ST.value.trim().slice(0,MAXLEN)||null,contact:C.value.trim().slice(0,120)||null,username:who().slice(0,40),player_id:pid(),app_version:VER,
+  device:(navigator.userAgent||'').slice(0,200),screen:(innerWidth+'x'+innerHeight+'@'+(window.devicePixelRatio||1)).slice(0,40),place:place().slice(0,80),errors:errText()||null};
+ S.disabled=true;say_('Sending…');
+ let ok=false;
+ try{await post(row);ok=true}catch(e){
+  const q=rd(QK,[]);q.push(row);wr(QK,q.slice(-10));
+  say_('Could not send it right now. It is saved on this device and will be sent automatically next time.','er')}
+ log.push(Date.now());wr(LK,log);
+ if(ok){T.value='';ST.value='';say_('Sent! Thank you, the developer will look into it.','ok');ae('stat','bugs_sent',1);try{gcSfx('ding')}catch(e){}}
+ S.disabled=false}
+S.addEventListener('click',send);
+pop.addEventListener('click',e=>{if(e.target===pop||e.target.hasAttribute('data-x'))pop.style.display='none'});
+window.gcBug=()=>{say_('');info();pop.style.display='flex';flush();setTimeout(()=>{try{T.focus()}catch(e){}},50)};
+})();
+</script>
+
+<script>
+// ================= v130 DEVELOPER INBOX: the owner reads suggestions and bug reports inside the game =================
+// Only accounts listed in the Supabase table public.game_admins (SUPABASE_INBOX_SETUP.sql) can read the two tables (row-level security), so for everyone
+// else this block does nothing: it asks game_admins for the signed-in account's own row, and only if it exists adds MENU > Help > "Inbox" (data-a="inbox").
+// The button is added and removed at run time (so it is not in the static menu HTML and the menu finder only lists it for the owner), and shows the
+// number of open items. The inbox has two tabs (Suggestions, Bugs), newest first, an Open / All filter, and "Mark done" / "Reopen" (the `done` column).
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const client=()=>{try{return typeof mpClient!=='undefined'?mpClient:null}catch(e){return null}};
+const me=()=>{try{return (typeof acct!=='undefined'&&acct)?acct.id:null}catch(e){return null}};
+let adminFor=null,checkedFor=null,btn=null,openN=0,tab='suggestions',filt='open',rows=[],busy=false;
+const menuPop=$('menuPop');
+
+function setBtn(){if(btn)btn.textContent='📥 Inbox'+(openN?' ('+openN+')':'')}
+function addBtn(){if(btn&&btn.isConnected)return;const h=menuPop&&menuPop.querySelector('button[data-a="howto"]');if(!h)return;
+ btn=document.createElement('button');btn.dataset.a='inbox';btn.type='button';btn.onclick=()=>{menuPop.style.display='none';window.gcInbox()};h.parentNode.appendChild(btn);setBtn()}
+function rmBtn(){if(btn&&btn.parentNode)btn.parentNode.removeChild(btn);btn=null;openN=0}
+
+async function check(){
+ const id=me(),c=client();
+ if(!id){if(adminFor){adminFor=null;rmBtn()}checkedFor=null;return}
+ if(!c||checkedFor===id)return;checkedFor=id;
+ try{const r=await c.from('game_admins').select('user_id').eq('user_id',id).limit(1);
+  if(r&&!r.error&&r.data&&r.data.length){adminFor=id;addBtn();count()}else{adminFor=null;rmBtn()}}catch(e){checkedFor=null}}
+async function count(){
+ if(!adminFor)return;const c=client();if(!c)return;
+ try{const a=await c.from('suggestions').select('id',{count:'exact',head:true}).eq('done',false),b=await c.from('bug_reports').select('id',{count:'exact',head:true}).eq('done',false);
+  openN=(a.count||0)+(b.count||0);setBtn()}catch(e){}}
+setInterval(check,3000);setInterval(count,60000);
+
+const pop=document.createElement('div');pop.id='ibPop';pop.className='pop';
+pop.innerHTML='<div class="popCard"><h2>📥 Developer inbox <button class="x" data-x>Close</button></h2>'
+ +'<div id="ibTabs"><button data-t="suggestions">💡 Suggestions</button><button data-t="bug_reports">🐛 Bugs</button></div>'
+ +'<div id="ibFilt"><button data-f="open">Open</button><button data-f="all">All</button><button data-f="refresh">↻ Refresh</button></div><div id="ibList"></div></div>';
+document.body.appendChild(pop);
+{const st=document.createElement('style');st.textContent='#ibTabs,#ibFilt{display:flex;gap:6px;margin:0 0 8px}#ibTabs button,#ibFilt button{flex:1;border:1px solid #ffffff44;border-radius:9px;padding:10px 6px;background:#263d34;color:#fff;font-weight:800;font-size:12px;cursor:pointer;min-height:42px}#ibTabs button.on,#ibFilt button.on{background:#2f8f5b;border-color:#9fe3b3}#ibTabs i{font-style:normal;opacity:.8}.ibc{border:1px solid #ffffff2a;border-radius:10px;padding:10px;margin:0 0 8px;font-size:13px;line-height:1.4;background:#0f1d19;word-break:break-word}.ibc.dn{opacity:.55}.ibc small{display:block;opacity:.7;font-size:11px;margin-bottom:4px}.ibc .k{font-size:11px;opacity:.7;margin-top:6px}.ibc .k b{opacity:1}.ibc button{margin-top:8px;border:1px solid #ffffff44;border-radius:8px;padding:8px 12px;background:#263d34;color:#fff;font-weight:800;font-size:12px;cursor:pointer}';document.head.appendChild(st)}
+
+async function load(){
+ const c=client(),L=$('ibList');if(!c||!adminFor){L.innerHTML='<p style="opacity:.8">Sign in with the owner account first.</p>';return}
+ L.innerHTML='<p style="opacity:.8">Loading…</p>';
+ try{let q=c.from(tab).select('*').order('created_at',{ascending:false}).limit(100);if(filt==='open')q=q.eq('done',false);
+  const r=await q;if(r.error)throw new Error(r.error.message);rows=r.data||[];draw()}catch(e){L.innerHTML='<p style="color:#ffb0a0">Could not load: '+esc(e.message||e)+'</p>'}
+}
+function draw(){
+ pop.querySelectorAll('#ibTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ pop.querySelectorAll('#ibFilt button[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));
+ const L=$('ibList');if(!rows.length){L.innerHTML='<p style="opacity:.8">'+(filt==='open'?'Nothing open. All caught up!':'Nothing here yet.')+'</p>';return}
+ const bug=tab==='bug_reports',kv=(k,v)=>v?'<div class="k"><b>'+k+':</b> '+esc(v)+'</div>':'';
+ L.innerHTML=rows.map(r=>'<div class="ibc'+(r.done?' dn':'')+'" data-id="'+r.id+'"><small>'+esc(new Date(r.created_at).toLocaleString())+' · '+esc(r.username||'guest')+(bug?'':' · '+esc(r.kind||''))+(r.app_version?' · '+esc(r.app_version):'')+'</small>'
+  +esc(r.message).replace(/\n/g,'<br>')+(bug?kv('Doing',r.steps)+kv('Where',r.place)+kv('Errors',r.errors)+kv('Screen',r.screen):'')+kv('Contact',r.contact)+kv('Player id',r.player_id)
+  +'<br><button data-d="'+r.id+'">'+(r.done?'Reopen':'Mark done')+'</button></div>').join('')}
+async function toggle(id){
+ if(busy)return;const r=rows.find(x=>String(x.id)===String(id)),c=client();if(!r||!c)return;busy=true;
+ try{const u=await c.from(tab).update({done:!r.done}).eq('id',r.id);if(u.error)throw new Error(u.error.message);r.done=!r.done;if(filt==='open')rows=rows.filter(x=>x!==r);draw();count()}
+ catch(e){alert('Could not update: '+(e.message||e))}finally{busy=false}}
+pop.addEventListener('click',e=>{
+ if(e.target===pop||e.target.hasAttribute('data-x')){pop.style.display='none';return}
+ const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;load();return}
+ const f=e.target.closest('[data-f]');if(f){if(f.dataset.f==='refresh'){load();return}filt=f.dataset.f;load();return}
+ const d=e.target.closest('[data-d]');if(d)toggle(d.dataset.d)});
+window.gcInbox=()=>{if(!adminFor)return;pop.style.display='flex';load()};
+setTimeout(check,2500);
+})();
+</script>
+
+<script>
+// ================= v131 PHONE: calendar, map, messages, prayer requests and your bank balance in one pocket screen =================
+// MENU > Me & My Stuff > Phone (data-a="phone", shows the unread count). The home screen shows the time, date, wallet and savings, and has app icons that open
+// the game's own screens (Maps = GPS, Calendar, Prayer, Letters, Journal, News, Passport). Messages is the one new app: a list of texts saved per account or guest
+// (gc_phone_<id> = {m:[{id,t,f,x,a}], read:lastReadId, seen:{key:1}}, prefix in CPRE, cloud synced, newest 40 kept).
+// Other code can send a text with window.gcPhoneMsg(from, text, key, action): `key` makes it send only once, `action` is one of ACTS (a button on the text).
+// Automatic texts: a welcome, the daily mission each day, the weekly mission each week. Supply runs (v132) send their requests here.
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
+const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
+const KEY='gc_phone_',MAXM=40;
+let D=null,loadedFor='';
+function ld(){const u=uid();if(D&&loadedFor===u)return D;loadedFor=u;try{D=JSON.parse(localStorage.getItem(KEY+u))||{}}catch(e){D={}}
+ if(!Array.isArray(D.m))D.m=[];if(!D.seen||typeof D.seen!=='object')D.seen={};D.read=Math.max(0,+D.read||0);D.next=Math.max(+D.next||0,...D.m.map(x=>+x.id||0))+0;return D}
+function sv(){try{localStorage.setItem(KEY+uid(),JSON.stringify(D));if(window.cpDirty)window.cpDirty()}catch(e){}}
+// actions a text may carry: label and the window function it opens
+const ACTS={supply:['Open supply runs','gcSupply'],gps:['Open maps','gcGps'],mission:['Open mission desk',null],cal:['Open calendar','gcCal'],pray:['Open prayer list','gcPrayers']};
+const unread=()=>{const d=ld();return d.m.filter(x=>x.id>d.read).length};
+function paintBtn(){document.querySelectorAll('button[data-a="phone"]').forEach(b=>{const n=unread();b.textContent='📱 Phone'+(n?' ('+n+')':'')})}
+window.gcPhoneMsg=(from,text,key,act)=>{try{const d=ld();if(key){if(d.seen[key])return false;d.seen[key]=Date.now();
+  const ks=Object.keys(d.seen);if(ks.length>200)ks.sort((a,b)=>d.seen[a]-d.seen[b]).slice(0,ks.length-200).forEach(k=>delete d.seen[k])}
+ const id=(d.m.length?Math.max(...d.m.map(x=>x.id)):0)+1;d.m.push({id,t:Date.now(),f:String(from||'').slice(0,40),x:String(text||'').slice(0,400),a:ACTS[act]?act:''});
+ if(d.m.length>MAXM)d.m=d.m.slice(-MAXM);sv();paintBtn();if(pop.style.display==='flex'&&view==='msgs')draw();
+ try{gcSfx('ding')}catch(e){}try{if(typeof say==='function')say('📱 New text from '+from)}catch(e){}return true}catch(e){return false}};
+// ---- automatic texts
+function autoMsgs(){try{
+ if(typeof paused!=='undefined'&&paused)return;const d=ld();
+ if(!d.seen.welcome)gcPhoneMsg('Mission Desk','Welcome to your phone. Texts from the mission desk and from people you help show up here. Tap an icon to open maps, the calendar, your prayer list and more.','welcome');
+ if(typeof gcDailyId==='function'&&typeof missionTypes!=='undefined'){
+  const dm=missionTypes.find(m=>m.id===gcDailyId()),k='daily-'+gcDayKey();
+  if(dm&&!d.seen[k])gcPhoneMsg('Mission Desk','Today’s starred assignment: '+dm.name+'. Finish all three of today’s assignments for a bonus.',k,'mission');
+  if(typeof gcWeeklyId==='function'&&typeof gcWeekKey==='function'){const wm=missionTypes.find(m=>m.id===gcWeeklyId()),wk='weekly-'+gcWeekKey(0);
+   if(wm&&!d.seen[wk])gcPhoneMsg('Mission Desk','This week’s starred mission: '+wm.name+'. Keep your weekly streak going.',wk,'mission')}}
+ }catch(e){}}
+setInterval(autoMsgs,8000);setTimeout(autoMsgs,3000);setInterval(paintBtn,5000);setTimeout(paintBtn,1500);
+
+// ---- the phone
+const pop=document.createElement('div');pop.id='phPop';pop.className='pop';
+pop.innerHTML='<div id="phBody"><div id="phTop"><span id="phTime"></span><span id="phDate"></span></div><div id="phScr"></div><div id="phBar"><button data-h="1" aria-label="Home">●</button><button data-x aria-label="Close phone">✕</button></div></div>';
+document.body.appendChild(pop);
+{const st=document.createElement('style');st.textContent='#phBody{width:min(320px,94vw);height:min(560px,88vh);background:#0b1118;border:3px solid #6f7f90;border-radius:28px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 50px #000c;color:#fff;font:600 14px system-ui}#phTop{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:12px;opacity:.85}#phScr{flex:1;overflow:auto;padding:8px 14px}#phBar{display:flex;justify-content:center;gap:30px;padding:8px 0 12px}#phBar button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff44;background:#1b2733;color:#fff;font-size:15px;cursor:pointer}.phCard{background:#15222f;border-radius:14px;padding:10px 12px;margin:0 0 10px}.phCard b{font-size:20px}.phCard small{display:block;opacity:.65;font-size:11px;font-weight:600}.phGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.phApp{border:0;background:#15222f;color:#fff;border-radius:16px;padding:12px 4px 8px;font:700 11px system-ui;cursor:pointer;position:relative;min-height:74px}.phApp span{display:block;font-size:28px;line-height:1.2}.phApp i{position:absolute;top:4px;right:8px;background:#e5483d;border-radius:9px;min-width:18px;height:18px;line-height:18px;font:800 11px system-ui;font-style:normal}.phMsg{background:#15222f;border-radius:14px 14px 14px 4px;padding:9px 12px;margin:0 0 9px;font-size:13px;line-height:1.4;font-weight:500}.phMsg.nw{border-left:4px solid #4aa3ff}.phMsg small{display:block;opacity:.6;font-size:11px;margin-bottom:3px;font-weight:700}.phMsg button{margin-top:7px;border:0;border-radius:9px;padding:8px 12px;background:#2f8f5b;color:#fff;font-weight:800;font-size:12px;cursor:pointer}';document.head.appendChild(st)}
+const APPS=[['🧭','Maps',()=>window.gcGps&&gcGps()],['📅','Calendar',()=>window.gcCal&&gcCal()],['💬','Messages',null],['🙏','Prayer',()=>window.gcPrayers&&gcPrayers()],
+ ['✉️','Letters',()=>window.gcLetters&&gcLetters()],['📖','Journal',()=>window.gcJournal&&gcJournal()],['📰','News',()=>window.gcNews&&gcNews()],['🛂','Passport',()=>window.gcPassport&&gcPassport()],['📦','Supply runs',()=>window.gcSupply&&gcSupply()]];
+let view='home',tick=null;
+const bank=()=>{try{const o=JSON.parse(localStorage.getItem('gc_bank_'+uid())||'null');return o&&typeof o.bal==='number'?Math.floor(o.bal):0}catch(e){return 0}};
+const wallet=()=>{try{return Math.floor(missionReward)}catch(e){return 0}};
+const money=n=>'$'+Number(n).toLocaleString('en-US');
+function clock(){try{const i=gcDateInfo();$('phTime').textContent=i.time;$('phDate').textContent=i.dateStr}catch(e){}}
+function draw(){clock();const S=$('phScr');
+ if(view==='msgs'){const d=ld(),L=d.m.slice().reverse(),rd=d.read;
+  S.innerHTML='<div class="phCard" style="background:none;padding:0 0 6px"><b style="font-size:17px">💬 Messages</b></div>'+(L.length?L.map(x=>'<div class="phMsg'+(x.id>rd?' nw':'')+'"><small>'+esc(x.f)+' · '+esc(new Date(x.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</small>'+esc(x.x)+(x.a&&ACTS[x.a]?'<br><button data-act="'+x.a+'">'+esc(ACTS[x.a][0])+'</button>':'')+'</div>').join(''):'<p style="opacity:.7;font-weight:500">No messages yet.</p>');
+  const top=L.length?L[0].id:0;if(top>d.read){ae('stat','phone_msgs',L.filter(x=>x.id>d.read).length);d.read=top;sv();paintBtn()}return}
+ const n=unread();
+ S.innerHTML='<div class="phCard"><small>Wallet</small><b>'+money(wallet())+'</b><small style="margin-top:6px">Savings at the bank</small><b>'+money(bank())+'</b></div><div class="phGrid">'+APPS.map((a,i)=>a[1]==='Supply runs'&&!window.gcSupply?'':'<button class="phApp" data-i="'+i+'"><span>'+a[0]+'</span>'+a[1]+(a[1]==='Messages'&&n?'<i>'+n+'</i>':'')+'</button>').join('')+'</div>'}
+function openPhone(v){view=v||'home';draw();pop.style.display='flex';clearInterval(tick);tick=setInterval(()=>{if(pop.style.display!=='flex'){clearInterval(tick);return}clock();if(view==='home')draw()},2000)}
+function closePhone(){pop.style.display='none';clearInterval(tick)}
+pop.addEventListener('click',e=>{
+ if(e.target===pop||e.target.closest('[data-x]')){closePhone();return}
+ if(e.target.closest('[data-h]')){view='home';draw();return}
+ const ap=e.target.closest('[data-i]');if(ap){const a=APPS[+ap.dataset.i];ae('stat','phone_apps',1);if(!a[2]){view='msgs';draw()}else{closePhone();a[2]()}return}
+ const ac=e.target.closest('[data-act]');if(ac){const k=ac.dataset.act;closePhone();if(k==='mission'){const b=$('missionBtn');if(b)b.click()}else{const f=window[ACTS[k][1]];if(f)f()}}});
+window.gcPhone=()=>{ae('stat','phone_opens',1);openPhone('home')};
+window.gcPhoneN=unread;
+})();
+</script>
+
+<script>
+// ================= v132 SUPPLY RUNS: carry Bibles, food or medicine to villages that need them =================
+// MENU > Church & Ministry > Supply runs (data-a="supply", window.gcSupply). Three requests a day, the same for every player that day (so friends can
+// do them together): a neighbor run (about 1.5 to 3 km, any way you like), a remote village (4 to 8 km, you must be in a car or on a bike when you accept)
+// and a far mission field (18 to 32 km, you must be in a plane). Each can be done once a day. The village is placed that distance away in the day's direction
+// from where you accept. A time limit runs (it pauses while the game is paused or you are indoors); medicine is rushed (shorter limit, better pay). Deliver by
+// reaching the crates (within 28 m; by plane within 120 m and below 150 m, which is an air drop). Pay is cash: base + per km, x1.25 in rain, storm or snow, x gcRewardMul().
+// If time runs out the cargo is lost and nothing is paid. An amber arrow (not hidden, unlike smuggling) shows the village, distance and time left.
+// Saved per account or guest: gc_supply_<id> = {run:{...}|null, done:{dayKey:[slots]}} (prefix in CPRE). Tuning: TIERS, CARGO, SPEED.
+// A daily text (gcPhoneMsg, key supply-<day>) tells the player which village is asking.
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
+const sy=t=>{try{say(t)}catch(e){}},jr=t=>{try{window.gcJrAdd&&gcJrAdd(t)}catch(e){}};
+const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
+const KEY='gc_supply_';
+// tiers: distance range (m), seconds allowed = LIM0 + distance / SPEED, pay = BASE + km * PERKM, what you must be in to accept
+const TIERS=[{id:'local',nm:'Neighbor run',d:[1500,3000],lim0:90,spd:3.2,base:40,km:15,need:'',ic:'🚶'},
+ {id:'remote',nm:'Remote village',d:[4000,8000],lim0:120,spd:9,base:100,km:20,need:'veh',ic:'🚗'},
+ {id:'far',nm:'Far mission field',d:[18000,32000],lim0:180,spd:32,base:220,km:10,need:'plane',ic:'✈️'}];
+const CARGO={bibles:{n:'Bibles',e:'📖',ask:'Our people are asking for Bibles in their own language.',done:'The Bibles were passed from hand to hand before you left.',pm:1,tm:1},
+ food:{n:'Food boxes',e:'🥫',ask:'The harvest failed and families are running low on food.',done:'Families came out to help unload the boxes.',pm:1,tm:1},
+ med:{n:'Medicine',e:'💊',ask:'Several children are sick and the clinic has run out of medicine. Please hurry.',done:'The nurse took the medicine straight to the clinic.',pm:1.2,tm:.8}};
+const CK=['bibles','food','med'];
+const VA=['Ka','Mo','Ta','Ri','Be','Su','Na','Lu','Ma','Ko','Zi','Ha','Pe','Do','Sa'],VB=['lan','wen','bru','ndo','kiri','mba','sel','tuk','vana','rho','dai','lem'],VC=['','','a','o','ia','ou'];
+const PN=['Pastor Daniel','Pastor Grace','Mama Ruth','Elder Samuel','Pastor Joy','Brother Peter','Sister Lydia','Pastor Mark'];
+const hh=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h};
+const dayKey=()=>{try{return gcDayKey()}catch(e){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}};
+let D=null,lf='';
+function ld(){const u=uid();if(D&&lf===u)return D;lf=u;try{D=JSON.parse(localStorage.getItem(KEY+u))||{}}catch(e){D={}}
+ if(!D.done||typeof D.done!=='object')D.done={};if(D.run&&!(D.run.la&&D.run.lo&&D.run.left>0))D.run=null;return D}
+function sv(){try{localStorage.setItem(KEY+uid(),JSON.stringify(D));if(window.cpDirty)window.cpDirty()}catch(e){}}
+// today's three requests (same for everyone)
+function board(){const k=dayKey();return TIERS.map((t,i)=>{const h=hh(k+'|'+i),c=CK[h%3],v=VA[hh(k+'v'+i)%VA.length]+VB[hh(k+'w'+i)%VB.length]+VC[hh(k+'x'+i)%VC.length];
+ const dist=Math.round(t.d[0]+(hh(k+'d'+i)%1000)/1000*(t.d[1]-t.d[0]));const ang=(hh(k+'a'+i)%3600)/10;
+ const lim=Math.round((t.lim0+dist/t.spd)*CARGO[c].tm),km=dist/1000,pay=Math.round((t.base+km*t.km)*CARGO[c].pm);
+ return{i,t,c,v:v.charAt(0).toUpperCase()+v.slice(1),who:PN[hh(k+'p'+i)%PN.length],dist,ang,lim,pay}})}
+const compass=a=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(a/45)%8];
+const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmtD=m=>m>=1000?(m/1000).toFixed(1)+' km':Math.round(m)+' m';
+const pos=()=>(typeof drv!=='undefined'&&drv&&drv.g)?drv.g.position:P.position;
+const inPlane=()=>typeof drv!=='undefined'&&drv&&drv.t==='plane';
+const inVeh=()=>typeof drv!=='undefined'&&drv&&(drv.t==='car'||drv.t==='moto');
+const wet=()=>{try{return wxCur.rain>.25||wxCur.storm>.2||wxCur.snow>.25}catch(e){return false}};
+const done=(k,i)=>(ld().done[k]||[]).includes(i);
+
+// ---- accepting a run
+function accept(i){
+ const d=ld(),b=board()[i],k=dayKey();
+ if(d.run){sy('Finish or abandon your current run first.');return}
+ if(done(k,i)){sy('You already did this one today.');return}
+ if(b.t.need==='veh'&&!inVeh()){sy('This village is too far to walk. Get in a car or on a bike first.');return}
+ if(b.t.need==='plane'&&!inPlane()){sy('This one needs a plane. Take off from an airport, then accept.');return}
+ if(window.HIN){sy('Go outside first.');return}
+ const p=pos();let x=p.x,z=p.z,a=b.ang,ok=false;
+ for(let n=0;n<8&&!ok;n++){const r=a*Math.PI/180;x=p.x+Math.sin(r)*b.dist;z=p.z-Math.cos(r)*b.dist;let w=false;try{w=b.t.need!=='plane'&&typeof inWater==='function'&&inWater(x,z)}catch(e){}if(!w)ok=true;else a=(a+45)%360}
+ const ll=toLL(x,z);
+ d.run={slot:i,day:k,c:b.c,v:b.v,who:b.who,t:b.t.id,la:ll[0],lo:ll[1],left:b.lim,pay:b.pay,dist:b.dist,start:[p.x,p.z],nm:b.t.nm};sv();
+ jr('Loaded '+CARGO[b.c].n.toLowerCase()+' for '+b.v+' ('+b.who+' asked for help)');
+ try{banner('SUPPLY RUN',esc(CARGO[b.c].e+' '+CARGO[b.c].n+' for '+b.v+' — '+fmtD(b.dist)+' '+compass(a)+'. You have '+fmtT(b.lim)+'.'),5200)}catch(e){}
+ try{gcSfx('ding')}catch(e){}
+ closePop();tickArrow()}
+function abandon(){const d=ld();if(!d.run)return;if(!confirm('Abandon this supply run? The cargo goes back to the depot and nothing is paid.'))return;d.run=null;sv();clearMarker();tickArrow();ae('stat','supply_abandoned',1);sy('Supply run abandoned.');render()}
+function finish(ok){
+ const d=ld(),r=d.run;if(!r)return;const c=CARGO[r.c];d.run=null;
+ (d.done[r.day]=d.done[r.day]||[]).push(r.slot);Object.keys(d.done).forEach(k=>{if(k!==dayKey())delete d.done[k]});
+ if(!ok){sv();clearMarker();tickArrow();ae('stat','supply_fail',1);jr('I ran out of time taking '+c.n.toLowerCase()+' to '+r.v);
+  try{banner('OUT OF TIME',esc('The '+c.n.toLowerCase()+' for '+r.v+' did not arrive in time. You can try a different request.'),6000)}catch(e){}
+  try{window.gcPhoneMsg&&gcPhoneMsg(r.who,'We waited but the supplies did not come. Please try again when you can.')}catch(e){}return}
+ let pay=r.pay,bonus='';if(wet()){pay=Math.round(pay*1.25);bonus=' (+25% for the weather)';ae('stat','supply_rain',1)}
+ let rm=1;try{const m=window.gcRewardMul&&gcRewardMul();if(typeof m==='number'&&m>0)rm=m}catch(e){}pay=Math.round(pay*rm);
+ try{missionReward=Math.max(0,missionReward+pay);const f=$('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);if(window.cpDirty)window.cpDirty();try{gcSfx('cash')}catch(e){}}catch(e){}
+ sv();clearMarker();tickArrow();
+ ae('stat','supply_runs',1);ae('stat','supply_km',Math.round(r.dist/1000));if(r.t==='far')ae('stat','supply_far',1);if(r.c==='med')ae('stat','supply_med',1);
+ jr('Delivered '+c.n.toLowerCase()+' to '+r.v+'. '+c.done);
+ try{banner('DELIVERED',esc(c.e+' '+c.n+' reached '+r.v+'. '+c.done+' Paid $'+pay+bonus+'.'),6500)}catch(e){}
+ try{window.gcPhoneMsg&&gcPhoneMsg(r.who,'Thank you! '+c.done+' God bless you for coming all this way.')}catch(e){}}
+
+// ---- the crates at the village
+let mk=null;
+function mkMarker(){const g=new THREE.Group();
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,70,10,1,true),new THREE.MeshBasicMaterial({color:0xffb84a,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));beam.position.y=35;g.add(beam);
+ const bx=new THREE.MeshLambertMaterial({color:0x9a6a3a});[[0,.5,0],[1.2,.5,.3],[-.2,1.4,.1],[.7,.4,-1.1]].forEach(q=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),bx);m.position.set(q[0],q[1],q[2]);m.rotation.y=q[0];g.add(m)});
+ g.userData.beam=beam;sc.add(g);return g}
+function clearMarker(){if(!mk)return;sc.remove(mk);mk.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});mk=null}
+const d3=new THREE.Vector3();
+const ah=document.createElement('div');ah.id='supArrow';ah.style.cssText='display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 156px);z-index:6;background:#241a08ea;border:2px solid #ffb84a;border-radius:12px;padding:5px 10px;color:#fff;font:700 12px system-ui;align-items:center;gap:8px;max-width:min(340px,92vw)';
+ah.innerHTML='<svg id="supAr" width="30" height="30" viewBox="0 0 40 40" style="flex:none"><path d="M20 3 L34 35 L20 28 L6 35 Z" fill="#ffb84a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div style="min-width:0"><div id="supNm"></div><div id="supDs" style="font-weight:600;opacity:.92"></div></div><button id="supX" style="padding:4px 8px;font-weight:800" aria-label="Abandon run">✕</button>';
+document.body.appendChild(ah);$('supX').onclick=abandon;
+function tickArrow(){try{const r=ld().run;if(!r||window.HIN||(typeof paused!=='undefined'&&paused)){ah.style.display=(r&&!window.HIN)?'flex':'none';if(!r||window.HIN)return}
+ const p=pos(),tx=lx(r.lo),tz=lz(r.la),dx=tx-p.x,dz=tz-p.z,dist=Math.hypot(dx,dz);
+ ah.style.display='flex';cam.getWorldDirection(d3);const h=Math.atan2(d3.x,d3.z),f=dx*Math.sin(h)+dz*Math.cos(h),rr=-dx*Math.cos(h)+dz*Math.sin(h);
+ $('supAr').style.transform='rotate('+Math.atan2(rr,f)+'rad)';const c=CARGO[r.c];
+ $('supNm').textContent=c.e+' '+r.v+' · $'+r.pay;$('supDs').textContent=fmtD(dist)+' · '+fmtT(r.left)+' left'+(r.t==='far'?' · air drop below 150 m':'');
+ ah.style.borderColor=r.left<60?'#ff5a4a':'#ffb84a'}catch(e){}}
+// ---- main loop: time, marker, delivery
+let last=Date.now(),sA=0;
+setInterval(()=>{try{
+ const now=Date.now(),dt=Math.min(1,(now-last)/1000);last=now;const d=ld(),r=d.run;if(!r){if(mk)clearMarker();ah.style.display='none';return}
+ if(window.HIN||(typeof paused!=='undefined'&&paused)){tickArrow();return}
+ r.left-=dt;sA+=dt;if(sA>=5){sA=0;sv()}
+ if(r.left<=0){finish(false);return}
+ const p=pos(),tx=lx(r.lo),tz=lz(r.la),dist=Math.hypot(tx-p.x,tz-p.z);
+ // crates only exist near the player (terrain and the camera range)
+ if(dist<900){
+  if(!mk)mk=mkMarker();
+  let x=tx,z=tz;
+  if(dist<450&&r.t!=='far'&&!r.snap){try{if(typeof inWater==='function'&&inWater(x,z)){for(let n=0;n<16&&inWater(x,z);n++){const l=Math.hypot(p.x-x,p.z-z)||1;x+=(p.x-x)/l*25;z+=(p.z-z)/l*25}const ll=toLL(x,z);r.la=ll[0];r.lo=ll[1]}}catch(e){}r.snap=1}
+  mk.position.set(lx(r.lo),gH(lx(r.lo),lz(r.la)),lz(r.la));mk.userData.beam.material.opacity=.28+Math.sin(now/300)*.08
+ }else if(mk)clearMarker();
+ const pl=inPlane(),R=pl?120:28;
+ if(dist<R&&(!pl||agl(drv)<150))finish(true)
+}catch(e){}},250);
+setInterval(tickArrow,200);
+
+// ---- the board
+const pop=document.createElement('div');pop.id='spPop';pop.className='pop';
+pop.innerHTML='<div class="popCard"><h2>📦 Supply runs <button class="x" data-x>Close</button></h2><div id="spBody"></div></div>';document.body.appendChild(pop);
+{const st=document.createElement('style');st.textContent='.spc{border:1px solid #ffffff2a;border-radius:12px;padding:10px 12px;margin:0 0 9px;background:#0f1d19;font-size:13px;line-height:1.45}.spc b{font-size:15px}.spc small{display:block;opacity:.75;margin-top:3px}.spc button{margin-top:8px;border:0;border-radius:9px;padding:10px 14px;background:#2f8f5b;color:#fff;font-weight:800;font-size:13px;cursor:pointer;width:100%}.spc button:disabled{background:#3a4a44;color:#aab;cursor:default}.spc.dn{opacity:.6}.spc .need{display:inline-block;background:#33405a;border-radius:8px;padding:1px 7px;font-size:11px;margin-top:4px}';document.head.appendChild(st)}
+function render(){const d=ld(),k=dayKey(),B=board(),r=d.run;let h='<p style="font-size:13px;line-height:1.4;margin:0 0 10px">Villages far from any store are asking for help. Carry the cargo there before time runs out. Three new requests every day, the same for everyone, so you can do them with friends.</p>';
+ if(r){const c=CARGO[r.c];h+='<div class="spc" style="border-color:#ffb84a"><b>'+c.e+' On the road: '+esc(r.v)+'</b><small>'+esc(c.n)+' · '+fmtT(r.left)+' left · pays $'+r.pay+'. Follow the amber arrow at the top of the screen.</small><button data-ab="1" style="background:#8a3a2a">Abandon this run</button></div>'}
+ h+=B.map(b=>{const dn=done(k,b.i),c=CARGO[b.c],need=b.t.need==='plane'?'Needs a plane':b.t.need==='veh'?'Needs a car or bike':'';
+  return '<div class="spc'+(dn?' dn':'')+'"><b>'+c.e+' '+esc(c.n)+' for '+esc(b.v)+'</b><small>'+esc(b.t.ic+' '+b.t.nm)+' · about '+fmtD(b.dist)+' '+compass(b.ang)+' · '+fmtT(b.lim)+' allowed · pays $'+b.pay+'</small>'
+   +'<div style="margin-top:6px">“'+esc(c.ask)+'” <i style="opacity:.7">— '+esc(b.who)+'</i></div>'+(need?'<span class="need">'+need+'</span>':'')
+   +'<button data-go="'+b.i+'"'+(dn||r?' disabled':'')+'>'+(dn?'Done today ✓':r?'Finish your current run first':'Load up and go')+'</button></div>'}).join('');
+ $('spBody').innerHTML=h}
+function closePop(){pop.style.display='none'}
+pop.addEventListener('click',e=>{if(e.target===pop||e.target.hasAttribute('data-x')){closePop();return}
+ const g=e.target.closest('[data-go]');if(g){accept(+g.dataset.go);return}if(e.target.closest('[data-ab]'))abandon()});
+window.gcSupply=()=>{render();pop.style.display='flex'};
+// daily text from the village that is asking (once per day)
+function text(){try{if(typeof paused!=='undefined'&&paused)return;if(!window.gcPhoneMsg)return;const b=board()[1],c=CARGO[b.c];
+ gcPhoneMsg(b.who,c.ask+' Could someone bring '+c.n.toLowerCase()+' to '+b.v+'?','supply-'+dayKey(),'supply')}catch(e){}}
+setInterval(text,12000);setTimeout(text,6000);
 })();
 </script>
 </body></html>
