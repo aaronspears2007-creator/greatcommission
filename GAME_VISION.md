@@ -43,3 +43,7 @@ Quiet, everyday ministry matters too (visiting the sick, praying with people, he
 - Missions, church planting, wonders, restricted countries, police and jail ministry, airlifts: the missionary work. See `FUTURE_PLANS.md` (sections "Mission and ministry" and "Restricted countries, police and jail ministry") for what is still to come.
 - Real doors and walk-in buildings (v118), jobs, shops, health, hospitals and clinics (v119): the interactive, lived-in world.
 - Multiplayer: playing with friends.
+
+## Spirit of the game (v136)
+
+- The game teaches good Christian principles through play (loving your neighbor, honesty, mercy, second chances, generosity, courage) without feeling like an educational game, and it never rewards crime. Consequences and chances to make things right are part of the fun. Details are in `DEVELOPMENT_NOTES.md`.
