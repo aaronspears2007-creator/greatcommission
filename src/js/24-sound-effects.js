@@ -62,7 +62,7 @@ let lx=0,lz=0,stepT=0,lf=0;
 setInterval(()=>{try{if(!ac||typeof P==='undefined')return;const t=ac.currentTime,quiet=(typeof paused!=='undefined'&&paused)||(typeof over!=='undefined'&&over);
  const dx=P.position.x-lx,dz=P.position.z-lz;lx=P.position.x;lz=P.position.z;const spd=Math.hypot(dx,dz)/.1;
  if(!on||quiet){eng.g.gain.setTargetAtTime(0,t,.1);rain.g.gain.setTargetAtTime(0,t,.2);rum.g.gain.setTargetAtTime(0,t,.2);wnd.g.gain.setTargetAtTime(0,t,.2);tir.g.gain.setTargetAtTime(0,t,.2);if(eng2)eng2.g.gain.setTargetAtTime(0,t,.2);return}
- if(typeof drv!=='undefined'&&drv){const k=Math.abs(drv.v||0)*3.6,pl=drv.t==='plane';eng.o.frequency.setTargetAtTime(pl?70+k*.25:42+k*1.4,t,.08);eng.f.frequency.setTargetAtTime(pl?700:300+k*8,t,.1);eng.g.gain.setTargetAtTime((pl?.5:.14)*(.05+Math.min(.1,k/600)),t,.1)}
+ if(typeof drv!=='undefined'&&drv){const k=Math.abs(drv.v||0)*3.6,pl=drv.t==='plane';eng.o.frequency.setTargetAtTime(pl?70+k*.25:42+k*1.4,t,.08);eng.f.frequency.setTargetAtTime(pl?700:300+k*8,t,.1);eng.g.gain.setTargetAtTime((pl?.5:drv.t==='bike'?0:drv.t==='scoot'?.03:.14)*(.05+Math.min(.1,k/600)),t,.1)}
  else{eng.g.gain.setTargetAtTime(0,t,.1);if(spd>1.2&&spd<20){stepT-=.1;if(stepT<=0){stepT=spd>6?.28:.45;SFX[(typeof inWater==='function'&&inWater(P.position.x,P.position.z))?'splash':'step']()}}else stepT=0}
  const r=(typeof wxCur!=='undefined'?wxCur.rain:0)*(window.HIN?.25:1);rain.g.gain.setTargetAtTime(Math.min(.18,r*.2),t,.4);
  // ---- v61: other players' engines: the nearest driven vehicle within 90 m (planes 450 m) is heard, louder when closer ----

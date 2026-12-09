@@ -106,7 +106,7 @@ function nwRender(){const ll=toLL(P.position.x,P.position.z),here=(typeof placeC
   +'<p style="font-size:12px;opacity:.7;margin-top:10px">Tap a place to travel there. Churches there get extra people on holidays.</p>'}
 np_.addEventListener('click',e=>{if(e.target===np_||e.target.hasAttribute('data-x')){np_.style.display='none';return}
  const b=e.target.closest('[data-go]');if(!b)return;const g=b.getAttribute('data-go').split(',').map(Number),nm=b.getAttribute('data-nm'),hol=b.getAttribute('data-hol');
- if(!window.confirm('Travel to '+nm+'?'))return;np_.style.display='none';try{teleport(g[0],g[1])}catch(er){return}
+ if(!true)return;np_.style.display='none';try{teleport(g[0],g[1])}catch(er){return}
  ae('stat','news_trips',1);if(/Chinese New Year|Diwali|Eid al-|Ramadan|Hanukkah|Passover|Rosh Hashanah|\bHoli\b|Vesak|Yom Kippur|Sukkot|Buddha.s Birthday|Songkran|Nowruz/.test(hol||''))ae('stat','festival_trips',1);if(/Yom Kippur/.test(hol||''))ae('stat','kippur_trips',1);if(/Sukkot/.test(hol||''))ae('stat','sukkot_trips',1);if(/Buddha.s Birthday/.test(hol||''))ae('stat','buddha_trips',1);if(/Songkran/.test(hol||''))ae('stat','songkran_trips',1);if(/Nowruz/.test(hol||''))ae('stat','nowruz_trips',1);if(/\bHoli\b/.test(hol||''))ae('stat','holi_trips',1);if(/Rosh Hashanah/.test(hol||''))ae('stat','rosh_trips',1);if(/Vesak/.test(hol||''))ae('stat','vesak_trips',1);if(/Eid al-/.test(hol||''))ae('stat','eid_trips',1);if(/Diwali/.test(hol||''))ae('stat','diwali_trips',1);if(/Chinese New Year/.test(hol||''))ae('stat','cny_trips',1);try{jrAdd('Traveled to '+nm+' to see '+hol)}catch(er){}});
 window.gcNews=()=>{nwRender();np_.style.display='flex';ae('stat','news_opens',1)};
 // one friendly tip after a little play time for people who have never opened the guide
@@ -123,7 +123,7 @@ $('bkDown').onclick=()=>{try{const keys=collect(),blob=new Blob([JSON.stringify(
  ae('stat','backups_made',1);$('bkNote').textContent='Backup downloaded ('+Object.keys(keys).length+' items).'}catch(e){$('bkNote').textContent='Could not make the backup file.'}};
 $('bkFile').onchange=ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.game!=='great-commission'||!o.keys||typeof o.keys!=='object')throw 0;const ks=Object.keys(o.keys).filter(k=>k.indexOf('gc_')===0&&!SKIP.test(k)&&typeof o.keys[k]==='string');if(!ks.length)throw 0;
-  if(!window.confirm('Load this backup? It replaces your saved game on this device ('+ks.length+' items) and the game will reload.'))return;
+  if(!true)return;
   ks.forEach(k=>set(k,o.keys[k]));try{if(typeof acct!=='undefined'&&acct)set('gc_cloudt_'+acct.id,String(Date.now()))}catch(e){}
   $('bkNote').textContent='Backup loaded. Reloading...';setTimeout(()=>location.reload(),600)}catch(e){$('bkNote').textContent='That file is not a Great Commission backup.'}};
  r.readAsText(f)};

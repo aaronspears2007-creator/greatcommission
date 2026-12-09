@@ -31,11 +31,12 @@ function spawn(car,cop,chase){const P_=P.position,an=Math.random()*6.283,r=chase
  const q=nearRoads(x,z,30).filter(o=>(car?okCar:okPed)(o.s))[0];if(!q)return;const s=q.s,t=Math.max(1,Math.min(s[7]-1,q.u));
  const px=s[0]+s[5]*t,pz=s[1]+s[6]*t;if(Math.hypot(px-P_.x,pz-P_.z)<30)return;if(car&&cars.some(c=>Math.hypot(c.m.position.x-px,c.m.position.z-pz)<10))return;
  const n={car,s,t,d:Math.random()<.5?1:-1,side:Math.random()<.5?1:-1,sp:0,top:car?(cop?8+Math.random()*3:7+Math.random()*7):1.2+Math.random()*.7,ph:Math.random()*9,m:new THREE.Mesh(car?(cop?COPG:pick(cgs)):pick(pg),mat),h:0,tx:0,tz:0,cop:!!cop,chase:!!chase,pull:false};if(cop){n.lr=new THREE.Mesh(LAMPG,LAMPR);n.lr.position.set(-.26,1.68,-.15);n.lb=new THREE.Mesh(LAMPG,LAMPB);n.lb.position.set(.26,1.68,-.15);n.m.add(n.lr);n.m.add(n.lb);if(chase)n.sp=12}if(!car&&Math.random()<.25){n.need=Math.random()<.6?'food':'water';n.mk=new THREE.Mesh(MKG,n.need==='food'?MKF:MKW);n.mk.position.y=2.2;n.m.add(n.mk)}
- if(!car&&blocked(px,pz,.5))return;n.h=place(n,0);n.m.rotation.order='YXZ';n.m.position.set(n.tx,gH(n.tx,n.tz),n.tz);n.m.rotation.y=n.h;if(!car)n.m.scale.setScalar(.95);sc.add(n.m);(car?cars:peds).push(n)}
+ if(!car&&blocked(px,pz,.5))return;n.h=place(n,0);n.m.rotation.order='YXZ';n.m.position.set(n.tx,gH(n.tx,n.tz),n.tz);n.m.rotation.y=n.h;if(!car)n.m.scale.setScalar(.95);sc.add(n.m);(car?cars:peds).push(n);if(car&&window.gcNpcDress)window.gcNpcDress(n)}
 function kill(n,arr){sc.remove(n.m);arr.splice(arr.indexOf(n),1)}
 function step(n,arr,dt,now){const P_=P.position,m=n.m,dx=m.position.x-P_.x,dz=m.position.z-P_.z;if(dx*dx+dz*dz>160*160&&!n.chase&&!n.pull){kill(n,arr);return}
  if(n.downT>0){n.downT-=dt;if(n.downT<=0){m.rotation.x=0;m.position.y=gH(m.position.x,m.position.z)}return}
- if(n.cop&&(n.chase||n.pull)){chaseStep(n,dt);return}
+ if(n.hold>Date.now())return; /* v174: stopped to talk */
+  if(n.cop&&(n.chase||n.pull)){chaseStep(n,dt);return}
  let tgt=n.top;
  if(n.car){const fx=Math.sin(n.h),fz=Math.cos(n.h);for(const o of[...cars,{m:{position:P_}}]){if(o===n)continue;const ex=o.m.position.x-m.position.x,ez=o.m.position.z-m.position.z,dd=Math.hypot(ex,ez);if(dd<11&&dd>.1&&(ex*fx+ez*fz)/dd>.8&&Math.abs(ex*fz-ez*fx)<2.4){tgt=0;break}}if(n.stun>0){n.stun-=dt;tgt=0}}
  else if(n.t>=0){const fx=Math.sin(n.h),fz=Math.cos(n.h),px=m.position.x+fx*.7,pz=m.position.z+fz*.7;if(blocked(px,pz,.3)||inWater(px,pz)){n.d=-n.d}}
@@ -158,5 +159,6 @@ requestAnimationFrame(tick);
 window.gcPedNeed=R=>{let b=null,bd=R*R;const P_=P.position;for(const n of peds){if(!n.need)continue;const dx=n.m.position.x-P_.x,dz=n.m.position.z-P_.z,d=dx*dx+dz*dz;if(d<bd){bd=d;b=n}}return b?{need:b.need,clear:()=>{b.need=null;if(b.mk){b.m.remove(b.mk);b.mk=null}}}:null};
 const b=document.querySelector('[data-a=npc]');if(b)b.addEventListener('click',()=>{on=!on;say(on?'NPCs on':'NPCs off')});
 window.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='KeyN'&&!e.repeat){on=!on;say(on?'NPCs on':'NPCs off')}});
+window.gcNpcKit={mk,CC,pick,mat,LAMPG,LAMPR,LAMPB,POL,peds}; // v173: used by npc-variety
 })();
 

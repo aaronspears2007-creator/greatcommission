@@ -44,5 +44,5 @@ setInterval(()=>{const n=N();if(!n||typeof P==='undefined')return;
   ev.p.top=0;ev.p.sp=0;ev.t+=.3;ev.mk.rotation.y+=.12;ev.mk.position.y=2.5+Math.sin(ev.t*4)*.12;
   if(ev.t>240&&!busy){end(ev.who+' found another ride.');return}
   bt.style.display=near()?'block':'none'}
- else{if(!ok())return;tm+=.3;if(tm>110){tm=0;if(Math.random()<.3)start()}}},300);
+ else{if(!ok())return;tm+=.3;if(tm>110){tm=0;if(Math.random()<.3&&(!window.gcEvents||gcEvents.can('hitch'))){const b0=ev;start();if(ev&&ev!==b0&&window.gcEvents)gcEvents.used('hitch')}}}},300);
 })();

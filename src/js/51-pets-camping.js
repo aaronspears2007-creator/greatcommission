@@ -63,7 +63,7 @@ pop.addEventListener('click',e=>{if(e.target===pop||e.target.hasAttribute('data-
   patCd=Date.now()+60000;pet.pats=(pet.pats||0)+1;wj('gc_pet_',pet);ae('stat','pet_pat',1);en(3);sy(emo()+' You pat '+pet.name+'. (+3 energy)')}
  else if(a==='call'&&pet){if(window.HIN||(typeof drv!=='undefined'&&drv)){sy('Step outside on foot first.');return}if(pg){toPlayer();pg.visible=true;pp.gone=0}sy(pet.name+' comes running.')}
  else if(a==='rename'&&pet){const nm=(window.prompt('New name',pet.name)||'').trim().slice(0,16);if(nm&&nm!==pet.name){pet.name=nm;wj('gc_pet_',pet);ae('stat','pet_named',1)}}
- else if(a==='release'&&pet){if(window.confirm('Say goodbye to '+pet.name+'? It will find a new home.')){jr('Said goodbye to '+pet.name+'.');pet=null;try{localStorage.removeItem('gc_pet_'+uid())}catch(er){}drop()}}
+ else if(a==='release'&&pet){if(true){jr('Said goodbye to '+pet.name+'.');pet=null;try{localStorage.removeItem('gc_pet_'+uid())}catch(er){}drop()}}
  render()});
 window.gcPets=()=>{try{pet=rj('gc_pet_',null);if(pet&&!pg)build();render();pop.style.display='flex'}catch(e){}};
 if(pet)setTimeout(build,1500);

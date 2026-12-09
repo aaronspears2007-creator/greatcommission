@@ -75,5 +75,5 @@ setInterval(()=>{const n=N();if(!n||typeof P==='undefined')return;
   const c=ev.c;c.stun=Math.max(c.stun||0,5);c.sp=0;ev.t+=.3;ev.mk.rotation.y+=.15;const on=((Date.now()/450)|0)%2===0;ev.hz.forEach(h=>h.visible=on);
   if(ev.t>300&&!busy){end('Someone else stopped to help '+ev.who+'.');return}
   bt.style.display=near()?'block':'none'}
- else{if(!ok()){return}tm+=.3;if(tm>75){tm=0;if(Math.random()<.4)start()}}},300);
+ else{if(!ok()){return}tm+=.3;if(tm>75){tm=0;if(Math.random()<.4&&(!window.gcEvents||gcEvents.can('stranded'))){const b0=ev;start();if(ev&&ev!==b0&&window.gcEvents)gcEvents.used('stranded')}}}},300);
 })();

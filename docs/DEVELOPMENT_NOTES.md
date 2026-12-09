@@ -457,3 +457,17 @@ All in the smuggling block (the one that starts with "v96: SMUGGLING BIBLES"). T
 - index.html: `window.gcAtm.pay(n)` (bank block) takes a card payment from savings; `payCart(card)` in the shop block uses it, and `cardBtn()` draws the button. Stat `card_payments` (achievement Tap to Pay).
 - Budget: `budgetHTML()` shows jobs + bank interest (`bank_interest`) + house sales (`house_sale_inc`, new stat added in `sell()`). The ledger script (before the HEALTH block) wraps `window._ach`, adds income and spending per calendar month into `gc_ledger_<id>` = {m, c:{i,s}, p:{m,i,s}} (cloud synced through CPRE), and exposes `gcLedgerHTML()`. A finished month with income > spending adds stat `months_black` (achievement In the Black).
 
+
+## v166 GPS and map loading when Overpass is overloaded
+- Symptom: GPS finds nothing; console full of 502 from /.netlify/functions/overpass, 429 from overpass-api.de, 400 from overpass.private.coffee.
+- Cause: every mirror was rate-limiting or failing, and the game kept hitting the same ones (proxy first on every tile, 3 parallel GPS workers).
+- Fix: `directFetch(q,ms)` in 04 now has 5 browser mirrors and pauses a failing one (429: 45 s, 400: 10 min, 5xx/timeout: 20-25 s). The proxy is skipped for 60 s after it reports every mirror failed (04 and 54). GPS uses 2 workers and, if the closest tiles all fail, falls back to Nominatim (type/name search in a box).
+- Not changed: the "computeBoundingSphere radius is NaN" warning (some chunk mesh has a NaN vertex); not yet traced.
+
+## v167 Clothing and looks
+- `70-clothing.js`: ITEMS table (slot, price, color, shape). Meshes are added to P and the vehicle rider (syncRider is wrapped); `dress(g)` removes old pieces first. Saved as gc_wear_<id> (also gc_coat_ added to the cloud list). Hooks added in 35: gcHasCoat, gcShopOpenNear. Menu: acts.wardrobe in 14, button in index.html.
+- Not done: remote players do not see your clothes (needs a field in the multiplayer presence/update packet).
+
+## v168 Bicycle, electric scooter, energy rules
+- New vehicle types `bike` and `scoot` in 10-vehicles (VS, mkVeh branches, SEAT/MSEAT, lean) with menu buttons (data-m bike/scoot, `veh` in 14). Logic lives in `71-bike-scooter.js` by wrapping `window.gcFuelUse` (28 calls it each frame and uses the returned throttle). Bike: energy via gcEnergyGet/gcEnergyAdd (27). Scooter: v.batt, saved gc_scoot_<id> (in the cloud list). 27 no longer applies the driving x1.3 tiredness.
+- Not done: other players' clients draw the new types via MSEAT but the server/vehicle sync was not tested with them; Garage tabs do not list them.

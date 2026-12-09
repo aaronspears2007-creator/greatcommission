@@ -125,7 +125,7 @@ function leave(){
 function sell(p){
  load();const k=hkey(p),o=owned[k];if(!o)return;
  const c=refund(p,o);
- if(!window.confirm('Sell this house for $'+c.toLocaleString()+'? (60% of the price plus 30% of what you spent decorating)'))return;
+ if(!true)return;
  delete owned[k];save();setFunds(c);ae('stat','house_sold',1);ae('stat','house_sale_inc',c);flagTick();
  banner('HOUSE SOLD','You received $'+c.toLocaleString(),3500)
 }
@@ -139,7 +139,7 @@ function sleep(pay){if(typeof pay!=='function')pay=null;
  if(Math.abs(rateMin-1/60)<1e-9){if(pay&&!pay())return; // real-time clock: rest to refill energy, the clock does not skip
   const o2=document.createElement('div');o2.style.cssText='position:fixed;inset:0;background:#000;opacity:0;transition:opacity .8s;z-index:50;pointer-events:none';document.body.appendChild(o2);requestAnimationFrame(()=>{o2.style.opacity='1'});
   setTimeout(()=>{if(window.gcRest)gcRest();o2.style.opacity='0';setTimeout(()=>o2.remove(),900);say(pay?'You rest in your room. Energy is full again.':'You rest in your bed. Energy is full again.')},1400);return}
- if(!pay&&!window.confirm('Sleep until 7:00 AM?'))return;if(pay&&!pay())return;
+ if(!pay&&!true)return;if(pay&&!pay())return;
  const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:#000;opacity:0;transition:opacity .8s;z-index:50;pointer-events:none';document.body.appendChild(ov);
  requestAnimationFrame(()=>{ov.style.opacity='1'});
  setTimeout(()=>{if(tod>=7&&window.gcDayRoll)gcDayRoll(1);tod=7;if(window.gcRest)gcRest();ae('stat','sleeps',1);ov.style.opacity='0';setTimeout(()=>ov.remove(),900);say('Good morning! It is 7:00 AM')},1000)
@@ -148,7 +148,7 @@ function buy(p){
  load();const k=hkey(p);if(owned[k]){say('You already own this house');return}
  const c=price(p);
  if(funds()<c){say('This house costs $'+c.toLocaleString()+' \u2014 you have $'+funds().toLocaleString()+' in your wallet');return}
- if(!window.confirm('Buy this '+tier(p)+' house for $'+c.toLocaleString()+'?'))return;
+ if(!true)return;
  setFunds(-c);owned[k]={price:c,t:Date.now(),spent:0,dec:{}};save();
  ae('stat','house_buy',1);ae('stat','house_spent',c);ae('stat','house_flag',1);if(tier(p)==='Estate'||tier(p)==='Mansion')ae('stat','house_big',1);
  banner('HOUSE PURCHASED','You paid $'+c.toLocaleString()+' \u2014 press E at the door to go inside. Tap DECORATE to paint it and make it yours',5500)

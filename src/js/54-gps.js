@@ -39,17 +39,28 @@ function saveFavs(a){try{localStorage.setItem(FK(),JSON.stringify(a.slice(0,8)))
 let runId=0;
 const RD=Math.PI/180;
 const hav=(la1,lo1,la2,lo2)=>{const a=Math.sin((la2-la1)*RD/2)**2+Math.cos(la1*RD)*Math.cos(la2*RD)*Math.sin((lo2-lo1)*RD/2)**2;return 12742000*Math.asin(Math.min(1,Math.sqrt(a)))};
-const MIRRORS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 const RINGS={church:3,store:3,gas:3,bank:3,school:3,post:3,hosp:3,air:1,name:3};
 const FAR=[.5,1.2,3,6];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function qNear(q){ // small area: our proxy first, then straight to the mirrors
- try{const r=await fetch('/.netlify/functions/overpass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});if(r.ok){const j=await r.json();if(Array.isArray(j.elements))return j.elements}}catch(e){}
- if(typeof directFetch==='function'){try{return await directFetch(q)}catch(e){}}
+let proxyOff=0; // v166: when our own proxy answered 502, skip it for a minute instead of waiting for it on every tile
+async function qNear(q){ // small area: our proxy first (unless it just failed), then the browser-direct mirror pool
+ if(performance.now()>proxyOff){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);try{const r=await fetch('/.netlify/functions/overpass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q}),signal:ac.signal});if(r.ok){const j=await r.json();if(Array.isArray(j.elements))return j.elements}else if(r.status>=500||r.status===429)proxyOff=performance.now()+60000}finally{clearTimeout(to)}}catch(e){proxyOff=performance.now()+60000}}
+ if(typeof directFetch==='function'){try{return await directFetch(q,12000)}catch(e){}}
  return null}
-async function qFar(q){ // big area: the proxy only allows small areas, so go to the mirrors with more time
- for(const u of MIRRORS){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),22000);try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ac.signal});if(!r.ok)continue;const j=await r.json();if(/error|timed out|out of memory/i.test(j.remark||''))continue;if(Array.isArray(j.elements))return j.elements}catch(e){}finally{clearTimeout(to)}}
+async function qFar(q){ // big area: the proxy only allows small areas, so use the mirror pool with more time
+ if(typeof directFetch==='function'){try{return await directFetch(q,25000)}catch(e){}}
  return null}
+// v166: backup when every Overpass mirror is busy: Nominatim (the OpenStreetMap search service) is separate infrastructure. It finds places by type or name inside a box.
+const NOMT={church:['church'],store:['supermarket','convenience store'],gas:['gas station'],hosp:['hospital'],bank:['bank'],school:['school'],post:['post office'],air:['airport']};
+let nomLast=0;
+async function qNom(term,la,lo,h,hl){
+ const w=Math.max(0,1100-(performance.now()-nomLast));if(w)await sleep(w);nomLast=performance.now();
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
+ try{const vb=[lo-hl,la+h,lo+hl,la-h].map(v=>v.toFixed(5)).join(',');
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&bounded=1&viewbox='+vb+'&q='+encodeURIComponent(term),{signal:ac.signal,headers:{'Accept':'application/json'}});
+  if(!r.ok)return null;const j=await r.json();if(!Array.isArray(j))return null;
+  return j.map(x=>({lat:+x.lat,lon:+x.lon,tags:{name:x.name||String(x.display_name||'').split(',')[0]||term}})).filter(x=>isFinite(x.lat)&&isFinite(x.lon))}
+ catch(e){return null}finally{clearTimeout(to)}}
 // opt: {body: overpass filter text, nameOf(el), rings, far:[degrees], prog(text)}  ->  {r: place or null, reach: meters searched, cancelled, offline}
 async function wideSearch(opt){
  const my=++runId,p0=pos(),c=toLL(p0.x,p0.z),la0=c[0],lo0=c[1],cs=Math.max(.2,Math.cos(la0*RD));
@@ -65,10 +76,15 @@ async function wideSearch(opt){
   tiles.sort((a,b)=>a[2]-b[2]);
   if(opt.prog)opt.prog('🔎 '+opt.label+' · searching within '+fmtD((r+.5)*tileM)+'…');
   let idx=0;const worker=async()=>{while(idx<tiles.length){if(my!==runId)return;const t=tiles[idx++],q=mk(box(t[0],t[1],sLat/2,sLon/2),10,400);let els=await qNear(q);if(!els&&my===runId){await sleep(500);els=await qNear(q)}if(els){okc++;consider(els)}}};
-  await Promise.all([worker(),worker(),worker()]);
+  await Promise.all([worker(),worker()]);
   if(my!==runId)return{cancelled:true};
   reach=(r+.5)*tileM;
   if(best&&best.d<=reach)return{r:best,reach}; // nothing in a bigger ring can be closer than this
+  if(r===0&&okc===0&&opt.nom&&opt.nom.length){ // every mirror failed for the closest tiles: try the backup search service right away
+   for(const h of [.1,.5,2]){if(opt.prog)opt.prog('🔎 '+opt.label+' · map servers are busy, trying a backup search…');let any=false;
+    for(const t of opt.nom){const els=await qNom(t,la0,lo0,h,h/cs);if(my!==runId)return{cancelled:true};if(els){any=true;consider(els)}}
+    if(any){okc++;reach=h*111320;if(best)return{r:best,reach}}}
+  }
  }
  if(!opt.noFar){
   for(const h of (opt.far||FAR)){
@@ -97,7 +113,7 @@ function go(d,k,quiet){dest={lat:d.lat,lon:d.lon,name:d.name,r:KINDS[k].r,k};try
 setTimeout(()=>{try{if(dest)return;const v=JSON.parse(localStorage.getItem(DK()));if(v&&isFinite(v.lat)&&isFinite(v.lon)&&v.name&&KINDS[v.k]){go(v,v.k,true);sy('🧭 GPS picked up where you left off: '+v.name)}}catch(e){}},4000);
 hud.querySelector('#gpsX').onclick=()=>{stop();sy('GPS off')};
 hud.querySelector('#gpsFv').onclick=()=>{if(!dest)return;const a=favs();if(a.some(f=>Math.abs(f.lat-dest.lat)<1e-4&&Math.abs(f.lon-dest.lon)<1e-4)){sy('Already saved');return}if(a.length>=8){sy('You can save up to 8 places. Remove one in MENU > GPS.');return}a.push({lat:dest.lat,lon:dest.lon,name:dest.name});saveFavs(a);ae('stat','gps_fav',1);sy('⭐ Saved '+dest.name)};
-hud.querySelector('#gpsTv').onclick=()=>{if(!dest)return;if(confirm('Travel to '+dest.name+' now? ('+fmtD(dist(dest))+' away)')){const d=dest;try{teleport(d.lat,d.lon)}catch(e){}}};
+hud.querySelector('#gpsTv').onclick=()=>{if(!dest)return;if(true){const d=dest;try{teleport(d.lat,d.lon)}catch(e){}}};
 const d3=new THREE.Vector3();
 const compass=(dx,dz)=>['N','NE','E','SE','S','SW','W','NW'][Math.round((Math.atan2(dx,-dz)/RD+360)%360/45)%8]; // v155: which way, in plain words (north is up the map)
 setInterval(()=>{try{if(!dest){return}if(window.HIN){hud.style.display='none';return}hud.style.display='flex';const q=xz(dest),p=pos(),d=Math.hypot(q.x-p.x,q.z-p.z);
@@ -124,7 +140,7 @@ pop.addEventListener('click',async e=>{if(e.target===pop||e.target.closest('[dat
  if(busy)return;
  if(k.startsWith('fav:')){const f=favs()[+k.slice(4)];if(f){go(f,'fav');pop.style.display='none'}return}
  if(k.startsWith('rm:')){const a=favs();a.splice(+k.slice(3),1);saveFavs(a);render('Removed from saved places.');return}
- if(k==='find'){const t=cleanName((pop.querySelector('#gpsQ')||{}).value);qtxt=t;if(t.length<2){render('Type at least 2 letters of a name.');return}busy=true;render('🔎 Searching for "'+t+'"…');let res=null;try{let r=findLocalName(t);if(!r){res=await wideSearch({body:'nwr["name"~"'+t+'",i]',nameOf:el=>(el.tags&&el.tags.name)||t,rings:RINGS.name,far:[.5,1.2],label:'"'+t+'"',prog:render});if(res.cancelled)return;if(res.offline){render('Could not reach the map server to search. Check your connection and try again.');return}r=res.r}
+ if(k==='find'){const t=cleanName((pop.querySelector('#gpsQ')||{}).value);qtxt=t;if(t.length<2){render('Type at least 2 letters of a name.');return}busy=true;render('🔎 Searching for "'+t+'"…');let res=null;try{let r=findLocalName(t);if(!r){res=await wideSearch({body:'nwr["name"~"'+t+'",i]',nameOf:el=>(el.tags&&el.tags.name)||t,rings:RINGS.name,far:[.5,1.2],label:'"'+t+'"',prog:render,nom:[t]});if(res.cancelled)return;if(res.offline){render('Could not reach the map server to search. Check your connection and try again.');return}r=res.r}
   if(!r){render('Nothing named "'+t+'" found within about '+fmtD(res?res.reach:10000)+'. Try another spelling or a different part of the name.');return}ae('stat','gps_name',1);go(r,'name');pop.style.display='none'}finally{if(!(res&&res.cancelled))busy=false}return}
  if(k==='stop'){stop();render('GPS is off.');return}
  if(k==='cross'){pop.style.display='none';if(window.gcSmugCross)gcSmugCross();return}
@@ -133,7 +149,7 @@ pop.addEventListener('click',async e=>{if(e.target===pop||e.target.closest('[dat
  if(!KINDS[k]||!WQ[k])return;
  busy=true;render('🔎 Looking for the nearest '+KINDS[k].nm.toLowerCase()+'…');let res=null;try{let r=findLocal(k);
   if(!r||dist(r)>1500){ // nothing close on the loaded map (or only something far): ask the wider map and keep whichever is nearer
-   res=await wideSearch({body:WQ[k],nameOf:el=>(el.tags&&el.tags.name)||KINDS[k].nm,rings:RINGS[k],label:KINDS[k].nm,prog:render,noFar:!!r});
+   res=await wideSearch({body:WQ[k],nameOf:el=>(el.tags&&el.tags.name)||KINDS[k].nm,rings:RINGS[k],label:KINDS[k].nm,prog:render,noFar:!!r,nom:NOMT[k]});
    if(res.cancelled)return;
    if(res.r&&(!r||hav2(res.r)<hav2(r)))r=res.r;
    else if(!r&&res.offline){render('Could not reach the map server to search. Check your connection and try again.');return}}

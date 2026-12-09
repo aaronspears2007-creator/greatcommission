@@ -89,7 +89,7 @@ function fire(){
  if(!hit){H.cool=1.2;H.noise=H.wp.noise;ae('stat','hunt_miss',1);sy('The shot missed and the noise scares everything nearby. Steady your aim and try again.');return}
  const a=hit.a,st=status(a);let ill=0;
  if(st==='open'&&d.bn>=3){sy('You reached today\u2019s limit of 3 animals.');return}
- if(st!=='open'){if(!confirm('A '+a.d.n.toLowerCase()+' is '+(st==='closed'?'out of season':'a protected animal')+'. Take the shot anyway? (You would get a ticket and cannot keep it.)')){ae('stat','hunt_refused',1);sy('You hold your fire. Good choice.');return}ill=st}
+ if(st!=='open'){if(!false){ae('stat','hunt_refused',1);sy('You hold your fire. Good choice.');return}ill=st}
  H.cool=1.2;H.noise=H.wp.noise;
  if(ill){ae('stat','hunt_illegal',1);if(window.gcTicketLater)gcTicketLater(ill==='closed'?150:300,ill==='closed'?'for hunting out of season':'for shooting a protected animal');rm(a);sy('Wardens take the animal. You cannot keep it.');return}
  const q=1-hit.pd/hit.rad+(.01*(d.skill|0)),clean=q>.45;a.hunt=clean?3:2;a.clean=clean;a.life=140;

@@ -17,7 +17,7 @@ function sv(){try{localStorage.setItem(KEY+uid(),JSON.stringify(D));if(window.cp
 // actions a text may carry: label and the window function it opens
 const ACTS={supply:['Open supply runs','gcSupply'],gps:['Open maps','gcGps'],mission:['Open mission desk',null],cal:['Open calendar','gcCal'],pray:['Open prayer list','gcPrayers']};
 const unread=()=>{const d=ld();return d.m.filter(x=>x.id>d.read).length};
-function paintBtn(){document.querySelectorAll('button[data-a="phone"]').forEach(b=>{const n=unread();b.textContent='📱 Phone'+(n?' ('+n+')':'')})}
+function paintBtn(){document.querySelectorAll('button[data-a="phone"]').forEach(b=>{const n=unread();b.textContent='💬 Messages & Bank'+(n?' ('+n+')':'')})}
 window.gcPhoneMsg=(from,text,key,act)=>{try{const d=ld();if(key){if(d.seen[key])return false;d.seen[key]=Date.now();
   const ks=Object.keys(d.seen);if(ks.length>200)ks.sort((a,b)=>d.seen[a]-d.seen[b]).slice(0,ks.length-200).forEach(k=>delete d.seen[k])}
  const id=(d.m.length?Math.max(...d.m.map(x=>x.id)):0)+1;d.m.push({id,t:Date.now(),f:String(from||'').slice(0,40),x:String(text||'').slice(0,400),a:ACTS[act]?act:''});

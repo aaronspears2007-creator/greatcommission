@@ -125,7 +125,7 @@ const btn=document.createElement('button');btn.id='hotelBtn';btn.style.cssText='
 function dist(p,x,z){if(typeof inPoly==='function'&&inPoly(p,x,z))return 0;let bd=1e9;const q=p.pts;for(let i=0,n=q.length;i<n;i+=2){const j=(i+2)%n,ax=q[i],az=q[i+1],dx=q[j]-ax,dz=q[j+1]-az,l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l2));bd=Math.min(bd,Math.hypot(x-(ax+dx*t),z-(az+dz*t)))}return bd}
 function nearHotel(){try{if(window.HIN||(typeof drv!=='undefined'&&drv)||(typeof pax!=='undefined'&&pax)||(typeof paused!=='undefined'&&(paused||over)))return null;let b=null,bd=NEAR;const x=P.position.x,z=P.position.z;chunks.forEach(ch=>{for(const p of ch.polys||[]){if(p.bk!=='hotel'&&p.bk!=='motel')continue;if(x<p.x0-NEAR||x>p.x1+NEAR||z<p.z0-NEAR||z>p.z1+NEAR)continue;const d=dist(p,x,z);if(d<bd){bd=d;b=p}}});return b}catch(e){return null}}
 function stay(p){const c=PRICE[p.bk];if(funds()<c){say('A room costs $'+c+'. You have $'+funds()+'.');return}
- if(!window.confirm('Stay the night at '+(p.nm||'this '+p.bk)+' for $'+c+'?'))return;
+ if(!true)return;
  if(!window.gcSleepIn){say('The room is not ready yet');return}
  window.gcSleepIn(()=>{if(funds()<c)return false;missionReward=Math.max(0,missionReward-c);const f=document.getElementById('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);if(window.cpDirty)window.cpDirty();ae('stat','hotel_stays',1);ae('stat','hotel_spent',c);try{gcSfx('door')}catch(e){}return true})}
 let cur=null;

@@ -320,6 +320,8 @@ F.push(['hunttrips','World','Out in the Field','hunt_trips',[1,5,20],0,0,'n','Go
 F.push(['huntclean','World','Clean Shot','hunt_clean',[1,5,15,40],0,0,'n','Make {} clean, legal harvests with one good shot']);
 F.push(['hunttrack','World','On the Trail','hunt_track',[1,3,10],0,0,'n','Follow the trail and recover {} animals after a poor shot']);
 F.push(['huntstalk','World','Quiet Steps','hunt_stalk',[1,10,30],0,0,'n','Get within 25 m of {} animals without being noticed']);
+F.push(['commevents','Churches','Community Heart','comm_events',[1,5,15,40],0,0,'n','Join {} church community events (potluck, VBS, egg hunt, food drive, Christmas outreach)']);
+F.push(['commkinds','Churches','Every Season','comm_kinds',[2,4,5],0,0,'n','Join {} different kinds of church events']);
 F.push(['huntspot','World','Sharp Eyes','hunt_spot',[1,10,30],0,0,'n','Use the binoculars {} times while hunting']);
 F.push(['huntgear','World','Well Equipped','hunt_gear',[1,3,6],0,0,'n','Buy {} pieces of hunting gear (guns, scopes, camo)']);
 F.push(['huntrefuse','World','Know Your Target','hunt_refused',[1,5,15],0,0,'n','Hold your fire {} times for safety or the law']);
@@ -360,6 +362,26 @@ F.push(['spendset','World','Budget Plan','spend_goal_set',[1,5,20],0,0,'n','Set 
 F.push(['spendmet','World','Under Budget','spend_goal_met',[1,3,12],0,0,'n','Finish {} months under your spending goal']);
 F.push(['coatbuy','Health','Bundle Up','coat_bought',[1],0,0,'n','Buy a winter coat']);
 F.push(['coatgive','Health','Warm Hearts','coats_given',[1,5,20],0,0,'n','Donate {} winter coats']);
+F.push(['outfitbuy','World','New Look','outfits_bought',[1,5,12],0,0,'n','Buy {} pieces of clothing']);
+F.push(['outfitpieces','World','Full Wardrobe','outfit_pieces',[3,8,15],0,0,'n','Own {} different clothing items']);
+F.push(['bikefirst','Vehicles','Two Wheels','veh_bike',[1],0,0,'n','Get on a bicycle']);
+F.push(['bikekm','Vehicles','Pedal Power','bike_km',[1,10,50,200],0,0,'n','Pedal {} km on a bicycle']);
+F.push(['scootfirst','Vehicles','Quiet Ride','veh_scoot',[1],0,0,'n','Ride an electric scooter']);
+F.push(['scootkm','Vehicles','Silent Commuter','scoot_km',[1,10,50,200],0,0,'n','Ride {} km on an electric scooter']);
+F.push(['scootchg','Vehicles','Plugged In','scoot_charges',[1,5,20],0,0,'n','Fully charge your scooter {} times']);
+F.push(['vehbuy','Vehicles','New Keys','veh_buys',[1,2,4,8,13],0,0,'n','Buy {} vehicles at a dealership']);
+F.push(['fastbuy','Vehicles','Need for Speed','sports_buys',[1,2],0,0,'n','Buy {} sports vehicles']);
+F.push(['testdr','Vehicles','Kicking Tires','test_drives',[1,5,25],0,0,'n','Take {} test drives']);
+F.push(['phmenu','Extras','Pocket Computer','phone_menu',[1,50,500],0,0,'n','Open your phone {} times']);
+F.push(['chats','Extras','Good Neighbor','chats',[1,25,100],0,0,'n','Chat with people {} times']);
+F.push(['gosp','Extras','Sower','gospel_shared',[1,10,50,200],0,0,'n','Share the whole Gospel {} times']);
+F.push(['gospq','Extras','Ready Answer','gospel_qs',[1,10,50],0,0,'n','Answer {} questions']);
+F.push(['souls','Extras','Joy in Heaven','souls_saved',[1,3,10],0,0,'n','See {} people trust Christ']);
+F.push(['gearsh','Vehicles','Shifting Up','gear_shifts',[1,25,250],0,0,'n','Shift up {} times']);
+F.push(['gearpf','Vehicles','Smooth Shifter','gear_perfect',[1,20,100],0,0,'n','Make {} perfect shifts']);
+F.push(['geartop','Vehicles','Top Gear','gear_top',[1,10,50],0,0,'n','Reach top gear {} times']);
+F.push(['kicks','Vehicles','Kick Off','kicks',[1,25,100],0,0,'n','Kick start your scooter {} times']);
+F.push(['outfitchg','World','Dressed for the Day','outfit_changes',[1,10,50],0,0,'n','Change what you wear {} times']);
 F.push(['atmuse','World','ATM Regular','atm_uses',[1,10,50],0,0,'n','Use the ATM {} times']);
 F.push(['cardpay','World','Tap to Pay','card_payments',[1,10,50],0,0,'n','Pay for a basket with your bank card {} times']); // v157
 F.push(['monthblack','World','In the Black','months_black',[1,3,12],0,0,'n','Finish {} months with more income than spending']); // v157

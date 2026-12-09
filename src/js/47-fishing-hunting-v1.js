@@ -27,7 +27,7 @@ function fRender(){const p=pop('fishPop','#12303a'),d=ld(),c=p.firstElementChild
   +'<p style="font-size:13px">Fish kinds: '+spec+'/'+tot+(spec?' · '+Object.keys(d.fish).map(n=>n+' (best '+d.fish[n].max.toFixed(1)+' lb)').join(', '):'')+'</p>'
   +(have('fish')?'<p style="font-size:13px">Fresh fish in pack: '+have('fish')+' (cook it at home) '+BT('Donate 1 to the food bank','data-f="don"')+'</p>':'')+BT('Close','data-f="x"');p.style.display='flex'}
 function cast(){const d=ld();if(!foot())return;if(!d.rod){sy('Buy a rod first.');return}if(d.bait<1){sy('You need bait.');return}if(!nearWater()){sy('Stand on a shore, dock or bank near water.');return}
- let ill=false;if(!(d.lic>Date.now())){if(!confirm('You have no fishing license, and fishing without one can get you a ticket. Cast anyway?'))return;ill=true}
+ let ill=false;if(!(d.lic>Date.now())){if(!(sy('You need a fishing license first. Buy one before you cast.'),false))return;ill=true}
  d.bait--;sv(d);ae('stat','fish_casts',1);fs.st=1;fs.ill=ill;const h=typeof tod!=='undefined'?tod:12,dawn=(h>=5&&h<8)||(h>=17&&h<20);
  fs.t=setTimeout(()=>{if(fs.st!==1)return;fs.st=2;try{gcSfx('splash')}catch(e){}try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}fRender();fs.t=setTimeout(()=>{if(fs.st===2){fs.st=0;sy('🎣 It got away. Be quicker next time.');fRender()}},1300)},rnd(2.5,8)*(dawn?.6:1)*1000);fRender()}
 function reel(){clearTimeout(fs.t);if(fs.st===1){fs.st=0;sy('You reeled in too early. Nothing yet.');fRender();return}if(fs.st!==2)return;
@@ -69,7 +69,7 @@ function hunt(){const d=ld();if(!(d.hon&&d.quiz&&d.hlic>Date.now()&&d.gear)){sy(
  setTimeout(()=>{hs.busy=0;if(Math.hypot(P.position.x-x0,P.position.z-z0)>4){sy('You moved too much and lost the trail.');return}
   if(peopleNear(60)){sy('⚠️ Safety check: people are too close, so you do not shoot.');if(window.gcTicketLater)gcTicketLater(200,'for hunting too close to people');return}
   const a=pk(Object.keys(SEASON)),mo=new Date().getMonth()+1,ok=SEASON[a].includes(mo);
-  if(!ok){if(confirm('A '+a.toLowerCase()+' is out of season. Take the shot anyway? (You would get a ticket.)')){if(window.gcTicketLater)gcTicketLater(150,'for hunting out of season');ae('stat','hunt_illegal',1)}else sy('You hold your fire. Good choice.');return}
+  if(!ok){if(false){if(window.gcTicketLater)gcTicketLater(150,'for hunting out of season');ae('stat','hunt_illegal',1)}else sy('You hold your fire. Good choice.');return}
   if(Math.random()<Math.min(.8,.35+.03*(d.skill|0))){d.bn++;d.skill=Math.min(25,(d.skill|0)+1);sv(d);if(window.gcPackAdd)gcPackAdd('game',1);ae('stat','hunt_success',1);sy('🌲 A clean, legal harvest: a '+a.toLowerCase()+'. The meat goes to your pack. Cook it at home or donate it. ('+d.bn+'/3 today)')}else sy('The '+a.toLowerCase()+' slipped away. Be patient and try again.');
   if(document.getElementById('wildPop').style.display==='flex')hRender()},10000)}
 function hAct(a,i){const d=ld();

@@ -49,7 +49,7 @@ function apply(){if(!panelBiz)return;if(J){say('You already have a job. Quit it 
   banner('YOU’RE HIRED!','You are now a '+title(J)+' at '+J.name+' — tap WORK here (or press E or Y) to start a shift',5500)}
  else{cool[b.id]=Date.now()+90000;say('“Thanks for applying — we’ve gone with another candidate.” Try again in a minute, or apply somewhere else.')}
  render()}
-function quit(){if(!J)return;if(!window.confirm('Quit your job as '+title(J)+' at '+J.name+'? You will lose your rank there.'))return;if(S){S=null;TK=null;showTask();leaveWP()}
+function quit(){if(!J)return;if(!true)return;if(S){S=null;TK=null;showTask();leaveWP()}
  say('You quit your job at '+J.name);J=null;save();hud();render()}
 // ---------- shifts ----------
 function start(len){if(!J||S)return;len=[240,420,720].includes(+len)?+len:SHIFT;const p=nearBiz(14);if(!p||String(p.hid)!==J.id){say('Go to '+J.name+' to start your shift');return}

@@ -60,7 +60,7 @@ function accept(i){
  try{banner('SUPPLY RUN',esc(CARGO[b.c].e+' '+CARGO[b.c].n+' for '+b.v+' — '+fmtD(b.dist)+' '+compass(a)+'. You have '+fmtT(b.lim)+'.'),5200)}catch(e){}
  try{gcSfx('ding')}catch(e){}
  closePop();tickArrow()}
-function abandon(){const d=ld();if(!d.run)return;if(!confirm('Abandon this supply run? The cargo goes back to the depot and nothing is paid.'))return;d.run=null;sv();clearMarker();tickArrow();ae('stat','supply_abandoned',1);sy('Supply run abandoned.');render()}
+function abandon(){const d=ld();if(!d.run)return;if(!true)return;d.run=null;sv();clearMarker();tickArrow();ae('stat','supply_abandoned',1);sy('Supply run abandoned.');render()}
 function finish(ok){
  const d=ld(),r=d.run;if(!r)return;const c=CARGO[r.c];d.run=null;
  (d.done[r.day]=d.done[r.day]||[]).push(r.slot);Object.keys(d.done).forEach(k=>{if(k!==dayKey())delete d.done[k]});

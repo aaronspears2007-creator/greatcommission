@@ -12,6 +12,8 @@ const PRICE=45,KH={mall:[10,21],shop:[9,21]};
 const price=()=>{let m=1;try{m=window.gcFuelMul?gcFuelMul():1}catch(e){}return Math.round(PRICE*Math.max(.7,Math.min(1.5,.7+.3*m)))};
 const cold=()=>{try{if(window.HIN)return false;const x=(typeof wxCur!=='undefined'&&wxCur)?wxCur:null;return !!x&&(x.snow||0)>.3}catch(e){return false}};
 window.gcColdNoCoat=()=>{load();return cold()&&!C.have};
+window.gcHasCoat=()=>{load();return !!C.have};
+window.gcShopOpenNear=()=>{try{return canShop()}catch(e){return false}}; // v167: true on foot beside an open mall or shop (the clothing counter uses it) // v167: the wardrobe shows the coat on your character
 window.gcColdMul=()=>{load();if(!cold())return 1;return C.have?.35:2.5};
 function dTo(p,x,z){if(inPoly(p,x,z))return 0;let bd=1e9;const q=p.pts;for(let i=0,n=q.length;i<n;i+=2){const j=(i+2)%n,ax=q[i],az=q[i+1],dx=q[j]-ax,dz=q[j+1]-az,l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l2));bd=Math.min(bd,Math.hypot(x-(ax+dx*t),z-(az+dz*t)))}return bd}
 function nearStore(){const x=P.position.x,z=P.position.z,r=7;let b=null,bd=r;chunks.forEach(ch=>{for(const p of ch.polys||[]){if(!KH[p.bk])continue;if(x<p.x0-r||x>p.x1+r||z<p.z0-r||z>p.z1+r)continue;const d=dTo(p,x,z);if(d<bd){bd=d;b=p}}});return b}

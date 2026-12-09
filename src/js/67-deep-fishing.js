@@ -80,8 +80,8 @@ function gear(o){const c=cond();if(!c){o.close();return}const d=od();if(!d.sel||
   else if(a==='lic'){if(pay(10)){d.lic=Math.max(Date.now(),d.lic||0)+7*DAY;sd(d)}}
   else if(a==='don'){if(window.gcPackTake&&gcPackTake('fish')){ae('stat','food_donated',1);sy('🥫 You donate a fresh fish to the local food bank. Thank you!')}}
   else if(a==='cast'){if(!d.rodL){sy('You need a rod first.');return}if(!has(d,d.sel)){sy('You need bait. Buy some or pick another.');return}
-   let il=!(d.lic>Date.now());if(il&&!confirm('You have no fishing license, and fishing without one can get you a ticket. Cast anyway?'))return;
-   if(cond().tips.length&&cond().w&&F.wxk()==='storm'&&!confirm('A thunderstorm is overhead. Fishing now is risky. Cast anyway?'))return;return F.cast(o,{ill:il,bait:d.sel})}
+   let il=!(d.lic>Date.now());if(il&&!(sy('You need a fishing license first. Buy one before you cast.'),false))return;
+   if(cond().tips.length&&cond().w&&F.wxk()==='storm'&&!(sy('A thunderstorm is overhead. Wait for it to pass before you fish.'),false))return;return F.cast(o,{ill:il,bait:d.sel})}
   gear(o)}}
 F.gear=gear;
 // ---- provisional cast (replaced in part 3): wait for a bite, then hook it in time ----

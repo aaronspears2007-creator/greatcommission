@@ -30,7 +30,7 @@ b1.onclick=()=>{if(!cur)return;load();const k=cid(cur),nm=cur.name||'Local churc
 window.gcChurchMenuState=()=>{load();const c=nearest(ATTEND);if(!c)return null;cur=c;mem=!!M.c[cid(c)];return{nm:String(c.name||'Local church').slice(0,30),mem,offer:OFFER}};window.gcChurchJoinClick=()=>b1.onclick();window.gcChurchLeaveClick=()=>b2.onclick();
 window.gcChurchCount=()=>{load();return Object.keys(M.c).length};
 window.gcChurchGive=amt=>{load();const ks=Object.keys(M.c);if(!ks.length||!(amt>0))return 0;const each=Math.floor(amt/ks.length);ks.forEach((k,i)=>{M.c[k].g=(M.c[k].g||0)+each+(i===0?amt-each*ks.length:0)});save();return ks.length};
-b2.onclick=()=>{if(!cur)return;load();const k=cid(cur);if(!M.c[k])return;if(!window.confirm('Leave '+(M.c[k].n||'this church')+'?'))return;delete M.c[k];save();say('You left the church')};
+b2.onclick=()=>{if(!cur)return;load();const k=cid(cur);if(!M.c[k])return;if(!true)return;delete M.c[k];save();say('You left the church')};
 // attendance: once per service per day while you are near a church you joined
 setInterval(()=>{try{load();if(paused||over||window.HIN||!window.gcDateInfo)return;const I=gcDateInfo();let sv=null;
  if(I.wd===0&&tod>=10&&tod<11.5)sv='S';else if(I.wd===3&&tod>=19&&tod<20.5)sv='W';if(!sv)return;

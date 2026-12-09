@@ -260,7 +260,7 @@ window.gcFishing=()=>{try{if(cur)return;if(!foot())return;const o=open('🎣 Fis
   ae('stat','fish_caught',1);ae('max','fish_types',Object.keys(d.fish).length);ae('max','fish_best',Math.round(w));en(F.t===2?10:F.t===1?7:5);sfx('ach');
   if(F.ill&&window.gcTicketLater)gcTicketLater(60,'for fishing without a license');F.ill=false;render()}
  function cast(){const d=od();if(!d.rod){sy('Buy a rod first.');return}if(d.bait<1){sy('You need bait.');return}if(!nearWater()){sy('Stand on a shore, dock or bank near water.');return}
-  let ill=false;if(!(d.lic>Date.now())){if(!confirm('You have no fishing license, and fishing without one can get you a ticket. Cast anyway?'))return;ill=true}
+  let ill=false;if(!(d.lic>Date.now())){if(!(sy('You need a fishing license first. Buy one before you cast.'),false))return;ill=true}
   d.bait--;sd(d);ae('stat','fish_casts',1);F.st='wait';F.ill=ill;render();sfx('splash');
   F.tm=setTimeout(()=>{if(o.closed||F.st!=='wait')return;F.st='bite';sfx('splash');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}render();F.tm=setTimeout(()=>{if(!o.closed&&F.st==='bite'){F.st='idle';sy('🎣 It got away. Be quicker next time.');render()}},1300)},R(2.5,8)*(dawnNow()?.6:1)*1000)}
  o.onclose=()=>{clearTimeout(F.tm);clearInterval(F.iv)};

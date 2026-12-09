@@ -1,5 +1,6 @@
 // ---------- VEHICLES: car, motorcycle (land only) and jet ski (water only). F / ENTER button to get in or out ----------
-const VS={car:{n:'Car',max:30,ac:15,br:28,drag:5,turn:2.1,rad:1.7},moto:{n:'Motorcycle',max:36,ac:22,br:30,drag:4,turn:2.8,rad:.9},ski:{n:'Jet ski',max:26,ac:13,br:16,drag:2.2,turn:2.0,rad:1},plane:{n:'Airplane',max:230,ac:20,br:32,drag:1.2,turn:.42,rad:5}};
+const VS={car:{n:'Car',max:30,ac:15,br:28,drag:5,turn:2.1,rad:1.7},moto:{n:'Motorcycle',max:36,ac:22,br:30,drag:4,turn:2.8,rad:.9},ski:{n:'Jet ski',max:26,ac:13,br:16,drag:2.2,turn:2.0,rad:1},plane:{n:'Airplane',max:230,ac:20,br:32,drag:1.2,turn:.42,rad:5},
+ bike:{n:'Bicycle',max:8,ac:3.4,br:9,drag:1.5,turn:3.2,rad:.6},scoot:{n:'Electric scooter',max:6.9,ac:5,br:12,drag:2.2,turn:3,rad:.6}}; // v168: bicycle (pedal energy) and electric scooter (battery, 25 km/h), see 71-bike-scooter.js
 let vs=[],drv=null,pax=null,vehT=0,skiT=0,vehGate=0,vhT=0;
 const vbox=(g,w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);g.add(m);return m};
 function mkVeh(t,x,z,h){if(!window.__mpMk)achEvent('veh',t);const g=new THREE.Group(),body=new THREE.Group(),wh=[];g.add(body);
@@ -18,14 +19,18 @@ function mkVeh(t,x,z,h){if(!window.__mpMk)achEvent('veh',t);const g=new THREE.Gr
  else if(t==='ski'){vbox(body,1.12,.2,2.9,0,.12,0,0x222222);rl(vbox(body,1.1,.45,2.9,0,.4,0,0xf2c200),'paint',0xf2c200);rl(vbox(body,.8,.35,.9,0,.45,1.7,0xf2c200),'paint',0xf2c200);
   vbox(body,.5,.18,1.1,0,.7,-.4,0x222222);rl(vbox(body,.5,.4,.5,0,.8,.55,0xf2c200),'paint',0xf2c200);vbox(body,.75,.06,.06,0,1.08,.45,0x222222);
   rl(vbox(body,.3,.02,2.7,0,.64,0,0xffffff),'stripe',0xffffff,'stripe');rl(vbox(body,.1,.5,.7,0,.85,-1.3,0x222222),'accent',0x222222,'extra');gl(1.0,.04,2.6,0,.03,0)}
+ else if(t==='bike'){W(.34,.06,0,.34,.58);W(.34,.06,0,.34,-.58);const fc=0x2d6cdf;rl(vbox(body,.06,.06,1.15,0,.62,0),'paint',fc);rl(vbox(body,.05,.5,.05,0,.6,-.55),'accent',fc);vbox(body,.05,.5,.05,0,.62,.52);
+  vbox(body,.14,.05,.26,0,.88,-.22,0x111111);vbox(body,.5,.04,.04,0,.97,.5,0x222222);vbox(body,.05,.3,.05,0,.75,-.2,0x999999);vbox(body,.18,.03,.18,0,.36,-.05,0x222222);rl(vbox(body,.09,.09,.06,0,.92,.58,0xfff2b0),'light',0xfff2b0);rl(vbox(body,.04,.02,1.1,0,.655,0,0xffffff),'stripe',0xffffff,'stripe')}
+ else if(t==='scoot'){W(.16,.1,0,.16,.6);W(.16,.1,0,.16,-.55);const sc2=0x22a06b;rl(vbox(body,.32,.07,1.05,0,.24,0,sc2),'paint',sc2);vbox(body,.22,.08,.55,0,.15,0,0x1b1b1f);rl(vbox(body,.06,.95,.06,0,.7,.58,sc2),'accent',sc2);vbox(body,.52,.05,.05,0,1.18,.58,0x222222);
+  rl(vbox(body,.1,.08,.05,0,1.05,.64,0xfff2b0),'light',0xfff2b0);vbox(body,.12,.02,.3,0,.29,-.62,0xd02020);rl(vbox(body,.1,.01,.9,0,.285,0,0xffffff),'stripe',0xffffff,'stripe')}
  else if(t==='plane'){const white=0xe8edf2,blue=0x28618e;rl(vbox(body,1.15,1.05,9.2,0,1,0,white),'paint',white);rl(vbox(body,20,.28,2.5,0,1.05,-.15,white),'paint',white);rl(vbox(body,5,.22,1.55,0,1.05,-3.65,white),'paint',white);rl(vbox(body,1.0,.2,2.1,0,1.65,-3.5,blue),'accent',blue);rl(vbox(body,1.05,.22,1.25,0,1.05,4.35,blue),'accent',blue);rl(vbox(body,.25,1.1,.25,0,1.05,-3.9,white),'paint',white);const cp=vbox(body,1.0,1.0,2.0,0,2.0,.9,0x9fd3f0);cp.material.transparent=true;cp.material.opacity=.3;cp.material.depthWrite=false;const prop=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.1,10),new THREE.MeshLambertMaterial({color:0x333333}));prop.position.set(0,1,4.8);prop.rotation.z=Math.PI/2;body.add(prop);vbox(body,2.2,.22,.35,0,.35,1.6,0x333333);vbox(body,2.2,.22,.35,0,.35,-1.6,0x333333);
   rl(vbox(body,1.2,.16,6.5,0,1.15,0,0xffffff),'stripe',0xffffff,'stripe');[-1,1].forEach(q=>rl(vbox(body,.4,.4,1.6,q*9.6,1.05,-.15,blue),'accent',blue,'extra'));gl(.9,.05,6,0,.45,0)}
- const rider=man(0x4aa3ff);rider.scale.setScalar(CS);const SEAT={car:[-.42,.32,-.2,-1.45,-1.3],moto:[0,.46,-.25,-.75,-1.1],ski:[0,.26,-.4,-.5,-.9],plane:[0,.62,.9,-1.45,-1.2]}[t];
+ const rider=man(0x4aa3ff);rider.scale.setScalar(CS);const SEAT={car:[-.42,.32,-.2,-1.45,-1.3],moto:[0,.46,-.25,-.75,-1.1],ski:[0,.26,-.4,-.5,-.9],plane:[0,.62,.9,-1.45,-1.2],bike:[0,.3,-.22,-.95,-1.2],scoot:[0,.3,-.12,-.1,-.75]}[t];
  rider.position.set(SEAT[0],SEAT[1],SEAT[2]);rider.lL.rotation.x=rider.lR.rotation.x=SEAT[3];rider.aL.rotation.x=rider.aR.rotation.x=SEAT[4];rider.visible=false;body.add(rider);
  g.rotation.order='YXZ';g.position.set(x,gH(x,z)+(t==='ski'?.1:0),z);g.rotation.y=h;sc.add(g);const v={t,g,body,wh,rider,v:0,h,vy:0,runway:null};if(window.GARAGE&&!window.__mpMk)GARAGE.look(v);if(!window.__mpMk)vs.push(v);return v}
 // ---------- v59 MULTIPLAYER VEHICLES: other players' vehicles are drawn for everyone, and car + plane have a passenger seat ----------
 // MSEAT: [x, y, z, leg angle, arm angle] in vehicle space. Slot 0 is the driver, the other slots are passengers (car 3, plane 1, motorcycle 1, jet ski 1).
-const MSEAT={car:[[-.42,.32,-.2,-1.45,-1.3],[.42,.32,-.2,-1.45,-1.3],[-.42,.32,-1.0,-1.45,-1.3],[.42,.32,-1.0,-1.45,-1.3]],moto:[[0,.46,-.25,-.75,-1.1],[0,.46,-.82,-.75,-1.1]],ski:[[0,.26,-.4,-.5,-.9],[0,.26,-1.0,-.5,-.9]],plane:[[0,.62,.9,-1.45,-1.2],[0,.62,-.3,-1.45,-1.2]]};
+const MSEAT={car:[[-.42,.32,-.2,-1.45,-1.3],[.42,.32,-.2,-1.45,-1.3],[-.42,.32,-1.0,-1.45,-1.3],[.42,.32,-1.0,-1.45,-1.3]],moto:[[0,.46,-.25,-.75,-1.1],[0,.46,-.82,-.75,-1.1]],ski:[[0,.26,-.4,-.5,-.9],[0,.26,-1.0,-.5,-.9]],plane:[[0,.62,.9,-1.45,-1.2],[0,.62,-.3,-1.45,-1.2]],bike:[[0,.3,-.22,-.95,-1.2]],scoot:[[0,.3,-.12,-.1,-.75]]};
 function vehPaint(v){const n=performance.now();if(v._pct&&n-v._pct<2000)return v._pc;let c=null;v.g.traverse(o=>{if(c===null&&o.userData&&o.userData.role==='paint'&&o.material)c=o.material.color.getHex()});v._pc=c;v._pct=n;return c}
 function paintV(v,pc){if(pc==null||!Number.isFinite(+pc))return;let pd=null;v.g.traverse(o=>{if(pd===null&&o.userData&&o.userData.role==='paint')pd=o.userData.def});v.g.traverse(o=>{const u=o.userData;if(u&&o.material&&(u.role==='paint'||(u.role==='accent'&&u.def===pd)))o.material.color.setHex(+pc)})}
 function mkRemoteVeh(t,pc){window.__mpMk=true;let v;try{v=mkVeh(t,0,0,0)}finally{window.__mpMk=false}v.rider.visible=false;paintV(v,pc);return v}
@@ -107,7 +112,7 @@ function driveStep(dt,f,r){const v=drv,S=window.GARAGE?GARAGE.eff(v.t):VS[v.t],g
  g.position.x=Math.max(-LIM,Math.min(LIM,g.position.x));g.position.z=Math.max(-LIM,Math.min(LIM,g.position.z));
  g.rotation.y=v.h;const sp=Math.abs(v.v);
  v.wh.forEach(w=>w.rotation.x+=v.v*dt/.4);
- const lean=v.t==='moto'?r*.4*Math.min(1,sp/10):v.t==='ski'?r*.18*Math.min(1,sp/10):r*.03*Math.min(1,sp/12);
+ const lean=(v.t==='moto'||v.t==='bike'||v.t==='scoot')?r*.4*Math.min(1,sp/10):v.t==='ski'?r*.18*Math.min(1,sp/10):r*.03*Math.min(1,sp/12);
  v.body.rotation.z+=(lean-v.body.rotation.z)*Math.min(1,dt*8);
  if(v.t==='ski'){v.body.position.y=Math.sin(performance.now()/300)*.05;v.body.rotation.x=-.1*v.v/S.max}
  {const gy=gH(g.position.x,g.position.z);g.position.y=gy+(v.t==='ski'?.1:0);P.position.y=g.position.y;if(ELEV0!==null&&v.t!=='ski'){const sl=gSlope(g.position.x,g.position.z,sh,ch);g.rotation.x+=(-Math.atan(sl)-g.rotation.x)*Math.min(1,dt*6)}}
@@ -140,5 +145,5 @@ function vehHud(dt){cleanVeh(dt);vhT-=dt;const b=$('vehBtn');let near=null,nd=5.
  if(vhT>0)return;vhT=.3;
  if(drv){$('veh').textContent=VS[drv.t].n+' Lv'+(window.GARAGE?GARAGE.lv(drv.t):1)+': '+Math.round(Math.abs(drv.v)*3.6)+' km/h \u00b7 F exit \u00b7 Shift boost \u00b7 Space/FIRE brake'}
  else if(pax){$('veh').textContent='Riding with another player \u00b7 F to get out once stopped'}
- else{const out=[];['car','moto','ski'].forEach(t=>{let bd=1e9,bv=null;vs.forEach(v=>{if(v.t===t){const d=vdist(v);if(d<bd){bd=d;bv=v}}});if(bv)out.push(VS[t].n+' '+Math.round(bd)+'m '+compass(bv))});$('veh').textContent=(out.length?out.join(' \u00b7 ')+' \u00b7 F to enter \u00b7 ':'')+'C car \u00b7 B bike \u00b7 J jet ski to spawn'}}
+ else{const out=[];['car','moto','ski','bike','scoot'].forEach(t=>{let bd=1e9,bv=null;vs.forEach(v=>{if(v.t===t){const d=vdist(v);if(d<bd){bd=d;bv=v}}});if(bv)out.push(VS[t].n+' '+Math.round(bd)+'m '+compass(bv))});$('veh').textContent=(out.length?out.join(' \u00b7 ')+' \u00b7 F to enter \u00b7 ':'')+'C car \u00b7 B bike \u00b7 J jet ski to spawn'}}
 

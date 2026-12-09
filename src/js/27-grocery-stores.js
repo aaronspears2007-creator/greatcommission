@@ -81,8 +81,8 @@ setInterval(()=>{try{load();if(typeof paused!=='undefined'&&(paused||over)){retu
  if(m.f>1&&t-(warned.c||0)>600000){warned.c=t;say('The harsh weather is making you hungry faster')}
  if(N.food<20&&t-warned.f>240000){warned.f=t;say(N.food<=0?'You are starving: you move slower. Buy food at a grocery store.':'You are getting hungry. Grocery stores sell food.');try{gcSfx('lowbar')}catch(e){}}
  if(N.water<20&&t-warned.w>240000){warned.w=t;say(N.water<=0?'You are parched: you move slower. Buy water at a grocery store.':'You are getting thirsty. Grocery stores sell water.');try{gcSfx('lowbar')}catch(e){}}
- // v58: effort makes you tire faster: running x1.8, driving at speed x1.3, working a shift x1.5 (they stack)
- let em=1;try{if(typeof isRun!=='undefined'&&isRun)em*=1.8;if(typeof drv!=='undefined'&&drv&&Math.abs(drv.v||0)>6)em*=1.3;if(window.gcOnShift&&gcOnShift())em*=1.5}catch(e){}
+ // v58: effort makes you tire faster: running x1.8, working a shift x1.5 (v168: driving does not) (they stack)
+ let em=1;try{if(typeof isRun!=='undefined'&&isRun)em*=1.8;/* v168: driving no longer tires you; only pedaling a bicycle does (71-bike-scooter.js) */if(window.gcOnShift&&gcOnShift())em*=1.5}catch(e){}
  window.gcEnergyMul=em;
  if(em>1){hardS++;if(hardS>=10){ae('stat','hard_secs',hardS);hardS=0}if(em>=1.7&&t-(warned.x||0)>900000){warned.x=t;say('Running, driving fast and working make you tired faster')}}
  N.energy=clamp(N.energy-em*(window.gcHealthEn||1)*100/(DECAY_ENERGY*60),0,100);
@@ -133,6 +133,7 @@ function use(id){load();const i=BYID[id];if(!i||!(pack[id]>0))return;
 pk.addEventListener('click',e=>{if(e.target===pk||e.target.hasAttribute('data-x')){pk.style.display='none';return}if(e.target.closest('[data-quick]')){quick();return}const ck=e.target.closest('[data-cook]');if(ck){cook(ck.dataset.cook);return}const b=e.target.closest('[data-use]');if(b)use(b.dataset.use)});
 window.gcFeedAll=(f,w)=>{load();N.food=clamp(N.food+f,0,100);N.water=clamp(N.water+w,0,100);save();needsUI()};
 window.gcEnergyAdd=n=>{load();N.energy=clamp(N.energy+n,0,100);save();needsUI()};
+window.gcEnergyGet=()=>{load();return N.energy}; // v168: the bicycle reads your energy
 window.gcLeisure=n=>{try{gcEnergyAdd(n);achEvent('stat','leisure',1)}catch(e){}};
 window.gcRest=()=>{load();N.energy=100;save();needsUI();ae('stat','rests',1)};
 window.gcPack=()=>{packRender();pk.style.display='flex'};

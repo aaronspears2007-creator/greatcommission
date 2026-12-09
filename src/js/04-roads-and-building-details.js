@@ -418,13 +418,18 @@ ch.mesh=new THREE.Mesh(g,bmat);sc.add(ch.mesh)}
 if(wp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(wp),3));ch.wmesh=new THREE.Mesh(g,wmat);sc.add(ch.wmesh)}}
 // Browser-direct fallback: used only when the Netlify proxy reports that every mirror failed (e.g. Netlify's shared IPs are throttled).
 // Only CORS-enabled mirrors can be called from a browser. Once it works, it is preferred for 5 minutes.
-const DIRECT=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];let fbPref=null,fbUntil=0;
+const DIRECT=['https://overpass-api.de/api/interpreter','https://lz4.overpass-api.de/api/interpreter','https://z.overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];let fbPref=null,fbUntil=0,proxyOffUntil=0; // proxyOffUntil: v166, skip our own proxy for a minute after it reported that every mirror failed
+// v166: a mirror that just said "too many requests" (429), "bad request" (400) or timed out is skipped for a while instead of being hit again at once.
+// That repeated hammering is what kept every mirror rate-limiting us (429) and then answering 502 through the proxy.
+const mirrorOff=new Map();
+function mirrorFail(u,why){const h=u.split('/')[2];let ms=20000;if(/HTTP 429/.test(why))ms=45000;else if(/HTTP 400/.test(why))ms=600000;else if(/HTTP 50[234]/.test(why))ms=25000;mirrorOff.set(u,performance.now()+ms);console.info('[map] mirror '+h+' paused '+Math.round(ms/1000)+'s ('+why+')')}
 const slimEls=els=>{for(const el of els){delete el.nodes;delete el.bounds;if(Array.isArray(el.geometry))el.geometry=el.geometry.filter(Boolean);if(Array.isArray(el.members))for(const m of el.members){if(Array.isArray(m.geometry))m.geometry=m.geometry.filter(Boolean)}}return els};
-async function directFetch(q){let last='no mirror answered';for(const u of DIRECT){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),10000);bControllers.add(ac);
+async function directFetch(q,ms){ms=ms||10000;let last='no mirror answered',tried=0;
+for(const u of DIRECT){if((mirrorOff.get(u)||0)>performance.now())continue;tried++;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),ms);bControllers.add(ac);
 try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ac.signal});
-if(!r.ok){last=u.split('/')[2]+' HTTP '+r.status;continue}const j=await r.json();if(/error|timed out/i.test(j.remark||'')){last=u.split('/')[2]+': '+j.remark;continue}return slimEls(j.elements||[])}
-catch(x){last=u.split('/')[2]+(x.name==='AbortError'?' no answer in 10 s':' '+(x.message||x))}finally{clearTimeout(to);bControllers.delete(ac)}}
-throw new Error(last)}
+if(!r.ok){last=u.split('/')[2]+' HTTP '+r.status;mirrorFail(u,last);continue}const j=await r.json();if(/error|timed out|out of memory/i.test(j.remark||'')){last=u.split('/')[2]+': '+j.remark;mirrorFail(u,'HTTP 504 '+j.remark);continue}return slimEls(j.elements||[])}
+catch(x){last=u.split('/')[2]+(x.name==='AbortError'?' no answer in '+Math.round(ms/1000)+' s':' '+(x.message||x));if(!(x.name==='AbortError'&&bControllers.has(ac)===false))mirrorFail(u,last)}finally{clearTimeout(to);bControllers.delete(ac)}}
+throw new Error(tried?last:'all map mirrors are resting for a moment')}
 // Last resort: the main OpenStreetMap API (separate infrastructure from Overpass, CORS-enabled, no key). It returns raw nodes/ways/relations,
 // so rebuild Overpass-style "geometry" arrays here. Limits: 50,000 nodes per request; meant for small areas like these ~450 m tiles.
 async function osmFetch(bb){const[s,w,n,e]=bb.split(',');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);bControllers.add(ac);
@@ -454,11 +459,11 @@ if(inflight.has(key))return inflight.get(key);
 if(performance.now()<bNet.until)return{err:bErr||'Map server busy',wait:bNet.until-performance.now(),pause:1};
 const bb=[tileLat(gj+1,N),gi/N*360-180,tileLat(gj,N),(gi+1)/N*360-180].map(v=>v.toFixed(6)).join(','),
 q='[out:json][timeout:7][bbox:'+bb+'];('+SEL.join(';')+';);out geom qt;';
-const p=(async()=>{if(fbPref&&performance.now()<fbUntil){try{const f=await fallbackFetch(q,bb);cPut(key,f.els);return{els:f.els,ms:0,via:f.via}}catch(x){}}
+const p=(async()=>{if((fbPref&&performance.now()<fbUntil)||performance.now()<proxyOffUntil){try{const f=await fallbackFetch(q,bb);cPut(key,f.els);return{els:f.els,ms:0,via:f.via}}catch(x){}}
 const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);bControllers.add(ac); // 30 s is only a safety net: the proxy answers within its own budget
 try{const t0=performance.now(),r=await fetch(OVERPASS_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q}),signal:ac.signal});
 if(!r.ok){let d=null;try{d=await r.json()}catch(_){}
-if(d&&/^upstream_/.test(d.code||'')){try{const f=await fallbackFetch(q,bb);cPut(key,f.els);return{els:f.els,ms:Math.round(performance.now()-t0),via:f.via}}catch(x){d.directError=x.message}}
+if(d&&/^upstream_/.test(d.code||'')){proxyOffUntil=performance.now()+60000;try{const f=await fallbackFetch(q,bb);cPut(key,f.els);return{els:f.els,ms:Math.round(performance.now()-t0),via:f.via}}catch(x){d.directError=x.message}}
 const det=d&&Array.isArray(d.details)?d.details.map(x=>x.endpoint+' '+(x.status||x.message)).join(', '):'';
 return{err:'Map proxy HTTP '+r.status+(d&&d.code?' ['+d.code+']':'')+(det?' ('+det+')':'')+(d&&d.directError?' | direct: '+d.directError:''),wait:(+r.headers.get('retry-after')||0)*1000}}
 const j=await r.json();if(j.error)return{err:String(j.error),wait:0};

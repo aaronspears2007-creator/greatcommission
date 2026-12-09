@@ -70,7 +70,7 @@ function build(){
   if(a==='join'){sfx('click');send({a:'join',tid:b.dataset.t});return}
   if(a==='draw'){if(tb&&tb.status==='play'&&tb.turn===me()&&!tb.drew){sfx('click');send({a:'draw'})}else sfx('buzz');return}
   if(a==='uno'){ae('stat','uno_mp_calls',1);send({a:'uno'});return}
-  if(a==='leave'){if(tb&&tb.status==='play'&&!confirm('Leave this game? You will be out of the round.'))return;send({a:'leave'});return}
+  if(a==='leave'){if(tb&&tb.status==='play'&&!true)return;send({a:'leave'});return}
  });
  setInterval(()=>{if(ov&&ov.style.display!=='none'){if(tb&&tb.status==='play'&&tb.sec>0){tb.sec--;const s=$('uoS');if(s)s.textContent=tb.sec}
   if(++tk%5===0&&!tb&&view==='lobby'){wt++;send({a:'watch'})}
