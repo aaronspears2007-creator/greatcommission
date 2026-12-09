@@ -21,7 +21,7 @@ const MAX_MSGS_PER_SEC = 40;         // per-connection flood guard (normal play 
 
 const MIME = {
   ".html": "text/html; charset=utf-8", ".png": "image/png", ".mp3": "audio/mpeg",
-  ".webmanifest": "application/manifest+json", ".js": "text/javascript", ".json": "application/json",
+  ".webmanifest": "application/manifest+json", ".js": "text/javascript", ".json": "application/json", ".css": "text/css; charset=utf-8",
 };
 // Only these are public; server.mjs, SQL files, notes etc. are never served.
 const PUBLIC_FILES = new Set(["/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
@@ -64,14 +64,19 @@ const server = http.createServer(async (req, res) => {
 
   let p = decodeURIComponent(url.pathname);
   if (p === "/") p = "/index.html";
-  if (!(PUBLIC_FILES.has(p) || /^\/music\/[\w.-]+\.mp3$/.test(p))) { res.writeHead(404); return res.end("Not found"); }
+  if (!(PUBLIC_FILES.has(p) || /^\/music\/[\w.-]+\.mp3$/.test(p) || /^\/src\/(js|css)\/[\w-]+\.(js|css)$/.test(p))) { res.writeHead(404); return res.end("Not found"); }
   const file = path.join(ROOT, p);
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end("Not found"); }
+    // index.html and src/ files revalidate every time (Last-Modified -> 304), so a new deploy shows up right away
+    const reval = p === "/index.html" || p.startsWith("/src/");
+    const lm = st.mtime.toUTCString();
+    if (reval && req.headers["if-modified-since"] === lm) { res.writeHead(304); return res.end(); }
     res.writeHead(200, {
       "content-type": MIME[path.extname(file)] || "application/octet-stream",
       "content-length": st.size,
-      "cache-control": p === "/index.html" ? "no-cache" : "public, max-age=86400",
+      "cache-control": reval ? "no-cache" : "public, max-age=86400",
+      ...(reval ? { "last-modified": lm } : {}),
     });
     fs.createReadStream(file).pipe(res);
   });

@@ -1,0 +1,16 @@
+// ================= v101 TICKETS: a crash into a vehicle where you stop gives a ticket due in 3 days (real time), not jail =================
+(function(){const DAY=864e5,key=()=>'gc_tickets_'+((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
+const ld=()=>{try{const v=JSON.parse(localStorage.getItem(key()));return Array.isArray(v)?v:[]}catch(e){return[]}},sv=a=>{try{localStorage.setItem(key(),JSON.stringify(a));window.cpDirty&&cpDirty()}catch(e){}};
+const late=a=>{let c=false;const n=Date.now();for(const t of a)if(!t.late&&n>t.due){t.late=1;t.amt=Math.round(t.amt*1.5);c=true}return c};
+const fd=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),sy=t=>{try{say(t)}catch(e){}};
+window.gcTicketLater=(amt,why)=>{const a=ld(),t={amt:Math.max(1,Math.round(amt)),why,due:Date.now()+3*DAY,late:0};a.push(t);sv(a);try{achEvent('stat','tickets',1)}catch(e){}sy('📝 Ticket '+why+': $'+t.amt+', due in 3 days ('+fd(t.due)+'). You are free to go. Pay it in MENU > World > Tickets.')};
+function render(){const p=document.getElementById('tkPop');if(!p)return;const a=ld();if(late(a))sv(a);
+ p.firstElementChild.innerHTML='<h2 style="margin:0">🎫 Tickets</h2><p style="font-size:13px;opacity:.85">Pay a ticket within 3 days. After that a 50% late fee is added.</p>'+(a.length?a.map((t,i)=>'<div style="margin:8px 0;padding:8px;border:1px solid #ffffff44;border-radius:8px;font-size:14px"><b>$'+t.amt+'</b> '+t.why+'<br><span style="opacity:.8">'+(t.late?'⚠️ OVERDUE (late fee added)':'Due '+fd(t.due))+'</span><br><button data-i="'+i+'" style="margin-top:6px;padding:8px 14px;font-weight:800">Pay $'+t.amt+'</button></div>').join(''):'<p>No unpaid tickets. Keep driving safely!</p>')+'<button data-x style="margin-top:8px;padding:10px 16px;font-weight:800">Close</button>'}
+window.gcTickets=()=>{let p=document.getElementById('tkPop');if(!p){p=document.createElement('div');p.id='tkPop';p.style.cssText='position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center';p.innerHTML='<div style="background:#1b2530;color:#fff;border:2px solid #fff;border-radius:12px;max-width:480px;width:92%;max-height:80vh;overflow:auto;padding:14px 16px"></div>';
+  p.onclick=e=>{if(e.target===p||e.target.hasAttribute('data-x')){p.style.display='none';return}const b=e.target.closest('[data-i]');if(!b)return;const a=ld(),t=a[+b.dataset.i];if(!t)return;
+   if(missionReward<t.amt){sy('You do not have $'+t.amt+' yet.');return}missionReward-=t.amt;const f=document.getElementById('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);try{gcSfx('cash')}catch(er){}
+   try{achEvent('stat','fines_paid',t.amt);if(!t.late)achEvent('stat','tickets_ontime',1)}catch(er){}a.splice(+b.dataset.i,1);sv(a);sy('✅ Ticket paid: $'+t.amt+'. Thank you.');render()};document.body.appendChild(p)}
+ render();p.style.display='flex'};
+setTimeout(()=>{const a=ld();if(!a.length)return;if(late(a))sv(a);const o=a.filter(t=>t.late).length;sy('📝 You have '+a.length+' unpaid ticket'+(a.length>1?'s':'')+(o?' ('+o+' overdue, late fee added)':'')+'. MENU > World > Tickets.')},9000);
+setInterval(()=>{const a=ld();if(a.length&&late(a)){sv(a);sy('⏰ A ticket is overdue. A 50% late fee was added.')}},3e5);
+})();

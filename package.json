@@ -3,7 +3,19 @@
   "version": "1.0.0",
   "type": "module",
   "private": true,
-  "scripts": { "start": "node server.mjs" },
-  "engines": { "node": ">=18" },
-  "dependencies": { "ws": "^8.18.0" }
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node scripts/check.mjs",
+    "map": "node scripts/codemap.mjs",
+    "new": "node scripts/new-feature.mjs",
+    "pack": "node scripts/pack.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "gcVersion": 158
 }

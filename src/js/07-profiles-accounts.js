@@ -1,0 +1,75 @@
+// ---------- PLAYER PROFILES (saved in this browser: name + look; the active one is used in multiplayer) ----------
+(()=>{let d={list:[],active:null};try{const j=JSON.parse(localStorage.getItem('gc_profiles'));if(j&&Array.isArray(j.list))d=j}catch(e){}
+ const CK=['skin','shirt','pants','hair'],save=()=>{try{localStorage.setItem('gc_profiles',JSON.stringify(d))}catch(e){}},cur=()=>d.list.find(p=>p.id===d.active),
+ clean=v=>(v||'').trim().slice(0,20);
+ function apply(p){CK.forEach(k=>{$(k+'Color').value=p.colors[k];setAvatarColor(k,p.colors[k])});$('mpName').value=p.name}
+ function render(){document.querySelectorAll('.profSel').forEach(s=>{s.innerHTML='';d.list.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o)});s.value=d.active});document.querySelectorAll('.profName').forEach(i=>{if(document.activeElement!==i)i.value=cur().name});document.querySelectorAll('.profDel').forEach(b=>b.disabled=d.list.length<2)}
+ function make(name){const p={id:'p'+Math.random().toString(36).slice(2,9),name:clean(name)||'Missionary-'+Math.random().toString(36).slice(2,6),colors:mpColors()};d.list.push(p);d.active=p.id;save();return p}
+ function persist(){const p=cur();if(p){p.colors=mpColors();save()}}
+ if(d.list.length){if(!cur())d.active=d.list[0].id}else make($('mpName').value);
+ apply(cur());
+ CK.forEach(k=>$(k+'Color').addEventListener('input',persist));$('randomLook').addEventListener('click',()=>setTimeout(persist,0));
+ $('mpName').addEventListener('input',()=>{const p=cur(),n=clean($('mpName').value);if(p&&n){p.name=n;save();render()}});
+ const bar=()=>{const w=document.createElement('div'),st='background:#0f1d19;color:#fff;border:1px solid #8fc7a1;border-radius:8px;padding:8px;font:inherit;font-size:13px';w.className='profBar';w.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0;text-align:left';
+  w.innerHTML='<div style="width:100%;font-size:11px;letter-spacing:2px;font-weight:900;color:#a9d8b8">PLAYER PROFILE</div><select class="profSel" style="'+st+';flex:1;min-width:110px"></select><input class="profName" maxlength="20" placeholder="Player name" autocomplete="off" style="'+st+';flex:1;min-width:110px"><button type="button" class="profNew" style="'+st+';cursor:pointer">+ NEW</button><button type="button" class="profDel" style="'+st+';cursor:pointer">DELETE</button>';
+  w.querySelector('.profSel').onchange=e=>{persist();d.active=e.target.value;save();apply(cur());render()};
+  w.querySelector('.profName').oninput=e=>{const n=clean(e.target.value),p=cur();if(p&&n){p.name=n;$('mpName').value=n;save();render()}};
+  w.querySelector('.profNew').onclick=()=>{persist();make('');apply(cur());render();const i=w.querySelector('.profName');i.focus();i.select()};
+  w.querySelector('.profDel').onclick=()=>{if(d.list.length<2)return;const i=d.list.findIndex(p=>p.id===d.active);d.list.splice(i,1);d.active=d.list[0].id;save();apply(cur());render()};return w};
+ $('startChoices').before(bar());$('customCard').querySelector('p').after(bar());render()})();
+// ---------- ACCOUNTS (Supabase Auth: email + password; username/colors stored in public.profiles) ----------
+(()=>{const CK=['skin','shirt','pants','hair'],st='background:#0f1d19;color:#fff;border:1px solid #8fc7a1;border-radius:8px;padding:8px;font:inherit;font-size:13px',
+ sb=()=>{if(!mpClient&&window.supabase&&window.supabase.createClient)mpClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);return mpClient},
+ locks=['startChoices','startActions','startCustom'],lock=on=>locks.forEach(i=>{const e=$(i);if(e){e.style.opacity=on?.35:1;e.style.pointerEvents=on?'none':'auto'}}),
+ msg=t=>{$('authMsg').textContent=t||''},gm=e=>/^[^\s@+]+@gmail\.com$/i.test(e),btn=(id,t)=>'<button type="button" id="'+id+'" style="'+st+';cursor:pointer">'+t+'</button>',
+ box=document.createElement('div');box.style.cssText='margin:10px 0;text-align:left';
+ box.innerHTML='<div style="font-size:11px;letter-spacing:2px;font-weight:900;color:#a9d8b8;margin-bottom:6px">ACCOUNT</div><div id="authOut" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><span>Signed in as <b id="authWho"></b></span>'+btn('authSignOut','SIGN OUT')+'</div><div id="authIn" style="display:flex;gap:6px;flex-wrap:wrap"><input id="authEmail" type="email" placeholder="Gmail address (name@gmail.com)" autocomplete="email" style="'+st+';flex:1;min-width:150px"><input id="authPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" style="'+st+';flex:1;min-width:150px"><input id="authUser" maxlength="20" placeholder="Username (new accounts only)" autocomplete="off" style="'+st+';flex:1;min-width:150px">'+btn('authBtnIn','SIGN IN')+btn('authBtnUp','CREATE ACCOUNT')+btn('authForgot','FORGOT PASSWORD')+btn('authGuest','PLAY AS GUEST')+'</div><div id="authRec" style="display:none;gap:6px;flex-wrap:wrap;margin-top:6px"><input id="authNew" type="password" placeholder="New password (6+ characters)" autocomplete="new-password" style="'+st+';flex:1;min-width:150px">'+btn('authSetPw','SAVE NEW PASSWORD')+'</div><div id="authMsg" style="font-size:12px;margin-top:6px;min-height:16px;color:#ffd77a"></div>';
+ document.querySelector('.profBar').before(box);lock(true);msg('Checking account…');
+ const showIn=on=>{$('authOut').style.display=on?'flex':'none';$('authIn').style.display=on?'none':'flex';document.querySelectorAll('.profBar').forEach(b=>b.style.display=on?'none':'flex')};
+ let rec=/type=recovery/.test(location.hash);function showRec(){$('authRec').style.display='flex';msg('Choose a new password for your account.');lock(true)}
+ // ---- v42 cloud save: everything saved per account (wallet and churches, houses, garage, job, calendar streak, daily mission, saved spots, church membership) is copied to profiles.save so it follows the account to any device ----
+ const CPRE=['gc_ledger_','gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
+ const cloudSnap=id=>{const d={};CPRE.forEach(p=>{try{const v=localStorage.getItem(p+'u'+id);if(v!==null)d[p]=v}catch(e){}});return d};
+ async function cloudPull(id){try{const c=sb();if(!c)return;const r=await c.from('profiles').select('save').eq('id',id).maybeSingle();if(r.error){cloudOK=false;console.warn('[cloud save] pull failed',r.error.message);return}
+  const sv=r.data&&r.data.save;if(sv&&sv.d&&sv.t){let lt=0;try{lt=+localStorage.getItem('gc_cloudt_'+id)||0}catch(e){}
+   if(sv.t>lt){for(const p of CPRE)if(typeof sv.d[p]==='string')localStorage.setItem(p+'u'+id,sv.d[p]);localStorage.setItem('gc_cloudt_'+id,String(sv.t))}}
+  cloudLast=JSON.stringify(cloudSnap(id))}catch(e){}}
+ async function cloudPush(force){if(!acct||!cloudOK||cloudBusy||!cloudReady)return;const id=acct.id,sn=JSON.stringify(cloudSnap(id));if(sn===cloudLast&&!force)return;cloudBusy=true;const t=Date.now();
+  try{const r=await sb().from('profiles').upsert({id,username:acct.name||'Missionary',save:{t,d:JSON.parse(sn)},updated_at:new Date().toISOString()},{onConflict:'id'});
+   if(r.error){console.warn('[cloud save] push failed',r.error.message);if(/save/i.test(r.error.message||''))cloudOK=false}else{cloudLast=sn;try{localStorage.setItem('gc_cloudt_'+id,String(t))}catch(e){}}}catch(e){}cloudBusy=false}
+ window.gcCloudSave=()=>cloudPush(false);
+ setInterval(()=>{cloudPush(false)},15000);document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush(false)});addEventListener('pagehide',()=>{cloudPush(false)});
+ async function load(s){if(!s){acct=null;cloudReady=false;showIn(false);msg('');return}
+  cloudReady=false;await cloudPull(s.user.id);cloudReady=true;
+  acct={id:s.user.id};MP_ID=s.user.id;let row=null,err=null;
+  let noProg=false;try{let r=await sb().from('profiles').select('username,colors,progress').eq('id',s.user.id).maybeSingle();if(r.error){const r2=await sb().from('profiles').select('username,colors').eq('id',s.user.id).maybeSingle();if(!r2.error){noProg=true;r=r2}else r=r2}row=r.data;err=r.error}catch(e){err=e}
+  const name=(row&&row.username)||(s.user.user_metadata&&s.user.user_metadata.username)||'Missionary';acct.name=name;
+  $('mpName').value=name;$('mpName').readOnly=true;$('authWho').textContent=name;
+  const c=row&&row.colors;if(c)CK.forEach(k=>{if(/^#[0-9a-f]{6}$/i.test(c[k]||'')){$(k+'Color').value=c[k];setAvatarColor(k,c[k])}});
+  if(!row&&!err){try{await sb().from('profiles').insert({id:s.user.id,username:name,colors:mpColors()})}catch(e){}}
+  const prog=row&&row.progress||null;
+  if(window.achInit)window.achInit('u'+s.user.id,prog);
+  showIn(true);msg(err?'Signed in, but the profiles table is not set up yet (run SUPABASE_ACCOUNTS_SETUP.sql in Supabase > SQL Editor). Colors and achievements are only saved in this browser until then. ['+(err.message||err)+']':noProg?'Signed in, but the profiles table is missing its "progress" column — run SUPABASE_ACCOUNTS_SETUP.sql again. Achievements are only saved in this browser until then.':'');if(!cloudOK&&!err&&!noProg)msg('Signed in, but game saves are not synced yet \u2014 run SUPABASE_ACCOUNTS_SETUP.sql again to add the "save" column. Until then your money, churches, houses and garage stay on this device.');lock(rec);if(rec)showRec()}
+ let saveT=0;const saveLook=()=>{if(!acct)return;clearTimeout(saveT);saveT=setTimeout(()=>{try{sb().from('profiles').upsert({id:acct.id,username:acct.name||'Missionary',colors:mpColors(),updated_at:new Date().toISOString()},{onConflict:'id'}).then(r=>{if(r.error){console.warn('[accounts] save failed',r.error.message);msg('Could not save your colors: '+r.error.message+' (run SUPABASE_ACCOUNTS_SETUP.sql)')}})}catch(e){}},800)};
+ CK.forEach(k=>$(k+'Color').addEventListener('input',saveLook));$('randomLook').addEventListener('click',()=>setTimeout(saveLook,0));
+ const c0=sb();if(!c0){msg('Accounts unavailable (Supabase library did not load). You can still play as a guest.');lock(true);$('authGuest').onclick=()=>{showIn(false);$('authIn').style.display='none';lock(false);window.achInit&&window.achInit('guest')};return}
+ c0.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>{if(ev==='PASSWORD_RECOVERY'){rec=true;showRec()}if(ev==='SIGNED_OUT')return;if(s&&(!acct||acct.id!==s.user.id))load(s)},0)});
+ c0.auth.getSession().then(({data})=>{if(data&&data.session){if(!acct||acct.id!==data.session.user.id)load(data.session)}else{msg('Sign in or create an account to keep your name and look, or play as a guest.')}}).catch(()=>msg('Could not check your account. You can still play as a guest.'));
+ const authErr=(e,up)=>{const m=String((e&&e.message)||e||''),c=String((e&&(e.code||''))||''),st=e&&e.status;   // v120: friendly text for the account service's limits
+  if(/email.*rate|rate.*email|over_email_send_rate_limit/i.test(m+c)||(up&&st===429))return 'The game could not send the confirmation email right now: the account service limits how many emails it sends per hour for all players together. Please wait about an hour and try again. (Not a limit on your account.)';
+  if(st===429||/rate limit|too many|over_request_rate_limit/i.test(m+c))return 'Too many tries in a short time. Wait a minute, then try again. (This is a short pause on tries, not a limit on accounts.)';
+  if(/not confirmed|email_not_confirmed/i.test(m+c))return 'Your email is not confirmed yet. Open the confirmation email we sent (check spam too) and tap its link, then sign in.';
+  if(/invalid login|invalid_credentials/i.test(m+c))return 'That email and password do not match. Check them, or use Forgot password.';
+  if(/already registered|user_already_exists/i.test(m+c))return 'That email already has an account. Sign in instead, or use Forgot password.';
+  return m||'Something went wrong. Please try again.'};
+ $('authBtnIn').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPass').value;if(!email||!password){msg('Enter your email and password.');return}msg('Signing in…');let r;try{r=await c0.auth.signInWithPassword({email,password})}catch(e){msg(authErr(e));return}if(r.error)msg(authErr(r.error))};
+ $('authBtnUp').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPass').value,username=$('authUser').value.trim();
+  if(!email||password.length<6){msg('Enter an email and a password of 6+ characters.');return}if(!gm(email)){msg('Please sign up with a Gmail address (name@gmail.com). Addresses containing a + are not allowed.');return}if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){msg('Username: 3-20 letters, numbers or underscores.');return}
+  msg('Creating account…');try{const q=await c0.from('profiles').select('id').ilike('username',username.replace(/[\\%_]/g,'\\$&')).limit(1);if(q.data&&q.data.length){msg('That username is taken. Try another.');return}}catch(e){}
+  let r;try{r=await c0.auth.signUp({email,password,options:{data:{username}}})}catch(e){msg(authErr(e,1));return}if(r.error){msg(authErr(r.error,1));return}if(!r.data.session)msg('Account created! Check your email to confirm it, then sign in.')};
+ $('authForgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!gm(email)){msg('Type your Gmail address in the email box first, then press Forgot password.');return}msg('Sending reset email…');const r=await c0.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg(r.error?authErr(r.error,1):'If that account exists, a reset link is on its way. Check your inbox (and spam).')};
+ $('authSetPw').onclick=async()=>{const pw=$('authNew').value;if(pw.length<6){msg('Use a password of 6+ characters.');return}msg('Saving…');const r=await c0.auth.updateUser({password:pw});if(r.error){msg(r.error.message);return}rec=false;$('authRec').style.display='none';$('authNew').value='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}const g=await c0.auth.getSession();if(g.data&&g.data.session)await load(g.data.session);msg('Password updated! You are signed in.');lock(!acct)};
+ $('authGuest').onclick=()=>{$('authIn').style.display='none';msg('Playing as a guest — you will appear as "name (guest)" and your profile stays in this browser.');lock(false);window.achInit&&window.achInit('guest')};
+ $('authSignOut').onclick=async()=>{try{if(window.achSyncNow)await Promise.race([window.achSyncNow(),new Promise(r=>setTimeout(r,3000))])}catch(e){}try{await c0.auth.signOut()}catch(e){}location.reload()};
+ ['authEmail','authPass','authUser'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$(i==='authUser'?'authBtnUp':'authBtnIn').click()}))})();
+window.addEventListener('beforeunload',()=>{try{if(mpChannel)mpChannel.close()}catch(e){}});
