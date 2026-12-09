@@ -31,3 +31,11 @@ Add this line in index.html before the multiplayer script and host only server.m
 - Game rules run on the server in `uno.mjs`; keep it next to `server.mjs` when you deploy (on Render, push both files to the GitHub repo). It is not served to browsers.
 - The Netlify + Supabase build has no Uno online: it needs this Node server.
 
+
+## Proximity voice (v156)
+- MENU > Games & Friends > Proximity voice. It is OFF every time the game opens; the player reads the rules, taps "turn voice on" and allows the microphone.
+- You only hear players who also turned voice on. Voices get quieter the farther away a player is (full volume within 3 m, silent at the hearing range: Close 30 m / Normal 60 m / Wide 100 m; a pair is audible within the smaller of the two players' ranges).
+- Audio goes directly between players' devices (WebRTC). server.mjs only passes the connection messages (`rtc`), and only between two nearby players who both have voice on. It never receives audio.
+- Needs https (browsers only allow the microphone on secure pages). Render gives you https automatically.
+- Players on strict networks (many phone carriers) may not connect with the free STUN servers alone. To fix that, add a TURN server and set these env vars on the server: `TURN_URLS` (comma separated, e.g. `turn:turn.example.com:3478`), `TURN_USER`, `TURN_PASS`. The game reads them from `/ice`.
+- Voice needs this Node server (WebSocket relay). It is not available in the Netlify + Supabase only build.

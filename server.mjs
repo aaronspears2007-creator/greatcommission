@@ -49,6 +49,17 @@ const server = http.createServer(async (req, res) => {
     return res.end(Buffer.from(await r.arrayBuffer()));
   }
 
+  // v156 proximity voice: the ICE servers players use to connect their voice directly to each other.
+  // STUN is free and built in. For players behind strict networks (many phone carriers) add a TURN server with the env vars
+  // TURN_URLS (comma separated, e.g. turn:turn.example.com:3478,turns:turn.example.com:443), TURN_USER and TURN_PASS.
+  if (url.pathname === "/ice") {
+    const iceServers = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
+    const urls = (process.env.TURN_URLS || "").split(",").map(s => s.trim()).filter(Boolean);
+    if (urls.length && process.env.TURN_USER && process.env.TURN_PASS) iceServers.push({ urls, username: process.env.TURN_USER, credential: process.env.TURN_PASS });
+    res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+    return res.end(JSON.stringify({ iceServers }));
+  }
+
   if (url.pathname === "/health") { res.writeHead(200); return res.end("ok"); }
 
   let p = decodeURIComponent(url.pathname);
@@ -71,6 +82,14 @@ const wss = new WebSocketServer({ server, path: "/ws", maxPayload: MAX_MSG_BYTES
 const players = new Map(); // id -> { ws, data }
 
 const send = (ws, obj) => { if (ws.readyState === 1) ws.send(JSON.stringify(obj)); };
+// v156 proximity voice. Audio never passes through this server: it only passes the small "let's connect" messages between two players,
+// and only when BOTH players have turned voice on and are within VOICE_LINK_M meters of each other.
+const VOICE_LINK_M = 250;
+const hav = (a, b) => {
+  const R = Math.PI / 180, x = Math.sin((b.lat - a.lat) * R / 2) ** 2 + Math.cos(a.lat * R) * Math.cos(b.lat * R) * Math.sin((b.lon - a.lon) * R / 2) ** 2;
+  return 12742000 * Math.asin(Math.min(1, Math.sqrt(x)));
+};
+const okPos = d => d && Number.isFinite(+d.lat) && Number.isFinite(+d.lon);
 // deliver an Uno message to one connected player
 const unoSend = (pid, obj) => { const p = players.get(pid); if (p) send(p.ws, { t: "uno", p: obj }); };
 function broadcast(obj, exceptId) {
@@ -79,7 +98,7 @@ function broadcast(obj, exceptId) {
 }
 
 wss.on("connection", ws => {
-  let id = null, winStart = Date.now(), winCount = 0;
+  let id = null, winStart = Date.now(), winCount = 0, rtcStart = Date.now(), rtcCount = 0;
   ws.isAlive = true;
   ws.on("pong", () => { ws.isAlive = true; });
 
@@ -87,6 +106,7 @@ wss.on("connection", ws => {
     const now = Date.now();
     if (now - winStart > 1000) { winStart = now; winCount = 0; }
     if (++winCount > MAX_MSGS_PER_SEC) return;           // drop flood, keep connection
+    if (now - rtcStart > 10000) { rtcStart = now; rtcCount = 0; }
 
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== "object") return;
@@ -105,12 +125,24 @@ wss.on("connection", ws => {
 
     if (m.t === "update" && m.p && typeof m.p === "object") {
       m.p.id = id;                       // can't spoof someone else's id
+      m.p.voice = m.p.voice ? 1 : 0;     // v156: opted in to proximity voice (the player's own choice, off by default)
       players.get(id).data = m.p;
       broadcast({ t: "update", p: m.p }, id);
     } else if (m.t === "disaster" && m.p) {
       broadcast({ t: "disaster", p: { ...m.p, from: id } }, id);
     } else if (m.t === "emote" && m.p) {
       broadcast({ t: "emote", p: { ...m.p, id } }, id);
+    } else if (m.t === "rtc" && typeof m.to === "string" && m.p && typeof m.p === "object") {
+      // v156: pass a voice connection message (offer / answer / network candidate) to one nearby player who also opted in
+      if (++rtcCount > 300) return;                       // about 30 per second at most, per connection
+      const me = players.get(id), to = players.get(m.to);
+      if (!me || !to || m.to === id || !me.data || !to.data || !me.data.voice || !to.data.voice) return;
+      if (!okPos(me.data) || !okPos(to.data) || hav(me.data, to.data) > VOICE_LINK_M) return;
+      const k = m.p.k, out = { k };
+      if (k === "offer" || k === "answer") { if (typeof m.p.sdp !== "string" || m.p.sdp.length > 12000) return; out.sdp = m.p.sdp; }
+      else if (k === "ice") { if (m.p.c !== null && (typeof m.p.c !== "object" || JSON.stringify(m.p.c).length > 2000)) return; out.c = m.p.c; }
+      else return;
+      send(to.ws, { t: "rtc", from: id, p: out });
     } else if (m.t === "uno" && m.p && typeof m.p === "object") {
       unoMessage(id, m.p, unoSend);      // online Uno: the server owns the game (see uno.mjs)
     }

@@ -3,6 +3,8 @@
 A wish list of features to add over time. None of this is committed or scheduled.
 Pick items when there's time, and move finished ones to the "Done" section at the bottom.
 
+> **AI agents:** if you were just handed this project, start coding the next update from this list right away (see the first section of `DEVELOPMENT_NOTES.md`) and send new files plus instructions on what changed at every 25% of completion.
+
 ## Fix first (requested v119)
 
 Bugs and changes the player asked to be handled before new features.
@@ -125,7 +127,7 @@ v52 toned the interiors down from near-white to gray.
 - [x] **Hitchhikers (v139)**: travelers on the sidewalk you can give a ride, talk to, pray with, or buy a meal.
 - [x] **Flat tire on your own vehicle (v140)**: slow crawl until you stop and change it.
 - [x] **Overheating engine on your own vehicle (v141)**: stop, press E, wait for it to cool.
-- [ ] **Roadside events, still to do**: a dead battery on your own vehicle, and stranded drivers who need a tow or a ride to a gas station.
+- [ ] **Roadside events, still to do**: a tow truck for stranded drivers whose car cannot be fixed, (a mechanic you can call for flat tires, overheating and dead batteries was added in v148). (A dead battery on your own vehicle was added in v145, driving a stranded driver to a gas station in v146, and your own vehicle running out of gas in v147: wave down a driver or call roadside service.) Ideas: roadside service for planes and jet skis, a tow to the nearest garage after a crash, a stranger who gives you a gas can to carry, a night version with a flashlight and hazard triangle.
 
 ## Missionary life follow-ups
 
@@ -161,6 +163,34 @@ v52 toned the interiors down from near-white to gray.
 - [ ] **Colorblind palette follow-ups**: v64 did the HUD and v79 the world markers (mission and tract markers, hungry and thirsty people, Christmas lights) and v80 the minimap dots (mission dot matches the marker, jet skis are round). Still to do: the disaster tint and any other colored 3D shapes.
 - [ ] **Custom controls and left-handed layout** for phone buttons.
 - [ ] **Sound-only alerts and a flashing-light option** (reduced motion with no camera shake was added in v56).
+
+## Detail goal: every activity as deep as Bible smuggling (requested v141)
+
+The player wants **every activity in the game to be as detailed as Bible smuggling**. Bible smuggling (v123 and v134) is the model: it is not one button and a progress bar but a whole chain of real choices. Use it as the checklist when building or reworking any activity.
+
+What "as detailed as Bible smuggling" means:
+- [ ] **Preparation before you start**: choose and pack what you need, make a plan, and pick between options that each have trade-offs (like packing Bibles into a bag, seat or compartment, and choosing a trip reason).
+- [ ] **A planner with risk or difficulty shown honestly**: a list of places or options, sorted and filtered, each with a rating and a "why this rating" list with ways to improve the odds (like the crossing planner).
+- [ ] **Getting there matters**: GPS, travel, an arrow or beacon, and the trip itself can go well or badly.
+- [ ] **A live, skill-based main scene** with several steps drawn from a large pool, timers, a stress or nerves meter, and a real chance of failure, so no two attempts feel the same.
+- [ ] **Daily and live conditions**: weather, time of day, crowds, moods, closures and surprise events that change the odds (like the daily happenings at each crossing).
+- [ ] **Memory and consequences**: people and places remember you, repeat visits change, and success and failure carry on (like a face that was caught being watched for a week).
+- [ ] **Ways out and second chances**: turn back, ask for help, make things right, so failure is never a dead end.
+- [ ] **A full paper trail**: journal lines, news board, prayer list, phone texts, passport or log pages, and achievements with money rewards.
+- [ ] **Respectful tone and no real people**, and the game never rewards crime (see `GAME_VISION.md`).
+
+Activities to bring up to this level, roughly in the order they feel thinnest:
+- [ ] **Fishing, bird watching, rock hunting, stargazing and photo mode**: choose gear and a spot, read the conditions, a patience or skill scene with pool variety, a log page, and a planner that rates spots by season, weather and time. (Hunting was deepened in v124; use it as the example for the rest.)
+- [ ] **Jobs and shifts**: prepare for the shift, pick tasks, handle unexpected events, build trust with the manager and coworkers, and see a shift report.
+- [ ] **Church missions, daily and weekly assignments, and seasonal events**: a briefing, supplies to pick, people to meet with their own needs, and a follow-up afterwards.
+- [ ] **Supply runs** (v132 is a first version): cargo loading, roadside trouble, checkpoints, weather and a mission planner with risk ratings.
+- [ ] **Business** (MENU > My business): market research, staffing choices, supplier deals, daily events, and a money page.
+- [ ] **Jail and police**: each station, each crime and each chase with more steps, choices and consequences.
+- [ ] **Travel, hotels and houses**: trip planning, packing, delays, local customs, and bills and upkeep.
+- [ ] **Card games, Uno and other pastimes**: stakes, characters who remember you, and a running record.
+- [ ] **Giving help to people in need, praying with people and visits to neighbors**: understand each person's situation first, choose how to help, and follow up later.
+
+How to do it: take one activity at a time, write down its preparation, planner, main scene, daily conditions, memory and paper trail in a short design note first, then build the smallest working version of each part. Do not try to upgrade everything in one update.
 
 ## Mission and ministry
 
@@ -229,13 +259,14 @@ Two linked features. The first is the risk and the law; the second is a place to
 
 Things to do between missions, for fun and for ministry. Many tie into existing systems: hunger and thirst (Needs), the Pack, grocery stores and the bank, energy and resting, the calendar and seasons, and wildlife from the Pets and animals idea. Each new activity should come with achievements (see DEVELOPMENT_NOTES.md).
 
-- [ ] **Fishing** (first version built in v102, see Done; the items below are what is still to do)
-  - [ ] Buy a rod, bait and a fishing license at a bait or sporting goods shop (new shop types). Cast from any dock, pier, riverbank or lakeshore, or from a jet ski or boat.
-  - [ ] A small cast-wait-bite-reel mini game that works on a phone (tap to cast, tap when the float dips). Fish type and size depend on the water, region and time of day (dawn and dusk bite best), season and weather.
-  - [ ] Keep fish in the Pack: eat them (cook at home, v71), sell them at a market, or give them away to a hungry person or a family. Catch and release for a "Gentle Hands" achievement.
-  - [ ] Fishing rules: seasons, size limits and licenses that differ by country, which ties in with the police (a ticket for fishing without a license).
-  - [ ] Fishing buddies: invite a neighbor or another player to fish and talk. Quiet time at the water is a good place to share your faith and to pray.
-  - [ ] Achievements: first catch, species caught, biggest fish, fish given away.
+- [~] **Fishing** (v102 first version, v142/v143 deep fishing built; see Done. What is still to do is unchecked)
+  - [ ] Buy a rod, bait and a fishing license at a bait or sporting goods shop (new shop types). Gear is bought in the fishing panel for now. Cast from a jet ski or boat (shore, dock, pier and bank casting works).
+  - [x] Cast, wait, bite, fight scene that works on a phone: choose shallows, drop-off or deep water, time the cast, do not hook on nibbles, hook the bite in time, then fight a fish that runs, jumps, dives or pulls hard against your rod (v143). Fish depend on water type, time, weather, season and bait.
+  - [x] Keep fish in the Pack (cook at home, v71), release, or give to someone hungry; the food bank takes them too (v102/v143).
+  - [ ] Sell fish at a market.
+  - [x] Size limit, daily limit of 5 and a license; fishing without a license can bring a ticket later (v143). Still to do: seasons and limits that differ by country.
+  - [x] Fishing buddies: a neighbor joins you; ask, share your faith, pray together or just fish quietly, never pressured (v143). Still to do: invite another real player.
+  - [x] Achievements: catches, species, biggest fish, released, given, trophies, kept, log, planner, quiet moments, buddies, prayers (v143).
 - [ ] **Hunting** (first version built in v102 with a free photo safari, see Done; the items below are what is still to do)
   - [ ] Hunting license and a hunter safety class (a short quiz) before you can hunt. Buy gear at a sporting goods shop.
   - [ ] Hunting seasons by animal and region, with legal areas (public land, not near houses or towns) and bag limits. Hunting out of season or in the wrong place is a crime the police can ticket (ties into the v85 police).
@@ -399,6 +430,10 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 
 ## Done in v102
 
+- [x] **Drive a stranded driver to a gas station (v146)**: when a stranded driver is out of gas and you are in a car, offer to drive them to the nearest gas station: follow the yellow marker, they buy a gas can, pay you $30 to $80 and you can pray with them. Achievement: Gas Run.
+- [x] **Dead battery (v145)**: a third breakdown on your own car or motorbike (20% of breakdowns): you can only crawl until you stop and press E, a passing driver jump-starts you in 5 seconds, and you owe them one: the next stranded driver you help counts as paying it forward. Achievements: Jump Start, Pay It Forward.
+- [x] **Teleport home on the start screen (v144)**: a TELEPORT HOME button on the start menu takes you to your Home point (or, if you never set one, your most recently bought house). Greyed out with a hint when you have neither. Achievement: There's No Place Like Home.
+- [x] **Deep fishing (v142/v143)**: MENU > World > Fishing now opens a "Read the water" report (pond, river or big lake guessed from the map; a 5 to 95 score with the reasons: time of day, weather, season, how recently you fished that spot; tips; likely fish). Gear and bait panel with a real preview, a license and the rules (size limits, 5 fish a day). The cast is a skill scene: pick shallows, drop-off or deep water and time the cast, wait through nibbles (do not hook early) and surprises (snag, wind, turtle, a neighbor), hook the bite in time, and fight a fish that behaves like its kind against your rod. 14 species in the fishing log (page shows each species, biggest, first catch and where). Spot planner (best hour in the next 24 hours, what bites when, your recent spots and whether they have rested). Quiet moment (a short prayer, restores a little energy, every 5 minutes). Fishing buddies (a neighbor joins you; talk, share your faith or pray together; about every 10 minutes). 9 new achievements.
 - [x] **Fishing, first version** (MENU > World > Fishing): buy a rod ($25), bait (10 for $5) and a 7-day license ($10) in the panel; stand on a shore, dock or bank near water (the game checks `inWater` within 9 m), cast, and tap REEL when the float dips (a 1.3 s window; dawn and dusk bite sooner). 12 kinds of fish in three tiers (common, uncommon, rare) with a weight each; fish under 0.5 lb must be released. Keep a fish (it goes to the Pack as an ingredient to cook at home: Fish and rice, Grilled fish with vegetables), release it, give it to a hungry person (orange marker) or donate it to the food bank. Casting without a license asks first and then gives a ticket ($60, due in 3 days). Achievements: Reel Deal, Anglers Log, The Big One, Gentle Hands, Fish for the Hungry, Food Bank Hero. Still to do: a bait or sporting goods shop building, a dock or boat to cast from, seasons and size limits by country, fishing buddies and the share-your-faith conversation at the water, and selling fish at a market.
 - [x] **Safari and hunting, first version** (MENU > World > Safari and hunting): a free photo safari (the default for everyone; stand still 9 s with nobody within 25 m; 13 kinds of animals in three tiers, +5 energy). Hunting is optional and off until turned on: a 3-question hunter safety class, a 7-day license ($15) and gear ($40), then Go hunting (10 s still; no people within 60 m; open seasons by month for deer, rabbit and turkey; 3 animals a day; a success chance that grows with skill). Hunting out of season (after a warning) or too close to people gives a ticket ($150 or $200, due in 3 days). Game meat goes to the Pack (Game stew) or to the food bank. Kept non-graphic. Achievements: Photo Safari, Wildlife Watcher, Safety First, Provider. Still to do: wildlife you see moving in the world, regions with different animals, legal areas on the map (public land), a skills and tracking level page, and the Pets and animals system this should share.
 
@@ -449,3 +484,34 @@ Things to do between missions, for fun and for ministry. Many tie into existing 
 - [x] Police update: chases are much harder to shake, the police keep searching the area after you lose them (2 to 5 minutes, chase resumes if they spot you), jail sentences are 1 to 10 minutes, the jail tunnel needs 10 digs, escaping jail puts you at wanted level 3, gentler reflective lines on the arrest screen, and 2 new achievements.
 - [x] Done in v137: turn yourself in at a police station (halved fine, no jail, record improves) and a chaplain visit in jail (30 seconds off, twice per sentence), plus 2 new achievements.
 - [ ] Still to do for police: police on foot who step out of the cruiser, roadblocks and helicopters at high wanted levels.
+
+## Done in v147
+- [x] Out of gas on your own car or motorbike: wave down a passing driver (free quarter tank, you owe a kindness that chains into Pay It Forward) or call roadside service ($35 car, $25 motorbike, a truck drives up and adds a third of a tank). Pray with them or insist on paying a stranger $10. Achievements: Kind Stranger, Help Is on the Way, Make It Right.
+
+## Done in v148
+- [x] Call a mechanic for a flat tire, overheated engine or dead battery ($20, free self-fix still there). Achievement: Call a Pro.
+- [ ] Still to do: a tow truck for other drivers' cars that cannot be fixed, and a tow to the nearest garage after a crash.
+
+## Done in v149
+- [x] Tow truck for stranded drivers whose car cannot be fixed (dead engine, about 1 in 5 stranded drivers). Achievement: Tow Truck Hero.
+
+## Done in v150
+- [x] Left-handed layout and button size (menu > Screen, Text & HUD). Achievement: Your Way.
+- [ ] Still to do: a draggable button layout editor, and a joystick size option.
+
+## Done in v151
+- [x] Monthly spending goal on the Budget screen (warnings at 80% and when over). Achievements: Budget Plan, Under Budget.
+- [ ] Still to do from the budget list: income other than jobs (selling a house, interest), and this month vs. all time.
+
+## Done in v152
+- [x] 72 more countries and about 78 more national days in the calendar, news board and travel buttons.
+- [ ] Still to do: variable holidays for these countries (for example Naadam is fixed here but Eid-like and lunar ones are not), and Israel's Independence Day.
+
+## Done in v153
+- [x] Winter coat: needed in snow and blizzards (colds and hunger), bought at malls and shops, extra coats can be donated. Achievements: Bundle Up, Warm Hearts.
+- [ ] Still to do: a coat visible on the character, a hat and gloves, a clothing store interior, and coats for needy people you meet (instead of the plain donation).
+
+## Done in v154
+- [x] ATMs outside banks (withdraw and deposit at any hour, $500 a day limit). Achievement: ATM Regular.
+- [ ] Still to do: a card for paying in shops, and ATM fees or a lost-card event.
+- [-] Skipped on purpose: the chat filter, mute and report item (the user said no chat).
