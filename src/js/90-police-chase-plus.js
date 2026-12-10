@@ -9,6 +9,7 @@
 (() => {
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} };
   const DAY = 864e5, DECAY = 3 * DAY, HEAT_S = 40;
+  const SPORTCOP = 1.7;                  // v201: police sports cars chase this much faster than other patrol cars
   const CAP = [0, 34, 44, 56, 66, 76];   // chaser top speed (m/s) at heat 0..5
   // ---------- record and fines ----------
   const uid = () => (typeof acct !== 'undefined' && acct) ? 'u' + acct.id : 'guest', RK = () => 'gc_record_' + uid();
@@ -57,7 +58,8 @@
       const dx = q.x - c.m.position.x, dz = q.z - c.m.position.z, d = Math.hypot(dx, dz);
       if (d < 9) continue;
       let want = d < 22 ? Math.max(ps * 1.02, 14) : Math.max(ps * 1.08 + (d - 22) * 0.1, 24);
-      want = Math.min(cap, want);
+      if (c.sportCop) want *= SPORTCOP;   // v201: police sports cars are far faster than other patrol cars
+      want = Math.min(c.sportCop ? cap * SPORTCOP : cap, want);
       if (c.sp < want) c.sp = want;
     }
   }

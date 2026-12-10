@@ -3,6 +3,13 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [202, ['🏋️ Gyms are open: walk up to any gym and tap GO TO THE GYM. A $5 day pass lasts 2 hours.',
+      '💪 Bench press, dumbbells, push-ups and pull-ups grow your strength. Tap LIFT when the marker is in the green zone.',
+      '😮‍💨 Every strength level makes you tire 1% slower (up to level 20).']],
+    [201, ['👀 Look all around while you drive: drag on the screen (or hold Z for straight behind you). The view slides back when you let go.',
+      '🪞 A small rearview mirror at the top of the screen shows what is behind you. Press and hold it to look back.',
+      '🌳 Trees, rocks, street lamps, signs, fences and walls are now solid. You cannot drive or walk through them.',
+      '🏎️ Sports cars are back to their old speed. Police sports cars are now super fast, so think twice before running.']],
     [200, ['📱 The phone has a new look: app icons, folders and search.',
       '🏠 A Home button takes you back to the start of the phone from anywhere in it.']],
     [199, ['📰 This "What\'s new" list. It shows once after each update.']],

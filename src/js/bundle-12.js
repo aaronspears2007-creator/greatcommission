@@ -700,7 +700,7 @@ const CARS={
   ['sport','Sport bike',7000,3800,1.9,1.9,1.1,[1,.96,1.05],[[.46,.48,.36,0,.98,.86],[.28,.18,.5,0,1.1,-.85]]]]],
  car:['🚗 Cars',[['mini','Small hatchback',3500,1800,.85,.9,1.18,[.9,1,.72]],['std','Sedan',6000,3000,1,1,1,[1,1,1]],
   ['pickup','Pickup truck',8500,4500,.92,.9,.9,[1.08,1.12,1.1],[[.12,.45,.85,-.9,1.3,-1.72],[.12,.45,.85,.9,1.3,-1.72],[1.9,.45,.12,0,1.3,-2.12]]],
-  ['sports','Sports car',22000,12000,2.3,2.1,1.15,[1.08,.72,1.02],[[2,.1,.45,0,1.75,-2.05],[.12,.6,.12,-.7,1.45,-2.05],[.12,.6,.12,.7,1.45,-2.05],[2,.08,.4,0,.35,2.2,0x15151a]]]]],
+  ['sports','Sports car',22000,12000,1.3,1.25,1.15,[1.08,.72,1.02],[[2,.1,.45,0,1.75,-2.05],[.12,.6,.12,-.7,1.45,-2.05],[.12,.6,.12,.7,1.45,-2.05],[2,.08,.4,0,.35,2.2,0x15151a]]]]],
  scoot:['🛴 Electric scooters',[['std','Scooter',300,150,1,1,1,[1,1,1]],['pro','Pro scooter',800,400,1.3,1.25,1,[1.15,1.05,1.12]]]],
  ski:['🌊 Jet skis',[['mini','Small jet ski',1600,850,.8,.85,1.2,[.82,.9,.74]],['std','Jet ski',2500,1300,1,1,1,[1,1,1]],
   ['race','Racing jet ski',6500,3500,1.35,1.4,1.15,[.95,.9,1.15],[[.1,.55,.6,0,.95,-1.25]]]]]};
@@ -795,9 +795,9 @@ const moto=(c,kind,police)=>{const big=kind!=='mini',l=kind==='cruiser'?1.25:big
  if(police)p.push([-.3,.65,-.75,.22,.35,.55,W],[.3,.65,-.75,.22,.35,.55,W]);return mk(p)};
 const CIV=[];CC.forEach(c=>{CIV.push(hatch(c,c),sports(c,K0),pickup(c,c),moto(c,'mini'),moto(c,'std'),moto(c,'cruiser'),moto(c,'sport'))});
 // police: [geometry, lamp height, lamp z, speed multiplier]
-const COPS=[[moto(NV,'std',true),1.3,-.8,1.15],[pickup(NV,W),1.87,.5,.92],[sports(NV,W),1.25,-.35,1.25]];
+const COPS=[[moto(NV,'std',true),1.3,-.8,1.15],[pickup(NV,W),1.87,.5,.92],[sports(NV,W),1.25,-.35,1.8,1]]; // v201: 4th = patrol speed multiplier, 5th = police sports car (much faster in a chase, see SPORTCOP in 90-police-chase-plus.js and chaseStep)
 window.gcNpcDress=n=>{
- if(n.cop){if(Math.random()<.65){const[g,y,z,sp]=pick(COPS);n.m.geometry=g;n.top*=sp;if(n.lr){n.lr.position.set(-.26,y,z);n.lb.position.set(.26,y,z)}}}
+ if(n.cop){n.sportCop=0;if(Math.random()<.65){const[g,y,z,sp,sc2]=pick(COPS);n.m.geometry=g;n.top*=sp;if(sc2)n.sportCop=1;if(n.lr){n.lr.position.set(-.26,y,z);n.lb.position.set(.26,y,z)}}}
  else if(Math.random()<.7)n.m.geometry=pick(CIV)};
 // ---- jet skis on the water
 const hull=(c,police)=>mk([[0,0,0,1.1,.5,2.7,c],[0,.1,1.6,.7,.35,.6,c],[0,.5,.5,.5,.35,.5,police?W:K0],[0,.5,-.5,.5,.18,1.1,K0],[0,.9,.5,.75,.07,.07,K0],...rider(police?NV:[.95,.5,.1],.75)]);

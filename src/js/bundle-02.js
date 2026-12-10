@@ -195,7 +195,7 @@ $('mpName').value='Missionary-'+MP_ID.slice(0,4);
  const showIn=on=>{$('authOut').style.display=on?'flex':'none';$('authIn').style.display=on?'none':'flex';document.querySelectorAll('.profBar').forEach(b=>b.style.display=on?'none':'flex')};
  let rec=/type=recovery/.test(location.hash);function showRec(){$('authRec').style.display='flex';msg('Choose a new password for your account.');lock(true)}
  // ---- v42 cloud save: everything saved per account (wallet and churches, houses, garage, job, calendar streak, daily mission, saved spots, church membership) is copied to profiles.save so it follows the account to any device ----
- const CPRE=['gc_ledger_','gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_','gc_coat_','gc_wear_','gc_scoot_','gc_market_','gc_plane_','gc_payplan_','gc_runs_','gc_veh_','gc_saved_','gc_record_','gc_whatsnew_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
+ const CPRE=['gc_ledger_','gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_','gc_coat_','gc_wear_','gc_scoot_','gc_market_','gc_plane_','gc_payplan_','gc_runs_','gc_veh_','gc_saved_','gc_record_','gc_whatsnew_','gc_strength_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
  const cloudSnap=id=>{const d={};CPRE.forEach(p=>{try{const v=localStorage.getItem(p+'u'+id);if(v!==null)d[p]=v}catch(e){}});return d};
  async function cloudPull(id){try{const c=sb();if(!c)return;const r=await c.from('profiles').select('save').eq('id',id).maybeSingle();if(r.error){cloudOK=false;console.warn('[cloud save] pull failed',r.error.message);return}
   const sv=r.data&&r.data.save;if(sv&&sv.d&&sv.t){let lt=0;try{lt=+localStorage.getItem('gc_cloudt_'+id)||0}catch(e){}
@@ -654,6 +654,12 @@ F.push(['runs','Extras','On the Clock','runs_done',[1,10,50],0,0,'n','Finish {} 
 F.push(['runpb','Extras','Personal Best','run_pbs',[1,5,20],0,0,'n','Beat your own best {} times']);
 F.push(['vehbuy','Vehicles','New Keys','veh_buys',[1,2,4,8,13],0,0,'n','Buy {} vehicles at a dealership']);
 F.push(['fastbuy','Vehicles','Need for Speed','sports_buys',[1,2],0,0,'n','Buy {} sports vehicles']);
+F.push(['lookar','Vehicles','Eyes Everywhere','look_arounds',[1,10,50],0,0,'n','Look all the way around {} times while driving']);
+F.push(['lookbk','Vehicles','Check Your Mirror','look_backs',[1,10,50],0,0,'n','Look behind you {} times while driving']);
+F.push(['solidh','Vehicles','Lesson Learned','solid_hits',[1,10,50],0,0,'n','Run into {} trees, poles or fences. Slow down and watch the road.']);
+F.push(['gymfirst','Extras','Iron Sharpens Iron','workouts',[1,10,50,200],0,0,'n','Finish {} gym sets']);
+F.push(['gymlv','Extras','Getting Stronger','strength_lv',[1,5,10,20],0,0,'n','Reach strength level {}']);
+F.push(['gymperf','Extras','Good Form','perfect_reps',[10,100,500],0,0,'n','Do {} good reps at the gym']);
 F.push(['testdr','Vehicles','Kicking Tires','test_drives',[1,5,25],0,0,'n','Take {} test drives']);
 F.push(['phmenu','Extras','Pocket Computer','phone_menu',[1,50,500],0,0,'n','Open your phone {} times']);
 F.push(['chats','Extras','Good Neighbor','chats',[1,25,100],0,0,'n','Chat with people {} times']);

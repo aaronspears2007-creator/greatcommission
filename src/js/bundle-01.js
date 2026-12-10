@@ -483,25 +483,27 @@ A=[cx+Math.cos(a0)*r0,y0,cz+Math.sin(a0)*r0],Bq=[cx+Math.cos(a1)*r0,y0,cz+Math.s
 if(r1>0){quad(A,Bq,Cc,D,c);tri([cx,y1,cz],D,Cc,c)}else tri(A,Bq,[cx,y1,cz],c)}}
 function blockC(cx,cz,r){const pts=[];for(let i=0;i<8;i++)pts.push(cx+Math.cos(i*.7854)*r,cz+Math.sin(i*.7854)*r);const xs=pts.filter((_,i)=>i%2==0),zq=pts.filter((_,i)=>i%2==1),pl={pts,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zq),z1:Math.max(...zq)};gridAdd(pl);ch.polys.push(pl)}
 let ntr=0;
+// v201 SOLID OBJECTS: trees, rocks, poles, fences and walls block you (see 97-solid-objects.js)
+const solid=(x,z,r)=>{if(window.gcSolidAdd)window.gcSolidAdd(ch,x,z,r)},solidSeg=(a,b,r)=>{if(window.gcSolidSeg)window.gcSolidSeg(ch,a,b,r)};
 const LC=CH/4,cells=new Map(),CAP=6000,clat=toLL((ch.x0+ch.x1)/2,(ch.z0+ch.z1)/2)[0],palmRe=/palm|phoenix|cocos|washingtonia|arecaceae|roystonea/i,pineRe=/pin(e|us)|picea|abies|spruce|\bfir\b|cedar|juniper|larix|cupress|conifer/i;
 // species by OSM tags first (genus/species/leaf_type), otherwise a simple latitude/climate heuristic
 function sp(t,id){const g=(t.genus||'')+' '+(t.species||'')+' '+(t['species:en']||''),lt=t.leaf_type,r=hs(id+17),A=Math.abs(clat);
 if(palmRe.test(g))return'palm';if(lt==='needleleaved'||pineRe.test(g))return'pine';if(lt==='broadleaved')return A<20&&r<.2?'palm':'oak';
 if(A>=58)return r<.88?'pine':'oak';if(A<23.5)return r<.3?'palm':'oak';if(A>=45)return r<.55?'pine':'oak';return r<.2?'pine':'oak'}
-function tree(x,z,id,s,scl){if(ntr>=CAP||onRd(x,z,2.4))return;if(typeof s!=='string')s=s?'pine':'oak';if(!SPG[s])s='oak';ntr++;const ci=Math.floor(x/LC),cj=Math.floor(z/LC),k=ci+','+cj;let c=cells.get(k);if(!c)cells.set(k,c={cx:(ci+.5)*LC,cz:(cj+.5)*LC,m:{}});(c.m[s]||(c.m[s]=[])).push(x,z,id,scl||1)}
+function tree(x,z,id,s,scl){if(ntr>=CAP||onRd(x,z,2.4))return;if(typeof s!=='string')s=s?'pine':'oak';if(!SPG[s])s='oak';ntr++;if(s!=='shrub'&&s!=='reed')solid(x,z,s==='rock'?.35+.45*(scl||1):s==='cactus'?.45:.55);const ci=Math.floor(x/LC),cj=Math.floor(z/LC),k=ci+','+cj;let c=cells.get(k);if(!c)cells.set(k,c={cx:(ci+.5)*LC,cz:(cj+.5)*LC,m:{}});(c.m[s]||(c.m[s]=[])).push(x,z,id,scl||1)}
 let nfx=0;
 function furn(x,z,ty,id){YO=gH(x,z);
 if(ty==='street_lamp'){const p=offRd(x,z,1.7);if(!p)return;const n0=segNear(p[0],p[1],20)[0];let dx=0,dz=1;if(n0){dx=n0.px-p[0];dz=n0.pz-p[1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l}
- cyl(p[0],p[1],0,6.4,.12,.07,C.dark,5);const yw=Math.atan2(dz,dx);box(p[0]+dx*.9,6.3,p[1]+dz*.9,1.9,.16,.26,C.silver,yw);box(p[0]+dx*1.7,6.12,p[1]+dz*1.7,.6,.14,.4,[1,.95,.7],yw)}
+ solid(p[0],p[1],.3);cyl(p[0],p[1],0,6.4,.12,.07,C.dark,5);const yw=Math.atan2(dz,dx);box(p[0]+dx*.9,6.3,p[1]+dz*.9,1.9,.16,.26,C.silver,yw);box(p[0]+dx*1.7,6.12,p[1]+dz*1.7,.6,.14,.4,[1,.95,.7],yw)}
 else if(ty==='traffic_signals'){signals(x,z)}
 else if(ty==='stop'){const p=offRd(x,z,1.5);if(!p)return;const n0=segNear(p[0],p[1],20)[0];let dx=0,dz=1;if(n0){dx=n0.px-p[0];dz=n0.pz-p[1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l}
- cyl(p[0],p[1],0,2.3,.04,.04,C.silver,4);box(p[0],2.2,p[1],.75,.75,.06,C.red,Math.atan2(-dx,dz));box(p[0]+dx*.04,2.35,p[1]+dz*.04,.5,.1,.07,C.white,Math.atan2(-dx,dz))}
-else{const p=offRd(x,z,1.7);if(!p)return;cyl(p[0],p[1],0,3,.05,.05,C.silver,4);box(p[0],2.4,p[1],1.3,.14,.05,C.white,.78);box(p[0],2.4,p[1],1.3,.14,.05,C.white,-.78)}}
+ solid(p[0],p[1],.25);cyl(p[0],p[1],0,2.3,.04,.04,C.silver,4);box(p[0],2.2,p[1],.75,.75,.06,C.red,Math.atan2(-dx,dz));box(p[0]+dx*.04,2.35,p[1]+dz*.04,.5,.1,.07,C.white,Math.atan2(-dx,dz))}
+else{const p=offRd(x,z,1.7);if(!p)return;solid(p[0],p[1],.25);cyl(p[0],p[1],0,3,.05,.05,C.silver,4);box(p[0],2.4,p[1],1.3,.14,.05,C.white,.78);box(p[0],2.4,p[1],1.3,.14,.05,C.white,-.78)}}
 // Traffic lights: poles stand on the corners, OFF the asphalt; a mast arm reaches out over the lanes and the signal heads hang from it.
 function sigHead(hx,hz,y,uyaw){box(hx,y,hz,.36,1.1,.42,C.dark,uyaw);const ca=Math.cos(uyaw),sa=Math.sin(uyaw);for(const sd of[-1,1]){const ox=ca*.19*sd,oz=sa*.19*sd;box(hx+ox,y+.82,hz+oz,.05,.22,.22,[.95,.12,.1],uyaw);box(hx+ox,y+.5,hz+oz,.05,.22,.22,[.95,.75,.1],uyaw);box(hx+ox,y+.18,hz+oz,.05,.22,.22,[.15,.85,.35],uyaw)}box(hx,y+1.1,hz,.5,.05,.5,C.dark,uyaw)}
 function signals(x,z){const near=segNear(x,z,22).filter(q=>q.d<q.s[4]+5);if(!near.length)return;const cl=[];
  for(const q of near){const a=Math.atan2(q.s[6],q.s[5]);const f=cl.find(c=>{const d=(((a-c.a)%Math.PI)+Math.PI)%Math.PI;return d<.55||d>Math.PI-.55});if(!f)cl.push({a,s:q.s,px:q.px,pz:q.pz,d:q.d})}
- const arm=(ax,az,dirx,dirz,len,uyaw)=>{if(onRd(ax,az,.3))return false;cyl(ax,az,0,7,.17,.11,C.dark,6);box(ax,0,az,.5,.35,.5,C.silver);const yw=Math.atan2(dirz,dirx);box(ax+dirx*len/2,6.5,az+dirz*len/2,len,.2,.2,C.dark,yw);
+ const arm=(ax,az,dirx,dirz,len,uyaw)=>{if(onRd(ax,az,.3))return false;solid(ax,az,.35);cyl(ax,az,0,7,.17,.11,C.dark,6);box(ax,0,az,.5,.35,.5,C.silver);const yw=Math.atan2(dirz,dirx);box(ax+dirx*len/2,6.5,az+dirz*len/2,len,.2,.2,C.dark,yw);
   for(const f of[.45,.85]){const hx=ax+dirx*len*f,hz=az+dirz*len*f;box(hx,5.95,hz,.08,.55,.08,C.dark);sigHead(hx,hz,4.85,uyaw)}box(ax+dirx*1.0,6.7,az+dirz*1.0,.4,.35,.4,C.dark);return true};
  if(cl.length===0)return;const A=cl[0],B=cl[1];const nA=[-A.s[6],A.s[5]],hwA=A.s[4]+1.6,uyA=Math.atan2(A.s[6],A.s[5]);
  if(!B){for(const sd of[1,-1]){const ax=A.px+nA[0]*hwA*sd,az=A.pz+nA[1]*hwA*sd;arm(ax,az,-nA[0]*sd,-nA[1]*sd,hwA+A.s[4]*.2,uyA)}return}
@@ -532,7 +534,7 @@ function playground(cx,cz,w){YO=gH(cx,cz);const sw=(ox)=>{const px=cx+ox;[-2,2].
 sw(-w*.25);const sx=cx+w*.25;[[-.8,-.8],[.8,-.8],[.8,.8],[-.8,.8]].forEach(o=>box(sx+o[0],0,cz+o[1],.12,2,.12,C.blu));box(sx,2,cz,1.8,.12,1.8,C.yel);quad([sx-.5,2.1,cz+.9],[sx+.5,2.1,cz+.9],[sx+.5,0,cz+3.6],[sx-.5,0,cz+3.6],C.yel)}
 // a wall/fence segment that follows the ground (cut into <=8 m pieces, each end sits on the terrain)
 function wallSeg(a,b,hg,c){YO=0;const l=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(l/8));let px=a[0],pz=a[1],pg=gH(px,pz);for(let i=1;i<=k;i++){const x=a[0]+(b[0]-a[0])*i/k,z=a[1]+(b[1]-a[1])*i/k,g=gH(x,z);quad([px,pg,pz],[x,g,z],[x,g+hg,z],[px,pg+hg,pz],c);px=x;pz=z;pg=g}}
-function fence(pts,hgt,c){const n=pts.length;for(let i=0;i<n;i++)wallSeg(pts[i],pts[(i+1)%n],hgt,c)}
+function fence(pts,hgt,c){const n=pts.length;for(let i=0;i<n;i++){wallSeg(pts[i],pts[(i+1)%n],hgt,c);solidSeg(pts[i],pts[(i+1)%n],.3)}}
 const KD={forest:[7,.8,'wood'],scrub:[11,.5,'scrub'],park:[20,.3,'park'],garden:[22,.3,'park'],cem:[16,.35,'park'],golf:[28,.22,'park'],grass:[34,.1,'sparse'],rec:[26,.2,'park'],orch:[7,.9,'orch'],meadow:[30,.12,'sparse'],heath:[14,.35,'scrub'],wet:[8,.5,'wet'],sand:[22,.12,'desert'],rock:[16,.3,'rock']};
 const kindOf=t=>t.landuse==='forest'||t.natural==='wood'?KD.forest:t.natural==='scrub'?KD.scrub:t.natural==='heath'?KD.heath:t.natural==='wetland'?KD.wet:/^(sand|beach|desert)$/.test(t.natural||'')?KD.sand:/^(bare_rock|scree|shingle)$/.test(t.natural||'')?KD.rock:(t.natural==='grassland'||t.landuse==='meadow')?KD.meadow:t.leisure==='park'||t.leisure==='nature_reserve'?KD.park:t.leisure==='garden'?KD.garden:t.landuse==='cemetery'?KD.cem:t.leisure==='golf_course'?KD.golf:(t.landuse==='orchard'||t.landuse==='vineyard')?KD.orch:(t.leisure==='recreation_ground'||t.landuse==='recreation_ground')?KD.rec:(t.landuse==='grass'||t.landuse==='village_green')?KD.grass:null;
 const isMon=t=>(t.historic==='monument'||t.historic==='memorial'||t.historic==='statue'||(t.tourism==='artwork'&&/^(statue|sculpture|installation|bust)$/.test(t.artwork_type||''))||/^(obelisk|water_tower|tower|mast|chimney|lighthouse|silo|storage_tank)$/.test(t.man_made||''))&&!/^(plaque|stone|bench|tree|ghost_bike|stolperstein|plate|sign|cross|bust)$/.test(t.memorial||'');
@@ -626,7 +628,7 @@ if(inCh(x,z)&&!hit(x,z)&&!inWater(x,z)&&!NOT.some(q=>inPoly(q,x,z)))tree(x,z,Mat
 let nseg=0;LN.forEach(([g,ty])=>{const p=g.map(loc);
 for(let k=0;k<p.length-1;k++){const a=p[k],b=p[k+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.3)continue;
 if(ty===0||ty==='hedge'){const st=ty===0?7:1.8;for(let s=.5;s<l;s+=st){const x=a[0]+dx*s/l,z=a[1]+dz*s/l;if(inCh(x,z)&&!hit(x,z))ty===0?tree(x,z,Math.floor(x*3)*7919+Math.floor(z*3),sp({},Math.floor(x*3)+Math.floor(z*3))):tree(x,z,Math.floor(x*7)*7919+Math.floor(z*7),'shrub',1.15)}}
-else{const mxp=(a[0]+b[0])/2,mzp=(a[1]+b[1])/2;if(inCh(mxp,mzp)&&!onRd(mxp,mzp,1)&&nseg++<900){const hg=ty==='fence'?1.8:ty==='wall'?2.2:2.6,cl=ty==='fence'?C.fgr:C.stone;wallSeg(a,b,hg,cl)}}}});
+else{const mxp=(a[0]+b[0])/2,mzp=(a[1]+b[1])/2;if(inCh(mxp,mzp)&&!onRd(mxp,mzp,1)&&nseg++<900){const hg=ty==='fence'?1.8:ty==='wall'?2.2:2.6,cl=ty==='fence'?C.fgr:C.stone;wallSeg(a,b,hg,cl);solidSeg(a,b,.3)}}}});
 buildRoads(RD,loc,inCh,ch);
 CAN.forEach(c=>{if(!hit(c[0],c[1])&&!onRd(c[0],c[1],7)&&!onRd(c[0]+5,c[1]+3,1)&&!onRd(c[0]-5,c[1]-3,1))canopy(c[0],c[1])});
 // build one LOD (high/low detail) of instanced meshes per ~100 m cell: frustum culling + distance LOD stay cheap

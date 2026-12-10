@@ -12,6 +12,25 @@ Pick items when there's time, and move finished ones to `docs/DONE_ARCHIVE.md` (
 - [x] (v198) Surrender button, police officers on foot, fines and tickets by debit card, helicopter direction hint. Code: `src/js/93-police-surrender-foot.js`.
 - [ ] **Still to do for the chase**: cops that route around buildings instead of straight lines, a heavier police response in restricted countries, a repair shop building for blown tires and damage.
 
+## Requested for next updates (owner, v201)
+
+- [ ] **Jail, prison and solitary confinement by crime**: the punishment depends on what you did. Small things (tickets, evading briefly) = a short stay in a county jail cell; serious or repeated crimes (high heat, hitting police, escaping) = prison with a longer sentence; the worst, or escaping again, = solitary confinement (small dark cell, no chaplain visits, longer clock, very little to do). You are always taken to the **nearest jail** on the map (fall back to the pop-up station if none is mapped). Keep the existing rules: turning yourself in, the chaplain and serving your time stay the easier road. Show a short, kind line on the arrest screen about second chances.
+  - [ ] **Friends can bail you out** (multiplayer): a friend gets a "your friend is in jail" message and can pay bail from their wallet or debit card; you walk out at the jail door.
+  - [ ] **Friends can help you escape**: a friend can bring a tool, dig with you or distract the guards. If the escape is caught, **both of you go to jail** (the helper gets their own sentence at the same jail). Escaping still puts you at a high wanted level.
+- [ ] **Customizable wallpapers**: pick the phone background and the menu/game wallpaper (presets, solid colors, your own photos from the photo mode, seasonal ones). Saved per account and synced.
+- [ ] **Better parking lots**: painted bays, rows and aisles, entry and exit lanes, handicap spaces, lights, curbs and islands, parked NPC cars in the bays, parking at stores, churches and the dealership, and a way to park and leave your vehicle neatly (maybe a small fee in paid lots).
+- [ ] **Customize everything on screen** (HUD editor): a Customize screen where you can grab any item on the screen (info panel, wallet, needs, minimap, buttons, joystick, mirror, achievement bar), **move it, resize it or delete (hide) it**, with a Reset button. Saved per account and synced across devices; works with the existing HIDE button and the per-item show/hide settings.
+- [ ] **Remove teleporting by tapping the minimap**: tapping or clicking the minimap should no longer move the player (the handler is `mini.addEventListener('pointerdown', ...)` in the movement/controls file; keep the minimap as a map only). Keep legitimate travel (airports, the Travel/GPS features).
+
+## Fitness: treadmill, strength and arm wrestling (requested v201)
+
+- [ ] **Treadmill that grows your running speed**: working out on a treadmill slowly raises the player's on-foot speed (a "speed" stat with levels and a cap, saved per account and synced). Needs stamina and food/water, with a short cooldown so it takes real time. Gets tired and hungry like other needs.
+  - [ ] **Buy a treadmill for your house**: a furniture item in the house shop (price in the same tiers as other furniture), placed in a room and used by walking up and pressing E.
+  - [ ] **Gyms have treadmills**: add a Treadmill workout to the gym panel in `98-gym-strength.js` (day pass is already in place) that raises the speed stat.
+- [x] **Gyms and strength (v202)**: any mapped gym has a GO TO THE GYM button ($5 day pass, 2 hours); bench press, dumbbells, push-ups and pull-ups are timing-game sets that cost energy and give strength XP (levels 0 to 20, each level = 1% slower tiring). Code: `src/js/98-gym-strength.js`. Still to do: strength helping with carrying, jail digs and arm wrestling; workouts at home (weights in a house).
+- [ ] **Arm wrestling competitions**: arm wrestle friends (multiplayer, both players tap or hold in rhythm; strength stat gives an edge but skill matters), plus NPC challengers and gym tournaments with small prizes. Friendly by design: no betting with real stakes, kind sportsmanship lines, achievements for wins and for good sportsmanship.
+- Achievements to add with it: first workout, speed levels, strength levels, first arm wrestle, a tournament win.
+
 ## Fix first (requested v119)
 
 

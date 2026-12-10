@@ -101,7 +101,7 @@ function chaseStep(n,dt){const m=n.m;let px=P.position.x,pz=P.position.z;
  if(n.srch&&POL.search){const S=POL.search;n.wt=(n.wt||0)-dt;if(!n.wp||n.wt<=0||Math.hypot(n.wp[0]-m.position.x,n.wp[1]-m.position.z)<10){const a=Math.random()*6.283,r=Math.random()*(40+Math.min(160,S.t*1.2));n.wp=[S.x+Math.cos(a)*r,S.z+Math.sin(a)*r];n.wt=12+Math.random()*8}px=n.wp[0];pz=n.wp[1]}
  const dx=px-m.position.x,dz=pz-m.position.z,dist=Math.hypot(dx,dz),pspd=drv?Math.abs(drv.v):0;
  let da=Math.atan2(dx,dz)-n.h;da=Math.atan2(Math.sin(da),Math.cos(da));n.h+=da*Math.min(1,dt*3.2);
- const rb=(!n.pull&&!n.srch&&dist>60)?1.25:1,mx=n.pull?22:(n.srch?17:(POL.wanted>=3?32:POL.wanted===2?29:25)*rb),tg=n.pull?(dist<12?0:Math.min(mx,pspd+7)):(dist<4.5?0:mx);
+ const rb=(!n.pull&&!n.srch&&dist>60)?1.25:1,mx=n.pull?22:(n.srch?17:(POL.wanted>=3?32:POL.wanted===2?29:25)*rb*(n.sportCop?1.7:1)),tg=n.pull?(dist<12?0:Math.min(mx,pspd+7)):(dist<4.5?0:mx);
  n.sp+=(tg-n.sp)*Math.min(1,dt*(tg>n.sp?1.4:3));
  const nx=m.position.x+Math.sin(n.h)*n.sp*dt,nz=m.position.z+Math.cos(n.h)*n.sp*dt;
  if(!blocked(nx,nz,1.8)&&!inWater(nx,nz)){m.position.x=nx;m.position.z=nz}else{n.sp*=.6;n.h+=dt*2.2*(n.td||(n.td=Math.random()<.5?1:-1))}
