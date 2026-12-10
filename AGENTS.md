@@ -5,6 +5,9 @@ A Christian open-world 3D game (Three.js, real OpenStreetMap worlds, multiplayer
 ## If you were just handed this project ("vibe code it")
 Don't ask what to do. Open `FUTURE_PLANS.md`, take "Fix first", then the next smallest open item, say which you picked, and build it. Bump `gcVersion` in `package.json` first.
 
+## GitHub build note (v194): files are merged
+GitHub's web upload takes only 100 files at a time, so the 87 files `02-...88-` were joined, in the same load order, into `src/js/bundle-01.js` ... `bundle-13.js` (and the 4 CSS files into `src/css/game.css`). `00-units.js` and `01-hud-toggles.js` stay separate because they load in `<head>`. Inside a bundle every original file starts at a line `// #### NN-name.js`: grep for that name to find it. New features still go in their own new file (`npm run new -- <name>`); `CODEMAP.md` only lists the first file of each bundle now, so grep instead.
+
 ## Layout
 - `index.html` — small shell: HUD markup + `<script src>` tags. Load order = the order of tags.
 - `src/js/NN-name.js` — all game code, one feature per file (67 files). **`CODEMAP.md` lists every file, what it is and the functions it defines: use it (or grep) to find code. Never read a whole file.**

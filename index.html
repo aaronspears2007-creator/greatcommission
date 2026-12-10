@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Great Commission">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="src/css/base.css"><link rel="stylesheet" href="src/css/hud-toggles.css">
+<link rel="stylesheet" href="src/css/game.css">
 <script src="src/js/00-units.js"></script>
 <script src="src/js/01-hud-toggles.js"></script>
 </head><body>
@@ -30,10 +30,10 @@
 
 <div class="hud" id="cr">Imagery &copy; Esri, Maxar, Earthstar Geographics &bull; Buildings, businesses, vegetation, water, search &copy; OpenStreetMap contributors</div>
 <button id="tp">Teleport</button>
-<button id="menuBtn" type="button">📱</button><button id="hudToggle" type="button" aria-label="Hide or show the text on the left side">HIDE</button><link rel="stylesheet" href="src/css/action-stack.css"><div id="actStack"><button id="vehBtn">ENTER</button><button id="missionBtn" style="display:none;position:fixed;right:12px;bottom:18px;z-index:5;background:#236b45;color:white;border:2px solid #fff;border-radius:9px;padding:13px 16px;font-weight:800">MISSION OFFICE</button><button id="activityBtn" style="display:none;position:fixed;right:12px;bottom:78px;z-index:5;background:#b27b21;color:white;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800">COMPLETE ACTIVITY</button></div>
+<button id="menuBtn" type="button">📱</button><button id="hudToggle" type="button" aria-label="Hide or show the text on the left side">HIDE</button><div id="actStack"><button id="vehBtn">ENTER</button><button id="missionBtn" style="display:none;position:fixed;right:12px;bottom:18px;z-index:5;background:#236b45;color:white;border:2px solid #fff;border-radius:9px;padding:13px 16px;font-weight:800">MISSION OFFICE</button><button id="activityBtn" style="display:none;position:fixed;right:12px;bottom:78px;z-index:5;background:#b27b21;color:white;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800">COMPLETE ACTIVITY</button></div>
 <div id="planeHud"><button id="plClimb" type="button">▲<br>CLIMB<br>/ TAKEOFF</button><button id="plDive" type="button">▼<br>DESCEND</button><button id="plThr" type="button">THROTTLE<br>HOLD</button><button id="plBrk" type="button">BRAKE</button><button id="plExit" type="button">EXIT</button><div id="plInfo">--</div></div>
 
-<link rel="stylesheet" href="src/css/menu-finder.css">
+
 <div id="menuPop" class="pop"><div class="popCard"><h2>Menu <button class="x" data-close>Close</button></h2>
 <div id="mnFind"><input id="mnQ" type="search" placeholder="🔎 Find anything: fish, job, map, sound…" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="mnRec"></div><div id="mnRes"></div></div>
 <div id="mnGroups"><div class="mg open"><button class="mh" type="button">🧭 Travel &amp; Maps</button><div class="pg"><button data-m="tp">🌍 Teleport</button><button data-a="gps">🧭 GPS</button><button data-a="home">🏠 Go home</button><button data-a="sethome">📍 Set home here</button><button data-a="savespot">📌 Save this spot</button><button data-a="spots">⭐ Saved spots</button><button data-a="copy">📋 Copy coordinates</button><button data-a="share">🔗 Copy share link</button></div></div>
@@ -72,91 +72,19 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="src/js/02-map-terrain-3d.js"></script>
-<script src="src/js/03-buildings-chunks-geo.js"></script>
-<script src="src/js/04-roads-and-building-details.js"></script>
-<script src="src/js/05-world-recenter.js"></script>
-<script src="src/js/06-multiplayer.js"></script>
-<script src="src/js/07-profiles-accounts.js"></script>
-<script src="src/js/08-achievements.js"></script>
-<script src="src/js/09-missions-daily-weekly.js"></script>
-<script src="src/js/10-vehicles-weather-sync.js"></script>
-<script src="src/js/11-teleport-ui.js"></script>
-<script src="src/js/12-run-effects-disasters.js"></script>
-<script src="src/js/13-missions-interactive.js"></script>
-<script src="src/js/14-ui-menu-controls.js"></script>
-<script src="src/js/15-npcs-police.js"></script>
-<script src="src/js/16-garage.js"></script>
-<script src="src/js/17-seven-wonders.js"></script>
-<script src="src/js/18-doors.js"></script>
-<script src="src/js/19-church-planting.js"></script>
-<script src="src/js/20-small-extras.js"></script>
-<script src="src/js/21-calendar-time.js"></script><script src="src/js/22-houses.js"></script>
-<script src="src/js/23-jobs.js"></script>
-<script src="src/js/24-sound-effects.js"></script>
-<script src="src/js/25-background-music.js"></script>
-<script src="src/js/26-join-church.js"></script>
-<script src="src/js/27-grocery-stores.js"></script>
-<script src="src/js/28-gas-pumps.js"></script>
-<script src="src/js/29-backup-howto-access.js"></script>
-<script src="src/js/30-jail.js"></script>
-<script src="src/js/31-turn-yourself-in.js"></script>
-<script src="src/js/32-roadside-help.js"></script>
-<script src="src/js/33-out-of-gas.js"></script>
-<script src="src/js/34-left-handed-layout.js"></script>
-<script src="src/js/35-winter-coat.js"></script>
-<script src="src/js/36-atm.js"></script>
-<script src="src/js/37-hitchhikers.js"></script>
-<script src="src/js/38-flat-tire-overheating.js"></script>
-<script src="src/js/39-stargazing.js"></script>
-<script src="src/js/40-nature-log.js"></script>
-<script src="src/js/41-quiet-time-fireworks.js"></script>
-<script src="src/js/42-smuggling-bibles.js"></script>
-<script src="src/js/43-coin-hunt-picnic.js"></script>
-<script src="src/js/44-photo-challenges.js"></script>
-<script src="src/js/45-uno-neighbor.js"></script>
-<script src="src/js/46-tickets.js"></script>
-<script src="src/js/47-fishing-hunting-v1.js"></script>
-<script src="src/js/48-leisure-upgrade.js"></script>
-<script src="src/js/49-wildlife.js"></script>
-<script src="src/js/50-shell-hunt-rest.js"></script>
-<script src="src/js/51-pets-camping.js"></script>
-<script src="src/js/52-uno-online.js"></script>
-<script src="src/js/53-business.js"></script>
-<script src="src/js/54-gps.js"></script>
-<script src="src/js/55-voice-part1.js"></script>
-<script src="src/js/56-voice-part2.js"></script>
-<script src="src/js/57-monthly-ledger.js"></script>
-<script src="src/js/58-health.js"></script>
-<script src="src/js/59-real-hunting.js"></script>
-<script src="src/js/60-passport.js"></script>
-<script src="src/js/61-menu-finder.js"></script>
-<script src="src/js/62-suggestions.js"></script>
-<script src="src/js/63-bug-reports.js"></script>
-<script src="src/js/64-developer-inbox.js"></script>
-<script src="src/js/65-phone.js"></script>
-<script src="src/js/66-supply-runs.js"></script>
-<script src="src/js/67-deep-fishing.js"></script>
-<script src="src/js/68-community-events.js"></script>
-<script src="src/js/69-random-events.js"></script>
-<script src="src/js/70-clothing.js"></script>
-<script src="src/js/71-bike-scooter.js"></script>
-<script src="src/js/72-gears-kickstart.js"></script>
-<script src="src/js/73-dealership.js"></script>
-<script src="src/js/74-npc-variety.js"></script>
-<script src="src/js/75-phone-menu.js"></script>
-<script src="src/js/76-salvation.js"></script>
-<script src="src/js/77-inventory.js"></script>
-<script src="src/js/78-market.js"></script>
-<script src="src/js/79-player-market.js"></script>
-<script src="src/js/80-plane-shop.js"></script>
-<script src="src/js/81-drifting.js"></script>
-<script src="src/js/82-fender-bender.js"></script>
-<script src="src/js/83-sprints.js"></script>
-<script src="src/js/84-market-gear-vehicles.js"></script>
-<script src="src/js/85-phone-shop.js"></script>
-<script src="src/js/86-car-damage.js"></script>
-<script src="src/js/87-phone-screens.js"></script>
-<script src="src/js/88-tracts.js"></script>
+<script src="src/js/bundle-01.js"></script>
+<script src="src/js/bundle-02.js"></script>
+<script src="src/js/bundle-03.js"></script>
+<script src="src/js/bundle-04.js"></script>
+<script src="src/js/bundle-05.js"></script>
+<script src="src/js/bundle-06.js"></script>
+<script src="src/js/bundle-07.js"></script>
+<script src="src/js/bundle-08.js"></script>
+<script src="src/js/bundle-09.js"></script>
+<script src="src/js/bundle-10.js"></script>
+<script src="src/js/bundle-11.js"></script>
+<script src="src/js/bundle-12.js"></script>
+<script src="src/js/bundle-13.js"></script>
+<script src="src/js/89-engine-sounds.js"></script>
 <!-- NEW-FEATURES: `npm run new -- <name>` inserts new feature scripts above this line. Order = load order. -->
 </body></html>
