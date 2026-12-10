@@ -2,6 +2,9 @@
 
 A Christian open-world 3D game (Three.js, real OpenStreetMap worlds, multiplayer). Fun first, never preachy, never rewards crime. Vision: `docs/GAME_VISION.md` (skim once).
 
+## "What's new" popup (owner request)
+Every update adds its list at the top of `NOTES` in `src/js/94-whats-new.js` (`npm run check` enforces it). It shows once per profile per update. Details: grep "What's new" in `docs/DEVELOPMENT_NOTES.md`.
+
 ## If you were just handed this project ("vibe code it")
 Don't ask what to do. Open `FUTURE_PLANS.md`, take "Fix first", then the next smallest open item, say which you picked, and build it. Bump `gcVersion` in `package.json` first.
 

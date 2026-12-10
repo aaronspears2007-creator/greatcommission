@@ -244,6 +244,7 @@
   fix.onclick=()=>{const cost=Math.min(50,Math.max(0,Math.floor(missionReward)));missionReward-=cost;const el=document.getElementById('funds');if(el)el.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&cpDirty()}catch(e){}
     upright();ae('flip_fixed');sy('🔧 Back on your wheels. Repairs: $'+cost+'. Nobody was hurt.')};
   function roll(v){flip={v,t:0,y:v.body.position.y,roof:Math.random()<.5,dir:side>0?1:-1};v.v=0;slide=0;held=false;squeal(0);ae('car_flips')}
+  window.gcRollCar=v=>{if(flip||!v)return false;side=Math.random()<.5?-1:1;roll(v);return true}; // v196: the police PIT can roll your car
   function tumble(dt){const v=flip.v;v.v=0;flip.t=Math.min(1,flip.t+dt/1.1);const turns=flip.roof?3:2;
     v.body.rotation.z=flip.dir*Math.PI*turns*flip.t;v.body.position.y=flip.y+Math.sin(flip.t*Math.PI)*1.5+(flip.roof?1.7*flip.t:0);
     if(flip.t<1||flip.done)return;flip.done=true;

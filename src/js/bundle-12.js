@@ -644,13 +644,13 @@ window.gcFuelUse=function(v,dt,f){
 // #### 72-gears-kickstart.js
 // ================= v169 GEARS AND KICK START =================
 // Cars (5 gears) and motorcycles (6): double tap forward to shift up near the top of the gear; downshifting is automatic.
-// "Auto" button under the speedometer shifts for you (saved in this browser). Electric scooter: each start from standstill is a kick.
+// v196: the "Auto" button is gone, gears are always manual. Electric scooter: each start from standstill is a kick.
 // Hooks window.gcFuelUse (outermost). Stats: gear_shifts, gear_perfect, gear_top, kicks.
 (() => {
 const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}},sy=t=>{try{say(t)}catch(e){}},snd=n=>{try{gcSfx(n)}catch(e){}};
 const TOP={car:[.22,.38,.55,.75,1],moto:[.2,.33,.47,.62,.8,1]},KEY='gc_autogear';
 const NEED=.75,PERFECT=.9,DOWN=.65,TAP_MS=600; // shares of the current gear's top speed; double tap window
-let auto=false;try{auto=localStorage.getItem(KEY)==='1'}catch(e){}
+const auto=false;try{localStorage.removeItem(KEY)}catch(e){} // v196: automatic transmission removed, gears are always manual
 let down=false,lastTap=0;
 const topOf=v=>{const S=window.GARAGE?GARAGE.eff(v.t):VS[v.t];const b=(K.ShiftLeft||(typeof sprint!=='undefined'&&sprint))?1.25:1;return S.max*b};
 function shiftUp(v,r,manual){v.gr++;ae('stat','gear_shifts',1);snd('door');
@@ -674,14 +674,12 @@ window.gcFuelUse=function(v,dt,f){
  let o=prev?prev(v,dt,f):f;
  if(v&&TOP[v.t]&&o>=0)o=gears(v,o,tap);
  return o};
-// ---- gear number, RPM bar and Auto button
+// ---- gear number and RPM bar
 const hud=document.createElement('div');hud.style.cssText='display:none;font-size:12px;font-weight:800;margin-top:2px;align-items:center;gap:6px;justify-content:center;pointer-events:auto';
 const num=document.createElement('span'),bar=document.createElement('span'),fill=document.createElement('span'),btn=document.createElement('button');
 bar.style.cssText='display:inline-block;width:80px;height:8px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden';fill.style.cssText='display:block;height:100%';bar.appendChild(fill);
 btn.style.cssText='font:inherit;padding:2px 8px;border-radius:8px;border:0;cursor:pointer';
-const label=()=>btn.textContent=auto?'Gears: Auto':'Gears: Manual';label();
-btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auto=!auto;try{localStorage.setItem(KEY,auto?'1':'0')}catch(x){}label()});
-hud.append(num,bar,btn);{const t=document.getElementById('top');if(t)t.appendChild(hud)}
+hud.append(num,bar);{const t=document.getElementById('top');if(t)t.appendChild(hud)}
 setInterval(()=>{try{const v=typeof drv!=='undefined'?drv:null;if(!v||!TOP[v.t]||window.HIN){hud.style.display='none';return}
  hud.style.display='flex';const g=v.gr||1,r=Math.min(1,Math.abs(v.v||0)/(topOf(v)*TOP[v.t][g-1]));
  num.textContent='⚙️ '+g;fill.style.width=Math.round(r*100)+'%';fill.style.background=r>=PERFECT?'#6be675':r>=NEED?'#ffd27a':'#fff'}catch(e){}},100);
@@ -699,10 +697,10 @@ const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}},sy=t=>{try{say(t)}catch(e){}}
 const CARS={
  moto:['🏍️ Motorcycles',[['mini','Small motorcycle',700,350,.7,.7,1.15,[.8,.8,.72]],['std','Standard motorcycle',1500,800,1,1,1,[1,1,1]],
   ['cruiser','Cruiser',3800,2000,1.05,.9,.85,[1.05,.9,1.22],[[.12,.12,1.2,-.24,.45,-.6,0xcccccc],[.12,.12,1.2,.24,.45,-.6,0xcccccc],[.3,.5,.1,0,1.25,-.82,0x111111]]],
-  ['sport','Sport bike',7000,3800,1.4,1.5,1.1,[1,.96,1.05],[[.46,.48,.36,0,.98,.86],[.28,.18,.5,0,1.1,-.85]]]]],
+  ['sport','Sport bike',7000,3800,1.9,1.9,1.1,[1,.96,1.05],[[.46,.48,.36,0,.98,.86],[.28,.18,.5,0,1.1,-.85]]]]],
  car:['🚗 Cars',[['mini','Small hatchback',3500,1800,.85,.9,1.18,[.9,1,.72]],['std','Sedan',6000,3000,1,1,1,[1,1,1]],
   ['pickup','Pickup truck',8500,4500,.92,.9,.9,[1.08,1.12,1.1],[[.12,.45,.85,-.9,1.3,-1.72],[.12,.45,.85,.9,1.3,-1.72],[1.9,.45,.12,0,1.3,-2.12]]],
-  ['sports','Sports car',22000,12000,1.5,1.6,1.15,[1.08,.72,1.02],[[2,.1,.45,0,1.75,-2.05],[.12,.6,.12,-.7,1.45,-2.05],[.12,.6,.12,.7,1.45,-2.05],[2,.08,.4,0,.35,2.2,0x15151a]]]]],
+  ['sports','Sports car',22000,12000,2.3,2.1,1.15,[1.08,.72,1.02],[[2,.1,.45,0,1.75,-2.05],[.12,.6,.12,-.7,1.45,-2.05],[.12,.6,.12,.7,1.45,-2.05],[2,.08,.4,0,.35,2.2,0x15151a]]]]],
  scoot:['🛴 Electric scooters',[['std','Scooter',300,150,1,1,1,[1,1,1]],['pro','Pro scooter',800,400,1.3,1.25,1,[1.15,1.05,1.12]]]],
  ski:['🌊 Jet skis',[['mini','Small jet ski',1600,850,.8,.85,1.2,[.82,.9,.74]],['std','Jet ski',2500,1300,1,1,1,[1,1,1]],
   ['race','Racing jet ski',6500,3500,1.35,1.4,1.15,[.95,.9,1.15],[[.1,.55,.6,0,.95,-1.25]]]]]};

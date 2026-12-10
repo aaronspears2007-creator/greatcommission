@@ -2,6 +2,13 @@
 
 Read this before making any update.
 
+## "What's new" popup (built in v199: `src/js/94-whats-new.js`)
+
+- It is an info popup that shows the first time each account opens the game after a new update, and lists what is new in that update.
+- It must show **only once per profile** for each update: remember the last version that profile has seen (for example `gc_whatsnew_<account|guest>`, cloud-synced for logged-in accounts so it does not show again on another device). Mark it seen when it is closed.
+- Show it after the profile is known (after login or "Play as guest"), so one player on a shared device does not use up another player's popup.
+- **Every update must add its own short, plain-language "what's new" list** with the new `gcVersion`.
+
 ## Agents: start with `/AGENTS.md`
 
 The agent protocol (what to build, checkpoints, zips) now lives in `/AGENTS.md`. **This file is reference only: do not read it top to bottom (it is 148 KB). Grep it for the feature or version you are touching.** Where these notes say "script block" or "the JOBS block", that is now a file in `src/js/` (see `/CODEMAP.md`).
@@ -477,3 +484,11 @@ All in the smuggling block (the one that starts with "v96: SMUGGLING BIBLES"). T
 - Traffic dodge: `dodgePlan()` in 15-npcs-police.js sets `n.dgO/n.dgT`; `place()` shifts the lane by `n.dg` toward the road centre. Needs half-width >= 3.2 and a clear lane, else the car stops.
 - `window.gcHits` counts your own crashes (used by the clean_trips achievement in 82-fender-bender.js).
 - v187 units: `src/js/00-units.js` (loads first) owns imperial/metric (default imperial, saved as gc_units). Physics stay in metres; always show distances with gcDist(m,step), speeds with gcSpd(mps), heights with gcAlt(m), km values with gcFar(km). Never hardcode "km" or "m" in new text. Toggle: phone menu > Settings > Units.
+
+
+## v196 / v197: police chase update (from the owner's request)
+- v196 `src/js/90-police-chase-plus.js`: chasers rubber-band (`CAP` by wanted level 1..5: 34/44/56/66/76 m/s) by raising `n.sp` after the NPC loop runs; heat adds a star every 40 s (max 4) with an evading fine; PIT: a chaser behind you for 1.2 s takes over (`n.hold`), swings to your rear quarter, then `doPit()` spins you (`spin`) or rolls the car through `window.gcRollCar` (added in 81-drifting). The cop gets `n.pitT` so `hitCar()` in the NPC block ignores contact during a PIT. Fines: `FINES` in the NPC block are getters times `gcFineMul()` = 1 + 0.3 x record score (ticket +1, arrest +2, -1 per 3 real days), saved `gc_record_<id>`. `window.gcNPC` now also exports `arrest, crime, me, toRoad`.
+- v196 other: sports car x2.3 top / x2.1 accel, sport bike x1.9 (dealership table in 73-dealership); the automatic transmission and its Auto button are removed (72-gears), manual shifting only.
+- v197 `src/js/91-police-roadblocks-air.js`: spike strips (heat 2+), roadblocks (heat 3+) and the helicopter (heat 3+ or a level 3 search). Props are placed on a road segment ahead of your heading using the same road index as traffic (`chunk.RS`, 16 m cells, segment `[x0,z0,x1,z1,halfWidth,dx,dz,len,class]`). Strip hit = crossing test between frames; blown tires cap speed at `CFG.blowCap` until E / the button swaps them. The roadblock crash calls `gcNPC.crime('hitcar',true)`; stopping within about 15 m for 1.6 s calls `gcNPC.arrest()`. Helicopter: orbit/chase, searchlight cone + ground disc, chop sound (WebAudio, respects gc_sound off), keeps `POL.loseT` at 0 while it sees you, re-spots you during a search.
+- v197 `src/js/92-bail-debit-card.js`: `gcBailPay(fee, msLeft, done)` popup (cash or debit card = `gcAtm.pay`), `gcBailFee(ms)` = $50 per minute left x fine multiplier; the jail door in 30-jail calls it.
+- Testing: no browser here, so the logic was exercised in Node with a stub world (real three.js, fake road + cars). Please play-test chases, spike strips, roadblocks and the helicopter in a real browser.

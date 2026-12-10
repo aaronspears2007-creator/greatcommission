@@ -69,14 +69,17 @@ function step(n,arr,dt,now){const P_=P.position,m=n.m,dx=m.position.x-P_.x,dz=m.
 // v136: you only shake them by getting 130 m away for 22 to 30 s (longer at higher levels), or by staying inside a building for 14 s. Losing them is not the end: the police keep SEARCHING the last place they saw you (see startSearch/searchTick) and the chase starts again if they spot you. Settings > Police: ON, LENIENT (tickets only, never arrested) or OFF (saved on this device).
 // Tuning: SPEEDLIM, FINES, CHASE speeds in chaseStep(), hold time in arrest(). A jail building and jail ministry are still in FUTURE_PLANS.md (this version has no jail building yet).
 const POL={mode:(()=>{try{const v=localStorage.getItem('gc_police');return v===null?2:Math.max(0,Math.min(2,+v||0))}catch(e){return 2}})(),wanted:0,fine:0,speedT:0,loseT:0,catchT:0,hideT:0,cleanM:0,cd:0,hold:false,ml:0};
-const SPEEDLIM={car:34,moto:40},FINES={hitped:250,hitcar:120,hitcop:250,speed:75};
+const SPEEDLIM={car:34,moto:40};
+// v196: fines climb with your record (see 90-police-chase-plus.js, window.gcFineMul): every ticket and arrest makes the next fine bigger.
+const FM=()=>{try{return window.gcFineMul?window.gcFineMul():1}catch(e){return 1}};
+const FINES={get hitped(){return Math.round(250*FM())},get hitcar(){return Math.round(120*FM())},get hitcop(){return Math.round(250*FM())},get speed(){return Math.round(75*FM())}};
 const gid=id=>document.getElementById(id);
 const polLab=()=>{const b=document.querySelector('[data-a=police]');if(b)b.textContent='🚓 Police: '+['OFF','LENIENT','ON'][POL.mode]};
 window.gcPolice=()=>{POL.mode=(POL.mode+2)%3;try{localStorage.setItem('gc_police',String(POL.mode))}catch(e){}if(!POL.mode)clearWanted(false);polLab();try{achEvent('stat','police_set',1)}catch(e){}say('Police: '+['off','lenient (tickets only)','on'][POL.mode])};
 polLab();
 const ph=document.createElement('div');ph.id='polHud';ph.style.cssText='font-size:12px;font-weight:800;margin-top:2px;display:none';{const top=gid('top');if(top)top.appendChild(ph)}
 function me(){if(pax||window.HIN||(typeof insideChurch!=='undefined'&&insideChurch))return null;if(drv){if(drv.t==='plane'||drv.t==='ski')return null;return{x:drv.g.position.x,z:drv.g.position.z,spd:Math.abs(drv.v),v:drv}}return{x:P.position.x,z:P.position.z,spd:0,v:null}}
-function pay(a){a=Math.max(0,Math.min(Math.floor(missionReward),Math.round(a)));if(a>0){missionReward-=a;const f=gid('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&window.cpDirty()}catch(e){}try{gcSfx('cash')}catch(e){}achEvent('stat','fines_paid',a)}return a}
+function pay(a){const want=Math.max(0,Math.round(a));let onCard=0;a=Math.max(0,Math.min(Math.floor(missionReward),want));try{const s=Math.min(want-a,window.gcAtm?gcAtm.bal():0);if(s>=1&&gcAtm.pay(s)){onCard=s;achEvent('stat','fines_card',1);achEvent('stat','fines_paid',s)}}catch(e){}window.gcCardPart=onCard;if(a>0){missionReward-=a;const f=gid('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&window.cpDirty()}catch(e){}try{gcSfx('cash')}catch(e){}achEvent('stat','fines_paid',a)}return a+onCard}
 function toRoad(n){const m=n.m,q=nearRoads(m.position.x,m.position.z,45).filter(o=>okCar(o.s))[0];n.chase=false;n.pull=false;n.stun=0;n.hl=false;if(n.lr){n.lr.visible=true;n.lb.visible=true}
  if(!q){kill(n,cars);return}n.s=q.s;n.t=Math.max(0,Math.min(q.s[7],q.u));n.d=1;n.sp=Math.min(n.sp,6);n.top=8+Math.random()*3}
 function clearWanted(esc){const had=POL.wanted>0,lv=POL.wanted,fn=POL.fine;POL.hitOnly=0;POL.wanted=0;POL.fine=0;POL.loseT=0;POL.catchT=0;POL.hideT=0;POL.speedT=0;
@@ -110,7 +113,8 @@ function crime(type,cop){if(!POL.mode)return;window.gcLastCrime=type;POL.cleanM=
  if(!was)say(POL.mode===1?'Police are coming to write you a ticket.':'🚨 Police are after you! Get away or give up.')}
 const witness=(d)=>cars.some(c=>c.cop&&Math.hypot(c.m.position.x-P.position.x,c.m.position.z-P.position.z)<d);
 function hitPed(n,q){window.gcHits=(window.gcHits||0)+1;n.downT=5;if(q.v&&window.gcHurt)try{gcHurt(q.spd>12?2:1,'You were shaken up hitting someone')}catch(e){}n.sp=0;n.m.rotation.x=-1.4;n.m.position.y=gH(n.m.position.x,n.m.position.z)+.2;q.v.v*=.7;try{gcSfx('crash')}catch(e){}say('You knocked someone down! Slow down and watch for people.');if(q.spd>12||witness(80))crime('hitped')}
-function hitCar(n,q){window.gcHits=(window.gcHits||0)+1;q.v.v*=-.25;n.sp=0;n.stun=2;try{gcSfx('crash')}catch(e){}if(!(n.hitCD>0)){n.hitCD=3;achEvent('stat','cars_hit',1);if(q.v&&q.spd>8&&window.gcHurt)try{gcHurt(q.spd>24?3:q.spd>14?2:1,'You crashed')}catch(e){}say(n.cop?'You hit a police car!':'You hit a car!');if(n.cop||q.spd>14||witness(80))crime('hitcar',n.cop)}}
+function hitCar(n,q){if(n.cop&&n.pitT>performance.now()){n.sp=0;return} /* v196: contact during a police PIT is handled by 90-police-chase-plus.js */
+window.gcHits=(window.gcHits||0)+1;q.v.v*=-.25;n.sp=0;n.stun=2;try{gcSfx('crash')}catch(e){}if(!(n.hitCD>0)){n.hitCD=3;achEvent('stat','cars_hit',1);if(q.v&&q.spd>8&&window.gcHurt)try{gcHurt(q.spd>24?3:q.spd>14?2:1,'You crashed')}catch(e){}say(n.cop?'You hit a police car!':'You hit a car!');if((n.cop||q.spd>14||witness(80))&&!(n.pitT>performance.now()))crime('hitcar',n.cop)}} // v196: a police PIT contact is the police's doing, not a new crime
 function collide(dt){for(const n of cars)if(n.hitCD>0)n.hitCD-=dt;const q=me();if(!q||POL.hold)return;
  for(const n of peds){const dx=n.m.position.x-q.x,dz=n.m.position.z-q.z,d=Math.hypot(dx,dz),R=q.v?(q.v.t==='moto'?1.2:1.9):.75;
   if(d<R){if(q.v&&q.spd>3&&!(n.downT>0))hitPed(n,q);else{const k=(R-d)/(d||.01); /* v185: people are solid at any speed (slow vehicles and knocked-down people no longer pass through) */
@@ -119,15 +123,15 @@ function collide(dt){for(const n of cars)if(n.hitCD>0)n.hitCD-=dt;const q=me();i
   if(Math.abs(al)<hl&&Math.abs(la)<hw){const pa=hl-Math.abs(al),pl=hw-Math.abs(la);let ox,oz;if(pa<pl){ox=fx*Math.sign(al||1)*(pa+.05);oz=fz*Math.sign(al||1)*(pa+.05)}else{ox=fz*Math.sign(la||1)*(pl+.05);oz=-fx*Math.sign(la||1)*(pl+.05)}
    if(q.v){q.v.g.position.x+=ox;q.v.g.position.z+=oz;P.position.x=q.v.g.position.x;P.position.z=q.v.g.position.z;if(q.spd>4)hitCar(n,q)}
    else{P.position.x+=ox;P.position.z+=oz;if(n.sp>3&&!(n.hitCD>0)){n.hitCD=2;n.sp=0;n.stun=1.5;say('A car bumped you! Stay out of the road.');if(window.gcHurt)try{gcHurt(1,'A car knocked you down')}catch(e){}}}}}}
-function ticketNow(amt,why){const a=pay(amt);achEvent('stat','tickets',1);POL.cleanM=0;say('📝 Ticket: '+why+'. You paid $'+a+'.')}
+function ticketNow(amt,why){const a=pay(amt);achEvent('stat','tickets',1);POL.cleanM=0;try{window.gcRecord&&window.gcRecord('ticket')}catch(e){}say('📝 Ticket: '+why+'. You paid $'+a+(window.gcCardPart?' ($'+window.gcCardPart+' by debit card)':'')+'.')}
 function arrest(){const q=me(),lvl=POL.wanted;POL.hold=true;POL.catchT=0;
  if(POL.hitOnly&&Date.now()-(POL.hitAt||0)<45000&&window.gcTicketLater){const f=POL.fine||FINES.hitcar;POL.hold=false;clearWanted(false);gcTicketLater(f,'for hitting a vehicle');return}
  if(drv){const v=drv;exitVeh();try{killVeh(v);vs=vs.filter(x=>x!==v)}catch(e){}}
- const owed=POL.fine+100*lvl,paid=pay(owed);achEvent('stat','arrests',1);POL.cleanM=0;
+ const owed=POL.fine+Math.round(100*lvl*FM()),paid=pay(owed),onCard=window.gcCardPart||0;achEvent('stat','arrests',1);POL.cleanM=0;try{window.gcRecord&&window.gcRecord('arrest')}catch(e){}
  POL.prior=(POL.prior||0)+1;if((lvl>=2||POL.prior>=3)&&window.gcJailGo&&gcJailGo(lvl,paid,({hitped:'Hit and run',hitcar:'Reckless driving'})[window.gcLastCrime]||'Fleeing police')){for(const n of cars.slice())if(n.cop&&(n.chase||n.pull))toRoad(n);POL.wanted=0;POL.fine=0;POL.loseT=0;POL.speedT=0;POL.hideT=0;POL.hold=false;return}
  const was=paused;paused=true;let secs=Math.min(20,8+4*lvl);const ARRL=['Everyone gets a second chance. Use this one well, and treat people on the road like neighbors.','\u201cLove your neighbor as yourself\u201d applies on the highway too. Slow down and look out for people.','Mistakes happen. What matters is what you do next. Make it right.','Honesty and patience cost less than a chase. Take a breath and start fresh.'][Math.floor(Math.random()*4)];
  let pp=gid('polPop');if(!pp){pp=document.createElement('div');pp.id='polPop';pp.className='pop';document.body.appendChild(pp);pp.addEventListener('click',e=>{if(e.target.id==='polOk'){pp.style.display='none';paused=false;POL.hold=false}})}
- const draw=()=>{pp.innerHTML='<div class="popCard"><h2>🚓 You were arrested</h2><p style="font-size:14px">The police stopped you. You paid <b>$'+paid+'</b> in fines'+(paid<owed?' (all you had)':'')+(q&&q.v?' and your vehicle was impounded (spawn a new one from the menu)':'')+'.</p><p style="font-size:13px;opacity:.9">'+ARRL+'</p>'+(secs>0?'<p style="font-size:15px;font-weight:800">Released in '+secs+'...</p>':'<button id="polOk">I will drive safely</button>')+'</div>'};
+ const draw=()=>{pp.innerHTML='<div class="popCard"><h2>🚓 You were arrested</h2><p style="font-size:14px">The police stopped you. You paid <b>$'+paid+'</b> in fines'+(onCard?' ($'+onCard+' of it by debit card)':'')+(paid<owed?' (all you had)':'')+(q&&q.v?' and your vehicle was impounded (spawn a new one from the menu)':'')+'.</p><p style="font-size:13px;opacity:.9">'+ARRL+'</p>'+(secs>0?'<p style="font-size:15px;font-weight:800">Released in '+secs+'...</p>':'<button id="polOk">I will drive safely</button>')+'</div>'};
  draw();pp.style.display='flex';
  const iv=setInterval(()=>{secs--;draw();if(secs<=0)clearInterval(iv)},1000);
  for(const n of cars.slice())if(n.cop&&(n.chase||n.pull))toRoad(n);
@@ -161,7 +165,7 @@ function policeTick(dt,now){if(!POL.mode||POL.hold)return;const q=me();
  let t='';if(POL.wanted>0)t=''; // v88: the wanted level is hidden (the logic still runs)
  else{const pl=cars.find(n=>n.cop&&n.pull);if(pl)t='🚓 PULL OVER! '+Math.max(0,Math.ceil(pl.pt))+'s'}
  if(t){ph.style.display='block';ph.innerHTML='<span style="color:#ff8a80">'+t+'</span>'}else ph.style.display='none'}
-window.gcNPC={peds,cars,spawn,POL,dispatch,startSearch,pay,clearWanted}; // test hook (used by bug tests)
+window.gcNPC={peds,cars,spawn,POL,dispatch,startSearch,pay,clearWanted,arrest,crime,me,toRoad}; // test hook (used by bug tests)
 window.gcPoliceInfo=()=>({mode:POL.mode,wanted:POL.wanted,fine:POL.fine,cops:cars.filter(c=>c.cop).length});
 let last=performance.now(),acc=0;
 function tick(now){requestAnimationFrame(tick);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;if(over||paused)return;

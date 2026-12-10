@@ -195,7 +195,7 @@ $('mpName').value='Missionary-'+MP_ID.slice(0,4);
  const showIn=on=>{$('authOut').style.display=on?'flex':'none';$('authIn').style.display=on?'none':'flex';document.querySelectorAll('.profBar').forEach(b=>b.style.display=on?'none':'flex')};
  let rec=/type=recovery/.test(location.hash);function showRec(){$('authRec').style.display='flex';msg('Choose a new password for your account.');lock(true)}
  // ---- v42 cloud save: everything saved per account (wallet and churches, houses, garage, job, calendar streak, daily mission, saved spots, church membership) is copied to profiles.save so it follows the account to any device ----
- const CPRE=['gc_ledger_','gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_','gc_coat_','gc_wear_','gc_scoot_','gc_market_','gc_plane_','gc_payplan_','gc_runs_','gc_veh_','gc_saved_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
+ const CPRE=['gc_ledger_','gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_','gc_coat_','gc_wear_','gc_scoot_','gc_market_','gc_plane_','gc_payplan_','gc_runs_','gc_veh_','gc_saved_','gc_record_','gc_whatsnew_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
  const cloudSnap=id=>{const d={};CPRE.forEach(p=>{try{const v=localStorage.getItem(p+'u'+id);if(v!==null)d[p]=v}catch(e){}});return d};
  async function cloudPull(id){try{const c=sb();if(!c)return;const r=await c.from('profiles').select('save').eq('id',id).maybeSingle();if(r.error){cloudOK=false;console.warn('[cloud save] pull failed',r.error.message);return}
   const sv=r.data&&r.data.save;if(sv&&sv.d&&sv.t){let lt=0;try{lt=+localStorage.getItem('gc_cloudt_'+id)||0}catch(e){}
@@ -450,6 +450,15 @@ F.push(['inmatemeet','World','Making Friends Inside','inmates_met',[1,3,6],0,0,'
 F.push(['inmatechat','World','Listening Ear','inmate_chats',[1,10,30],0,0,'n','Talk with inmates {} times']);
 F.push(['siren','World','Hear the Sirens','sirens',[1,10,50],0,0,'n','Hear police sirens during {} stops or chases']);
 F.push(['jailbail','World','Bailed Out','jail_bail',[1,5],0,0,'n','Pay bail to leave jail early {} times']);
+F.push(['recclean','World','Clean Slate','record_cleared',[1,3],0,0,'n','Let your police record fade to zero {} times']); // v196
+F.push(['spikedodge','World','Eyes Open','spike_dodges',[1,5,20],0,0,'n','Steer around {} police spike strips']); // v197
+F.push(['rbstop','World','Brakes in Time','roadblock_stops',[1,3,10],0,0,'n','Stop safely at {} police roadblocks']);
+F.push(['heliesc','World','Out of the Spotlight','heli_escapes',[1,3,10],0,0,'n','Shake a police helicopter {} times']);
+F.push(['bailcard','World','Plastic Bail','bail_card',[1,5],0,0,'n','Post bail with your debit card {} times']);
+F.push(['surrender','World','Hands Up, Heart Open','surrenders',[1,3,10],0,0,'n','Give yourself up during a police chase {} times']); // v198
+F.push(['finecard','World','Paid in Full','fines_card',[1,5,20],0,0,'n','Pay a fine or ticket with your debit card {} times']);
+F.push(['whatsnew','World','In the Know','whatsnew_read',[1,5,20],0,0,'n','Read the What\'s New list {} times']); // v199
+F.push(['apphome','World','Home Button','phone_home',[1,25,100],0,0,'n','Press the phone\'s Home button {} times']); // v200
 F.push(['jailtime','World','Doing Time','jail_terms',[1,3,10],0,0,'n','Serve {} jail sentences']);
 F.push(['jailgym','World','Prison Gains','jail_gym',[1,10,50],0,0,'n','Work out in jail {} times']);
 F.push(['jailmeal','World','Chow Line','jail_meals',[1,5,20],0,0,'n','Eat in the jail cafeteria {} times']);

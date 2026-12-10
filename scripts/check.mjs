@@ -14,4 +14,8 @@ for (const f of js) { try { new vm.Script(fs.readFileSync(path.join(root, f), "u
 const onDisk = fs.readdirSync(path.join(root, "src/js")).filter(f => f.endsWith(".js")).map(f => "src/js/" + f);
 for (const f of onDisk) if (!js.includes(f)) fail(`${f} exists but index.html does not load it`);
 const nums = js.map(f => parseInt(path.basename(f), 10)); if (nums.some((n, i) => i && n < nums[i - 1])) console.warn("note: NN- file numbers are not in load order (harmless; the order in index.html is what counts)");
+// 5. every update has a "What's new" entry for its version
+try { const v = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).gcVersion;
+  const wn = fs.readFileSync(path.join(root, "src/js/94-whats-new.js"), "utf8"), m = wn.match(/const NOTES = \[\s*\[(\d+)/);
+  if (!m || +m[1] !== v) fail(`add a "What's new" entry for v${v} at the top of NOTES in src/js/94-whats-new.js`); } catch (e) { fail("what's new check: " + e.message); }
 console.log(bad ? `${bad} problem(s)` : `OK: ${js.length} scripts parse, all files referenced`); process.exit(bad ? 1 : 0);

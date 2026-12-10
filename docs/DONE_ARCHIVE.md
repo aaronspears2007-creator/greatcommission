@@ -213,3 +213,11 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 - [x] Pay by bank card: in shop baskets, "Pay by card" takes the money from your savings (no fee) as well as "Pay cash". Achievement: Tap to Pay.
 - [x] Budget screen: income other than jobs (bank interest and house sales) and an ahead/behind line, plus THIS MONTH VS LAST MONTH (income, spending, net) saved per account. Achievement: In the Black.
 - [ ] Still to do: ATM fees or a lost-card event, card payments at gas stations and other shops, letters-home gifts counted as income, and a per-category monthly view.
+
+- v196/v197: police chase update: faster sports vehicles, manual-only gears, faster chasers with heat, PIT maneuver and rollover, fines that climb with your record, spike strips, roadblocks, police helicopters, bail by debit card.
+
+- v198: surrender button (G), officers on foot, debit card for fines and tickets (covers a cash shortfall on arrest), helicopter direction hint.
+
+- v199: "What's new" popup, once per profile per update.
+
+- v200: phone menu redesigned as apps (folders, dock, search, Home button).

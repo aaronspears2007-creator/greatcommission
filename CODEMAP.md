@@ -8,17 +8,24 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 1 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
 | 2 | 01-hud-toggles.js | 2 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll |
 | 3 | bundle-01.js | 106 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
-| 4 | bundle-02.js | 101 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, shirt |
+| 4 | bundle-02.js | 102 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, shirt |
 | 5 | bundle-03.js | 102 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
-| 6 | bundle-04.js | 99 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
+| 6 | bundle-04.js | 100 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
 | 7 | bundle-05.js | 97 | bundle-05.js: 3 game files joined in load order (21-calendar-time.js ... 23-jobs.js). Each original file starts at its "#### file" line. | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
 | 8 | bundle-06.js | 105 | bundle-06.js: 5 game files joined in load order (24-sound-effects.js ... 28-gas-pumps.js). Each original file starts at its "#### file" line. | SVL, VOL_, ac, ctx, wake, tone, noise, SFX, SVN, loops |
 | 9 | bundle-07.js | 103 | bundle-07.js: 13 game files joined in load order (29-backup-howto-access.js ... 41-quiet-time-fireworks.js). Each original file starts at its "#### fi | $, ae, sayS, esc, get, hcOn, hcApply, cbOn, cbApply, rmOn |
 | 10 | bundle-08.js | 118 | bundle-08.js: 1 game files joined in load order (42-smuggling-bibles.js ... 42-smuggling-bibles.js). Each original file starts at its "#### file" line | $, esc, ae, jr, R, NOTE, BASE, MNAME, BUYIN, key |
-| 11 | bundle-09.js | 89 | bundle-09.js: 6 game files joined in load order (43-coin-hunt-picnic.js ... 48-leisure-upgrade.js). Each original file starts at its "#### file" line. | sy, uid, rd, free, flag, cname, busy, PL, oN, C |
+| 11 | bundle-09.js | 90 | bundle-09.js: 6 game files joined in load order (43-coin-hunt-picnic.js ... 48-leisure-upgrade.js). Each original file starts at its "#### file" line. | sy, uid, rd, free, flag, cname, busy, PL, oN, C |
 | 12 | bundle-10.js | 103 | bundle-10.js: 6 game files joined in load order (49-wildlife.js ... 54-gps.js). Each original file starts at its "#### file" line. | sy, uid, ld, sv, MAXA, D, A, REG, ORDER, region |
 | 13 | bundle-11.js | 98 | bundle-11.js: 11 game files joined in load order (55-voice-part1.js ... 65-phone.js). Each original file starts at its "#### file" line. | $, sy, esc, uid, SK, RANGES, LINK_EXTRA, vOn, pref, savePref |
-| 14 | bundle-12.js | 107 | bundle-12.js: 11 game files joined in load order (66-supply-runs.js ... 76-salvation.js). Each original file starts at its "#### file" line. | $, esc, ae, sy, uid, KEY, TIERS, CARGO, CK, VA |
+| 14 | bundle-12.js | 106 | bundle-12.js: 11 game files joined in load order (66-supply-runs.js ... 76-salvation.js). Each original file starts at its "#### file" line. | $, esc, ae, sy, uid, KEY, TIERS, CARGO, CK, VA |
 | 15 | bundle-13.js | 50 | bundle-13.js: 12 game files joined in load order (77-inventory.js ... 88-tracts.js). Each original file starts at its "#### file" line. | render, settle, list, act, smoke, squeal, upright, roll, tumble, pay |
+| 16 | 89-engine-sounds.js | 11 | v195 ENGINE SOUNDS: every vehicle model has its own engine voice | curve, build, setProfile, apply, pop, maxSpeed, tick |
+| 17 | 90-police-chase-plus.js | 9 | v196 POLICE CHASE PLUS: faster chases, PIT maneuver (can flip you), heat that builds, fines that climb | recLoad, decay, heatTick, boost, endPit, pickPitCop, startPit, doPit, pitTick, loop |
+| 18 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
+| 19 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
+| 20 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
+| 21 | 94-whats-new.js | 4 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 22 | 95-phone-apps.js | 12 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
 
 CSS (in load order): src/css/game.css
