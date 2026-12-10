@@ -5,81 +5,94 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 
 | # | File | KB | What it is | Defines |
 |---|------|----|-----------|---------|
-| 1 | 01-hud-toggles.js | 2 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll |
-| 2 | 02-map-terrain-3d.js | 13 | MAP: worldwide coordinates at true 1:1 scale (1 unit = 1 meter) | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
-| 3 | 03-buildings-chunks-geo.js | 16 | BUILDINGS: real footprints (OpenStreetMap), streamed in 400 m chunks | OVERPASS_PROXY, bmat, wgrid, wAdd, wDel, inWater, same, stitch, grid, gk |
-| 4 | 04-roads-and-building-details.js | 77 | ROADS: OSM highways drawn as flat road meshes (asphalt, joints, dashed centre lines); bridges stay drivable | ROADW, ROADC, rmat, buildRoads, onBridge, freeVis, buildChunk, tri, quad, add |
-| 5 | 05-world-recenter.js | 6 | WORLD: recenter + teleport | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, shirt |
-| 6 | 06-multiplayer.js | 13 | WEBSOCKET MULTIPLAYER (own Node server, /ws) | SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, MP_ID, mpClient, mpColors, acct, mpName, mpStatus, mpMakeRemote, mpUpdateRemote |
-| 7 | 07-profiles-accounts.js | 15 | PLAYER PROFILES (saved in this browser: name + look; the active one is used in multiplayer) | apply, render, make, persist, cloudPull, cloudPush, load |
-| 8 | 08-achievements.js | 64 | ACHIEVEMENTS (1000, generated from tiered stats; each unlocks once per account/guest) | achEvent, achTick, ACH_DEFS, RK, payFor, L, merge, saveLocal, saveRemote, paint |
-| 9 | 09-missions-daily-weekly.js | 18 | GAME | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
-| 10 | 10-vehicles-weather-sync.js | 23 | VEHICLES: car, motorcycle (land only) and jet ski (water only). F / ENTER button to get in or out | VS, vs, vbox, mkVeh, MSEAT, vehPaint, paintV, mkRemoteVeh, ridersOf, mpFindRide |
-| 11 | 11-teleport-ui.js | 15 | TELEPORT UI: search, quick places, map picker | CITIES, startChoices, startAt, startHome, homeSpot, homeRefresh, ov, chip, TU, pdraw |
-| 12 | 12-run-effects-disasters.js | 18 | RUN / RIDER / BANNER | runLock, toggleRun, syncRider, cbn, banner, fxs, puff, boom, fxTick, crashPlane |
-| 13 | 13-missions-interactive.js | 23 | INTERACTIVE MISSIONS | S_, MSTEPS, mObjs, disp, pickC, freeSpot, mkCrate, mkNPC, mkDoor, tractEdge |
-| 14 | 14-ui-menu-controls.js | 7 | SIMPLIFIED UI: MENU + ACTION | open, veh, toggleP, ll, acts, hold, setThr, was |
-| 15 | 15-npcs-police.js | 25 | NPCs: pedestrians + traffic (lightweight: 1 mesh each, shared geometry, hard caps, distance despawn) | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
-| 16 | 16-garage.js | 10 | GARAGE: customize and level up your car, motorcycle, jet ski and plane | TY, MAXL, XTRA, UPN, UPB, XPM, PAL, SLOTS, ae, G |
-| 17 | 17-seven-wonders.js | 7 | SEVEN WONDERS (New 7 Wonders) — simple low-poly models at their real coordinates, true 1:1 scale | WON, L, MT, BG, box, cyl, sph, cone, B, objs |
-| 18 | 18-doors.js | 7 | DOORS (v118): real doors that open; church insides only exist while the door is open | SW, MT, ae, bx, apply, leaf, frame, can, dcol, load |
-| 19 | 19-church-planting.js | 35 | CHURCH PLANTING v2: door-to-door invites, visitors, real interior, Sundays, offerings, self-sufficiency | SVC, WED_ATT, SCH, COST, PASTOR_AT, NM, PAS, FN, HOSTILE, YES |
-| 20 | 20-small-extras.js | 13 | SMALL EXTRAS: low-graphics toggle, photo mode, share links + saved spots | gE, clampN, actBtn, low, applyLow, photo, ui, keep, setPhoto, here |
-| 21 | 21-calendar-time.js | 27 | Calendar & time: real date, weekdays, holidays | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
-| 22 | 22-houses.js | 30 | Houses: buy a home and walk inside | PRICE_BASE, TIERS, hx, CX, acctKey, owned, load, save, hkey, area |
-| 23 | 23-jobs.js | 40 | JOBS: apply at stores and restaurants, work shifts, get promoted | $, SHIFT, LAD, PAY, KIND, TASKS, clamp, ae, esc, rnd |
-| 24 | 24-sound-effects.js | 11 | SOUND EFFECTS (v32) | SVL, VOL_, ac, ctx, wake, tone, noise, SFX, SVN, loops |
-| 25 | 25-background-music.js | 3 | BACKGROUND MUSIC (v33) | MUSIC, LEVELS, labels, vol, load, play, start |
-| 26 | 26-join-church.js | 4 | JOIN A CHURCH (v42) | RANGE, ae, mkey, M, load, save, cid, nearest, funds, spend |
-| 27 | 27-grocery-stores.js | 56 | GROCERY STORES (v47): walk inside, buy food and water, eat and drink from your pack | $, SX, kind, setDims, DECAY_FOOD, ITEMS, BYID, holName, weekNo, SPECL |
-| 28 | 28-gas-pumps.js | 30 | GAS PUMPS (v49): buy fuel for cars, bikes and jet skis at gas stations | $, RANGE_M, NAME, fm, CAN_PCT, cnKey, canRead, canWrite, CMUL, tkKey |
-| 29 | 29-backup-howto-access.js | 27 | v56: backup and restore, how to play, high contrast, reduced motion | $, ae, sayS, esc, get, hcOn, hcApply, cbOn, cbApply, rmOn |
-| 30 | 30-jail.js | 16 | v86 JAIL (v136: sentences run from 1 to 10 minutes, and the escape tunnel needs 10 digs) | JX, room, ae, geo, mt, B, S, stn, sign, person |
-| 31 | 31-turn-yourself-in.js | 2 | v137 TURN YOURSELF IN: while the police are after you (or searching), walk up to any police station and give yourself up | N, bt, st, nearStation, ok, turnIn, old |
-| 32 | 32-roadside-help.js | 12 | v138 ROADSIDE HELP (Good Samaritan): now and then a driver is stranded on the road ahead | N, WHO, PROB, mkG, bt, st, ev, ok, near, start |
-| 33 | 33-out-of-gas.js | 11 | v147 OUT OF GAS: when your own car or motorbike runs dry, help can come | ae, WHO, bt, stk, cb, busy, drvOK, calm, avail, card |
-| 34 | 34-left-handed-layout.js | 2 | v150 LEFT-HANDED LAYOUT + BUTTON SIZE | rd, SZ, st, bh, apply, ev, anchor |
-| 35 | 35-winter-coat.js | 4 | v153 WINTER COAT | ae, uid, C, load, save, PRICE, price, cold, dTo, nearStore |
-| 36 | 36-atm.js | 4 | v154 ATM OUTSIDE BANKS | ae, uid, day, st, put, dTo, nearBank, bt, stk, pp |
-| 37 | 37-hitchhikers.js | 7 | v139 HITCHHIKERS: a traveler on the sidewalk asks for a ride (or just a kind word) | N, WHO, GO, TALK, mkG, bt, st, ev, car, ok |
-| 38 | 38-flat-tire-overheating.js | 5 | v140 FLAT TIRE, v141 OVERHEATING: breakdowns on your own vehicle | ae, KINDS, bt, st, flatV, drvOK, calm, can, close, card |
-| 39 | 39-stargazing.js | 2 | v92 STARGAZING: at night, outdoors, watch the stars for 15 seconds |  |
-| 40 | 40-nature-log.js | 4 | v93 NATURE LOG: bird watching and rock hunting, with a collection list | BIRDS, ROCKS, busy, ae, key, load, save, tier, outside, go |
-| 41 | 41-quiet-time-fireworks.js | 5 | v94 QUIET TIME (a verse to read) and HOLIDAY FIREWORKS; both give a little energy (gcLeisure) | V, sy, qb, free, HOL |
-| 42 | 42-smuggling-bibles.js | 118 | v96: SMUGGLING BIBLES into restricted countries | $, esc, ae, jr, R, NOTE, BASE, MNAME, BUYIN, key |
-| 43 | 43-coin-hunt-picnic.js | 4 | v97 SMALL UPDATES: coin hunt (a coin from the country you stand in) and picnic; both give a little energy (gcLeisure) | sy, uid, rd, free, flag, cname, busy, PL, oN |
-| 44 | 44-photo-challenges.js | 3 | v98 PHOTO CHALLENGES: photos taken in photo mode count toward 8 scenes; the Journal lists pastimes | C, key |
-| 45 | 45-uno-neighbor.js | 1 | v99/v100 UNO WITH A NEIGHBOR: stand near any person, play a quick (simulated) game of Uno, talk, rest. A real playable Uno is in FUTURE_PLANS | TALK |
-| 46 | 46-tickets.js | 3 | v101 TICKETS: a crash into a vehicle where you stop gives a ticket due in 3 days (real time), not jail | ld, late, fd, render |
-| 47 | 47-fishing-hunting-v1.js | 13 | v102 FISHING AND HUNTING (first version): MENU > World > Fishing, and Safari & hunting | DAY, ld, sv, sy, money, foot, pop, BT, have, left |
-| 48 | 48-leisure-upgrade.js | 63 | v103 LEISURE UPGRADE: every pastime is now a small game you play (stars, birds, rocks, quiet time, fireworks, coins, picnic, Uno, fishing, photo safar | sy, uid, rj, R, foot, pay, pedNear, dawnNow, cur, open |
-| 49 | 49-wildlife.js | 26 | v104 WILDLIFE: a few animals walk the world, and which ones depends on the region you are in | sy, uid, ld, sv, MAXA, D, A, REG, ORDER, region |
-| 50 | 50-shell-hunt-rest.js | 10 | v109 SMALL UPDATES: shell hunt (shells at the water), a weekly rest-and-play goal with a leisure score in the Journal | sy, uid, rj, R, SHELLS, TOTAL, cur, nearWater, float, finish |
-| 51 | 51-pets-camping.js | 16 | v111 SMALL UPDATES: pets (adopt a dog or cat that follows you) and camping (a campfire evening that restores energy) | sy, uid, rj, R, esc, pay, COATS, PRICE, pet, hunger |
-| 52 | 52-uno-online.js | 13 | v112 UNO ONLINE: a real Uno table against other players over the multiplayer server | $, esc, UC, ov, me, send, canPlay, card, btn, body |
-| 53 | 53-business.js | 16 | v115 BUSINESS: buy the shop you work at (or any store, cafe or restaurant), hire staff, upgrade it, set prices and collect the profit | $, PRICE, LV, UP, uid, ae, esc, fm, D, key |
-| 54 | 54-gps.js | 21 | v116 GPS: MENU > GPS takes you to the nearest church, store, gas station, your house or your Home point | $, uid, sy, esc, KINDS, BK, FARK, STORE, WQ, dest |
-| 55 | 55-voice-part1.js | 10 | v156 PROXIMITY VOICE (opt-in): talk to nearby players; they get quieter the farther away they are | $, sy, esc, uid, SK, RANGES, LINK_EXTRA, vOn, pref, savePref |
-| 56 | 56-voice-part2.js | 6 | v156 PROXIMITY VOICE, part 2: the voice connections and the "quieter the farther away" sound | peers, ac, cfg, effRange, loadIce, actx, dist, wanted, sendSig, mk |
-| 57 | 57-monthly-ledger.js | 3 | v157 MONTHLY LEDGER: this month vs last month on the bank's Budget screen | uid, INC, SP, ym, L, save, roll, load, add, t |
-| 58 | 58-health.js | 18 | HEALTH (v119): injuries, colds, pharmacy, clinic and hospital | $, ae, HX, INJ_S, HOURS, MED, LV, NAMES, uid, key |
-| 59 | 59-real-hunting.js | 23 | v124 REAL HUNTING: hunting happens in the world with the real animals (replaces the "stand still and roll" hunt from v102) | $, sy, uid, ld, sv, owned, gearOf, AN, GROUPS, SWAY |
-| 60 | 60-passport.js | 5 | v126 PASSPORT: a stamp for every country you walk, drive or fly into | $, ae, uid, KEY, D, ld, sv, esc, DN, nameOf |
-| 61 | 61-menu-finder.js | 6 | v126 MENU FINDER: a search box and "recently used" chips at the top of MENU | menu, ae, KW, NO, items, lab, recent, remember, find, drawRec |
-| 62 | 62-suggestions.js | 5 | v127 SUGGESTIONS: players send feature ideas to the developer | $, ae, MAXLEN, rd, wr, client, who, pid, recent, pop |
-| 63 | 63-bug-reports.js | 6 | v128 BUG REPORTS: players report problems to the developer | $, ae, MAXLEN, rd, wr, client, who, pid, recent, ERR |
-| 64 | 64-developer-inbox.js | 6 | v130 DEVELOPER INBOX: the owner reads suggestions and bug reports inside the game | $, esc, client, me, adminFor, menuPop, setBtn, addBtn, rmBtn, check |
-| 65 | 65-phone.js | 9 | v131 PHONE: calendar, map, messages, prayer requests and your bank balance in one pocket screen | $, esc, ae, uid, KEY, D, ld, sv, ACTS, unread |
-| 66 | 66-supply-runs.js | 14 | v132 SUPPLY RUNS: carry Bibles, food or medicine to villages that need them | $, esc, ae, sy, uid, KEY, TIERS, CARGO, CK, VA |
-| 67 | 67-deep-fishing.js | 37 | v142 DEEP FISHING: read the water, gear and bait, cast / wait / fight, fishing log | sy, uid, rj, R, DAY, foot, SP, KIND, ROD, od |
-| 68 | 68-community-events.js | 4 | v159 COMMUNITY EVENTS: church potluck, VBS, Easter egg hunt and Christmas outreach at a church you joined | ae, uid, EV, ld, bt, stk, cur, now, find |
-| 69 | 69-random-events.js | 3 | v165 RANDOM EVENTS: one category and one director that keeps surprises rare | sy, MODES, CFG, mode, S, secs, can, used, anchor, fb |
-| 70 | 70-clothing.js | 12 | v167 CLOTHING AND LOOKS: buy outfits and accessories, wear them on foot and in vehicles | ae, uid, SLOTS, ITEMS, BYID, S, load, save, hasCoat, snowing |
-| 71 | 71-bike-scooter.js | 6 | v168 BIKE AND SCOOTER: a bicycle that tires you out, an electric scooter that runs on a battery | ae, BIKE, tiredAt, en, shift, bikeStep, hud, line, SCOOT, uid |
-| 72 | 72-gears-kickstart.js | 3 | v169 GEARS AND KICK START | ae, TOP, NEED, auto, down, topOf, shiftUp, gears, prev, hud |
-| 73 | 73-dealership.js | 9 | v170 DEALERSHIP: vehicles are bought, not spawned free | ae, CARS, RANGE, key, owned, save, pick, model, active, mk |
-| 74 | 74-npc-variety.js | 4 | v172 NPC VARIETY: traffic matches the dealership models; police bikes, trucks, sports cars; NPC jet skis | K0, wheels, ends, rider, hatch, sports, pickup, moto, CIV, COPS |
-| 75 | 75-phone-menu.js | 3 | v173 PHONE MENU: the MENU is now the phone | menu, st, card, msg, paint, _say |
-| 76 | 76-salvation.js | 10 | v174 SALVATION: share the Gospel with people on the street; they ask questions; very rarely one is saved | ODDS, STEPS, QS, NO, uid, shares, dist, free, near, CHAT |
+| 1 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
+| 2 | 01-hud-toggles.js | 2 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll |
+| 3 | 02-map-terrain-3d.js | 13 | MAP: worldwide coordinates at true 1:1 scale (1 unit = 1 meter) | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
+| 4 | 03-buildings-chunks-geo.js | 16 | BUILDINGS: real footprints (OpenStreetMap), streamed in 400 m chunks | OVERPASS_PROXY, bmat, wgrid, wAdd, wDel, inWater, same, stitch, grid, gk |
+| 5 | 04-roads-and-building-details.js | 77 | ROADS: OSM highways drawn as flat road meshes (asphalt, joints, dashed centre lines); bridges stay drivable | ROADW, ROADC, rmat, buildRoads, onBridge, freeVis, buildChunk, tri, quad, add |
+| 6 | 05-world-recenter.js | 6 | WORLD: recenter + teleport | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, shirt |
+| 7 | 06-multiplayer.js | 13 | WEBSOCKET MULTIPLAYER (own Node server, /ws) | SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, MP_ID, mpClient, mpColors, acct, mpName, mpStatus, mpMakeRemote, mpUpdateRemote |
+| 8 | 07-profiles-accounts.js | 15 | PLAYER PROFILES (saved in this browser: name + look; the active one is used in multiplayer) | apply, render, make, persist, cloudPull, cloudPush, load |
+| 9 | 08-achievements.js | 67 | ACHIEVEMENTS (1000, generated from tiered stats; each unlocks once per account/guest) | achEvent, achTick, ACH_DEFS, RK, payFor, L, merge, saveLocal, saveRemote, paint |
+| 10 | 09-missions-daily-weekly.js | 18 | GAME | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
+| 11 | 10-vehicles-weather-sync.js | 23 | VEHICLES: car, motorcycle (land only) and jet ski (water only). F / ENTER button to get in or out | VS, vs, vbox, mkVeh, MSEAT, vehPaint, paintV, mkRemoteVeh, ridersOf, mpFindRide |
+| 12 | 11-teleport-ui.js | 14 | TELEPORT UI: search, quick places, map picker | CITIES, startChoices, startAt, startHome, homeSpot, homeRefresh, ov, chip, TU, pdraw |
+| 13 | 12-run-effects-disasters.js | 18 | RUN / RIDER / BANNER | runLock, toggleRun, syncRider, cbn, banner, fxs, puff, boom, fxTick, crashPlane |
+| 14 | 13-missions-interactive.js | 23 | INTERACTIVE MISSIONS | S_, MSTEPS, mObjs, disp, pickC, freeSpot, mkCrate, mkNPC, mkDoor, tractEdge |
+| 15 | 14-ui-menu-controls.js | 7 | SIMPLIFIED UI: MENU + ACTION | open, veh, toggleP, ll, acts, hold, setThr, was |
+| 16 | 15-npcs-police.js | 27 | NPCs: pedestrians + traffic (lightweight: 1 mesh each, shared geometry, hard caps, distance despawn) | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
+| 17 | 16-garage.js | 10 | GARAGE: customize and level up your car, motorcycle, jet ski and plane | TY, MAXL, XTRA, UPN, UPB, XPM, PAL, SLOTS, ae, G |
+| 18 | 17-seven-wonders.js | 7 | SEVEN WONDERS (New 7 Wonders) — simple low-poly models at their real coordinates, true 1:1 scale | WON, L, MT, BG, box, cyl, sph, cone, B, objs |
+| 19 | 18-doors.js | 7 | DOORS (v118): real doors that open; church insides only exist while the door is open | SW, MT, ae, bx, apply, leaf, frame, can, dcol, load |
+| 20 | 19-church-planting.js | 35 | CHURCH PLANTING v2: door-to-door invites, visitors, real interior, Sundays, offerings, self-sufficiency | SVC, WED_ATT, SCH, COST, PASTOR_AT, NM, PAS, FN, HOSTILE, YES |
+| 21 | 20-small-extras.js | 12 | SMALL EXTRAS: low-graphics toggle, photo mode, share links + saved spots | gE, clampN, actBtn, low, applyLow, photo, ui, keep, setPhoto, here |
+| 22 | 21-calendar-time.js | 27 | Calendar & time: real date, weekdays, holidays | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
+| 23 | 22-houses.js | 30 | Houses: buy a home and walk inside | PRICE_BASE, TIERS, hx, CX, acctKey, owned, load, save, hkey, area |
+| 24 | 23-jobs.js | 40 | JOBS: apply at stores and restaurants, work shifts, get promoted | $, SHIFT, LAD, PAY, KIND, TASKS, clamp, ae, esc, rnd |
+| 25 | 24-sound-effects.js | 12 | SOUND EFFECTS (v32) | SVL, VOL_, ac, ctx, wake, tone, noise, SFX, SVN, loops |
+| 26 | 25-background-music.js | 3 | BACKGROUND MUSIC (v33) | MUSIC, LEVELS, labels, vol, load, play, start |
+| 27 | 26-join-church.js | 4 | JOIN A CHURCH (v42) | RANGE, ae, mkey, M, load, save, cid, nearest, funds, spend |
+| 28 | 27-grocery-stores.js | 56 | GROCERY STORES (v47): walk inside, buy food and water, eat and drink from your pack | $, SX, kind, setDims, DECAY_FOOD, ITEMS, BYID, holName, weekNo, SPECL |
+| 29 | 28-gas-pumps.js | 30 | GAS PUMPS (v49): buy fuel for cars, bikes and jet skis at gas stations | $, RANGE_M, NAME, fm, CAN_PCT, cnKey, canRead, canWrite, CMUL, tkKey |
+| 30 | 29-backup-howto-access.js | 27 | v56: backup and restore, how to play, high contrast, reduced motion | $, ae, sayS, esc, get, hcOn, hcApply, cbOn, cbApply, rmOn |
+| 31 | 30-jail.js | 16 | v86 JAIL (v136: sentences run from 1 to 10 minutes, and the escape tunnel needs 10 digs) | JX, room, ae, geo, mt, B, S, stn, sign, person |
+| 32 | 31-turn-yourself-in.js | 2 | v137 TURN YOURSELF IN: while the police are after you (or searching), walk up to any police station and give yourself up | N, bt, st, nearStation, ok, turnIn, old |
+| 33 | 32-roadside-help.js | 12 | v138 ROADSIDE HELP (Good Samaritan): now and then a driver is stranded on the road ahead | N, WHO, PROB, mkG, bt, st, ev, ok, near, start |
+| 34 | 33-out-of-gas.js | 11 | v147 OUT OF GAS: when your own car or motorbike runs dry, help can come | ae, WHO, bt, stk, cb, busy, drvOK, calm, avail, card |
+| 35 | 34-left-handed-layout.js | 2 | v150 LEFT-HANDED LAYOUT + BUTTON SIZE | rd, SZ, st, bh, apply, ev, anchor |
+| 36 | 35-winter-coat.js | 4 | v153 WINTER COAT | ae, uid, C, load, save, PRICE, price, cold, dTo, nearStore |
+| 37 | 36-atm.js | 4 | v154 ATM OUTSIDE BANKS | ae, uid, day, st, put, dTo, nearBank, bt, stk, pp |
+| 38 | 37-hitchhikers.js | 7 | v139 HITCHHIKERS: a traveler on the sidewalk asks for a ride (or just a kind word) | N, WHO, GO, TALK, mkG, bt, st, ev, car, ok |
+| 39 | 38-flat-tire-overheating.js | 5 | v140 FLAT TIRE, v141 OVERHEATING: breakdowns on your own vehicle | ae, KINDS, bt, st, flatV, drvOK, calm, can, close, card |
+| 40 | 39-stargazing.js | 2 | v92 STARGAZING: at night, outdoors, watch the stars for 15 seconds |  |
+| 41 | 40-nature-log.js | 4 | v93 NATURE LOG: bird watching and rock hunting, with a collection list | BIRDS, ROCKS, busy, ae, key, load, save, tier, outside, go |
+| 42 | 41-quiet-time-fireworks.js | 5 | v94 QUIET TIME (a verse to read) and HOLIDAY FIREWORKS; both give a little energy (gcLeisure) | V, sy, qb, free, HOL |
+| 43 | 42-smuggling-bibles.js | 118 | v96: SMUGGLING BIBLES into restricted countries | $, esc, ae, jr, R, NOTE, BASE, MNAME, BUYIN, key |
+| 44 | 43-coin-hunt-picnic.js | 4 | v97 SMALL UPDATES: coin hunt (a coin from the country you stand in) and picnic; both give a little energy (gcLeisure) | sy, uid, rd, free, flag, cname, busy, PL, oN |
+| 45 | 44-photo-challenges.js | 3 | v98 PHOTO CHALLENGES: photos taken in photo mode count toward 8 scenes; the Journal lists pastimes | C, key |
+| 46 | 45-uno-neighbor.js | 1 | v99/v100 UNO WITH A NEIGHBOR: stand near any person, play a quick (simulated) game of Uno, talk, rest. A real playable Uno is in FUTURE_PLANS | TALK |
+| 47 | 46-tickets.js | 3 | v101 TICKETS: a crash into a vehicle where you stop gives a ticket due in 3 days (real time), not jail | ld, late, fd, render |
+| 48 | 47-fishing-hunting-v1.js | 13 | v102 FISHING AND HUNTING (first version): Phone > World > Fishing, and Safari & hunting | DAY, ld, sv, sy, money, foot, pop, BT, have, left |
+| 49 | 48-leisure-upgrade.js | 63 | v103 LEISURE UPGRADE: every pastime is now a small game you play (stars, birds, rocks, quiet time, fireworks, coins, picnic, Uno, fishing, photo safar | sy, uid, rj, R, foot, pay, pedNear, dawnNow, cur, open |
+| 50 | 49-wildlife.js | 26 | v104 WILDLIFE: a few animals walk the world, and which ones depends on the region you are in | sy, uid, ld, sv, MAXA, D, A, REG, ORDER, region |
+| 51 | 50-shell-hunt-rest.js | 10 | v109 SMALL UPDATES: shell hunt (shells at the water), a weekly rest-and-play goal with a leisure score in the Journal | sy, uid, rj, R, SHELLS, TOTAL, cur, nearWater, float, finish |
+| 52 | 51-pets-camping.js | 16 | v111 SMALL UPDATES: pets (adopt a dog or cat that follows you) and camping (a campfire evening that restores energy) | sy, uid, rj, R, esc, pay, COATS, PRICE, pet, hunger |
+| 53 | 52-uno-online.js | 13 | v112 UNO ONLINE: a real Uno table against other players over the multiplayer server | $, esc, UC, ov, me, send, canPlay, card, btn, body |
+| 54 | 53-business.js | 16 | v115 BUSINESS: buy the shop you work at (or any store, cafe or restaurant), hire staff, upgrade it, set prices and collect the profit | $, PRICE, LV, UP, uid, ae, esc, fm, D, key |
+| 55 | 54-gps.js | 21 | v116 GPS: Phone > GPS takes you to the nearest church, store, gas station, your house or your Home point | $, uid, sy, esc, KINDS, BK, FARK, STORE, WQ, dest |
+| 56 | 55-voice-part1.js | 10 | v156 PROXIMITY VOICE (opt-in): talk to nearby players; they get quieter the farther away they are | $, sy, esc, uid, SK, RANGES, LINK_EXTRA, vOn, pref, savePref |
+| 57 | 56-voice-part2.js | 6 | v156 PROXIMITY VOICE, part 2: the voice connections and the "quieter the farther away" sound | peers, ac, cfg, effRange, loadIce, actx, dist, wanted, sendSig, mk |
+| 58 | 57-monthly-ledger.js | 3 | v157 MONTHLY LEDGER: this month vs last month on the bank's Budget screen | uid, INC, SP, ym, L, save, roll, load, add, t |
+| 59 | 58-health.js | 18 | HEALTH (v119): injuries, colds, pharmacy, clinic and hospital | $, ae, HX, INJ_S, HOURS, MED, LV, NAMES, uid, key |
+| 60 | 59-real-hunting.js | 23 | v124 REAL HUNTING: hunting happens in the world with the real animals (replaces the "stand still and roll" hunt from v102) | $, sy, uid, ld, sv, owned, gearOf, AN, GROUPS, SWAY |
+| 61 | 60-passport.js | 5 | v126 PASSPORT: a stamp for every country you walk, drive or fly into | $, ae, uid, KEY, D, ld, sv, esc, DN, nameOf |
+| 62 | 61-menu-finder.js | 6 | v126 MENU FINDER: a search box and "recently used" chips at the top of MENU | menu, ae, KW, NO, items, lab, recent, remember, find, drawRec |
+| 63 | 62-suggestions.js | 5 | v127 SUGGESTIONS: players send feature ideas to the developer | $, ae, MAXLEN, rd, wr, client, who, pid, recent, pop |
+| 64 | 63-bug-reports.js | 6 | v128 BUG REPORTS: players report problems to the developer | $, ae, MAXLEN, rd, wr, client, who, pid, recent, ERR |
+| 65 | 64-developer-inbox.js | 6 | v130 DEVELOPER INBOX: the owner reads suggestions and bug reports inside the game | $, esc, client, me, adminFor, menuPop, setBtn, addBtn, rmBtn, check |
+| 66 | 65-phone.js | 9 | v131 PHONE: calendar, map, messages, prayer requests and your bank balance in one pocket screen | $, esc, ae, uid, KEY, D, ld, sv, ACTS, unread |
+| 67 | 66-supply-runs.js | 14 | v132 SUPPLY RUNS: carry Bibles, food or medicine to villages that need them | $, esc, ae, sy, uid, KEY, TIERS, CARGO, CK, VA |
+| 68 | 67-deep-fishing.js | 37 | v142 DEEP FISHING: read the water, gear and bait, cast / wait / fight, fishing log | sy, uid, rj, R, DAY, foot, SP, KIND, ROD, od |
+| 69 | 68-community-events.js | 4 | v159 COMMUNITY EVENTS: church potluck, VBS, Easter egg hunt and Christmas outreach at a church you joined | ae, uid, EV, ld, bt, stk, cur, now, find |
+| 70 | 69-random-events.js | 3 | v165 RANDOM EVENTS: one category and one director that keeps surprises rare | sy, MODES, CFG, mode, S, secs, can, used, anchor, fb |
+| 71 | 70-clothing.js | 12 | v167 CLOTHING AND LOOKS: buy outfits and accessories, wear them on foot and in vehicles | ae, uid, SLOTS, ITEMS, BYID, S, load, save, hasCoat, snowing |
+| 72 | 71-bike-scooter.js | 6 | v168 BIKE AND SCOOTER: a bicycle that tires you out, an electric scooter that runs on a battery | ae, BIKE, tiredAt, en, shift, bikeStep, hud, line, SCOOT, uid |
+| 73 | 72-gears-kickstart.js | 4 | v169 GEARS AND KICK START | ae, TOP, NEED, auto, down, topOf, shiftUp, gears, prev, hud |
+| 74 | 73-dealership.js | 10 | v170 DEALERSHIP: vehicles are bought, not spawned free | ae, CARS, RANGE, key, owned, save, pick, model, active, mk |
+| 75 | 74-npc-variety.js | 4 | v172 NPC VARIETY: traffic matches the dealership models; police bikes, trucks, sports cars; NPC jet skis | K0, wheels, ends, rider, hatch, sports, pickup, moto, CIV, COPS |
+| 76 | 75-phone-menu.js | 3 | v173 PHONE MENU: the MENU is now the phone | menu, st, card, msg, paint, _say |
+| 77 | 76-salvation.js | 10 | v174 SALVATION: share the Gospel with people on the street; they ask questions; very rarely one is saved | ODDS, STEPS, QS, NO, uid, shares, dist, free, near, CHAT |
+| 78 | 77-inventory.js | 6 | v176 INVENTORY: one screen with everything you own | render |
+| 79 | 78-market.js | 5 | v177 MARKET: list pack items for sale to townspeople | settle, render, list |
+| 80 | 79-player-market.js | 5 | v178 PLAYER MARKET: players buy and sell pack items through Supabase | render, act |
+| 81 | 80-plane-shop.js | 4 | v180 PLANE SHOP: order a plane, wait for delivery, sell it back | render |
+| 82 | 81-drifting.js | 6 | v181 DRIFTING: car handbrake drifting with an Arcade or Realistic driving toggle | smoke, squeal, upright, roll, tumble |
+| 83 | 82-fender-bender.js | 4 | v183 FENDER BENDER: rare bumps that are another driver's fault: insurance or forgive | pay, crash |
+| 84 | 83-sprints.js | 3 | v184 SPRINTS: timed foot sprint and bicycle dash with personal bests |  |
+| 85 | 84-market-gear-vehicles.js | 4 | v188 MARKET: sell gear and vehicles to townspeople | build, render, sell |
+| 86 | 85-phone-shop.js | 3 | v189 PHONE SHOP: a Shop app on the phone (order a plane, open the dealership) | render |
+| 87 | 86-car-damage.js | 4 | v190 CAR DAMAGE: body roll in turns, a damage meter, repair bill |  |
+| 88 | 87-phone-screens.js | 2 | v193 PHONE SCREENS: Messages and Bank screens inside the phone menu | show |
+| 89 | 88-tracts.js | 3 | v194 TRACTS: carry gospel tracts, buy them at a church, hand them out to people nearby |  |
 
 CSS (in load order): src/css/base.css, src/css/hud-toggles.css, src/css/action-stack.css, src/css/menu-finder.css

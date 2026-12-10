@@ -471,3 +471,9 @@ All in the smuggling block (the one that starts with "v96: SMUGGLING BIBLES"). T
 ## v168 Bicycle, electric scooter, energy rules
 - New vehicle types `bike` and `scoot` in 10-vehicles (VS, mkVeh branches, SEAT/MSEAT, lean) with menu buttons (data-m bike/scoot, `veh` in 14). Logic lives in `71-bike-scooter.js` by wrapping `window.gcFuelUse` (28 calls it each frame and uses the returned throttle). Bike: energy via gcEnergyGet/gcEnergyAdd (27). Scooter: v.batt, saved gc_scoot_<id> (in the cloud list). 27 no longer applies the driving x1.3 tiredness.
 - Not done: other players' clients draw the new types via MSEAT but the server/vehicle sync was not tested with them; Garage tabs do not list them.
+
+## v185/v186 notes
+- NPC `mk()` boxes were wound inward (cars and people looked see-through); fixed by reversing triangle order. Any new box builder must wind outward (check dot(normal, outward) > 0).
+- Traffic dodge: `dodgePlan()` in 15-npcs-police.js sets `n.dgO/n.dgT`; `place()` shifts the lane by `n.dg` toward the road centre. Needs half-width >= 3.2 and a clear lane, else the car stops.
+- `window.gcHits` counts your own crashes (used by the clean_trips achievement in 82-fender-bender.js).
+- v187 units: `src/js/00-units.js` (loads first) owns imperial/metric (default imperial, saved as gc_units). Physics stay in metres; always show distances with gcDist(m,step), speeds with gcSpd(mps), heights with gcAlt(m), km values with gcFar(km). Never hardcode "km" or "m" in new text. Toggle: phone menu > Settings > Units.
