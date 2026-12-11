@@ -44,6 +44,7 @@
     ov.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-a2]'); if (b) btn(b.dataset.a2) });
     draw();
   }
+  window.gcLayoutReset = () => { L = {}; sel = null; save(); apply(); if (editing) draw() }; // used by the hold-the-Hide-button reset (01-hud-toggles.js)
   const b = document.querySelector('[data-a=hudedit]'); if (b) b.addEventListener('click', start);
   apply(); setInterval(() => { if (key !== uid()) { key = uid(); L = load() } else if (!editing) L = load(); apply() }, 1500); // account sign-in, cloud sync, late-built items
   addEventListener('resize', () => { apply(); if (editing) draw() });

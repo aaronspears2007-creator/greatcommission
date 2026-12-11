@@ -4,7 +4,7 @@
 // jail info (window.gcJailInfo) inside the normal player update (field jl); server.mjs relays the small one-to-one "jail" messages.
 //   County jail  (small crimes, 1 to 3 min): nearest police station or jail, cells, cafeteria, gym, yard, chapel, Uno.
 //   State prison (high heat, hitting police, repeat offenders, 5 to 10 min): nearest mapped prison, more guards, a longer tunnel (15 digs), bail x1.5.
-//   Solitary     (the worst, or getting arrested again after an escape, 10 to 15 min): small dark cell, no chaplain, almost nothing to do, no escape, bail x3.
+//   Solitary     (the worst, or getting arrested again after an escape, 10 to 15 min): small dark cell, no chaplain, almost nothing to do, bail x3. The only escape is the hard one in 106-solitary-escape.js / 30-jail.js (puzzle, sneak past guards, caught = +15 min).
 // Second chance rules: giving yourself up shortens the sentence (x0.75); an escape record clears after you serve time or pay bail, or after 3 real days.
 // Two failed escape attempts in prison move you to solitary. Helpers of a caught escape are arrested too (same jail, 5 min prison sentence).
 (() => {
@@ -70,7 +70,7 @@
         + '<p style="margin:6px 0">' + (pl.name ? 'You were taken to <b>' + String(pl.name).replace(/[<>&]/g, '') + '</b>.' : 'You were taken to the station jail.') + ' Booked for <b>' + String(a.why || '').replace(/[<>&]/g, '') + '</b>.'
         + (a.paid != null ? ' Fine: <b>$' + a.paid + '</b>.' : '') + '</p>'
         + '<p style="margin:6px 0">Sentence: <b>' + mins(a.secs) + '</b>' + (pl.gaveUp ? ' <small>(shorter, because you gave yourself up)</small>' : '') + (info ? ' · Bail: <b>$' + info.f + '</b>' : '') + '</p>'
-        + (t === 'solo' ? '<p style="margin:6px 0;font-size:13px">A small dark cell. No chaplain, very little to do, and no way out but time.' + (pl.esc ? ' You escaped before, so this is the hardest road.' : '') + '</p>'
+        + (t === 'solo' ? '<p style="margin:6px 0;font-size:13px">A small dark cell. No chaplain and very little to do. Serving your time is the easy road; the only other way out is a very hard escape, and if a guard catches you it costs 15 more minutes.' + (pl.esc ? ' You escaped before, so this is the hardest road.' : '') + '</p>'
           : t === 'prison' ? '<p style="margin:6px 0;font-size:13px">More guards and a longer tunnel here. The chaplain, the gym and the cafeteria are still open. Two failed escapes mean solitary.</p>'
           : '<p style="margin:6px 0;font-size:13px">Cafeteria, gym, yard, chapel and more are open. Serving your time is the easy road.</p>')
         + '<p style="margin:8px 0;font-size:13px;opacity:.92;font-style:italic">' + pk(KIND[t] || KIND.county) + '</p>'

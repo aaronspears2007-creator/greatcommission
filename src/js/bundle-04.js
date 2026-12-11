@@ -100,7 +100,7 @@ function searchTick(dt,q){const S=POL.search;if(!S)return;S.t+=dt;if(S.grace>0)S
 function chaseStep(n,dt){const m=n.m;let px=P.position.x,pz=P.position.z;
  if(n.srch&&POL.search){const S=POL.search;n.wt=(n.wt||0)-dt;if(!n.wp||n.wt<=0||Math.hypot(n.wp[0]-m.position.x,n.wp[1]-m.position.z)<10){const a=Math.random()*6.283,r=Math.random()*(40+Math.min(160,S.t*1.2));n.wp=[S.x+Math.cos(a)*r,S.z+Math.sin(a)*r];n.wt=12+Math.random()*8}px=n.wp[0];pz=n.wp[1]}
  const dx=px-m.position.x,dz=pz-m.position.z,dist=Math.hypot(dx,dz),pspd=drv?Math.abs(drv.v):0;
- let da=Math.atan2(dx,dz)-n.h;da=Math.atan2(Math.sin(da),Math.cos(da));n.h+=da*Math.min(1,dt*3.2);
+ let ta=Math.atan2(dx,dz);if(window.gcCopSteer){try{ta=window.gcCopSteer(n,ta,dist)}catch(e){}} /* v218: route around buildings */ let da=ta-n.h;da=Math.atan2(Math.sin(da),Math.cos(da));n.h+=da*Math.min(1,dt*3.2);
  const rb=(!n.pull&&!n.srch&&dist>60)?1.25:1,mx=n.pull?22:(n.srch?17:(POL.wanted>=3?32:POL.wanted===2?29:25)*rb*(n.sportCop?1.7:1)),tg=n.pull?(dist<12?0:Math.min(mx,pspd+7)):(dist<4.5?0:mx);
  n.sp+=(tg-n.sp)*Math.min(1,dt*(tg>n.sp?1.4:3));
  const nx=m.position.x+Math.sin(n.h)*n.sp*dt,nz=m.position.z+Math.cos(n.h)*n.sp*dt;
@@ -121,8 +121,11 @@ function collide(dt){for(const n of cars)if(n.hitCD>0)n.hitCD-=dt;const q=me();i
    if(q.v){q.v.g.position.x-=dx*k;q.v.g.position.z-=dz*k;P.position.x=q.v.g.position.x;P.position.z=q.v.g.position.z}else{P.position.x-=dx*k;P.position.z-=dz*k}}}}
  for(const n of cars){const m=n.m.position,ex=q.x-m.x,ez=q.z-m.z;if(ex*ex+ez*ez>36)continue;const fx=Math.sin(n.h),fz=Math.cos(n.h),al=ex*fx+ez*fz,la=ex*fz-ez*fx,pr=q.v?(q.v.t==='moto'?.6:1.1):.4,hl=2.4+pr,hw=1.15+pr;
   if(Math.abs(al)<hl&&Math.abs(la)<hw){const pa=hl-Math.abs(al),pl=hw-Math.abs(la);let ox,oz;if(pa<pl){ox=fx*Math.sign(al||1)*(pa+.05);oz=fz*Math.sign(al||1)*(pa+.05)}else{ox=fz*Math.sign(la||1)*(pl+.05);oz=-fx*Math.sign(la||1)*(pl+.05)}
-   if(q.v){q.v.g.position.x+=ox;q.v.g.position.z+=oz;P.position.x=q.v.g.position.x;P.position.z=q.v.g.position.z;if(q.spd>4&&!(n.cop&&q.v&&((m.x-q.x)*Math.sin(q.v.h)+(m.z-q.z)*Math.cos(q.v.h))<-1))hitCar(n,q)} /* v209: a cop touching you from behind is not your crash and no longer stops you */
-   else{P.position.x+=ox;P.position.z+=oz;if(n.sp>3&&!(n.hitCD>0)){n.hitCD=2;n.sp=0;n.stun=1.5;say('A car bumped you! Stay out of the road.');if(window.gcHurt)try{gcHurt(1,'A car knocked you down')}catch(e){}}}}}}
+   if(q.v){const gp=q.v.g.position,S_=window.GARAGE?GARAGE.eff(q.v.t):VS[q.v.t],rr=(S_&&S_.rad)||1.2;
+    /* v219: if the push would shove you into a building, wall or water, the other car is pushed back instead */
+    if(q.v.t!=='plane'&&(blocked(gp.x+ox,gp.z+oz,rr)||inWater(gp.x+ox,gp.z+oz)&&q.v.t!=='ski')){m.x-=ox;m.z-=oz;n.sp=Math.min(n.sp||0,2)}else{gp.x+=ox;gp.z+=oz;P.position.x=gp.x;P.position.z=gp.z}
+    if(q.spd>4&&!(n.cop&&q.v&&((m.x-q.x)*Math.sin(q.v.h)+(m.z-q.z)*Math.cos(q.v.h))<-1))hitCar(n,q)} /* v209: a cop touching you from behind is not your crash and no longer stops you */
+   else{if(blocked(P.position.x+ox,P.position.z+oz,.4)){m.x-=ox;m.z-=oz}else{P.position.x+=ox;P.position.z+=oz}if(n.sp>3&&!(n.hitCD>0)){n.hitCD=2;n.sp=0;n.stun=1.5;say('A car bumped you! Stay out of the road.');if(window.gcHurt)try{gcHurt(1,'A car knocked you down')}catch(e){}}}}}}
 function ticketNow(amt,why){const a=pay(amt);achEvent('stat','tickets',1);POL.cleanM=0;try{window.gcRecord&&window.gcRecord('ticket')}catch(e){}say('📝 Ticket: '+why+'. You paid $'+a+(window.gcCardPart?' ($'+window.gcCardPart+' by debit card)':'')+'.')}
 function arrest(){const q=me(),lvl=POL.wanted;POL.hold=true;POL.catchT=0;
  if(POL.hitOnly&&Date.now()-(POL.hitAt||0)<45000&&window.gcTicketLater){const f=POL.fine||FINES.hitcar;POL.hold=false;clearWanted(false);gcTicketLater(f,'for hitting a vehicle');return}
@@ -148,7 +151,7 @@ function policeTick(dt,now){if(!POL.mode||POL.hold)return;const q=me();
   const need=POL.mode===1?1:Math.min(5,POL.wanted+1);POL.sp_=(POL.sp_||0)-dt;if(chasers<need&&POL.sp_<=0){POL.sp_=1;spawn(true,true,true)}
   if(!q){POL.hideT+=dt;if(POL.hideT>14){clearWanted(true)}}
   else{POL.hideT=0;
-   if(minD<9&&(q.v?q.spd<6:minD<6.5)){POL.catchT+=dt*(q.v?1:2);if(POL.catchT>2.2){if(POL.mode===1){const f=POL.fine,lt=POL.hitOnly&&window.gcTicketLater;if(lt){clearWanted(false);gcTicketLater(f,'for hitting a vehicle')}else{ticketNow(f,'for the crash');clearWanted(false)}}else arrest();return}}else POL.catchT=Math.max(0,POL.catchT-dt);
+   if(minD<9&&(q.v?q.spd<6:(POL.mode===1&&minD<6.5))){ /* v220: on foot in full police mode, only the officers on foot (93-police-surrender-foot.js) can catch you */POL.catchT+=dt*(q.v?1:2);if(POL.catchT>2.2){if(POL.mode===1){const f=POL.fine,lt=POL.hitOnly&&window.gcTicketLater;if(lt){clearWanted(false);gcTicketLater(f,'for hitting a vehicle')}else{ticketNow(f,'for the crash');clearWanted(false)}}else arrest();return}}else POL.catchT=Math.max(0,POL.catchT-dt);
    if(q.v&&q.spd>=4&&minD<5.5)q.v.v*=Math.exp(-1.5*dt);
    if(minD>100+35*POL.wanted)POL.loseT+=dt;else POL.loseT=0;if(POL.loseT>8+6*POL.wanted)clearWanted(true)} /* v210: the more stars, the farther and longer you must stay away (1 star: 135 m for 14 s; 4 stars: 240 m for 32 s) */
  }else{

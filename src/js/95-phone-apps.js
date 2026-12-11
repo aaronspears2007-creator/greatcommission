@@ -40,7 +40,10 @@
 #apUI .apGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}
 #apUI .apApp{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;margin:0;min-height:0;color:#fff;font:600 11px/1.25 system-ui;cursor:pointer;text-align:center;position:relative}
 #apUI .apIc{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
-#apUI .apFold .apIc{display:grid;grid-template-columns:1fr 1fr;place-items:center;font-size:17px;padding:5px;box-sizing:border-box}
+#apUI .apGridT{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#apUI .apTxt{flex-direction:row;justify-content:space-between;gap:6px;background:#223049;border-radius:14px;padding:12px 12px;min-height:46px;font:700 13px/1.25 system-ui;text-align:left}
+#apUI .apTxt .apLbl{flex:1;min-width:0}
+#apUI .apTxt b{margin-left:6px;background:#e5483d;border-radius:10px;padding:1px 7px;font:800 11px system-ui}
 #apUI .apApp small{font-size:10px;color:#aab8cf;font-weight:700}
 #apUI .apApp small.on{color:#7ee2a0}
 #apUI .apIc b{position:absolute;top:-5px;right:-5px;background:#e5483d;border-radius:10px;min-width:20px;height:20px;line-height:20px;font:800 11px/20px system-ui}
@@ -107,7 +110,11 @@
   const recent = () => { try { return JSON.parse(localStorage.getItem('gc_apprecent')) || [] } catch (e) { return [] } };
   const tile = a => '<button type="button" class="apApp" data-app="' + esc(a.k) + '"><span class="apIc" style="background:' + F[a.f][2] + '">' + esc(a.icon) + (a.badge ? '<b>' + a.badge + '</b>' : '') + '</span><span>' + esc(a.name) + '</span>'
     + (a.state ? '<small class="' + (/^(on|shown)/i.test(a.state) ? 'on' : '') + '">' + esc(a.state) + '</small>' : '') + '</button>';
-  const grid = l => '<div class="apGrid">' + l.map(tile).join('') + '</div>';
+  // inside a folder (and in search) the apps are plain text buttons, no emoji
+  const row = a => '<button type="button" class="apApp apTxt" data-app="' + esc(a.k) + '"><span class="apLbl">' + esc(a.name) + (a.badge ? '<b>' + a.badge + '</b>' : '') + '</span>'
+    + (a.state ? '<small class="' + (/^(on|shown)/i.test(a.state) ? 'on' : '') + '">' + esc(a.state) + '</small>' : '') + '</button>';
+  const grid = l => '<div class="apGrid apGridT">' + l.map(row).join('') + '</div>';
+  const gridIcons = l => '<div class="apGrid">' + l.map(tile).join('') + '</div>';
   const pick = keys => keys.map(k => apps.find(a => a.k === k)).filter(Boolean);
   let last = '';
   function draw(top) {
@@ -124,10 +131,10 @@
       h = '<div class="apGrid">' + Object.keys(F).map(id => {
         const mine = apps.filter(a => a.f === id); if (!mine.length) return '';
         const badge = mine.reduce((n, a) => n + (+a.badge || 0), 0);
-        return '<button type="button" class="apApp apFold" data-folder="' + id + '"><span class="apIc" style="background:' + F[id][2] + '">' + mine.slice(0, 4).map(a => '<span>' + esc(a.icon) + '</span>').join('') + (badge ? '<b>' + badge + '</b>' : '') + '</span><span>' + F[id][0] + '</span></button>';
+        return '<button type="button" class="apApp apFold" data-folder="' + id + '"><span class="apIc" style="background:' + F[id][2] + '">' + esc(F[id][1]) + (badge ? '<b>' + badge + '</b>' : '') + '</span><span>' + F[id][0] + '</span></button>';
       }).join('') + '</div>';
       const r = pick(recent()).filter(a => !DOCK.includes(a.k)).slice(0, 4);
-      if (r.length) h += '<h3>Recently used</h3>' + grid(r);
+      if (r.length) h += '<h3>Recently used</h3>' + gridIcons(r);
     }
     const d = pick(DOCK).map(tile).join('');
     if (h + d !== last) { last = h + d; list.innerHTML = h; dock.innerHTML = d }

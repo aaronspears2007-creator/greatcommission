@@ -139,9 +139,9 @@ window.gcBackup=()=>{$('bkNote').textContent='';$('bkFile').value='';bp.style.di
 (function(){
 const BX=-30000,BZ=-52000,H=3.6,FU=[],ST=[],gC={},mC={},GD=[];let JX=BX,JZ=BZ,HW=28,HD=20,tier='county',NEED=10,tools={};
 const TL=()=>tier==='solo'?'\ud83d\udd12 SOLITARY':tier==='prison'?'\ud83c\udfdb\ufe0f PRISON':'\u26d3\ufe0f COUNTY JAIL',ev=(...a)=>{try{window.gcJailEv&&window.gcJailEv(...a)}catch(e){}};
-function setTier(t){tier=t==='solo'||t==='prison'?t:'county';if(tier==='solo'){JX=BX+100;JZ=BZ;HW=4;HD=4}else{JX=BX;JZ=BZ;HW=28;HD=20}NEED=tier==='prison'?15:10;tools={}}
+function setTier(t){tier=t==='solo'||t==='prison'?t:'county';if(tier==='solo'){JX=BX+100;JZ=BZ;HW=22;HD=20}else{JX=BX;JZ=BZ;HW=28;HD=20}NEED=tier==='prison'?15:10;tools={}}
 const bf=ms=>{const f=window.gcBailFee?window.gcBailFee(ms):Math.ceil(ms/60000)*50;return Math.round(f*(tier==='solo'?3:tier==='prison'?1.5:1))};
-let room=null,st=null,end=0,why='',cd={},cur=null;
+let room=null,st=null,end=0,why='',cd={},cur=null,sp={};
 const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}},sy=t=>{try{say(t)}catch(e){}},pk=a=>a[Math.floor(Math.random()*a.length)];
 const geo=(w,h,d)=>{const k=w+'|'+h+'|'+d;return gC[k]||(gC[k]=new THREE.BoxGeometry(w,h,d))};
 const mt=(c,e)=>{const k=c+'|'+(e||0);return mC[k]||(mC[k]=new THREE.MeshLambertMaterial({color:c,emissive:e||0}))};
@@ -155,16 +155,32 @@ function person(g,x,z,c,hat){const p=new THREE.Group(),m=(w,h,d,px,py,pz,col)=>{
  if(hat){m(.36,.1,.36,0,1.62,0,0x14264f);m(.12,.12,.04,.12,1.0,.17,0xf2c14e)}p.position.set(JX+x,0,JZ+z);g.add(p);return p}
 const guard=(g,x,z,pts)=>{const p=person(g,x,z,0x1f3f7a,1);if(pts)GD.push({m:p,pts:pts.map(a=>[JX+a[0],JZ+a[1]]),i:0})};
 function build(){if(tier==='solo')buildSolo();else buildMain()}
-function buildSolo(){FU.length=0;ST.length=0;GD.length=0;const g=new THREE.Group(),wc=0x6d6d6a;
- B(g,8,.2,8,0,-.1,0,0x4a4c4e);B(g,8,.2,8,0,H+.1,0,0x2e2f31);
- B(g,8.2,H,.25,0,H/2,-4.1,wc);B(g,.25,H,8.2,-4.1,H/2,0,wc);B(g,.25,H,8.2,4.1,H/2,0,wc);B(g,3.2,H,.25,-2.5,H/2,4.1,wc);B(g,3.2,H,.25,2.5,H/2,4.1,wc);B(g,1.8,H-2.4,.25,0,2.4+(H-2.4)/2,4.1,wc);
- B(g,1.8,2.4,.18,0,1.2,4.05,0x3a3d40);B(g,.9,.18,.06,0,1.5,4.17,0x111);
- sign(g,'SOLITARY CELL',0,3,-3.9,2.6,'#3a1f1f');
- S(g,2.2,.6,1,-2.6,-2.8,0x4a4a4a);stn(-2.6,-1.5,'bunk','\ud83d\udecf\ufe0f LIE ON THE BUNK \u00b7 E');
- B(g,.5,.6,.5,2.9,.3,-3.3,0xb8bbbd);
- stn(0,3,'slot','\ud83c\udf5e MEAL SLOT IN THE DOOR \u00b7 E');stn(2.4,0,'pace','\ud83d\udeb6 PACE THE CELL \u00b7 E');stn(-2.6,1.3,'pray','\ud83d\ude4f PRAY QUIETLY \u00b7 E');
- stn(0,3.6,'door','\ud83d\udeaa CALL THE GUARD \u00b7 E');
- const a=gcAmb();try{a.intensity*=.55}catch(e){}g.add(a);const l=new THREE.PointLight(0xb0b8c0,.22,10);l.position.set(JX,3,JZ);g.add(l);
+function buildSolo(){FU.length=0;ST.length=0;GD.length=0;try{window.gcSoloReset&&gcSoloReset()}catch(e){}sp={door:0,key:0,pow:0,fails:0,cool:0};
+ // v215: solitary is a cell (north) plus a hallway with a guard office, a supply closet, a power room and an exit gate. The cell door only opens when the lock puzzle is solved.
+ const g=new THREE.Group(),wc=0x6d6d6a;
+ B(g,44,.2,40,0,-.1,0,0x4a4c4e);B(g,44,.2,40,0,H+.1,0,0x2e2f31);
+ S(g,8.4,H,.25,0,-16.1,wc);S(g,.25,H,8.4,-4.1,-12,wc);S(g,.25,H,8.4,4.1,-12,wc);S(g,3.2,H,.25,-2.5,-7.9,wc);S(g,3.2,H,.25,2.5,-7.9,wc);B(g,1.8,H-2.4,.25,0,2.4+(H-2.4)/2,-7.9,wc);
+ sp.dm=B(g,1.8,2.4,.18,0,1.2,-7.95,0x3a3d40);B(g,.9,.18,.06,0,1.5,-7.8,0x111);sp.df={x:JX,z:JZ-7.95,w:1.8,d:.4};FU.push(sp.df);
+ sign(g,'SOLITARY CELL',0,3,-15.9,2.6,'#3a1f1f');
+ S(g,2.2,.6,1,-2.6,-14.8,0x4a4a4a);stn(-2.6,-13.5,'bunk','🛏️ LIE ON THE BUNK · E');B(g,.5,.6,.5,2.9,.3,-15.3,0xb8bbbd);
+ B(g,.12,.8,.6,3.95,1.3,-9.4,0x222a30);B(g,.06,.14,.14,3.86,1.5,-9.4,0xe5483d,0x802010);
+ stn(0,-9,'slot','🍞 MEAL SLOT IN THE DOOR · E');stn(2.4,-12.4,'pace','🚶 PACE THE CELL · E');stn(-2.6,-10.7,'pray','🙏 PRAY QUIETLY · E');
+ stn(0,-8.4,'door','🚪 CALL THE GUARD · E');stn(3.2,-9.4,'solopuz','🔐 PICK THE CELL LOCK · E');
+ // hallway shell
+ S(g,17.9,H,.25,-13.05,-7.9,wc);S(g,17.9,H,.25,13.05,-7.9,wc);S(g,.25,H,7,-21.8,-4.4,wc);S(g,.25,H,2.3,21.8,-6.75,wc);S(g,.25,H,2.3,21.8,-2.05,wc);
+ for(const[w,x]of[[5.8,-19.1],[7.6,-10],[13.1,2.75],[10.3,16.85]])S(g,w,H,.25,x,-.9,wc);
+ // supply closet (a place to duck out of sight), guard office, power room
+ S(g,.25,H,4.9,-18,1.55,wc);S(g,.25,H,4.9,-12,1.55,wc);S(g,6.25,H,.25,-15,4,wc);B(g,6,.03,4.9,-15,.02,1.55,0x555a5e);S(g,4,.6,.6,-15,3.3,0x7a5a3a);B(g,.2,1.6,.2,-13,.8,2,0x9a8a5a);
+ S(g,.25,H,10,-9,4.1,wc);S(g,.25,H,10,-1,4.1,wc);S(g,8.25,H,.25,-5,9,wc);B(g,8,.03,10,-5,.02,4.1,0x4a3a2a);S(g,3,.9,1.2,-5,6,0x6b4a2b);S(g,1,1.6,.6,-8.2,8.5,0x555c63);stn(-5,4.6,'solokey','🔑 SEARCH THE DESK · E');
+ S(g,.25,H,10,6,4.1,wc);S(g,.25,H,10,15,4.1,wc);S(g,9.25,H,.25,10.5,9,wc);B(g,9,.03,10,10.5,.02,4.1,0x3a4a52);B(g,1.8,2,.4,10.5,1.4,8.6,0x555c63);B(g,.2,.2,.05,10.1,2,8.38,0xe5483d,0x801010);B(g,.2,.2,.05,10.9,2,8.38,0x2fa35a,0x104020);stn(10.5,7.3,'solopow','⚡ OPEN THE BREAKER BOX · E');
+ sign(g,'SUPPLY CLOSET',-15,3,-1.1,2.6,'#444');sign(g,'GUARD OFFICE',-5,3,-1.1,2.6,'#14264f');sign(g,'POWER ROOM',10.5,3,-1.1,2.6,'#6a4a14');sign(g,'EXIT GATE',21.5,3.1,-4.4,2.4,'#7a1f1f',-Math.PI/2);
+ sp.gm=B(g,.2,2.6,2.4,21.8,1.3,-4.4,0x2a3a4a);sp.gf={x:JX+21.8,z:JZ-4.4,w:.4,d:2.4};FU.push(sp.gf);stn(20.4,-4.4,'solognt','🚪 OPEN THE EXIT GATE · E');
+ // patrolling guards with a light cone showing where they look
+ for(const[x,z,a,b]of[[-12,-5.5,-19,6],[14,-3.2,2,19]]){const p=person(g,x,z,0x1f3f7a,1);GD.push({m:p,pts:[[JX+a,JZ+z],[JX+b,JZ+z]],i:0});
+  const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute([0,.05,0,-5.6,.05,8,5.6,.05,8],3));
+  p.add(new THREE.Mesh(gm,new THREE.MeshBasicMaterial({color:0xffe9a0,transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false})))}
+ const a=gcAmb();try{a.intensity*=.6}catch(e){}g.add(a);
+ for(const[x,z,i]of[[0,-12,.25],[-14,-4.4,.4],[0,-4.4,.4],[14,-4.4,.4],[-5,3,.3],[10.5,3,.3],[-15,1.5,.2]]){const l=new THREE.PointLight(0xb0b8c0,i,16);l.position.set(JX+x,3,JZ+z);g.add(l)}
  sc.add(g);room=g}
 function buildMain(){
  FU.length=0;ST.length=0;GD.length=0;const g=new THREE.Group(),wc=0xa9a7a2;
@@ -202,8 +218,14 @@ function buildMain(){
  S(g,.12,2.6,.12,-20,-15,0x888);S(g,.12,2.6,.12,-17,-15,0x888);B(g,3.1,.1,.1,-18.5,2.6,-15,0x888);stn(-18.5,-14,'yard','🤸 PULL-UPS · E');
  S(g,2.4,.8,.9,-2,-15,0x7a5a3a);stn(-2,-13.6,'yard','🌤️ WALK THE YARD · E');
  guard(g,0,-5,[[6,-5],[26,-5]]);guard(g,0,12,[[6,16],[26,16]]);guard(g,-18,-8,[[-18,-8],[-18,12]]);guard(g,0,-14,[[-20,-17],[20,-17]]);
+ // visitor room (v214): glass counter, visitors on the far side
+ B(g,9,.04,8,-13,.02,15.5,0x6f7f93);sign(g,'VISITORS',-13,3.1,11.7,2.6,'#2a4a6a');
+ S(g,8,1,.5,-13,15.5,0x6a4a2c);{const gl=new THREE.Mesh(geo(8,1.6,.05),new THREE.MeshBasicMaterial({color:0x9fd0ff,transparent:true,opacity:.28}));gl.position.set(JX-13,1.8,JZ+15.5);g.add(gl)}
+ S(g,.2,2.8,4.5,-17.6,17.75,0x9a9a96);S(g,.2,2.8,4.5,-8.4,17.75,0x9a9a96);
+ for(const x of[-15,-11]){B(g,.6,.5,.6,x,.25,14.2,0x5b3a21);B(g,.6,.5,.6,x,.25,16.9,0x5b3a21);person(g,x,17.6,x<-13?0x7a4a8a:0x3a7a5a).rotation.y=Math.PI}
+ stn(-13,14.2,'visit','🤝 VISITOR ROOM · E');
  stn(0,18.8,'door','🚪 FRONT DOOR · E');
- g.add(gcAmb());for(const[x,z]of[[-23,0],[-23,12],[-9,-4],[-9,8],[15,-4],[15,12],[0,16]]){const l=new THREE.PointLight(0xc4cbd2,.3,16);l.position.set(JX+x,3,JZ+z);g.add(l)}
+ g.add(gcAmb());for(const[x,z]of[[-23,0],[-23,12],[-9,-4],[-9,8],[15,-4],[15,12],[0,16],[-13,16]]){const l=new THREE.PointLight(0xc4cbd2,.3,16);l.position.set(JX+x,3,JZ+z);g.add(l)}
  sign(g,tier==='prison'?'STATE PRISON':'COUNTY JAIL',14,3,19.7,3.6,tier==='prison'?'#3a1f1f':'#14264f');
  if(tier==='prison'){guard(g,10,-12,[[6,-12],[26,-12]]);guard(g,-20,14,[[-20,14],[-20,-6]]);guard(g,18,2,[[18,2],[18,-6],[6,-6]])}
  sc.add(g);room=g}
@@ -216,15 +238,15 @@ const jb={spoon:0,digs:0,key:0,chap:0};
 const gdist=()=>{if((tools.dis||0)>Date.now())return 99;let m=99;for(const o of GD){const d=Math.hypot(P.position.x-o.m.position.x,P.position.z-o.m.position.z);if(d<m)m=d}return m};
 function caught(t){ae('stat','jail_caught',1);end=Math.min(end+60000,Date.now()+(tier==='solo'?900000:600000));jb.spoon=0;jb.digs=0;jb.key=0;tools={};sv();ev('caught',tier);sy('🚨 '+t+' +1 minute on your sentence and your escape supplies were taken.')}
 const sv=()=>{try{localStorage.setItem('gc_jail',JSON.stringify({end,why,x:st.x,z:st.z,yaw:st.yaw,tier}))}catch(e){}};
-function enter(secs,reason,paid,tr,pl){if(room||window.HIN)return;jb.spoon=jb.digs=jb.key=jb.chap=0;setTier(tr);build();end=Date.now()+secs*1000;why=reason;st={x:P.position.x,z:P.position.z,yaw:yaw};if(pl&&pl.exit&&isFinite(pl.exit.x)&&isFinite(pl.exit.z)){st.x=pl.exit.x;st.z=pl.exit.z}sv();ev('enter',{tier,secs,why:reason,paid,pl});
- window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+HD-1.8);yaw=Math.PI;pitch=0;try{gcSfx('door')}catch(e){}
+function enter(secs,reason,paid,tr,pl){if(room||window.HIN)return;jb.spoon=jb.digs=jb.key=jb.chap=jb.vis=0;setTier(tr);build();end=Date.now()+secs*1000;why=reason;st={x:P.position.x,z:P.position.z,yaw:yaw};if(pl&&pl.exit&&isFinite(pl.exit.x)&&isFinite(pl.exit.z)){st.x=pl.exit.x;st.z=pl.exit.z}sv();ev('enter',{tier,secs,why:reason,paid,pl});
+ window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+(tier==='solo'?-9.8:HD-1.8));yaw=Math.PI;pitch=0;try{gcSfx('door')}catch(e){}
  if(paid!=null&&!(window.gcJailBook))sy('⛓️ Booked for '+reason+'. Fine $'+paid+'. Sentence: '+fmt(secs*1000)+'. Activities are open: cafeteria, gym, yard, chapel and more.')}
 function release(esc,msg){if(!room)return;const wasT=tier;window.HIN=null;P.position.set(st.x,0,st.z);yaw=st.yaw;sc.remove(room);room.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()});room=null;st=null;setTier('county');hud.style.display='none';bt.style.display='none';try{localStorage.removeItem('gc_jail');gcSfx('door')}catch(e){}ev('release',!!esc,wasT,!!msg);
  if(esc){ae('stat','jail_escapes',1);try{const N=window.gcNPC;if(N&&N.POL.mode>0){N.POL.wanted=Math.max(N.POL.wanted,3);N.POL.loseT=0;N.POL.catchT=0;N.POL.hideT=0;N.dispatch()}}catch(e){}sy('🏃 You escaped from jail, and now the police are hunting you. Running makes it worse. Serving your time would have been easier.')}else if(msg){sy(msg)}else{ae('stat','jail_terms',1);if(wasT==='prison')ae('stat','jail_prison',1);if(wasT==='solo')ae('stat','jail_solo',1);sy('🔓 You served your time and were released. Stay out of trouble!')}}
 const LINES={pace:['Four steps, turn, four steps. You count the bricks.','You walk the cell until your legs ache. The quiet is loud.'],pray:['You kneel on the cold floor and pray. Nobody is here, and yet you are not alone.','"The Lord is near to the brokenhearted." You say the verse over and over until it settles in.','You thank God for one small thing. Then another. The hour feels lighter.'],gym:['You lift until your arms shake. Strong!','A guard nods: "Good form."','You run a few miles going nowhere.'],yard:['You breathe the fresh air in the yard.','Swish! Nothing but net.','You do a set of pull-ups.'],study:['The chaplain reads from the Gospel of John with a few inmates. You pray together.','"God can change anyone, no matter where they are." A quiet Bible study.'],read:['You read a worn paperback from the library.'],tv:['You watch the news with the other inmates.'],cards:['You finish a round of Uno. Nobody bets anything real.','Everyone laughs at the last Draw Four.'],chat:['"Don\'t end up back here, friend," says an inmate.','An inmate asks what you did. You tell him honestly.','"Pray for me?" an inmate whispers. You do.']},STAT={pace:'jail_acts',pray:'jail_acts',gym:'jail_gym',yard:'jail_yard',study:'jail_study',read:'jail_acts',tv:'jail_acts',cards:'jail_acts',chat:'jail_acts'};
 function act(s){if(!room||!s)return;if(!window.__jailFx&&window.gcJailBusy&&gcJailBusy())return;const k=s.k;
  if(k==='door'){const l=end-Date.now();if(l<=0){release();return}const fee=bf(l);if(window.gcBailPay){window.gcBailPay(fee,l,()=>{ae('stat','fines_paid',fee);ae('stat','jail_bail',1);release()});return} /* v197: cash or debit card popup */ if(missionReward>=fee&&true){missionReward-=fee;const fd=document.getElementById('funds');if(fd)fd.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&window.cpDirty();gcSfx('cash')}catch(e){}ae('stat','fines_paid',fee);ae('stat','jail_bail',1);release();return}sy('🧑‍✈️ Guard: Not yet. '+fmt(l)+' left on your sentence. Bail is $'+fee+'.');return}
- if(Date.now()<(cd[k]||0)){sy('Give it a moment.');return}if(!window.__jailFx&&window.gcJailGame&&gcJailGame(k,s.l,()=>{window.__jailFx=1;try{act(s)}finally{window.__jailFx=0}}))return;cd[k]=Date.now()+(k==='meal'?45000:7000);
+ if(k==='solopuz'||k==='solokey'||k==='solopow'||k==='solognt'){soloAct(k);return} if(k==='visit'){if(window.gcJailVisit)gcJailVisit({tier,used:()=>jb.vis|0,mark:i=>{jb.vis=(jb.vis|0)|(1<<i)},cut:ms=>{end-=Math.min(ms,Math.max(0,end-Date.now()));sv()}});return} if(Date.now()<(cd[k]||0)){sy('Give it a moment.');return}if(!window.__jailFx&&window.gcJailGame&&gcJailGame(k,s.l,()=>{window.__jailFx=1;try{act(s)}finally{window.__jailFx=0}}))return;cd[k]=Date.now()+(k==='meal'?45000:7000);
  if(k==='meal'){if(window.gcFeedAll)gcFeedAll(70,70);ae('stat','jail_meals',1);sy('🍽️ You eat a tray of chicken, rice and veggies. Hunger and thirst restored.')}
  else if(k==='slot'){cd[k]=Date.now()+90000;if(window.gcFeedAll)gcFeedAll(70,70);ae('stat','jail_meals',1);sy('🍞 A tray slides through the slot: bread, beans and a cup of water. Hunger and thirst restored.')}
  else if(k==='bunk'){if(window.gcRest)gcRest();sy('🛏️ You rest on your bunk. Energy is full again.')}
@@ -239,8 +261,29 @@ function act(s){if(!room||!s)return;if(!window.__jailFx&&window.gcJailBusy&&gcJa
  else if(k==='chaplain'){if(jb.chap>=2){sy('🙏 The chaplain smiles: "I will be here all week. Keep your heart open, friend."');return}jb.chap++;const cut=Math.min(30000,Math.max(0,end-Date.now()));end-=cut;sv();ae('stat','jail_chaplain',1);
    sy(pk(['🙏 The chaplain prays with you. "Mercy is new every morning. You can start fresh."','🙏 "Being sorry is the first step. Making it right is the next." He prays for you and for the people you hurt.','🙏 "You are more than your worst day." You read a psalm together in the quiet chapel.'])+(cut>0?' A guard notices and takes '+Math.round(cut/1000)+' seconds off for good behavior.':''))}
  else{ae('stat',STAT[k],1);sy(pk(LINES[k]))}}
+
+// ---- v215 solitary escape: lock puzzle -> sneak past guards -> keycard + breaker -> exit gate. Caught in the hallway = back in the cell, +15 minutes. ----
+// v216: when the solitary sentence is served you are moved back into the regular jail and walk to the front door to leave
+function fromSolo(){if(!room||tier!=='solo')return;sc.remove(room);room.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()});room=null;jb.spoon=jb.digs=jb.key=jb.chap=jb.vis=0;setTier('county');build();P.position.set(JX,0,JZ+HD-1.8);yaw=Math.PI;pitch=0;cd={done:1};sv();ae('stat','jail_solo',1);try{gcSfx('door')}catch(e){}
+ sy('\u2705 You served your time in solitary and a guard moved you back to the jail. Walk to the front door and press E to leave.')}
+function resetSolo(){sc.remove(room);room.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()});room=null;jb.spoon=jb.digs=jb.key=jb.chap=0;setTier('solo');build();P.position.set(JX,0,JZ-9.8);yaw=Math.PI;pitch=0;cd={};try{gcSfx('door')}catch(e){}}
+function soloCaught(t){if(tier!=='solo'||!room)return;ae('stat','jail_caught',1);end=Math.max(end,Date.now())+900000;sv();ev('caught','solo');const l=end-Date.now();resetSolo();sy('🚨 '+t+' You are back in the cell with 15 more minutes on your sentence ('+fmt(l)+' left). The puzzle has changed.')}
+function soloAct(k){if(tier!=='solo'||!window.gcSoloGame||(window.gcSoloBusy&&gcSoloBusy()))return;
+ if(k==='solopuz'){if(sp.door){sy('The cell door is already open. Stay quiet and watch the guards.');return}if(Date.now()<sp.cool){sy('🔇 The guards are listening. Wait '+Math.ceil((sp.cool-Date.now())/1000)+' seconds.');return}
+  gcSoloGame('lock',r=>{if(!room||tier!=='solo')return;if(r===true){sp.door=1;sp.dm.visible=false;const i=FU.indexOf(sp.df);if(i>=0)FU.splice(i,1);ae('stat','solo_locks',1);try{gcSfx('door')}catch(e){}sy('🔓 The lock clicked open! Guards patrol the hallway and their light shows where they look. Stay out of it, duck into the side rooms, find the keycard, cut the power, then reach the exit gate.')}
+   else if(r===false){sp.cool=Date.now()+60000;sy('🔒 The lock jammed with a loud clunk. Wait a minute, then try again. The code has changed.')}})}
+ else if(k==='solokey'){if(sp.key){sy('You already have the guard keycard.');return}
+  gcSoloGame('key',r=>{if(!room||tier!=='solo')return;if(r===true){sp.key=1;sy('🗝️ The drawer slid open. You have the guard keycard!')}else if(r===false){sp.fails++;if(sp.fails>=3)soloCaught('The drawer alarm went off!');else sy('⚠️ The drawer rattled. '+(3-sp.fails)+' more mistake'+(3-sp.fails>1?'s':'')+' and the alarm sounds.')}})}
+ else if(k==='solopow'){if(sp.pow){sy('The power to the exit gate is already cut.');return}
+  gcSoloGame('pow',r=>{if(!room||tier!=='solo')return;if(r===true){sp.pow=1;sy('⚡ The power to the exit gate is cut.'+(sp.key?' Now run for the gate!':' You still need the guard keycard.'))}})}
+ else{if(!sp.key||!sp.pow){sy('🚪 The gate is locked. You still need: '+[sp.key?'':'the guard keycard',sp.pow?'':'the power cut'].filter(Boolean).join(' and ')+'.');return}
+  ae('stat','solo_escapes',1);sp.gm.visible=false;release(true)}}
+setInterval(()=>{if(!room||tier!=='solo'||!sp.door)return;const pz=P.position.z-JZ;if(pz<-7.6||pz>-1)return; // the cell and the side rooms are out of sight
+ for(const o of GD){const dx=P.position.x-o.m.position.x,dz=P.position.z-o.m.position.z,d=Math.hypot(dx,dz),fx=Math.sin(o.m.rotation.y),fz=Math.cos(o.m.rotation.y);if(d<2.2||(d<8&&(dx*fx+dz*fz)/(d||1)>.82)){soloCaught(d<2.2?'A guard bumped right into you.':'A guard spotted you in the hallway!');return}}},120);
+// leaving the game or reloading never ends a sentence: the end time is saved and the jail comes back on load (see rj below)
+addEventListener('beforeunload',e=>{if(room){try{sv()}catch(x){}e.preventDefault();e.returnValue=''}});addEventListener('pagehide',()=>{if(room)try{sv()}catch(x){}});
 bt.onclick=()=>act(cur);
-function toSolo(){if(!room||tier==='solo')return;sc.remove(room);room.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()});room=null;jb.spoon=jb.digs=jb.key=jb.chap=0;setTier('solo');build();const l=Math.max(0,end-Date.now());end=Date.now()+Math.min(900000,Math.max(600000,l+300000));window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+HD-1.8);yaw=Math.PI;pitch=0;cd={};sv();try{gcSfx('door')}catch(e){}ev('enter',{tier,secs:Math.round((end-Date.now())/1000),why,moved:1})}
+function toSolo(){if(!room||tier==='solo')return;sc.remove(room);room.traverse(o=>{if(o.material&&o.material.map)o.material.map.dispose()});room=null;jb.spoon=jb.digs=jb.key=jb.chap=0;setTier('solo');build();const l=Math.max(0,end-Date.now());end=Date.now()+Math.min(900000,Math.max(600000,l+300000));window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+(tier==='solo'?-9.8:HD-1.8));yaw=Math.PI;pitch=0;cd={};sv();try{gcSfx('door')}catch(e){}ev('enter',{tier,secs:Math.round((end-Date.now())/1000),why,moved:1})}
 window.gcJailToSolo=toSolo;window.gcJailFree=msg=>{if(room)release(false,msg||'🔓 You walked out of jail.')};
 window.gcJailAid=k=>{if(!room)return{ok:false,txt:'Your friend is not in jail any more.'};if(tier==='solo')return{ok:false,txt:'Nobody can reach a solitary cell.'};
  if(k==='tool'){if(jb.spoon)return{ok:false,txt:'They already have a tool.'};jb.spoon=1;return{ok:true,txt:'A tool was smuggled to you.'}}
@@ -250,14 +293,14 @@ window.gcJailAid=k=>{if(!room)return{ok:false,txt:'Your friend is not in jail an
 window.gcJailInfo=()=>room?{t:tier,w:why,e:end,f:bf(Math.max(0,end-Date.now())),x:st&&st.x,z:st&&st.z}:null;
 window.gcJailTier=()=>room?tier:'';
 const old=window.cpInteract;window.cpInteract=function(){if(room){act(cur);return true}return old?old.apply(this,arguments):false};
-setInterval(()=>{if(!room){bt.style.display='none';return}const l=end-Date.now();hud.style.display='block';hud.textContent=TL()+' · '+why+' · '+(l>0?fmt(l)+' left':'Sentence served: go to the front door')+(tier!=='solo'&&(jb.spoon||jb.digs||jb.key)?' · 🥄'+(jb.spoon?'✓':'✗')+' ⛏️'+jb.digs+'/'+NEED+' 🗝️'+(jb.key?'✓':'✗'):'');
- let b=null,bd=2.4;for(const s of ST){const d=Math.hypot(P.position.x-s.x,P.position.z-s.z);if(d<bd){bd=d;b=s}}if(!b)for(const o of GD){const d=Math.hypot(P.position.x-o.m.position.x,P.position.z-o.m.position.z);if(d<1.8){b={k:'keycard',l:'🗝️ LIFT KEYCARD · E',g:o,x:o.m.position.x,z:o.m.position.z};break}}cur=b;
+setInterval(()=>{if(!room){bt.style.display='none';return}const l=end-Date.now();if(tier==='solo'&&l<=0){fromSolo();return}hud.style.display='block';hud.textContent=TL()+' · '+why+' · '+(l>0?fmt(l)+' left':'Sentence served: go to the front door')+(tier==='solo'&&sp.door?' · 🗝️'+(sp.key?'✓':'✗')+' ⚡'+(sp.pow?'✓':'✗'):'')+(tier!=='solo'&&(jb.spoon||jb.digs||jb.key)?' · 🥄'+(jb.spoon?'✓':'✗')+' ⛏️'+jb.digs+'/'+NEED+' 🗝️'+(jb.key?'✓':'✗'):'');
+ let b=null,bd=2.4;for(const s of ST){const d=Math.hypot(P.position.x-s.x,P.position.z-s.z);if(d<bd){bd=d;b=s}}if(!b&&tier!=='solo')for(const o of GD){const d=Math.hypot(P.position.x-o.m.position.x,P.position.z-o.m.position.z);if(d<1.8){b={k:'keycard',l:'🗝️ LIFT KEYCARD · E',g:o,x:o.m.position.x,z:o.m.position.z};break}}cur=b;
  if(b){bt.style.display='block';bt.textContent=b.k==='door'?(l<=0?'🔓 GET RELEASED · E':'🚪 PAY BAIL $'+bf(l)+' · E'):(b.k==='dig'&&jb.digs>=NEED?'🕳️ CRAWL THROUGH THE TUNNEL · E':b.l)}else bt.style.display='none';
  if(l<=0&&!cd.done){cd.done=1;sy('✅ Sentence served! Walk to the front door and press E to be released.')}},250);
 setInterval(()=>{if(!room)return;for(const o of GD){const t=o.pts[o.i],p=o.m.position,dx=t[0]-p.x,dz=t[1]-p.z,d=Math.hypot(dx,dz);if(d<.3)o.i=(o.i+1)%o.pts.length;else{p.x+=dx/d*.09;p.z+=dz/d*.09;o.m.rotation.y=Math.atan2(dx,dz)}}},60);
 window.gcJailGo=(lvl,paid,reason,opt)=>{try{const N=window.gcNPC,pr=Math.max(0,Math.min(4,((N&&N.POL&&N.POL.prior)||1)-1));let secs=Math.max(60,Math.min(600,[60,180,330][Math.max(0,Math.min(2,lvl-1))]+60*pr)),tr='county',pl=null;
   if(window.gcJailPlan){pl=gcJailPlan(lvl,reason,opt||{});if(pl){secs=pl.secs;tr=pl.tier}}cd={};enter(secs,reason||'Reckless driving',paid,tr,pl);return !!room}catch(e){return false}};
-(function rj(){const sm=document.getElementById('startMenu');if(sm&&sm.style.display!=='none'){setTimeout(rj,1000);return}setTimeout(()=>{try{const j=JSON.parse(localStorage.getItem('gc_jail')||'null');if(j&&j.end>Date.now()&&!room&&!window.HIN&&typeof P!=='undefined'){setTier(j.tier);build();end=j.end;why=j.why;st={x:j.x,z:j.z,yaw:j.yaw};window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+HD-1.8);yaw=Math.PI;pitch=0;ev('resume',tier);sy('⛓️ You are still serving your sentence.')}else if(j)localStorage.removeItem('gc_jail')}catch(e){}},1500)})();
+(function rj(){const sm=document.getElementById('startMenu');if(sm&&sm.style.display!=='none'){setTimeout(rj,1000);return}setTimeout(()=>{try{const j=JSON.parse(localStorage.getItem('gc_jail')||'null');if(j&&j.end>Date.now()&&!room&&!window.HIN&&typeof P!=='undefined'){setTier(j.tier);build();end=j.end;why=j.why;st={x:j.x,z:j.z,yaw:j.yaw};window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+(tier==='solo'?-9.8:HD-1.8));yaw=Math.PI;pitch=0;ev('resume',tier);sy('⛓️ You are still serving your sentence.')}else if(j)localStorage.removeItem('gc_jail')}catch(e){}},1500)})();
 })();
 ;
 

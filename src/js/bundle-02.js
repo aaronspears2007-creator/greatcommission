@@ -481,6 +481,9 @@ F.push(['respot','World','Not So Fast','respotted',[1,5,20],0,0,'n','Get spotted
 F.push(['searchend','World','Case Closed','search_won',[1,5,20],0,0,'n','See a police search end without being spotted {} times']);
 F.push(['turnedin','World','Owning It','turned_in',[1,3,10],0,0,'n','Turn yourself in at a police station {} times']);
 F.push(['chaplain','World','Jailhouse Chaplain','jail_chaplain',[1,5,15],0,0,'n','Talk and pray with the jail chaplain {} times']);
+F.push(['jvisit','World','Visiting Hours','jail_visits',[1,3,9],0,0,'n','Have {} visitors in jail or prison']);
+F.push(['jsolo','World','Houdini','solo_escapes',[1,3],0,0,'n','Break out of solitary confinement {} times']);
+F.push(['jlock','World','Lock Breaker','solo_locks',[1,5],0,0,'n','Crack the cell lock puzzle {} times']);
 F.push(['samaritan','World','Good Samaritan','road_help',[1,5,20,50],0,0,'n','Help {} stranded drivers on the road']);
 F.push(['roadpray','World','Prayer on the Pavement','road_prayed',[1,5,15],0,0,'n','Pray with {} drivers you helped']);
 F.push(['hitchride','World','Room in the Car','hitch_rides',[1,5,20],0,0,'n','Give {} travelers a ride']);
@@ -669,7 +672,7 @@ F.push(['lookbk','Vehicles','Check Your Mirror','look_backs',[1,10,50],0,0,'n','
 F.push(['solidh','Vehicles','Lesson Learned','solid_hits',[1,10,50],0,0,'n','Run into {} trees, poles or fences. Slow down and watch the road.']);
 F.push(['gymfirst','Extras','Iron Sharpens Iron','workouts',[1,10,50,200],0,0,'n','Finish {} gym sets']);
 F.push(['gymlv','Extras','Getting Stronger','strength_lv',[1,5,10,20],0,0,'n','Reach strength level {}']);
-F.push(['treadrun','Extras','Run the Race','tread_runs',[1,10,50],0,0,'n','Finish {} treadmill runs']);
+F.push(['treadrun','Extras','Run the Race','tread_runs',[1,10,50],0,0,'n','Finish {} treadmill runs']);F.push(['copdetour','World','Around the Block','cop_detours',[1,10,50],0,0,'n','Watch police cars swing around obstacles to reach you {} times']);F.push(['hometread','Houses','Home Gym','home_tread_runs',[1,10,50],0,0,'n','Finish {} runs on your own treadmill at home']);
 F.push(['speedlv','Extras','Swift Feet','speed_lv',[5,10,20],0,0,'n','Reach speed level {}']);
 F.push(['wallpick','Extras','Fresh Look','wallpapers',[1],0,0,'n','Pick a wallpaper']);
 F.push(['hudedit','Extras','Your Way','hud_edit',[1],0,0,'n','Customize your screen']);

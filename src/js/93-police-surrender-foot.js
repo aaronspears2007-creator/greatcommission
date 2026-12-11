@@ -1,7 +1,8 @@
 // ================= v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT =================
 // Police: ON only. Uses window.gcNPC (bundle-04), window.gcNpcKit and window.gcPoliceAir (91).
 // - GIVE UP button (or G) during a chase, on foot or stopped: 25% off the charges, your vehicle is NOT impounded. Level 3+ still means jail, but a shorter sentence. Stat: surrenders.
-// - OFFICERS ON FOOT: a chasing cruiser within 30 m lets an officer out (max 2) when you are on foot or nearly stopped. Faster than walking, slower than running.
+// - OFFICERS ON FOOT (v220): officers only appear once you have left your vehicle. A chasing cruiser within 30 m lets an officer out (max 2). Faster than walking, slower than running.
+//   While you are on foot (Police: ON) the cruisers no longer arrest you by parking next to you: an officer has to reach you on foot and hold you for about a second.
 // - HELICOPTER HINT: an arrow (relative to where you look), the distance and whether it can see you.
 (() => {
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} };
@@ -47,11 +48,12 @@
     if (POL.mode !== 2 || POL.wanted < 1) { if (officers.length) clearOfficers(); return }
     if (!q || POL.hold) { catchT = 0; return }   // hidden inside, or already being arrested
     cd -= dt;
-    if (cd <= 0 && officers.length < 2 && (!q.v || q.spd < 3)) {
+    if (cd <= 0 && officers.length < 2 && !q.v) {
       const car = N.cars.find(c => c.cop && c.chase && !c.srch && !officers.some(o => o.car === c) && Math.hypot(c.m.position.x - q.x, c.m.position.z - q.z) < OUT);
       if (car) {
-        const x = car.m.position.x + Math.cos(car.h) * 1.6, z = car.m.position.z - Math.sin(car.h) * 1.6;
-        if (!wall(x, z)) { const m = model(); m.position.set(x, gy(x, z), z); sc.add(m); officers.push({ m, car, t: 0 }); cd = 3; sy('👮 "Stop! Police!" An officer is coming on foot.') }
+        const cx = car.m.position.x, cz = car.m.position.z; let spot = null;
+        for (const [ox, oz] of [[Math.cos(car.h), -Math.sin(car.h)], [-Math.cos(car.h), Math.sin(car.h)], [-Math.sin(car.h), -Math.cos(car.h)], [Math.sin(car.h), Math.cos(car.h)]]) { const x = cx + ox * 1.8, z = cz + oz * 1.8; if (!wall(x, z)) { spot = [x, z]; break } }
+        if (spot) { const m = model(); m.position.set(spot[0], gy(spot[0], spot[1]), spot[1]); sc.add(m); officers.push({ m, car, t: 0 }); cd = 3; sy('👮 "Stop! Police!" An officer is coming on foot.') }
       }
     }
     let close = false;

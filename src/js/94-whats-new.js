@@ -3,6 +3,20 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [220, ['👮 Officers on foot only appear after you get out of your vehicle, and they have to catch you on foot. A police car parking next to you no longer arrests you: an officer has to run up and hold you for a second.',
+      '🏃 You can outrun them: officers are faster than walking but slower than running.']],
+    [219, ['🚓 A police car (or any car) bumping you from behind can no longer shove you into a building, wall or water. If you are against something, the other car is pushed back instead.']],
+    [218, ['🚓 Police cars are smarter in a chase: they steer around buildings, water, trees and walls instead of driving straight at you and getting stuck.',
+      '🏃 Buy a Treadmill for your house (Decorate > Inside, $1,200 base). Walk up to it and press E to run: no day pass, same speed training as the gym, with its own Home Gym achievement.']],
+    [217, ['🚓 Police cars are now solid to each other: they no longer drive through or sit inside one another. Police jet skis too.',
+      '🌧️ Rain and snow stay outside: none inside houses, stores, workplaces, jails or churches, and none falling through roofs. Lightning does not flash inside either.']],
+    [216, ['🔓 When you finish your time in solitary, a guard now moves you back into the regular jail, and you walk to the front door to leave.']],
+    [215, ['🔒 There is now a way out of solitary, but it is very hard. Crack a lock puzzle that is different every time, sneak past patrolling guards (their light shows where they look), find a keycard, cut the power at the breaker box and reach the exit gate.',
+      '🚨 If a guard catches you, you go back in the cell with 15 more minutes on your sentence. Escaping still means the police hunt you, so serving your time is always the easier road.',
+      '⛓️ Closing or reloading the game while you are in jail does not free you: the jail and your sentence come back when you open it again.']],
+    [214, ['🤝 Jails and prisons now have a visitor room. Talk to your family, your pastor and a friend from church through the glass: each visit comes once per stay and lifts your spirits (and trims a little time off your sentence).']],
+    [213, ['📱 Phone folders now show one icon each, and the apps inside a folder are plain text buttons with no emojis.',
+      '🖐️ Hold the HIDE / SHOW button for 6 seconds to reset the screen (joystick, buttons and everything you moved). A confirmation asks first.']],
     [212, ['🛻 Some vehicles are better off-road: the pickup and small dirt-style bikes keep the most speed and grip, sports cars and cruisers the least. The Garage Handling upgrade adds grip.',
       '🧊 Off the road you also lose grip: slower pickup, longer braking, wider turns, and the vehicle slides a little.',
       '🌊 Only jet skis can go on water. Cars, bikes and scooters stop at the shore, and jet skis stop at land. Police cars that end up in the water are put back on the road.']],

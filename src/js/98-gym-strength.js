@@ -46,7 +46,7 @@
   const funds = () => Math.floor(missionReward);
   const bar = (v, m, c) => '<div style="height:9px;background:#ffffff26;border-radius:5px;overflow:hidden;margin:4px 0"><div style="height:100%;width:' + Math.round(100 * v / m) + '%;background:' + c + '"></div></div>';
   function render() {
-    load(); const en = window.gcEnergyGet ? Math.round(gcEnergyGet()) : 100, pass = S.pass > Date.now();
+    load(); const en = window.gcEnergyGet ? Math.round(gcEnergyGet()) : 100, home = !!(gym && gym.home), pass = home || S.pass > Date.now();
     let h = '<div class="popCard"><h2>🏋️ ' + ((gym && gym.nm) || 'Gym') + ' <button class="x" data-g="x">Close</button></h2>';
     if (note) h += '<div style="background:#2b5240;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px">' + note + '</div>';
     h += '<div style="font-size:13px">💪 Strength level <b>' + S.l + '</b>' + (S.l >= MAXL ? ' (max)' : ' · ' + S.x + ' / ' + need(S.l) + ' XP') + '</div>' + (S.l >= MAXL ? '' : bar(S.x, need(S.l), '#7be08a'))
@@ -60,16 +60,16 @@
     } else if (!pass) {
       h += '<div style="margin:10px 0">Day pass: <b>$' + FEE + '</b> (good for 2 hours).</div><button data-g="pay"' + (funds() < FEE ? ' disabled style="opacity:.45"' : '') + '>Buy day pass</button>';
     } else {
-      h += '<h3 style="margin:10px 0 4px">Pick a workout</h3>' + WORK.map(w => '<button data-g="w:' + w[0] + '" style="display:block;width:100%;margin:4px 0;text-align:left"' + (en < w[3] ? ' disabled style="opacity:.45;display:block;width:100%;margin:4px 0;text-align:left"' : '') + '>' + w[1] + ' ' + w[2] + ' · ' + w[4] + ' reps · uses ' + w[3] + '% energy</button>').join('')
-        + '<button data-g="arm" style="display:block;width:100%;margin:8px 0 4px;text-align:left">💪 Arm wrestling · friendly matches and a daily tournament</button>'
+      h += '<h3 style="margin:10px 0 4px">Pick a workout</h3>' + WORK.filter(w => !home || w[0] === 'tread').map(w => '<button data-g="w:' + w[0] + '" style="display:block;width:100%;margin:4px 0;text-align:left"' + (en < w[3] ? ' disabled style="opacity:.45;display:block;width:100%;margin:4px 0;text-align:left"' : '') + '>' + w[1] + ' ' + w[2] + ' · ' + w[4] + ' reps · uses ' + w[3] + '% energy</button>').join('')
+        + (home ? '' : '<button data-g="arm" style="display:block;width:100%;margin:8px 0 4px;text-align:left">💪 Arm wrestling · friendly matches and a daily tournament</button>')
         + (en < 6 ? '<div style="font-size:12px;margin-top:6px">You are worn out. Rest at home or eat something, then come back.</div>' : '');
     }
     h += '</div>'; pop.innerHTML = h;
   }
-  function show() {
-    gym = nearGym(); if (!gym) return;
+  function show(home) {
+    gym = home ? { nm: 'Home treadmill', home: 1 } : nearGym(); if (!gym) return;
     if (!pop) { pop = document.createElement('div'); pop.id = 'gymPop'; pop.className = 'pop'; document.body.appendChild(pop); pop.addEventListener('click', e => { if (e.target === pop) { close(); return } const b = e.target.closest('[data-g]'); if (!b || b.disabled) return; act(b.dataset.g) }) }
-    note = ''; game = null; popOpen = true; paused = true; bt.style.display = 'none'; load(); if (S.pass > Date.now()) ae('stat', 'gym_visits', 1); render(); pop.style.display = 'flex';
+    note = ''; game = null; popOpen = true; paused = true; bt.style.display = 'none'; load(); if (!home && S.pass > Date.now()) ae('stat', 'gym_visits', 1); render(); pop.style.display = 'flex';
   }
   function close() { stopGame(); paused = false; note = ''; if (pop) pop.style.display = 'none'; popOpen = false }
   function act(g) {
@@ -83,7 +83,7 @@
   // ---------- the set (timing game) ----------
   function startSet(id) {
     const w = WORK.find(x => x[0] === id); if (!w) return; load();
-    if (S.pass <= Date.now()) { note = 'Your pass ran out.'; render(); return }
+    if (S.pass <= Date.now() && !(gym && gym.home)) { note = 'Your pass ran out.'; render(); return }
     const en = window.gcEnergyGet ? gcEnergyGet() : 100; if (en < w[3]) { note = 'Too tired for that one. Try a lighter workout or rest.'; render(); return }
     const wait = Math.ceil(((S.tr || 0) + COOL - Date.now()) / 1000); if (id === 'tread' && wait > 0) { note = 'Catch your breath. The treadmill is ready in ' + wait + ' seconds.'; render(); return }
     if (id === 'tread') { S.tr = Date.now(); save() }
@@ -105,7 +105,7 @@
     const g = game, xp = g.xp + (g.good === g.w[4] ? 5 : 0); stopGame(); load();
     ae('stat', 'workouts', 1);
     if (g.w[0] === 'tread') {
-      ae('stat', 'tread_runs', 1); S.sp = S.sp || 0; S.sx = (S.sx || 0) + xp; let u = 0; while (S.sp < MAXL && S.sx >= need(S.sp)) { S.sx -= need(S.sp); S.sp++; u++ } if (S.sp >= MAXL) S.sx = 0;
+      ae('stat', 'tread_runs', 1); if (gym && gym.home) ae('stat', 'home_tread_runs', 1); S.sp = S.sp || 0; S.sx = (S.sx || 0) + xp; let u = 0; while (S.sp < MAXL && S.sx >= need(S.sp)) { S.sx -= need(S.sp); S.sp++; u++ } if (S.sp >= MAXL) S.sx = 0;
       save(); ae('max', 'speed_lv', S.sp); note = 'Run done: ' + g.good + ' of ' + g.w[4] + ' good strides, +' + xp + ' speed XP.' + (u ? ' 🏃 Speed level ' + S.sp + '!' : '');
       if (u) sy('🏃 Speed level ' + S.sp + '! You move ' + S.sp + '% faster on foot.'); render(); return;
     }
@@ -116,6 +116,7 @@
     if (up) sy('💪 Strength level ' + S.l + '! You tire ' + S.l + '% slower now.');
     render();
   }
+  window.gcHomeTread = () => { if (typeof paused !== 'undefined' && paused) return; if (window.HIN) show(true) };   // v218: treadmill bought for a house (bundle-05 calls this)
   bt.onclick = () => { if (ok() && nearGym()) show() };
   setInterval(() => { try { if (pop && pop.style.display === 'flex') return; bt.style.display = (ok() && nearGym()) ? 'block' : 'none' } catch (e) {} }, 600);
 })();

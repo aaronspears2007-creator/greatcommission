@@ -268,6 +268,7 @@ function build(seed,dc){dc=dc||{};const ic=(k,d)=>okc(dc[k])?hx(dc[k]):d,xs_=dc.
  // v95 interior extras (bought in the decorate panel)
  if(xs_.plants)for(const[px,pz]of[[HW-.6,-HD+.6],[-HW+.6,HD-.6]]){box(g,.42,.36,.42,CX+px,.18,CZ+pz,0x8a4b2a);box(g,.12,.5,.12,CX+px,.6,CZ+pz,0x3d6b2e);for(const[lx,lz,ly]of[[.14,.05,.95],[-.14,-.06,1.1],[.02,.14,1.25],[-.05,-.14,.85]])box(g,.34,.2,.34,CX+px+lx,ly,CZ+pz+lz,0x2f8a3e)}
  if(xs_.art){const cv=[[0xd9534f,0xf0ad4e],[0x5bc0de,0x337ab7],[0x5cb85c,0xf7e08a]];[[-HW+.14,.7,0,1.9],[-HW+.14,2.5,0,1.9]].forEach(([ax,az,,ay],i)=>{box(g,.06,.85,.7,CX+ax,ay,CZ+az-0.2,0x3a2a1c);box(g,.07,.7,.55,CX+ax+.01,ay+.07,CZ+az-0.2,cv[i][0]);box(g,.08,.28,.4,CX+ax+.02,ay+.14,CZ+az-0.2,cv[i][1])});box(g,.9,.7,.06,CX-3.4,1.7,CZ+HD-.18,0x3a2a1c);box(g,.78,.58,.07,CX-3.4,1.76,CZ+HD-.19,cv[2][0]);box(g,.5,.2,.08,CX-3.4,1.86,CZ+HD-.2,cv[2][1])}
+ if(xs_.treadmill){const tx=CX+HW-1,tz=CZ-2;box(g,.9,.22,1.9,tx,.11,tz,0x2c3036);box(g,.7,.05,1.6,tx,.245,tz,0x15181c);box(g,.08,1.0,.08,tx-.38,.7,tz-.8,0x9aa0a4);box(g,.08,1.0,.08,tx+.38,.7,tz-.8,0x9aa0a4);box(g,.8,.3,.14,tx,1.15,tz-.85,0x1a1a1a);box(g,.5,.12,.02,tx,1.17,tz-.92,0x5be08a,0x2fa060);FURN.push({name:'treadmill',x:tx,z:tz,w:.9,d:1.9})}
  if(xs_.lamp){box(g,.08,1.5,.08,CX+HW-.7,.75,CZ+3.5,0x2c2c2c);box(g,.4,.34,.4,CX+HW-.7,1.65,CZ+3.5,0xfff0b8,0xffd77a);box(g,.3,.05,.3,CX+HW-.7,.03,CZ+3.5,0x2c2c2c);lampL=new THREE.PointLight(0xffe2a0,.5,9);lampL.position.set(CX+HW-.9,1.7,CZ+3.5);g.add(lampL)}
  // lights
  const a=gcAmb();g.add(a);hl={a:a,p:[],off:false};if(lampL){hl.p.push(lampL);lampL=null}
@@ -331,6 +332,7 @@ function switchNear(){return window.HIN&&room&&state&&Math.hypot(P.position.x-(C
 function fridgeNear(){return window.HIN&&room&&state&&Math.hypot(P.position.x-(CX-HW+.6),P.position.z-(CZ+2.6))<2.2}
 function toggleLights(){hl.off=!hl.off;if(hl.a)hl.a.intensity=hl.off?.12:.7*[.8,1,1.3][window.gcIntIdx?gcIntIdx():1];hl.p.forEach(l=>{l.intensity=hl.off?0:.9});try{gcSfx('click')}catch(e){}if(hl.off)ae('stat','lights_off',1);say(hl.off?'Lights off':'Lights on')}
 function openFridge(){ae('stat','fridge_opens',1);try{gcSfx('door')}catch(e){}say('You open the fridge. Eat, drink or cook from your pack.');if(window.gcPack)gcPack()}
+function tmNear(){if(!(window.HIN&&room&&state))return false;load();const o=owned[hkey(state.p)];return !!(o&&o.dec&&o.dec.x&&o.dec.x.treadmill&&Math.hypot(P.position.x-(CX+HW-1),P.position.z-(CZ-2))<2.6)}
 function bedNear(){return window.HIN&&room&&state&&Math.hypot(P.position.x-(CX-HW+1.35),P.position.z-(CZ-HD+1.55))<2.6}
  window.gcSleepIn=sleep;
 function sleep(pay){if(typeof pay!=='function')pay=null;
@@ -407,7 +409,7 @@ setInterval(()=>{if(!FL.size)return;const n=Date.now()/1000,ph=Math.floor(n*1.5)
 // ----- v95: DECORATE panel (paint, trim, roof, door, floors, furniture colours and extras). Costs scale with the house price. -----
 const PAL=['#f4efe4','#e8d8b8','#d9b99b','#c9d9e8','#a8cfa8','#e9b8bc','#f2d56a','#dd8f60','#b5554b','#7ea2c6','#5f8a69','#8a6d9b','#6b7078','#2b2f36'];
 const ROWS={ext:[['ew','Wall paint',1500],['et','Trim',600],['er','Roof',1800],['ed','Front door',400]],int:[['iw','Wall paint',900],['ifl','Floor',1500],['ir','Rug',300],['is','Sofa',500],['ib','Bedspread',500]]};
-const XTRA={ext:[['fence','Picket fence',2500],['garden','Flower beds',1800],['mailbox','Mailbox',400],['porch','Porch lights',700]],int:[['plants','House plants',600],['art','Wall art',800],['lamp','Floor lamp',500]]};
+const XTRA={ext:[['fence','Picket fence',2500],['garden','Flower beds',1800],['mailbox','Mailbox',400],['porch','Porch lights',700]],int:[['plants','House plants',600],['art','Wall art',800],['lamp','Floor lamp',500],['treadmill','Treadmill',1200]]};
 const dp=document.createElement('div');dp.id='decPop';dp.className='pop';dp.innerHTML='<div class="popCard" style="width:min(480px,100%)"><h2>\uD83C\uDFA8 Decorate <button class="x" data-x>Close</button></h2><div id="decBody"></div></div>';document.body.appendChild(dp);
 const dcss=document.createElement('style');dcss.textContent='#decPop .dr{background:#26222f;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px}#decPop .sw{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}#decPop .sw i{width:26px;height:26px;border-radius:6px;border:2px solid #fff6;cursor:pointer;display:inline-block}#decPop .sw i.on{border-color:#fff;box-shadow:0 0 0 2px #ffd447}#decPop input[type=color]{width:34px;height:28px;padding:0;border:0;background:none}#decPop .tg{display:flex;justify-content:space-between;align-items:center;gap:8px}#decPop .tab{display:flex;gap:6px;margin:6px 0}#decPop .tab button{flex:1;opacity:.6}#decPop .tab button.on{opacity:1;outline:2px solid #ffd447}';document.head.appendChild(dcss);
 let dTab='ext',dHome=null;
@@ -439,7 +441,7 @@ let cur=null,mode='';
 function refreshBtn(){
  let t='',m='';
  if(!paused&&!over&&!drv){
-  if(window.HIN){if(atDoor()){t='\uD83D\uDEAA LEAVE HOUSE \u00B7 E';m='leave'}else if(bedNear()){t='\uD83D\uDECF\uFE0F SLEEP \u00B7 E';m='sleep'}else if(switchNear()){t='\uD83D\uDCA1 LIGHTS \u00B7 E';m='lights'}else if(fridgeNear()){t='\uD83E\uDDCA FRIDGE \u00B7 E';m='fridge'}}
+  if(window.HIN){if(atDoor()){t='\uD83D\uDEAA LEAVE HOUSE \u00B7 E';m='leave'}else if(tmNear()){t='\uD83C\uDFC3 TREADMILL \u00B7 E';m='tread'}else if(bedNear()){t='\uD83D\uDECF\uFE0F SLEEP \u00B7 E';m='sleep'}else if(switchNear()){t='\uD83D\uDCA1 LIGHTS \u00B7 E';m='lights'}else if(fridgeNear()){t='\uD83E\uDDCA FRIDGE \u00B7 E';m='fridge'}}
   else{load();const p=nearestHome(RANGE);if(p){cur=p;if(owned[hkey(p)]){t='\uD83C\uDFE0 ENTER YOUR HOUSE \u00B7 E';m='enter'}else{t='\uD83C\uDFE0 BUY '+tier(p).toUpperCase()+' HOUSE $'+price(p).toLocaleString()+' \u00B7 H';m='buy'}}}
  }
  mode=m;db.style.display=(m==='enter'||(window.HIN&&room&&state))?'block':'none';bb.style.display=t?'block':'none';if(t&&bb.textContent!==t)bb.textContent=t;sb.style.display=m==='enter'?'block':'none';if(m==='enter'&&cur){const c=refund(cur,owned[hkey(cur)]),tt='\uD83D\uDCB0 SELL $'+c.toLocaleString();if(sb.textContent!==tt)sb.textContent=tt}
@@ -447,12 +449,12 @@ function refreshBtn(){
 setInterval(refreshBtn,250);
 function act(){ // E
  if(paused||over)return false;
- if(window.HIN){if(atDoor())leave();else if(bedNear())sleep();else if(switchNear())toggleLights();else if(fridgeNear())openFridge();else say('Walk to the front door to leave, to your bed to sleep, to the fridge to eat, or to the switch for the lights');return true}
+ if(window.HIN){if(atDoor())leave();else if(tmNear()&&window.gcHomeTread)window.gcHomeTread();else if(bedNear())sleep();else if(switchNear())toggleLights();else if(fridgeNear())openFridge();else say('Walk to the front door to leave, to your bed to sleep, to your treadmill to run, to the fridge to eat, or to the switch for the lights');return true}
  if(drv)return false;
  load();const p=nearestHome(RANGE);if(p&&owned[hkey(p)]){enter(p);return true}
  return false
 }
-bb.onclick=()=>{if(mode==='buy'&&cur)buy(cur);else if(mode==='enter'&&cur)enter(cur);else if(mode==='leave')leave();else if(mode==='sleep')sleep();else if(mode==='lights')toggleLights();else if(mode==='fridge')openFridge()};
+bb.onclick=()=>{if(mode==='buy'&&cur)buy(cur);else if(mode==='enter'&&cur)enter(cur);else if(mode==='leave')leave();else if(mode==='tread'){if(window.gcHomeTread)window.gcHomeTread()}else if(mode==='sleep')sleep();else if(mode==='lights')toggleLights();else if(mode==='fridge')openFridge()};
 // E: house first, then the existing church / knock logic
 const oldCp=window.cpInteract;window.cpInteract=function(){if(act())return true;return oldCp?oldCp():false};
 // If the old church code isn't installed, E still reaches us through this wrapper

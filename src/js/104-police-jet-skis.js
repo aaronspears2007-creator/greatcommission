@@ -7,7 +7,7 @@
 // - Lose them: stay beyond 100 + 35 m per star for 8 + 6 s per star. Stat: ski_escapes. Stat water_wanted counts reckless-riding offences.
 (() => {
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} };
-  const CAP = [0, 24, 30, 36, 42, 48], units = [];
+  const CAP = [0, 24, 30, 36, 42, 48], units = []; window.gcSkiUnits = units;   // v217: shared so 107 can keep police skis from overlapping
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   const mats = {}, mt = c => mats[c] || (mats[c] = new THREE.MeshLambertMaterial({ color: c }));
   const mb = c => new THREE.MeshBasicMaterial({ color: c });
