@@ -220,7 +220,8 @@ function evts(){let m=1;TY.forEach(t=>{const l=gar(t).lv;m=Math.max(m,l);ae('max
 // effective stats (base + upgrade tiers + level bonus)
 function eff(t){let e=ES[t];if(!e){const g=gar(t),S=VS[t],lb=.015*(g.lv-1);e=ES[t]=Object.assign({},S,{max:S.max*(1+(t==='plane'?.04:.05)*g.up[0]+lb),ac:S.ac*(1+.06*g.up[1]+lb),turn:S.turn*(1+.05*g.up[2]),br:S.br*(1+.04*g.up[2])})}return e}
 // paint a vehicle from its saved look
-function look(v){if(!v||!v.body||v.crashed)return;const g=gar(v.t),L=g.lv;
+function look(v){if(!v||!v.body||v.crashed)return;const g=gar(v.t);lookG(v,g,g.lv)}
+function lookG(v,g,L){
  v.body.traverse(o=>{const u=o.userData;if(!u||!u.role||!o.material)return;
   let on=true;if(u.opt)on=!!g[u.opt]&&L>=UNL[u.opt];o.visible=on;if(!on)return;
   let c;if(u.role==='paint')c=g.paint!==null?g.paint:u.def;
@@ -228,6 +229,11 @@ function look(v){if(!v||!v.body||v.crashed)return;const g=gar(v.t),L=g.lv;
   else if(u.role==='stripe')c=g.strC!==null?g.strC:u.def;
   else c=g.light!==null?g.light:u.def;
   o.material.color.setHex(c)})}
+// v224 SAME LOOK FOR EVERYONE: lookKey is the resolved look of a vehicle [model, trim, light, stripe colour, flags (1 stripe, 2 extra, 4 glow), tire tag]; it is sent to the other players with the paint colour
+// and lookRemote paints their copy of the vehicle exactly the same way look() paints yours.
+function lookKey(v){const g=gar(v.t),L=g.lv;return[v.model||null,g.trim,g.light,g.strC,(g.stripe&&L>=UNL.stripe?1:0)|(g.extra&&L>=UNL.extra?2:0)|(g.glow&&L>=UNL.glow?4:0),window.gcTireTag?gcTireTag(v.t):0]}
+function lookRemote(v,lk,pc){if(!v||!v.body||!Array.isArray(lk))return;const f=lk[4]|0,n=x=>(x===null||x===undefined||!isFinite(+x))?null:Math.max(0,Math.min(0xffffff,Math.floor(+x)));
+ lookG(v,{paint:n(pc),trim:n(lk[1]),light:n(lk[2]),strC:n(lk[3]),stripe:f&1?1:0,extra:f&2?1:0,glow:f&4?1:0},99);try{if(window.gcTireLook)gcTireLook(v,lk[5]|0)}catch(e){}}
 const relook=t=>{try{vs.forEach(v=>{if(v.t===t)look(v)})}catch(e){}};
 function levelUp(t){const g=gar(t);let up=0;while(g.lv<MAXL&&g.xp>=need(g.lv)){g.xp-=need(g.lv);g.lv++;up++}if(g.lv>=MAXL)g.xp=0;if(!up)return;
  delete ES[t];relook(t);dirty=true;evts();
@@ -247,7 +253,7 @@ function render(){const g=gar(tab),L=g.lv,nx=L<MAXL?need(L):0,pk=pack(tab),sc0=c
  UPN.forEach((u,i)=>{const tr=g.up[i],cap=Math.min(MAXL,L),pct=i===0?(tab==='plane'?4:5)*tr+1.5*(L-1):i===1?6*tr+1.5*(L-1):i===3?8*tr:5*tr,c=upCost(tab,i);
   let lab,dis=true;if(tr>=MAXL)lab='MAXED';else if(tr>=cap)lab='Needs Lv '+(tr+1);else{lab='UPGRADE \u00b7 $'+c;dis=funds()<c}
   h+='<div class="gup"><div><b>'+u[0]+'</b> <span class="gsm">tier '+tr+'/'+MAXL+' \u00b7 +'+(Math.round(pct*10)/10)+'% '+u[1]+'</span></div><button data-g="up" data-i="'+i+'"'+(dis?' disabled':'')+'>'+lab+'</button></div>'});
- h+='</div><div class="gbox"><b>Look</b>';
+ h+='</div>'+(window.gcTiresHtml?gcTiresHtml(tab):'')+'<div class="gbox"><b>Look</b>';
  SLOTS.forEach(([s,n])=>{const cur=g[s];h+='<div class="grow"><label>'+n+'</label><div class="gsws">';
   PAL.forEach(([c,nm,ml])=>{const lock=L<ml,sel=cur===c;h+='<button class="gsw'+(sel?' sel':'')+(lock?' lock':'')+'" data-g="col" data-slot="'+s+'" data-c="'+(c===null?'':c)+'" title="'+nm+(lock?' (Lv '+ml+')':'')+'" style="'+(c===null?'':'background:'+hex(c))+'"'+(lock?' disabled':'')+'>'+(c===null?'\u21ba':lock?'\u{1F512}':'')+'</button>'});
   h+='<input type="color" class="gcol" data-slot="'+s+'" value="'+hex(cur!==null?cur:0x888888)+'"'+(L<CUSTOM_AT?' disabled title="Custom colours unlock at Lv '+CUSTOM_AT+'"':'')+'></div></div>'});
@@ -259,6 +265,7 @@ function close(){P_.style.display='none';if(dirty)save()}
 card.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const a=b.dataset.g,g=gar(tab);
  if(a==='tab'){tab=b.dataset.t;render();return}
  if(a==='close'){close();return}
+ if(a==='tire'){if(window.gcTireAct)gcTireAct(b,tab);return}
  if(a==='train'){const pk=pack(tab);if(g.lv>=MAXL||!spend(pk[1]))return;g.xp+=pk[0];levelUp(tab);dirty=true;render();return}
  if(a==='up'){const i=+b.dataset.i,cap=Math.min(MAXL,g.lv);if(g.up[i]>=cap){say('Raise this vehicle\u2019s level first');return}if(!spend(upCost(tab,i)))return;g.up[i]++;delete ES[tab];ae('stat','garage_up',1);if(i===3)ae('stat','fuel_eff',1);dirty=true;say(NM[tab]+' '+UPN[i][0].toLowerCase()+' upgraded to tier '+g.up[i]);render();return}
  if(a==='col'){const c=b.dataset.c===''?null:+b.dataset.c;g[b.dataset.slot]=c;ae('stat','garage_paint',1);dirty=true;relook(tab);render();return}
@@ -274,7 +281,7 @@ setInterval(()=>{if(dirty)save();evts()},4000);
 window.addEventListener('pagehide',()=>{if(dirty)save()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save()});
 load();
-window.GARAGE={xp:addXp,eff,look,lv:t=>gar(t).lv,fuelMul:t=>1+.08*gar(t).up[3]};
+window.GARAGE={xp:addXp,eff,look,lookKey,lookRemote,lv:t=>gar(t).lv,fuelMul:t=>1+.08*gar(t).up[3],spend,funds,rerender:render};
 window.openGarage=open;
 })();
 

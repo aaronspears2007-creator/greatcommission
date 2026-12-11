@@ -169,7 +169,9 @@ function mkVeh(t,x,z,h){if(!window.__mpMk)achEvent('veh',t);const g=new THREE.Gr
 const MSEAT={car:[[-.42,.32,-.2,-1.45,-1.3],[.42,.32,-.2,-1.45,-1.3],[-.42,.32,-1.0,-1.45,-1.3],[.42,.32,-1.0,-1.45,-1.3]],moto:[[0,.46,-.25,-.75,-1.1],[0,.46,-.82,-.75,-1.1]],ski:[[0,.26,-.4,-.5,-.9],[0,.26,-1.0,-.5,-.9]],plane:[[0,.62,.9,-1.45,-1.2],[0,.62,-.3,-1.45,-1.2]],bike:[[0,.3,-.22,-.95,-1.2]],scoot:[[0,.3,-.12,-.1,-.75]]};
 function vehPaint(v){const n=performance.now();if(v._pct&&n-v._pct<2000)return v._pc;let c=null;v.g.traverse(o=>{if(c===null&&o.userData&&o.userData.role==='paint'&&o.material)c=o.material.color.getHex()});v._pc=c;v._pct=n;return c}
 function paintV(v,pc){if(pc==null||!Number.isFinite(+pc))return;let pd=null;v.g.traverse(o=>{if(pd===null&&o.userData&&o.userData.role==='paint')pd=o.userData.def});v.g.traverse(o=>{const u=o.userData;if(u&&o.material&&(u.role==='paint'||(u.role==='accent'&&u.def===pd)))o.material.color.setHex(+pc)})}
-function mkRemoteVeh(t,pc){window.__mpMk=true;let v;try{v=mkVeh(t,0,0,0)}finally{window.__mpMk=false}v.rider.visible=false;paintV(v,pc);return v}
+function mkRemoteVeh(t,pc,lk){window.__mpMk=true;let v;try{v=mkVeh(t,0,0,0)}finally{window.__mpMk=false}v.rider.visible=false;
+ try{if(Array.isArray(lk)&&lk[0]&&window.gcApplyModel)gcApplyModel(v,lk[0])}catch(e){}
+ paintV(v,pc);try{if(Array.isArray(lk)&&window.GARAGE&&GARAGE.lookRemote)GARAGE.lookRemote(v,lk,pc)}catch(e){}return v}
 // the players riding with this driver, sorted by id (the seat is the position in this list; if the vehicle is over-full the highest ids lose out)
 function ridersOf(did){const a=[];if(pax&&pax.id===did)a.push(MP_ID);for(const [id,r] of remotePlayers){if(r.data&&r.data.ride===did)a.push(id)}return a.sort()}
 function mpFindRide(){if(!mpConnected||pax||drv||gcJailed())return null;let best=null,bd=6.5;

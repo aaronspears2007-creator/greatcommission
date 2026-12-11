@@ -122,8 +122,8 @@ async function connectMultiplayer(){
 }
 function mpSendUpdate(now){if(!mpConnected||!mpChannel||now-mpLastSend<((drv||pax)?125:250))return;mpLastSend=now;const ll=toLL(P.position.x,P.position.z);
  // v59: the vehicle being driven (type, heading, height, speed, lean, paint) and up to 4 parked ones go to the other players
- const veh=drv?{t:drv.t,h:+drv.h.toFixed(3),y:+agl(drv).toFixed(2),v:+drv.v.toFixed(2),rz:+drv.body.rotation.z.toFixed(3),pc:vehPaint(drv)}:null;
- const park=vs.filter(v=>v!==drv&&!v.crashed).slice(0,4).map(v=>{const q=toLL(v.g.position.x,v.g.position.z);return[v.t,+q[0].toFixed(6),+q[1].toFixed(6),+v.h.toFixed(2),vehPaint(v)]});
+ const veh=drv?{t:drv.t,h:+drv.h.toFixed(3),y:+agl(drv).toFixed(2),v:+drv.v.toFixed(2),rz:+drv.body.rotation.z.toFixed(3),pc:vehPaint(drv),lk:(window.GARAGE&&GARAGE.lookKey)?GARAGE.lookKey(drv):null}:null;
+ const park=vs.filter(v=>v!==drv&&!v.crashed).slice(0,4).map(v=>{const q=toLL(v.g.position.x,v.g.position.z);return[v.t,+q[0].toFixed(6),+q[1].toFixed(6),+v.h.toFixed(2),vehPaint(v),(window.GARAGE&&GARAGE.lookKey)?GARAGE.lookKey(v):null]});
  const payload={id:MP_ID,name:mpName(),lat:ll[0],lon:ll[1],heading:yaw,colors:mpColors(),driving:!!drv,veh,park,ride:pax?pax.id:null,wxk:wxKey,voice:(window.gcVoiceOn&&gcVoiceOn())?1:0,jl:(window.gcJailInfo&&gcJailInfo())||null,vr:(window.gcVoiceCfg?gcVoiceCfg().range:60),dis:(dis&&dis.eid)?{eid:dis.eid,type:dis.type,seed:dis.seed,lat:dis.lat,lon:dis.lon,el:+dis.t.toFixed(1)}:null,updated:Date.now()};mpChannel.send({type:'broadcast',event:'player_update',payload}).catch(e=>console.warn('[multiplayer] send failed',e));}
 function mpRenderRemotes(){
  const np=performance.now(),dtp=Math.min(.1,(np-(mpRenderRemotes.t||np))/1000);mpRenderRemotes.t=np;const kk=1-Math.exp(-dtp*12);
@@ -135,24 +135,24 @@ function mpRenderRemotes(){
   const s0=r.sm;if(!s0||Math.hypot(tx-s0.x,tz-s0.z)>400)r.sm={x:tx,y:ty,z:tz,h:th};
   else{s0.x+=(tx-s0.x)*kk;s0.y+=(ty-s0.y)*kk;s0.z+=(tz-s0.z)*kk;let dh=th-s0.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));s0.h+=dh*kk}
   const sm=r.sm,far=Math.hypot(sm.x-P.position.x,sm.z-P.position.z)>12000;
-  if(dv){if(!r.vv||r.vv.t!==dv.t){if(r.vv)killVeh(r.vv);r.vv=mkRemoteVeh(dv.t,dv.pc);r.vpc=dv.pc;try{achEvent('stat','veh_seen',1)}catch(e){}}
-   else if(dv.pc!==r.vpc){r.vpc=dv.pc;paintV(r.vv,dv.pc)}
+  if(dv){const lks=JSON.stringify(dv.lk||null);if(!r.vv||r.vv.t!==dv.t||(Array.isArray(dv.lk)&&dv.lk[0]&&r.vmk!==dv.lk[0])){const nw=!r.vv||r.vv.t!==dv.t;if(r.vv)killVeh(r.vv);r.vv=mkRemoteVeh(dv.t,dv.pc,dv.lk);r.vpc=dv.pc;r.vlk=lks;r.vmk=Array.isArray(dv.lk)?dv.lk[0]:null;if(nw)try{achEvent('stat','veh_seen',1)}catch(e){}}
+   else if(dv.pc!==r.vpc||lks!==r.vlk){r.vpc=dv.pc;r.vlk=lks;paintV(r.vv,dv.pc);if(Array.isArray(dv.lk)&&window.GARAGE&&GARAGE.lookRemote)GARAGE.lookRemote(r.vv,dv.lk,dv.pc)}
    const vv=r.vv,sp=+dv.v||0;vv.g.visible=!far;vv.g.position.set(sm.x,sm.y,sm.z);vv.g.rotation.y=sm.h;vv.body.rotation.z=+dv.rz||0;vv.wh.forEach(w=>w.rotation.x+=sp*dtp/.4)}
   else if(r.vv){killVeh(r.vv);r.vv=null}
   const ps=d.park&&d.park.length?JSON.stringify(d.park):'';
-  if(ps!==r.psig){r.psig=ps;(r.pv||[]).forEach(killVeh);r.pv=[];if(ps)d.park.forEach(q=>{if(!Array.isArray(q)||!VS[q[0]])return;const v=mkRemoteVeh(q[0],q[4]);{const qx=lx(+q[2]),qz=lz(+q[1]);v.g.position.set(qx,gH(qx,qz)+(q[0]==='ski'?.1:0),qz)}v.g.rotation.y=+q[3]||0;r.pv.push(v)})}
+  if(ps!==r.psig){r.psig=ps;(r.pv||[]).forEach(killVeh);r.pv=[];if(ps)d.park.forEach(q=>{if(!Array.isArray(q)||!VS[q[0]])return;const v=mkRemoteVeh(q[0],q[4],q[5]);{const qx=lx(+q[2]),qz=lz(+q[1]);v.g.position.set(qx,gH(qx,qz)+(q[0]==='ski'?.1:0),qz)}v.g.rotation.y=+q[3]||0;r.pv.push(v)})}
   if(r.pv)r.pv.forEach(v=>{v.g.visible=Math.hypot(v.g.position.x-P.position.x,v.g.position.z-P.position.z)<3000})}
  // pass 2: put each player on foot, in the driver's seat or in the passenger seat
  let nearby=0;
  for(const [id,r] of remotePlayers){const d=r.data,sm=r.sm;if(!sm)continue;
   let seat=null;
-  if(d.veh&&r.vv&&VS[d.veh.t])seat={x:sm.x,y:sm.y,z:sm.z,h:sm.h,t:d.veh.t,i:0};
+  if(d.veh&&r.vv&&VS[d.veh.t])seat={x:sm.x,y:sm.y,z:sm.z,h:sm.h,t:d.veh.t,i:0,k:r.vv.body.scale};
   else if(d.ride){const ix=ridersOf(d.ride).indexOf(id);let src=null;
-   if(d.ride===MP_ID){if(drv)src={x:drv.g.position.x,y:drv.g.position.y,z:drv.g.position.z,h:drv.h,t:drv.t}}
-   else{const q=remotePlayers.get(d.ride);if(q&&q.vv&&q.sm&&q.data.veh)src={x:q.sm.x,y:q.sm.y,z:q.sm.z,h:q.sm.h,t:q.vv.t}}
+   if(d.ride===MP_ID){if(drv)src={x:drv.g.position.x,y:drv.g.position.y,z:drv.g.position.z,h:drv.h,t:drv.t,k:drv.body.scale}}
+   else{const q=remotePlayers.get(d.ride);if(q&&q.vv&&q.sm&&q.data.veh)src={x:q.sm.x,y:q.sm.y,z:q.sm.z,h:q.sm.h,t:q.vv.t,k:q.vv.body.scale}}
    if(src&&MSEAT[src.t]&&ix>=0&&ix<MSEAT[src.t].length-1)seat={...src,i:1+ix}}
   const g=r.g;g.visible=Math.hypot(sm.x-P.position.x,sm.z-P.position.z)<12000;if(!g.visible)continue;nearby++;
-  if(seat){const S=MSEAT[seat.t][seat.i],c=Math.cos(seat.h),sn=Math.sin(seat.h);g.position.set(seat.x+S[0]*c+S[2]*sn,seat.y+S[1],seat.z-S[0]*sn+S[2]*c);g.rotation.y=seat.h;g.lL.rotation.x=g.lR.rotation.x=S[3];g.aL.rotation.x=g.aR.rotation.x=S[4];r.seated=true}
+  if(seat){const S0=MSEAT[seat.t][seat.i],kk2=seat.k||{x:1,y:1,z:1},S=[S0[0]*kk2.x,S0[1]*kk2.y,S0[2]*kk2.z,S0[3],S0[4]],c=Math.cos(seat.h),sn=Math.sin(seat.h);g.position.set(seat.x+S[0]*c+S[2]*sn,seat.y+S[1],seat.z-S[0]*sn+S[2]*c);g.rotation.y=seat.h;g.lL.rotation.x=g.lR.rotation.x=S[3];g.aL.rotation.x=g.aR.rotation.x=S[4];r.seated=true}
   else{g.position.set(sm.x,gH(sm.x,sm.z),sm.z);g.rotation.y=sm.h;if(r.seated){g.lL.rotation.x=g.lR.rotation.x=g.aL.rotation.x=g.aR.rotation.x=0;r.seated=false}}
   g.userData.mpName=d.name||'Player'}
  // driver: somebody just hopped in
@@ -484,6 +484,12 @@ F.push(['chaplain','World','Jailhouse Chaplain','jail_chaplain',[1,5,15],0,0,'n'
 F.push(['jvisit','World','Visiting Hours','jail_visits',[1,3,9],0,0,'n','Have {} visitors in jail or prison']);
 F.push(['jsolo','World','Houdini','solo_escapes',[1,3],0,0,'n','Break out of solitary confinement {} times']);
 F.push(['jlock','World','Lock Breaker','solo_locks',[1,5],0,0,'n','Crack the cell lock puzzle {} times']);
+F.push(['tirebuy','Garage','Fresh Rubber','tire_buys',[1,5,12],0,0,'n','Buy or upgrade tires {} times']);
+F.push(['tiretier','Garage','Top Tread','tire_tier',[3],0,0,'n','Upgrade a set of tires to tier 3']);
+F.push(['tireoff','Garage','Mud Runner','tire_off_m',[500,5000,25000],0,0,'m','Drive {} off-road on off-road tires']);
+F.push(['tireslick','Garage','Slick Move','tire_slick_m',[2000,20000,100000],0,0,'m','Drive {} fast on the road on slick tires']);
+F.push(['tireswap','Garage','Pit Crew','tire_swaps',[1,10],0,0,'n','Swap your tires {} times']);
+F.push(['tirewet','Garage','Foul Weather Driver','tire_wet_m',[1000,10000,50000],0,0,'m','Drive {} in rain or snow on off-road tires']);
 F.push(['samaritan','World','Good Samaritan','road_help',[1,5,20,50],0,0,'n','Help {} stranded drivers on the road']);
 F.push(['roadpray','World','Prayer on the Pavement','road_prayed',[1,5,15],0,0,'n','Pray with {} drivers you helped']);
 F.push(['hitchride','World','Room in the Car','hitch_rides',[1,5,20],0,0,'n','Give {} travelers a ride']);

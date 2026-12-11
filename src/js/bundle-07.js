@@ -637,7 +637,7 @@ bt.onclick=()=>fix();
 setInterval(()=>{if(typeof P==='undefined')return;
  if(flatV){if(can()){bt.textContent=KINDS[kind].btn;bt.style.display='block'}else bt.style.display='none';return}
  if(!drvOK()||window.HIN||paused||over||!calm()){bt.style.display='none';return}
- bt.style.display='none';if(Math.abs(drv.v)>12){acc+=.3;if(acc>=90){acc=0;if(Math.random()<.35&&(!window.gcEvents||gcEvents.can('breakdown'))){if(window.gcEvents)gcEvents.used('breakdown');flatV=drv;{const r=Math.random();kind=r<.5?'tire':r<.8?'heat':'batt'}sy(KINDS[kind].say)}}}},300);
+ bt.style.display='none';if(Math.abs(drv.v)>12){acc+=.3;if(acc>=90){acc=0;if(Math.random()<.35&&(!window.gcEvents||gcEvents.can('breakdown'))){if(window.gcEvents)gcEvents.used('breakdown');flatV=drv;{const m=window.gcTireFlatMul?gcTireFlatMul(drv.t):1,w0=.5*m,s=w0+.5,r=Math.random()*s;kind=r<w0?'tire':r<w0+.3?'heat':'batt'}sy(KINDS[kind].say)}}}},300);
 setInterval(()=>{if(flatV&&drvOK()&&drv===flatV){const a=Math.abs(drv.v);const cp=(KINDS[kind]&&KINDS[kind].cap)||9;if(a>cp)drv.v=Math.sign(drv.v)*cp}},50);
 })();
 ;

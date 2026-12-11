@@ -713,11 +713,13 @@ let pick=null; // model being test driven
 const model=(t,id)=>CARS[t][1].find(m=>m[0]===id)||CARS[t][1].find(m=>m[0]==='std');
 const active=t=>model(t,pick&&pick.t===t?pick.id:(owned()[t]||{}).use);
 // each new vehicle of yours gets its model's shape
-const mk=window.mkVeh;window.mkVeh=function(t,x,z,h){const v=mk(t,x,z,h);if(window.__mpMk||!CARS[t])return v;
- const m=active(t),[w,ht,l]=m[7];v.model=m[0];v.body.scale.set(w,ht,l);v.rider.scale.set(v.rider.scale.x/w,v.rider.scale.y/ht,v.rider.scale.z/l);
+const mk=window.mkVeh;
+function applyModel(v,m){const [w,ht,l]=m[7];v.model=m[0];v.body.scale.set(w,ht,l);v.rider.scale.set(v.rider.scale.x/w,v.rider.scale.y/ht,v.rider.scale.z/l);
  let paint=null;v.body.traverse&&v.body.traverse(o=>{if(!paint&&o.userData&&o.userData.role==='paint')paint=o});
- for(const[a,b,c,px,py,pz,col]of m[8]||[]){const hex=col!==undefined?col:paint?paint.material.color.getHex():0xc0392b;const part=vbox(v.body,a,b,c,px,py,pz,hex);if(col===undefined)part.userData={role:'paint',def:paint?paint.userData.def:hex}}
- return v};
+ for(const[a,b,c,px,py,pz,col]of m[8]||[]){const hex=col!==undefined?col:paint?paint.material.color.getHex():0xc0392b;const part=vbox(v.body,a,b,c,px,py,pz,hex);if(col===undefined)part.userData={role:'paint',def:paint?paint.userData.def:hex}}}
+// v224: other players' vehicles get the same model shape their owner sees (gcApplyModel is called by mkRemoteVeh in bundle-03.js)
+window.gcApplyModel=(v,id)=>{if(v&&CARS[v.t]&&id)applyModel(v,model(v.t,id))};
+window.mkVeh=function(t,x,z,h){const v=mk(t,x,z,h);if(window.__mpMk||!CARS[t])return v;applyModel(v,active(t));return v};
 if(window.GARAGE){const eff=GARAGE.eff;GARAGE.eff=t=>{const e=eff(t);if(!CARS[t])return e;const m=active(t);return Object.assign({},e,{max:e.max*m[4],ac:e.ac*m[5],turn:e.turn*m[6]})}}
 const money=()=>Math.floor(missionReward);
 let lot=null,test=null;

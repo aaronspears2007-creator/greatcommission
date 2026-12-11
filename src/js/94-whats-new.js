@@ -3,6 +3,12 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [225, ['🌧️ Tires now care about the weather. Slick tires lose grip on wet and snowy roads (you will slide a little), while off-road tires hold the road in bad weather. A dry road is still where slicks are best.',
+      '🛞 Flat tires depend on your tires: off-road tires get fewer flats during breakdowns, slicks get more. 1 new achievement, Foul Weather Driver.']],
+    [224, ['👥 Vehicles now look exactly the same to everyone. Other players see your car, motorcycle, bike, scooter, jet ski or plane with your real model (sports car, pickup, small hatchback...), paint, trim, light colour, racing stripe, extra part, underglow and tires, and you see theirs. Passengers sit in the right seat for each model.']],
+    [223, ['🛞 Tires! Open the Garage, pick a car, motorcycle, bicycle or scooter and go to Tires. Off-road tires keep more speed and grip on dirt and grass (a little less top speed on the road). Slick tires are faster on the road, with better pickup and braking, but slow and slippery off it.',
+      '🔧 Each set has 3 tiers you can upgrade (tier 2 needs vehicle Lv 3, tier 3 needs Lv 6). Own both and swap any time in the Garage. Slicks look wide and black, off-road tires look taller and dusty. 5 new achievements.']],
+    [222, ['🔒 The first lock in solitary (the Cell lock) is easier to understand, not easier to beat: the clues are now written in words (✅ right spot, 🔄 wrong spot) and a How it works box shows an example. The puzzle itself is exactly as hard as before.']],
     [220, ['👮 Officers on foot only appear after you get out of your vehicle, and they have to catch you on foot. A police car parking next to you no longer arrests you: an officer has to run up and hold you for a second.',
       '🏃 You can outrun them: officers are faster than walking but slower than running.']],
     [219, ['🚓 A police car (or any car) bumping you from behind can no longer shove you into a building, wall or water. If you are against something, the other car is pushed back instead.']],

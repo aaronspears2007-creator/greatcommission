@@ -8,9 +8,9 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 1 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
 | 2 | 01-hud-toggles.js | 5 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll, reset, confirmBox, stop |
 | 3 | bundle-01.js | 106 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
-| 4 | bundle-02.js | 105 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, shirt |
+| 4 | bundle-02.js | 106 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, shirt |
 | 5 | bundle-03.js | 103 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
-| 6 | bundle-04.js | 102 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
+| 6 | bundle-04.js | 103 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
 | 7 | bundle-05.js | 98 | bundle-05.js: 3 game files joined in load order (21-calendar-time.js ... 23-jobs.js). Each original file starts at its "#### file" line. | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
 | 8 | bundle-06.js | 105 | bundle-06.js: 5 game files joined in load order (24-sound-effects.js ... 28-gas-pumps.js). Each original file starts at its "#### file" line. | SVL, VOL_, ac, ctx, wake, tone, noise, SFX, SVN, loops |
 | 9 | bundle-07.js | 115 | bundle-07.js: 13 game files joined in load order (29-backup-howto-access.js ... 41-quiet-time-fireworks.js). Each original file starts at its "#### fi | $, ae, sayS, esc, get, hcOn, hcApply, cbOn, cbApply, rmOn |
@@ -25,7 +25,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 18 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
 | 19 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
 | 20 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
-| 21 | 94-whats-new.js | 10 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 21 | 94-whats-new.js | 11 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
 | 22 | 95-phone-apps.js | 13 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
 | 23 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
 | 24 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |
@@ -34,11 +34,12 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 27 | 100-hud-editor.js | 6 | v205 SCREEN EDITOR: drag, resize or hide the items on screen | apply, draw, btn, start |
 | 28 | 101-jail-tiers.js | 17 | v206 JAIL TIERS: county jail, prison and solitary by crime; nearest jail; friends bail you out or help you escape | nearest, book, callFriends, render, act, closePan, openPan |
 | 29 | 102-arm-wrestling.js | 10 | v207 ARM WRESTLING: friendly NPC challengers and a daily gym tournament | ensure, menu, open, close, act, start, newZone, push, check, loop |
-| 30 | 103-off-road.js | 3 | v211 OFF-ROAD (v212: model differences, less grip, water rules): vehicles go slower and slide off the road |  |
+| 30 | 103-off-road.js | 4 | v211 OFF-ROAD (v212: model differences, less grip, water rules): vehicles go slower and slide off the road |  |
 | 31 | 104-police-jet-skis.js | 7 | v211 POLICE JET SKIS: the water patrol chases, catches and can be lost | mk, clearUnits, spawn, step, tick |
 | 32 | 105-jail-visitors.js | 5 | v214 JAIL VISITORS: Visitor room in the jail and prison: glass counter, three visitors, prayer and encouragement |  |
-| 33 | 106-solitary-escape.js | 9 | v215 SOLITARY ESCAPE: Hard escape from solitary: changing puzzles, sneak past guards, keycard, breaker, exit gate | open, lock, key, pow |
+| 33 | 106-solitary-escape.js | 12 | v215 SOLITARY ESCAPE: Hard escape from solitary: changing puzzles, sneak past guards, keycard, breaker, exit gate | open, lock, key, pow |
 | 34 | 107-cop-spacing-indoor-weather.js | 6 | v217 COP SPACING AND INDOOR WEATHER: police cars never overlap; rain and snow stay outside buildings and interiors | sat, nudge, pair, copCars, skis, loop, roofAt |
 | 35 | 108-cop-routing.js | 2 | v218 COP ROUTING: chasing police cars steer around buildings, water and solid objects instead of driving straight at you |  |
+| 36 | 109-tires.js | 10 | v223 TIRES: buy and upgrade off-road or slick tires for your car, motorcycle, bicycle and scooter (Garage > Tires) | wheels, paint, paintAll |
 
 CSS (in load order): src/css/game.css

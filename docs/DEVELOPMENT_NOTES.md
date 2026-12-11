@@ -507,3 +507,15 @@ All in the smuggling block (the one that starts with "v96: SMUGGLING BIBLES"). T
 
 - `98-gym-strength.js`: a GO TO THE GYM button (in `#actStack`) shows within 9 m of any poly with `bk==='gym'` (OSM fitness or sports centres). $5 day pass = 2 real hours. Four workouts, each a set of timing-game reps that costs energy (`gcEnergyAdd`). Strength is saved as `gc_strength_<id>` = `{l,x,sets,pass}` (prefix added to `CPRE`, so it syncs). `window.gcStrength()` returns the level. Each level makes the energy drain 1% lower by wrapping `window.gcHealthEn` in an accessor (the health code still sets it normally). Stats: `workouts`, `gym_visits`, `strength_lv`, `perfect_reps`.
 - Not done yet: treadmill (speed), home treadmill and home weights, arm wrestling, other uses of strength. See FUTURE_PLANS.md.
+
+
+## v223 Tires
+Garage > Tires (car, motorcycle, bicycle, scooter; one setup per vehicle type like the other Garage upgrades). Code: `src/js/109-tires.js`; small hooks in `103-off-road.js` (gcOffRoad reads `gcTireMods(type)`) and in the Garage (`bundle-04.js`: Tires box, `data-g="tire"` click, `GARAGE.spend/funds/rerender` exported). Off-road tires tier n: off-road speed x(1+.10n), grip x(1+.15n), road top speed -2n%. Slick tier n: road top speed, pickup and braking +3n%, off-road speed x(1-.10n), grip x(1-.12n). Tier 2 needs vehicle Lv 3, tier 3 Lv 6; price base (car 500, moto 350, bike 120, scooter 150) x 1 / 2.5 / 5. Saved as `gc_tires_<account|guest>`. Wheels change look (slick = wide and black, off-road = taller and brown). Achievements: tire_buys, tire_tier, tire_off_m, tire_slick_m, tire_swaps. Not synced in multiplayer yet.
+
+
+## v224 Same look for everyone (multiplayer)
+Before: only the paint colour (`pc`) of a vehicle was sent, so other players saw a default sedan/shape with no trim, stripe, extras, glow or tires. Now `mpSendUpdate` (bundle-02.js) adds `lk=[model, trim, light, stripe colour, flags(1 stripe, 2 extra, 4 glow, already level-gated), tire tag]` to the driven vehicle (`veh.lk`) and to each parked vehicle (6th array item). Receiving side: `mkRemoteVeh(t,pc,lk)` (bundle-03.js) calls `gcApplyModel` (bundle-12.js, dealership shapes), `GARAGE.lookRemote` (bundle-04.js, same painter as `look`) and `gcTireLook` (109-tires.js). A model change rebuilds the remote vehicle; anything else repaints in place. Passenger and driver seats are scaled by the vehicle's model scale like your own seat. Old clients without `lk` still work (paint only).
+
+
+## v225 Tires and weather, flats by tire
+`gcTireMods` (109-tires.js) now reads `wxCur` (wet = rain*1.2 + storm*.5, snow = snow*1.2, each capped at 1): slick on-road grip = 1 + .03n - .20*wet - .30*snow (floor .45), off-road tires on-road grip + .04n * (wet+snow). Slick warning message at most every 90 s. `gcTireFlatMul(type)`: off-road 1 - .15n, slick 1 + .10n, stock 1; used by the breakdown roll in `38-flat-tire-overheating.js` (inside bundle-07.js) to scale the flat-tire share (base 50% of breakdowns). Spike strips are not affected. Stat tire_wet_m, achievement Foul Weather Driver.
