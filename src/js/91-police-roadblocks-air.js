@@ -238,7 +238,7 @@
     const sees = !!q && dist < CFG.heliSee;
     if (POL.wanted > 0) {
       if (sees) { POL.loseT = 0; heli.farT = 0 }
-      else if (dist > CFG.heliLose) { heli.farT += dt; if (heli.farT > 10) { removeHeli(); heliCD = 60; ae('stat', 'heli_escapes', 1); sy('🚁 You shook the helicopter! It will be back if the chase goes on.'); return } }
+      else if (dist > CFG.heliLose + 40 * Math.max(0, NPC().POL.wanted - 3)) { heli.farT += dt; if (heli.farT > 6 + 3 * NPC().POL.wanted) { removeHeli(); heliCD = 60; ae('stat', 'heli_escapes', 1); sy('🚁 You shook the helicopter! It will be back if the chase goes on.'); return } }
       else heli.farT = 0;
     } else if (POL.search && q && dist < CFG.heliSpot) {
       const S = POL.search; POL.search = null; for (const n of N.cars) if (n.cop) n.srch = false;

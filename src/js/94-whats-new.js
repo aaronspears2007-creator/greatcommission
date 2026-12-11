@@ -3,6 +3,23 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [212, ['🛻 Some vehicles are better off-road: the pickup and small dirt-style bikes keep the most speed and grip, sports cars and cruisers the least. The Garage Handling upgrade adds grip.',
+      '🧊 Off the road you also lose grip: slower pickup, longer braking, wider turns, and the vehicle slides a little.',
+      '🌊 Only jet skis can go on water. Cars, bikes and scooters stop at the shore, and jet skis stop at land. Police cars that end up in the water are put back on the road.']],
+    [211, ['🌾 Going off the road is now much slower: cars and motorcycles drop to under half speed (bikes and scooters a bit less). Stay on the road to go fast.',
+      '🚔 Police jet skis are here. Ride a jet ski recklessly near the shore and the water patrol chases you, one more ski for each star. Stop and they arrest you; stay far away long enough and you lose them.']],
+    [210, ['⭐ Escaping the police gets harder the more stars you have: 1 star needs about 135 m and 14 s out of sight, 4 stars needs 240 m and 32 s. The helicopter is harder to shake at high heat too.']],
+    [209, ['🚓 Easier police chases: patrol cars are slower, stars build every 90 seconds instead of 40, and it is easier to lose them.',
+      '💥 Police PIT moves come less often, spin you less and flip you less.',
+      '🛣️ A police car bumping you from behind no longer slows you down or counts as your crash.']],
+    [208, ['💵 The police no longer take all your money. Fines and tickets are capped at 40% of your wallet plus savings (at least $25).']],
+    [207, ['💪 Arm wrestling at every gym: friendly matches against Old Pete, Maria, Big Tony and Coach Dan, plus a daily tournament ($10 entry, up to $60 prize). Tap PUSH when the marker is in the green zone.',
+      '🤝 Shake hands after a match for good sportsmanship. No betting.',
+      '⛏️ Strong players dig faster in a jail escape tunnel (strength 5 and up).']],
+    [206, ['⛓️ Jail now depends on the crime: a short county jail stay, a longer state prison term for high heat, hitting police or repeat offenses, and solitary confinement for the worst (or if you are caught again after an escape).',
+      '📍 You are taken to the nearest mapped police station or prison, and you are released at its door.',
+      '🔒 Solitary is a small dark cell with no chaplain and very little to do. Two failed escapes from prison move you there. Bail costs more: x1.5 in prison, x3 in solitary.',
+      '🚔 Friends can pay your bail or help you escape (MENU > Games & Friends > Friends in jail). If an escape is caught, the helper is arrested too.']],
     [205, ['🧩 Customize screen: in phone Settings, drag things where you want them, make them bigger or smaller, or hide them. Reset any time.']],
     [204, ['🖼️ Wallpapers: choose a background for your phone and the start screen, or use your own picture. Find it in phone Settings.']],
     [203, ['🏃 New treadmill at every gym: run it to raise your on-foot speed (up to +20%). It needs a day pass and a short rest between runs.',

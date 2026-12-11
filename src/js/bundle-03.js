@@ -230,18 +230,18 @@ function exitVeh(){try{gcSfx('door')}catch(e){};const v=drv;if(!v)return;const c
 function toggleVeh(){if(paused||over)return;if(pax){leavePax();return}if(drv){if(drv.t==='plane'&&(agl(drv)>1.5||Math.abs(drv.v)>2)){say('Land and stop the airplane before exiting');return}exitVeh();return}let b=null,bd=5.5;vs.forEach(v=>{if(v.crashed)return;const d=vdist(v);if(d<bd){bd=d;b=v}});if(b)enterVeh(b);else{const id=mpFindRide();if(id)boardPax(id)}}
 $('vehBtn').addEventListener('click',toggleVeh);
 const dry=(x,z)=>!inWater(x,z)||onBridge(x,z);
-function driveStep(dt,f,r){const v=drv,S=window.GARAGE?GARAGE.eff(v.t):VS[v.t],g=v.g,bst=(K.ShiftLeft||sprint||(wRun&&K.KeyW))?1.25:1,mx=S.max*bst;if(v.t==='plane'){flightStep(dt,f,r);return}f=Math.max(-1,Math.min(1,f));r=Math.max(-1,Math.min(1,r));if(window.gcFuelUse)f=gcFuelUse(v,dt,f);
- if(f>.05){if(v.v<-.5)v.v+=S.br*dt;else v.v+=S.ac*bst*f*dt*Math.max(0,1-Math.max(0,v.v)/mx)}
- else if(f<-.05){if(v.v>.5)v.v-=S.br*dt;else v.v-=S.ac*.5*-f*dt*Math.max(0,1-Math.max(0,-v.v)/(S.max*.3))}
+function driveStep(dt,f,r){const v=drv,S=window.GARAGE?GARAGE.eff(v.t):VS[v.t],g=v.g,bst=(K.ShiftLeft||sprint||(wRun&&K.KeyW))?1.25:1,mx=S.max*bst*(window.gcOffRoad?gcOffRoad(v):1),tr=window.gcTraction?gcTraction(v):1;if(v.t==='plane'){flightStep(dt,f,r);return}f=Math.max(-1,Math.min(1,f));r=Math.max(-1,Math.min(1,r));if(window.gcFuelUse)f=gcFuelUse(v,dt,f);
+ if(f>.05){if(v.v<-.5)v.v+=S.br*dt*(.4+.6*tr);else v.v+=S.ac*bst*f*dt*(.5+.5*tr)*Math.max(0,1-Math.max(0,v.v)/mx)}
+ else if(f<-.05){if(v.v>.5)v.v-=S.br*dt*(.4+.6*tr);else v.v-=S.ac*.5*-f*dt*Math.max(0,1-Math.max(0,-v.v)/(S.max*.3))}
  else v.v-=Math.sign(v.v)*Math.min(Math.abs(v.v),S.drag*dt);
- if(K.Space)v.v*=Math.exp(-3.5*dt);
+ if(K.Space)v.v*=Math.exp(-3.5*(.4+.6*tr)*dt);
  if(v.v>mx)v.v-=Math.min(v.v-mx,20*dt);
  v.v=Math.max(-S.max*.3,v.v);
  if(ELEV0!==null&&Math.abs(v.v)>.5&&v.t!=='ski'){const sl=gSlope(g.position.x,g.position.z,Math.sin(v.h),Math.cos(v.h));v.v-=Math.max(-.35,Math.min(.35,sl))*6*dt}
- const sf=Math.max(-1,Math.min(1,v.v/5))/(1+Math.abs(v.v)/S.max*.9);v.h-=r*S.turn*sf*dt;
+ const sf=Math.max(-1,Math.min(1,v.v/5))/(1+Math.abs(v.v)/S.max*.9);v.h-=r*S.turn*sf*dt*(.45+.55*tr);
  const sh=Math.sin(v.h),ch=Math.cos(v.h),ok=(x,z)=>v.t==='ski'?(inWater(x,z)&&inWater(x+sh*1.6,z+ch*1.6)&&!hit(x,z)):(!blocked(x,z,S.rad)&&dry(x,z)&&dry(x+sh*S.rad*1.2,z+ch*S.rad*1.2));
- const ox=g.position.x,oz=g.position.z,dx=sh*v.v*dt,dz=ch*v.v*dt,was=!ok(ox,oz);
- if(was||ok(ox+dx,oz+dz)){g.position.x=ox+dx;g.position.z=oz+dz}
+ const ox=g.position.x,oz=g.position.z,mh=window.gcSlide?gcSlide(v,dt):v.h,dx=Math.sin(mh)*v.v*dt,dz=Math.cos(mh)*v.v*dt,was=!ok(ox,oz),wetBlock=v.t==='ski'?(inWater(ox,oz)&&!inWater(ox+dx,oz+dz)):(dry(ox,oz)&&!dry(ox+dx,oz+dz)); /* v212: only jet skis go on water, and jet skis stay on water */
+ if(!wetBlock&&(was||ok(ox+dx,oz+dz))){g.position.x=ox+dx;g.position.z=oz+dz}
  else if(ok(ox+dx,oz)){g.position.x=ox+dx*.7;v.v*=.98}
  else if(ok(ox,oz+dz)){g.position.z=oz+dz*.7;v.v*=.98}
  else{const s=Math.abs(v.v);if(s>1)v.v*=-.3}

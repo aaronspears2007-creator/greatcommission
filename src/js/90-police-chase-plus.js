@@ -8,9 +8,9 @@
 // Stats: pit_hits, pit_flips, heat_stars, record_max (max score), record_cleared (a positive one: your record fades to zero).
 (() => {
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} };
-  const DAY = 864e5, DECAY = 3 * DAY, HEAT_S = 40;
-  const SPORTCOP = 1.7;                  // v201: police sports cars chase this much faster than other patrol cars
-  const CAP = [0, 34, 44, 56, 66, 76];   // chaser top speed (m/s) at heat 0..5
+  const DAY = 864e5, DECAY = 3 * DAY, HEAT_S = 90;   // v209: a star every 90 s (was 40)
+  const SPORTCOP = 1.4;                  // v201: police sports cars chase this much faster than other patrol cars
+  const CAP = [0, 30, 38, 46, 54, 62];   // chaser top speed (m/s) at heat 0..5
   // ---------- record and fines ----------
   const uid = () => (typeof acct !== 'undefined' && acct) ? 'u' + acct.id : 'guest', RK = () => 'gc_record_' + uid();
   let rec = null, recKey = '';
@@ -57,7 +57,7 @@
       if (!c.cop || !c.chase || c.pull || c.srch || c.downT > 0 || (c.hold && c.hold > Date.now())) continue;
       const dx = q.x - c.m.position.x, dz = q.z - c.m.position.z, d = Math.hypot(dx, dz);
       if (d < 9) continue;
-      let want = d < 22 ? Math.max(ps * 1.02, 14) : Math.max(ps * 1.08 + (d - 22) * 0.1, 24);
+      let want = d < 22 ? Math.max(ps * 1.02, 14) : Math.max(ps * 1.0 + (d - 22) * 0.06, 22);
       if (c.sportCop) want *= SPORTCOP;   // v201: police sports cars are far faster than other patrol cars
       want = Math.min(c.sportCop ? cap * SPORTCOP : cap, want);
       if (c.sp < want) c.sp = want;
@@ -74,7 +74,7 @@
       const dx = c.m.position.x - q.x, dz = c.m.position.z - q.z, al = dx * fx + dz * fz, la = dx * fz - dz * fx;
       if (al > -3 || al < -24 || Math.abs(la) > 12) { c.behindT = 0; continue }
       c.behindT = (c.behindT || 0) + dt;
-      if (c.behindT > 1.2 && -al < bd) { bd = -al; best = c }
+      if (c.behindT > 2.5 && -al < bd) { bd = -al; best = c }
     }
     return best;
   }
@@ -86,22 +86,22 @@
   function doPit(q) {
     const v = pit.v, c = pit.c, ps = q.spd, L = Math.min(5, NPC().POL.wanted);
     c.pitT = performance.now() + 2500;
-    const flip = v.t === 'car' && !!window.gcRollCar && Math.random() < Math.min(0.7, 0.08 + Math.max(0, ps - 18) / 60 + 0.05 * L);
+    const flip = v.t === 'car' && !!window.gcRollCar && Math.random() < Math.min(0.5, 0.04 + Math.max(0, ps - 18) / 90 + 0.03 * L);
     try { gcSfx('crash') } catch (e) {}
     ae('stat', 'pit_hits', 1);
     try { window.gcDamage && gcDamage.add(v.t, 8 + Math.random() * 10 + (flip ? 12 : 0)) } catch (e) {}
     try { window.gcHurt && gcHurt(flip ? 2 : 1, 'The police forced you off the road') } catch (e) {}
     if (flip) {
-      v.v *= 0.6; ae('stat', 'pit_flips', 1);
+      v.v *= 0.75; ae('stat', 'pit_flips', 1);
       setTimeout(() => { try { if (drv === v) window.gcRollCar(v) } catch (e) {} }, 350);
       sy('💥 PIT maneuver! The police clipped your rear and your car rolled over. Everyone is OK, but this is what running costs you.');
     } else {
       spin = { v, left: 0.9, rate: pit.side * (1.6 + Math.random() * 1.2) };
-      v.v *= 0.55;
+      v.v *= 0.8;
       sy(v.t === 'moto' ? '💥 PIT maneuver! The patrol car knocked you sideways.' : '💥 PIT maneuver! The police spun your car around.');
     }
     c.sp = Math.max(0, ps * 0.4); c.hold = Date.now() + 900;
-    pitCD = Math.max(7, 15 - 1.8 * L); pit = null;
+    pitCD = Math.max(14, 24 - 1.8 * L); pit = null;
   }
   function pitTick(dt, POL, q, cars) {
     if (spin) {

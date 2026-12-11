@@ -103,7 +103,7 @@ function broadcast(obj, exceptId) {
 }
 
 wss.on("connection", ws => {
-  let id = null, winStart = Date.now(), winCount = 0, rtcStart = Date.now(), rtcCount = 0;
+  let id = null, winStart = Date.now(), winCount = 0, rtcStart = Date.now(), rtcCount = 0, jailCount = 0;
   ws.isAlive = true;
   ws.on("pong", () => { ws.isAlive = true; });
 
@@ -111,7 +111,7 @@ wss.on("connection", ws => {
     const now = Date.now();
     if (now - winStart > 1000) { winStart = now; winCount = 0; }
     if (++winCount > MAX_MSGS_PER_SEC) return;           // drop flood, keep connection
-    if (now - rtcStart > 10000) { rtcStart = now; rtcCount = 0; }
+    if (now - rtcStart > 10000) { rtcStart = now; rtcCount = 0; jailCount = 0; }
 
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== "object") return;
@@ -148,6 +148,19 @@ wss.on("connection", ws => {
       else if (k === "ice") { if (m.p.c !== null && (typeof m.p.c !== "object" || JSON.stringify(m.p.c).length > 2000)) return; out.c = m.p.c; }
       else return;
       send(to.ws, { t: "rtc", from: id, p: out });
+    } else if (m.t === "jail" && typeof m.to === "string" && m.p && typeof m.p === "object") {
+      // v206 friends in jail: a small message from one player to one other player (bail paid, a tool, a dig, a distraction, a bust, an answer).
+      if (++jailCount > 40) return;
+      const to = players.get(m.to), K = ["call", "bail", "tool", "dig", "distract", "busted", "ack"];
+      if (!to || m.to === id || !K.includes(m.p.k)) return;
+      const out = { k: m.p.k };
+      if (typeof m.p.name === "string") out.name = m.p.name.slice(0, 24);
+      if (typeof m.p.txt === "string") out.txt = m.p.txt.slice(0, 120);
+      if (typeof m.p.why === "string") out.why = m.p.why.slice(0, 40);
+      if (typeof m.p.of === "string") out.of = m.p.of.slice(0, 12);
+      if (m.p.ok !== undefined) out.ok = m.p.ok ? 1 : 0;
+      for (const f of ["amt", "lat", "lon"]) if (Number.isFinite(+m.p[f])) out[f] = +m.p[f];
+      send(to.ws, { t: "jail", from: id, p: out });
     } else if (m.t === "uno" && m.p && typeof m.p === "object") {
       unoMessage(id, m.p, unoSend);      // online Uno: the server owns the game (see uno.mjs)
     }

@@ -79,7 +79,7 @@ window.gcPolice=()=>{POL.mode=(POL.mode+2)%3;try{localStorage.setItem('gc_police
 polLab();
 const ph=document.createElement('div');ph.id='polHud';ph.style.cssText='font-size:12px;font-weight:800;margin-top:2px;display:none';{const top=gid('top');if(top)top.appendChild(ph)}
 function me(){if(pax||window.HIN||(typeof insideChurch!=='undefined'&&insideChurch))return null;if(drv){if(drv.t==='plane'||drv.t==='ski')return null;return{x:drv.g.position.x,z:drv.g.position.z,spd:Math.abs(drv.v),v:drv}}return{x:P.position.x,z:P.position.z,spd:0,v:null}}
-function pay(a){const want=Math.max(0,Math.round(a));let onCard=0;a=Math.max(0,Math.min(Math.floor(missionReward),want));try{const s=Math.min(want-a,window.gcAtm?gcAtm.bal():0);if(s>=1&&gcAtm.pay(s)){onCard=s;achEvent('stat','fines_card',1);achEvent('stat','fines_paid',s)}}catch(e){}window.gcCardPart=onCard;if(a>0){missionReward-=a;const f=gid('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&window.cpDirty()}catch(e){}try{gcSfx('cash')}catch(e){}achEvent('stat','fines_paid',a)}return a+onCard}
+function pay(a){let want=Math.max(0,Math.round(a));try{const tot=Math.floor(missionReward)+(window.gcAtm?gcAtm.bal():0);want=Math.min(want,Math.max(25,Math.round(tot*.4)))}catch(e){} /* v208: police never take more than 40% of your wallet plus savings (at least $25) */ let onCard=0;a=Math.max(0,Math.min(Math.floor(missionReward),want));try{const s=Math.min(want-a,window.gcAtm?gcAtm.bal():0);if(s>=1&&gcAtm.pay(s)){onCard=s;achEvent('stat','fines_card',1);achEvent('stat','fines_paid',s)}}catch(e){}window.gcCardPart=onCard;if(a>0){missionReward-=a;const f=gid('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);try{window.cpDirty&&window.cpDirty()}catch(e){}try{gcSfx('cash')}catch(e){}achEvent('stat','fines_paid',a)}return a+onCard}
 function toRoad(n){const m=n.m,q=nearRoads(m.position.x,m.position.z,45).filter(o=>okCar(o.s))[0];n.chase=false;n.pull=false;n.stun=0;n.hl=false;if(n.lr){n.lr.visible=true;n.lb.visible=true}
  if(!q){kill(n,cars);return}n.s=q.s;n.t=Math.max(0,Math.min(q.s[7],q.u));n.d=1;n.sp=Math.min(n.sp,6);n.top=8+Math.random()*3}
 function clearWanted(esc){const had=POL.wanted>0,lv=POL.wanted,fn=POL.fine;POL.hitOnly=0;POL.wanted=0;POL.fine=0;POL.loseT=0;POL.catchT=0;POL.hideT=0;POL.speedT=0;
@@ -107,8 +107,8 @@ function chaseStep(n,dt){const m=n.m;let px=P.position.x,pz=P.position.z;
  if(!blocked(nx,nz,1.8)&&!inWater(nx,nz)){m.position.x=nx;m.position.z=nz}else{n.sp*=.6;n.h+=dt*2.2*(n.td||(n.td=Math.random()<.5?1:-1))}
  m.rotation.y=n.h}
 function dispatch(){for(const n of cars)if(n.cop&&!n.chase&&!n.pull&&Math.hypot(n.m.position.x-P.position.x,n.m.position.z-P.position.z)<400){n.chase=true;n.sp=Math.max(n.sp,8)}}
-function crime(type,cop){if(!POL.mode)return;window.gcLastCrime=type;POL.cleanM=0;let lvl=1;
- if(type==='hitped'){POL.fine+=FINES.hitped;lvl=2}else if(type==='hitcar'){POL.fine+=cop?FINES.hitcop:FINES.hitcar;lvl=cop?3:1}
+function crime(type,cop){if(!POL.mode)return;window.gcLastCrime=type;if(cop&&type==='hitcar')window.gcHitCopAt=Date.now();POL.cleanM=0;let lvl=1;
+ if(type==='hitped'){POL.fine+=FINES.hitped;lvl=2}else if(type==='hitcar'){POL.fine+=cop?FINES.hitcop:FINES.hitcar;lvl=cop?2:1}
  if(POL.mode===1)lvl=1;const was=POL.wanted;if(type==='hitcar'&&!cop){if(!was){POL.hitOnly=1;POL.hitAt=Date.now()}}else POL.hitOnly=0;POL.wanted=Math.max(POL.wanted,lvl);POL.loseT=0;dispatch();
  if(!was)say(POL.mode===1?'Police are coming to write you a ticket.':'🚨 Police are after you! Get away or give up.')}
 const witness=(d)=>cars.some(c=>c.cop&&Math.hypot(c.m.position.x-P.position.x,c.m.position.z-P.position.z)<d);
@@ -121,7 +121,7 @@ function collide(dt){for(const n of cars)if(n.hitCD>0)n.hitCD-=dt;const q=me();i
    if(q.v){q.v.g.position.x-=dx*k;q.v.g.position.z-=dz*k;P.position.x=q.v.g.position.x;P.position.z=q.v.g.position.z}else{P.position.x-=dx*k;P.position.z-=dz*k}}}}
  for(const n of cars){const m=n.m.position,ex=q.x-m.x,ez=q.z-m.z;if(ex*ex+ez*ez>36)continue;const fx=Math.sin(n.h),fz=Math.cos(n.h),al=ex*fx+ez*fz,la=ex*fz-ez*fx,pr=q.v?(q.v.t==='moto'?.6:1.1):.4,hl=2.4+pr,hw=1.15+pr;
   if(Math.abs(al)<hl&&Math.abs(la)<hw){const pa=hl-Math.abs(al),pl=hw-Math.abs(la);let ox,oz;if(pa<pl){ox=fx*Math.sign(al||1)*(pa+.05);oz=fz*Math.sign(al||1)*(pa+.05)}else{ox=fz*Math.sign(la||1)*(pl+.05);oz=-fx*Math.sign(la||1)*(pl+.05)}
-   if(q.v){q.v.g.position.x+=ox;q.v.g.position.z+=oz;P.position.x=q.v.g.position.x;P.position.z=q.v.g.position.z;if(q.spd>4)hitCar(n,q)}
+   if(q.v){q.v.g.position.x+=ox;q.v.g.position.z+=oz;P.position.x=q.v.g.position.x;P.position.z=q.v.g.position.z;if(q.spd>4&&!(n.cop&&q.v&&((m.x-q.x)*Math.sin(q.v.h)+(m.z-q.z)*Math.cos(q.v.h))<-1))hitCar(n,q)} /* v209: a cop touching you from behind is not your crash and no longer stops you */
    else{P.position.x+=ox;P.position.z+=oz;if(n.sp>3&&!(n.hitCD>0)){n.hitCD=2;n.sp=0;n.stun=1.5;say('A car bumped you! Stay out of the road.');if(window.gcHurt)try{gcHurt(1,'A car knocked you down')}catch(e){}}}}}}
 function ticketNow(amt,why){const a=pay(amt);achEvent('stat','tickets',1);POL.cleanM=0;try{window.gcRecord&&window.gcRecord('ticket')}catch(e){}say('📝 Ticket: '+why+'. You paid $'+a+(window.gcCardPart?' ($'+window.gcCardPart+' by debit card)':'')+'.')}
 function arrest(){const q=me(),lvl=POL.wanted;POL.hold=true;POL.catchT=0;
@@ -131,7 +131,7 @@ function arrest(){const q=me(),lvl=POL.wanted;POL.hold=true;POL.catchT=0;
  POL.prior=(POL.prior||0)+1;if((lvl>=2||POL.prior>=3)&&window.gcJailGo&&gcJailGo(lvl,paid,({hitped:'Hit and run',hitcar:'Reckless driving'})[window.gcLastCrime]||'Fleeing police')){for(const n of cars.slice())if(n.cop&&(n.chase||n.pull))toRoad(n);POL.wanted=0;POL.fine=0;POL.loseT=0;POL.speedT=0;POL.hideT=0;POL.hold=false;return}
  const was=paused;paused=true;let secs=Math.min(20,8+4*lvl);const ARRL=['Everyone gets a second chance. Use this one well, and treat people on the road like neighbors.','\u201cLove your neighbor as yourself\u201d applies on the highway too. Slow down and look out for people.','Mistakes happen. What matters is what you do next. Make it right.','Honesty and patience cost less than a chase. Take a breath and start fresh.'][Math.floor(Math.random()*4)];
  let pp=gid('polPop');if(!pp){pp=document.createElement('div');pp.id='polPop';pp.className='pop';document.body.appendChild(pp);pp.addEventListener('click',e=>{if(e.target.id==='polOk'){pp.style.display='none';paused=false;POL.hold=false}})}
- const draw=()=>{pp.innerHTML='<div class="popCard"><h2>🚓 You were arrested</h2><p style="font-size:14px">The police stopped you. You paid <b>$'+paid+'</b> in fines'+(onCard?' ($'+onCard+' of it by debit card)':'')+(paid<owed?' (all you had)':'')+(q&&q.v?' and your vehicle was impounded (spawn a new one from the menu)':'')+'.</p><p style="font-size:13px;opacity:.9">'+ARRL+'</p>'+(secs>0?'<p style="font-size:15px;font-weight:800">Released in '+secs+'...</p>':'<button id="polOk">I will drive safely</button>')+'</div>'};
+ const draw=()=>{pp.innerHTML='<div class="popCard"><h2>🚓 You were arrested</h2><p style="font-size:14px">The police stopped you. You paid <b>$'+paid+'</b> in fines'+(onCard?' ($'+onCard+' of it by debit card)':'')+(paid<owed?' (the most the police can take; they never take everything)':'')+(q&&q.v?' and your vehicle was impounded (spawn a new one from the menu)':'')+'.</p><p style="font-size:13px;opacity:.9">'+ARRL+'</p>'+(secs>0?'<p style="font-size:15px;font-weight:800">Released in '+secs+'...</p>':'<button id="polOk">I will drive safely</button>')+'</div>'};
  draw();pp.style.display='flex';
  const iv=setInterval(()=>{secs--;draw();if(secs<=0)clearInterval(iv)},1000);
  for(const n of cars.slice())if(n.cop&&(n.chase||n.pull))toRoad(n);
@@ -150,7 +150,7 @@ function policeTick(dt,now){if(!POL.mode||POL.hold)return;const q=me();
   else{POL.hideT=0;
    if(minD<9&&(q.v?q.spd<6:minD<6.5)){POL.catchT+=dt*(q.v?1:2);if(POL.catchT>2.2){if(POL.mode===1){const f=POL.fine,lt=POL.hitOnly&&window.gcTicketLater;if(lt){clearWanted(false);gcTicketLater(f,'for hitting a vehicle')}else{ticketNow(f,'for the crash');clearWanted(false)}}else arrest();return}}else POL.catchT=Math.max(0,POL.catchT-dt);
    if(q.v&&q.spd>=4&&minD<5.5)q.v.v*=Math.exp(-1.5*dt);
-   if(minD>130)POL.loseT+=dt;else POL.loseT=0;if(POL.loseT>18+4*POL.wanted)clearWanted(true)}
+   if(minD>100+35*POL.wanted)POL.loseT+=dt;else POL.loseT=0;if(POL.loseT>8+6*POL.wanted)clearWanted(true)} /* v210: the more stars, the farther and longer you must stay away (1 star: 135 m for 14 s; 4 stars: 240 m for 32 s) */
  }else{
   if(POL.search)searchTick(dt,q);
   // speeding: a patrol car within 70 m sees you, then pulls you over
@@ -165,6 +165,7 @@ function policeTick(dt,now){if(!POL.mode||POL.hold)return;const q=me();
  let t='';if(POL.wanted>0)t=''; // v88: the wanted level is hidden (the logic still runs)
  else{const pl=cars.find(n=>n.cop&&n.pull);if(pl)t='🚓 PULL OVER! '+Math.max(0,Math.ceil(pl.pt))+'s'}
  if(t){ph.style.display='block';ph.innerHTML='<span style="color:#ff8a80">'+t+'</span>'}else ph.style.display='none'}
+window.gcRoadDist=(x,z)=>{let any=false;for(const c of chunks.values())if(c.RS){any=true;break}if(!any)return null;const q=nearRoads(x,z,20).filter(o=>o.s[4]>=1.5);return q.length?q[0].d-q[0].s[4]/2:99}; // v211: distance from the edge of the nearest road (null while no road data is loaded)
 window.gcNPC={peds,cars,spawn,POL,dispatch,startSearch,pay,clearWanted,arrest,crime,me,toRoad}; // test hook (used by bug tests)
 window.gcPoliceInfo=()=>({mode:POL.mode,wanted:POL.wanted,fine:POL.fine,cops:cars.filter(c=>c.cop).length});
 let last=performance.now(),acc=0;

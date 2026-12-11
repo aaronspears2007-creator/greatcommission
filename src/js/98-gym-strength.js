@@ -3,7 +3,7 @@
 // Pick a workout (bench press, dumbbells, push-ups, pull-ups). Each set costs energy and is a small timing game: tap LIFT while the marker is in the green zone.
 // Good reps give more strength XP. Strength has levels 0 to 20; each level makes you tire 1% slower (max 20%).
 // Saved per account or guest as gc_strength_<id> = {l, x, sets, pass} (prefix is in CPRE so it syncs). Stats: workouts, gym_visits, strength_lv (max), perfect_reps.
-// Still to do (see FUTURE_PLANS.md): treadmill (speed), home treadmill, arm wrestling.
+// Still to do (see FUTURE_PLANS.md): treadmill (speed), home treadmill, arm wrestling (v207 done, friends over multiplayer still to do).
 (() => {
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} };
   const FEE = 5, PASS_MS = 2 * 3600e3, MAXL = 20;
@@ -22,6 +22,7 @@
   function load() { const k = KEY(); if (S && sk === k) return S; sk = k; S = null; try { S = JSON.parse(localStorage.getItem(k) || 'null') } catch (e) {} if (!S || typeof S.l !== 'number') S = { l: 0, x: 0, sets: 0, pass: 0 }; return S }
   function save() { try { localStorage.setItem(KEY(), JSON.stringify(S)); window.cpDirty && window.cpDirty() } catch (e) {} }
   window.gcStrength = () => load().l;
+  window.gcStrengthXP = xp => { load(); S.x += xp; let up = 0; while (S.l < MAXL && S.x >= need(S.l)) { S.x -= need(S.l); S.l++; up++ } if (S.l >= MAXL) S.x = 0; save(); ae('max', 'strength_lv', S.l); if (up) sy('💪 Strength level ' + S.l + '!') }; // v207: arm wrestling pays XP
   window.gcFitSpeed = () => 1 + Math.min(MAXL, load().sp || 0) * .01; // on-foot speed, up to +20%
   // stronger people tire slower: scale the energy drain that the needs code reads (gcHealthEn), whoever sets it
   { let base = window.gcHealthEn == null ? 1 : window.gcHealthEn;
@@ -60,6 +61,7 @@
       h += '<div style="margin:10px 0">Day pass: <b>$' + FEE + '</b> (good for 2 hours).</div><button data-g="pay"' + (funds() < FEE ? ' disabled style="opacity:.45"' : '') + '>Buy day pass</button>';
     } else {
       h += '<h3 style="margin:10px 0 4px">Pick a workout</h3>' + WORK.map(w => '<button data-g="w:' + w[0] + '" style="display:block;width:100%;margin:4px 0;text-align:left"' + (en < w[3] ? ' disabled style="opacity:.45;display:block;width:100%;margin:4px 0;text-align:left"' : '') + '>' + w[1] + ' ' + w[2] + ' · ' + w[4] + ' reps · uses ' + w[3] + '% energy</button>').join('')
+        + '<button data-g="arm" style="display:block;width:100%;margin:8px 0 4px;text-align:left">💪 Arm wrestling · friendly matches and a daily tournament</button>'
         + (en < 6 ? '<div style="font-size:12px;margin-top:6px">You are worn out. Rest at home or eat something, then come back.</div>' : '');
     }
     h += '</div>'; pop.innerHTML = h;
@@ -75,6 +77,7 @@
     if (g === 'pay') { if (funds() < FEE) return; missionReward -= FEE; const f = document.getElementById('funds'); if (f) f.textContent = 'Wallet: $' + funds().toLocaleString(); load(); S.pass = Date.now() + PASS_MS; save(); ae('stat', 'gym_visits', 1); try { gcSfx('door') } catch (e) {} note = 'Day pass bought. Have a good workout!'; render(); return }
     if (g === 'stop') { stopGame(); note = 'Workout stopped.'; render(); return }
     if (g === 'lift') { lift(); return }
+    if (g === 'arm') { close(); window.gcArm && window.gcArm.open(); return }
     if (g.startsWith('w:')) startSet(g.slice(2));
   }
   // ---------- the set (timing game) ----------

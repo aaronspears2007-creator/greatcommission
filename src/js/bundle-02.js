@@ -64,6 +64,7 @@ class WSChannel{
    else if(m.t==='disaster')this.emit('broadcast:disaster',{payload:m.p});
    else if(m.t==='emote')this.emit('broadcast:emote',{payload:m.p});
    else if(m.t==='rtc'&&m.p&&typeof m.from==='string')this.emit('broadcast:rtc',{payload:{...m.p,from:m.from}});
+   else if(m.t==='jail'&&m.p&&typeof m.from==='string')this.emit('broadcast:jail',{payload:{...m.p,from:m.from}});
    else if(m.t==='uno')this.emit('broadcast:uno',{payload:m.p})};
   ws.onclose=ev=>{if(this.closed||ev.code===4000){this.cb&&this.cb('CLOSED');return}
    this.cb&&this.cb('CLOSED');const d=Math.min(10000,500*2**this.retry++);setTimeout(()=>{if(!this.closed)this.open()},d)};
@@ -73,7 +74,7 @@ class WSChannel{
  async track(d){this.mine=d}
  send(msg){
   if(!this.ws||this.ws.readyState!==1)return Promise.resolve();
-  const map={player_update:'update',disaster:'disaster',emote:'emote',uno:'uno',rtc:'rtc'};
+  const map={player_update:'update',disaster:'disaster',emote:'emote',uno:'uno',rtc:'rtc',jail:'jail'};
   const o={t:map[msg.event],p:msg.payload};if(msg.to)o.to=msg.to;this.ws.send(JSON.stringify(o));
   if(msg.event==='player_update')this.mine=msg.payload;
   return Promise.resolve();
@@ -107,6 +108,7 @@ async function connectMultiplayer(){
   mpChannel.on('broadcast',{event:'emote'},({payload})=>{if(window.gcRemoteEmote)gcRemoteEmote(payload)});
   mpChannel.on('broadcast',{event:'uno'},({payload})=>{if(window.gcUnoMsg)gcUnoMsg(payload)});
   mpChannel.on('broadcast',{event:'rtc'},({payload})=>{if(window.gcVoiceSig)gcVoiceSig(payload)}); // v156 proximity voice
+  mpChannel.on('broadcast',{event:'jail'},({payload})=>{if(window.gcJailMsg)gcJailMsg(payload)}); // v206 friends in jail
   mpChannel.on('broadcast',{event:'player_update'},({payload})=>{if(!payload||payload.id===MP_ID)return;const rr=mpMakeRemote(payload.id,payload);if(rr)rr.rx=performance.now();if(payload.dis)disRemote({...payload.dis,from:payload.id});mpUpdateCount()});
   mpChannel.subscribe(async status=>{
    if(status==='SUBSCRIBED'){
@@ -122,7 +124,7 @@ function mpSendUpdate(now){if(!mpConnected||!mpChannel||now-mpLastSend<((drv||pa
  // v59: the vehicle being driven (type, heading, height, speed, lean, paint) and up to 4 parked ones go to the other players
  const veh=drv?{t:drv.t,h:+drv.h.toFixed(3),y:+agl(drv).toFixed(2),v:+drv.v.toFixed(2),rz:+drv.body.rotation.z.toFixed(3),pc:vehPaint(drv)}:null;
  const park=vs.filter(v=>v!==drv&&!v.crashed).slice(0,4).map(v=>{const q=toLL(v.g.position.x,v.g.position.z);return[v.t,+q[0].toFixed(6),+q[1].toFixed(6),+v.h.toFixed(2),vehPaint(v)]});
- const payload={id:MP_ID,name:mpName(),lat:ll[0],lon:ll[1],heading:yaw,colors:mpColors(),driving:!!drv,veh,park,ride:pax?pax.id:null,wxk:wxKey,voice:(window.gcVoiceOn&&gcVoiceOn())?1:0,vr:(window.gcVoiceCfg?gcVoiceCfg().range:60),dis:(dis&&dis.eid)?{eid:dis.eid,type:dis.type,seed:dis.seed,lat:dis.lat,lon:dis.lon,el:+dis.t.toFixed(1)}:null,updated:Date.now()};mpChannel.send({type:'broadcast',event:'player_update',payload}).catch(e=>console.warn('[multiplayer] send failed',e));}
+ const payload={id:MP_ID,name:mpName(),lat:ll[0],lon:ll[1],heading:yaw,colors:mpColors(),driving:!!drv,veh,park,ride:pax?pax.id:null,wxk:wxKey,voice:(window.gcVoiceOn&&gcVoiceOn())?1:0,jl:(window.gcJailInfo&&gcJailInfo())||null,vr:(window.gcVoiceCfg?gcVoiceCfg().range:60),dis:(dis&&dis.eid)?{eid:dis.eid,type:dis.type,seed:dis.seed,lat:dis.lat,lon:dis.lon,el:+dis.t.toFixed(1)}:null,updated:Date.now()};mpChannel.send({type:'broadcast',event:'player_update',payload}).catch(e=>console.warn('[multiplayer] send failed',e));}
 function mpRenderRemotes(){
  const np=performance.now(),dtp=Math.min(.1,(np-(mpRenderRemotes.t||np))/1000);mpRenderRemotes.t=np;const kk=1-Math.exp(-dtp*12);
  // pass 1: expire, smooth movement, draw each player's vehicle and parked vehicles
@@ -445,6 +447,14 @@ F.push(['coinworld','World','Coins from Everywhere','coin_types',[1,5,15,40],0,0
 F.push(['coinrare','World','Silver Lining','coin_rare',[1,5],0,0,'n','Find {} rare silver coins']);
 F.push(['picnic','World','Blanket and Basket','picnics',[1,5,20],0,0,'n','Have a picnic {} times']);
 F.push(['jailbreak','World','Great Escape','jail_escapes',[1,3],0,0,'n','Escape from jail {} times']);
+F.push(['armmatch','World','Arm Wrestler','arm_matches',[1,10,40],0,0,'n','Play {} arm wrestling matches']);
+F.push(['armwin','World','Strong Arm','arm_wins',[1,10,30],0,0,'n','Win {} arm wrestling matches']);
+F.push(['armtour','World','Gym Champion','arm_tourney',[1,3],0,0,'n','Win the gym arm wrestling tournament {} times']);
+F.push(['sportsman','World','Good Sport','sportsmanship',[1,5,20],0,0,'n','Shake hands after {} arm wrestling matches']);
+F.push(['skiescape','World','Wave Runner','ski_escapes',[1,5],0,0,'n','Lose the water patrol on a jet ski {} times']);
+F.push(['jailprison','World','Hard Time','jail_prison',[1,3],0,0,'n','Serve a full prison sentence {} times']);
+F.push(['jailsolo','World','Quiet Time','jail_solo',[1,3],0,0,'n','Get through solitary confinement {} times']);
+F.push(['jailfriend','World','Bail Buddy','jail_friend_bail',[1,5],0,0,'n','Pay bail for a friend in jail {} times']);
 F.push(['jailcaught','World','Busted','jail_caught',[1,5,15],0,0,'n','Get caught trying to escape jail {} times']);
 F.push(['inmatemeet','World','Making Friends Inside','inmates_met',[1,3,6],0,0,'n','Get to know {} different inmates']);
 F.push(['inmatechat','World','Listening Ear','inmate_chats',[1,10,30],0,0,'n','Talk with inmates {} times']);

@@ -488,7 +488,7 @@ function passed(c,nm,skip,n,close,msg,gt){
 }
 function caught(c,t,nm,n,partial,mult,why,gt){
  load();if(gt)gateBounce(gt,true);recX('c');S.st=0;S.cg++;S.su=Math.min(100,S.su+25);S.wt[c]=Date.now();S.hide=Date.now()+90000;ae('stat','smug_caught',1);const mode=police();let msg=(why?why+' ':'')+'The guards found '+n+' Bible'+(n===1?'':'s')+' and took '+(n===1?'it':'them')+'.'+(partial&&S.b>0?' The rest stayed hidden.':'');
- if(mode>=2){const f=Math.min(Math.round(FINE[t]*(mult||1)),wallet());pay(f);msg+=' Fine: $'+f+'.';if(t>=3||(mult>1&&t>=2)){let held=false;try{held=!!(window.gcJailGo&&gcJailGo(2,f,'Carrying banned Bibles'))}catch(e){}if(held)msg+=' You were held for a short while.'}else msg+=' You were warned and sent on your way.'}
+ if(mode>=2){const f=Math.min(Math.round(FINE[t]*(mult||1)),Math.max(25,Math.round(wallet()*.4)),wallet());pay(f);msg+=' Fine: $'+f+'.';if(t>=3||(mult>1&&t>=2)){let held=false;try{held=!!(window.gcJailGo&&gcJailGo(2,f,'Carrying banned Bibles'))}catch(e){}if(held)msg+=' You were held for a short while.'}else msg+=' You were warned and sent on your way.'}
  else msg+=' You were given a warning and sent on your way.';
  jr('Bibles were taken at the border of '+nm+' ('+n+' lost)');save();try{banner('BIBLES TAKEN',esc(msg),7000)}catch(e){}
 }

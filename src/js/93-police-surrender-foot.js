@@ -26,7 +26,7 @@
     ae('stat', 'surrenders', 1); POL.cleanM = 0;
     N.clearWanted(false); clearOfficers();
     const money = 'You paid $' + paid + (card ? ' ($' + card + ' by debit card)' : '') + ', with 25% off for giving up.';
-    if (lvl >= 3 && window.gcJailGo) { try { if (drv) exitVeh() } catch (e) {} if (window.gcJailGo(lvl - 1, paid, reason)) { sy('🤝 You gave yourself up, so your sentence is shorter. ' + money); return true } }
+    if (lvl >= 3 && window.gcJailGo) { try { if (drv) exitVeh() } catch (e) {} if (window.gcJailGo(lvl - 1, paid, reason, { gaveUp: true })) { sy('🤝 You gave yourself up, so your sentence is shorter. ' + money); return true } }
     sy('🤝 You gave yourself up. ' + money + ' Your vehicle stays with you.');
     return true;
   }
