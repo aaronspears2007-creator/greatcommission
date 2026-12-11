@@ -25,10 +25,12 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 18 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
 | 19 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
 | 20 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
-| 21 | 94-whats-new.js | 4 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 21 | 94-whats-new.js | 5 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
 | 22 | 95-phone-apps.js | 12 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
 | 23 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
 | 24 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |
-| 25 | 98-gym-strength.js | 10 | v202 GYM AND STRENGTH: work out at any mapped gym and grow your strength | load, save, nearGym, render, show, close, act, startSet, newZone, loop |
+| 25 | 98-gym-strength.js | 11 | v202 GYM AND STRENGTH: work out at any mapped gym and grow your strength | load, save, nearGym, render, show, close, act, startSet, newZone, loop |
+| 26 | 99-wallpapers.js | 5 | v204 WALLPAPERS: pick the phone background and the start/menu screen wallpaper | apply, set, own, render, open |
+| 27 | 100-hud-editor.js | 5 | v205 SCREEN EDITOR: drag, resize or hide the items on screen | apply, draw, btn, start |
 
 CSS (in load order): src/css/game.css

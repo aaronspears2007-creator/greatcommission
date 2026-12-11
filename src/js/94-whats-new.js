@@ -3,6 +3,10 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [205, ['🧩 Customize screen: in phone Settings, drag things where you want them, make them bigger or smaller, or hide them. Reset any time.']],
+    [204, ['🖼️ Wallpapers: choose a background for your phone and the start screen, or use your own picture. Find it in phone Settings.']],
+    [203, ['🏃 New treadmill at every gym: run it to raise your on-foot speed (up to +20%). It needs a day pass and a short rest between runs.',
+      '🗺️ Tapping the minimap no longer teleports you. It is just a map now.']],
     [202, ['🏋️ Gyms are open: walk up to any gym and tap GO TO THE GYM. A $5 day pass lasts 2 hours.',
       '💪 Bench press, dumbbells, push-ups and pull-ups grow your strength. Tap LIFT when the marker is in the green zone.',
       '😮‍💨 Every strength level makes you tire 1% slower (up to level 20).']],

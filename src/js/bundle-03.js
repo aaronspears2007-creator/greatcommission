@@ -128,8 +128,8 @@ function moveLookPointer(e){const p=lookPointers.get(e.pointerId);if(!p)return;c
 cv.addEventListener('pointerdown',e=>{beginLookPointer(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 window.addEventListener('pointermove',moveLookPointer,{passive:true});
 window.addEventListener('pointerup',endLookPointer);window.addEventListener('pointercancel',endLookPointer);
-// tap the minimap to teleport (minimap is centered on you, ~1.2 km across)
-mini.addEventListener('pointerdown',e=>{if(gcJailed()){e.stopPropagation();return}const r=mini.getBoundingClientRect(),k=WIN/r.width;P.position.x+=(e.clientX-r.left-r.width/2)*k;P.position.z+=(e.clientY-r.top-r.height/2)*k;if(drv){drv.g.position.x=P.position.x;drv.g.position.z=P.position.z}e.stopPropagation()});
+// the minimap is a map only: swallow taps so they neither move the player nor start a look drag
+mini.addEventListener('pointerdown',e=>{e.stopPropagation()});
 $('re').onclick=reset;
 ;
 
@@ -345,7 +345,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/
 const fx=Math.sin(yaw),fz=Math.cos(yaw),rx=-Math.cos(yaw),rz=Math.sin(yaw);
 let f=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-jz,r=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+jx;
 if(K.KeyQ)yaw+=dt*2;
-const mx=fx*f+rx*r,mz=fz*f+rz*r,ml=Math.hypot(mx,mz),run=(K.ShiftLeft||sprint||runLock||(wRun&&K.KeyW))?1:0,spd=(run?8.6:3.8)*(ml>.05?slopeMul(mx/ml,mz/ml):1)*(inWater(P.position.x,P.position.z)?.5:1)*disSlow*(window.gcNeedMul||1)*(window.gcHealthMul||1);
+const mx=fx*f+rx*r,mz=fz*f+rz*r,ml=Math.hypot(mx,mz),run=(K.ShiftLeft||sprint||runLock||(wRun&&K.KeyW))?1:0,spd=(run?8.6:3.8)*(ml>.05?slopeMul(mx/ml,mz/ml):1)*(inWater(P.position.x,P.position.z)?.5:1)*disSlow*(window.gcNeedMul||1)*(window.gcFitSpeed?gcFitSpeed():1)*(window.gcHealthMul||1);
 let face=null;isRun=false;
 if(drv){const gx0=drv.g.position.x,gz0=drv.g.position.z;driveStep(dt,f,r);if(drv&&window.GARAGE)GARAGE.xp(drv.t,Math.hypot(drv.g.position.x-gx0,drv.g.position.z-gz0))}else if(pax){paxStep()}else if(ml>.05){const k=Math.min(1,ml);const ox=P.position.x,oz=P.position.z,pdx=mx/ml*spd*k*dt,pdz=mz/ml*spd*k*dt,was=blocked(ox,oz,.45);if(was||!blocked(ox+pdx,oz,.45))P.position.x+=pdx;if(was||!blocked(P.position.x,oz+pdz,.45))P.position.z+=pdz;face=Math.atan2(mx,mz);if(thirdPerson)P.rotation.y=face;ph+=dt*(run?15:9);walk(P,ph,run?1.3:.8);isRun=!!run}else walk(P,0,0);
 P.position.x=Math.max(-LIM,Math.min(LIM,P.position.x));P.position.z=Math.max(-LIM,Math.min(LIM,P.position.z));

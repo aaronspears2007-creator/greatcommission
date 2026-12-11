@@ -221,3 +221,13 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 - v199: "What's new" popup, once per profile per update.
 
 - v200: phone menu redesigned as apps (folders, dock, search, Home button).
+
+## v203
+- [x] **Remove teleporting by tapping the minimap**: tapping or clicking the minimap should no longer move the player (the handler is `mini.addEventListener('pointerdown', ...)` in the movement/controls file; keep the minimap as a map only). Keep legitimate travel (airports, the Travel/GPS features).
+- [x] **Gyms have treadmills**: add a Treadmill workout to the gym panel in `98-gym-strength.js` (day pass is already in place) that raises the speed stat.
+
+## v204
+- [x] **Customizable wallpapers**: pick the phone background and the menu/game wallpaper (presets, solid colors, your own photos from the photo mode, seasonal ones). Saved per account and synced.
+
+## v205
+- [x] **Customize everything on screen** (HUD editor): a Customize screen where you can grab any item on the screen (info panel, wallet, needs, minimap, buttons, joystick, mirror, achievement bar), **move it, resize it or delete (hide) it**, with a Reset button. Saved per account and synced across devices; works with the existing HIDE button and the per-item show/hide settings.

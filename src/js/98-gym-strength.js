@@ -8,11 +8,13 @@
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} };
   const FEE = 5, PASS_MS = 2 * 3600e3, MAXL = 20;
   const need = l => 25 + 15 * l;
+  const COOL = 90e3; // treadmill rest between runs; speed saved as sp (level), sx (XP), tr (last run)
   const WORK = [
     ['bench', '🏋️', 'Bench press', 12, 5, 'Press it up, nice and steady.'],
     ['dumb', '💪', 'Dumbbell curls', 8, 6, 'Slow and controlled.'],
     ['push', '🤸', 'Push-ups', 6, 8, 'Chest to the floor.'],
-    ['pull', '🧗', 'Pull-ups', 10, 5, 'Chin over the bar.']
+    ['pull', '🧗', 'Pull-ups', 10, 5, 'Chin over the bar.'],
+    ['tread', '🏃', 'Treadmill (running speed)', 12, 8, 'Keep your stride in the green zone.']
   ];
   const LINES = ['Take care of the body you were given. Good work.', 'Strength is for helping others carry their load.', 'Small steps every day add up.', 'Rest is part of training too.'];
   const uid = () => (typeof acct !== 'undefined' && acct) ? 'u' + acct.id : 'guest', KEY = () => 'gc_strength_' + uid();
@@ -20,6 +22,7 @@
   function load() { const k = KEY(); if (S && sk === k) return S; sk = k; S = null; try { S = JSON.parse(localStorage.getItem(k) || 'null') } catch (e) {} if (!S || typeof S.l !== 'number') S = { l: 0, x: 0, sets: 0, pass: 0 }; return S }
   function save() { try { localStorage.setItem(KEY(), JSON.stringify(S)); window.cpDirty && window.cpDirty() } catch (e) {} }
   window.gcStrength = () => load().l;
+  window.gcFitSpeed = () => 1 + Math.min(MAXL, load().sp || 0) * .01; // on-foot speed, up to +20%
   // stronger people tire slower: scale the energy drain that the needs code reads (gcHealthEn), whoever sets it
   { let base = window.gcHealthEn == null ? 1 : window.gcHealthEn;
     try { Object.defineProperty(window, 'gcHealthEn', { configurable: true, get: () => base * (1 - Math.min(MAXL, load().l) * .01), set: v => { base = v } }) } catch (e) {} }
@@ -46,12 +49,13 @@
     let h = '<div class="popCard"><h2>🏋️ ' + ((gym && gym.nm) || 'Gym') + ' <button class="x" data-g="x">Close</button></h2>';
     if (note) h += '<div style="background:#2b5240;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px">' + note + '</div>';
     h += '<div style="font-size:13px">💪 Strength level <b>' + S.l + '</b>' + (S.l >= MAXL ? ' (max)' : ' · ' + S.x + ' / ' + need(S.l) + ' XP') + '</div>' + (S.l >= MAXL ? '' : bar(S.x, need(S.l), '#7be08a'))
+      + '<div style="font-size:13px;margin-top:4px">🏃 Speed level <b>' + (S.sp || 0) + '</b>' + ((S.sp || 0) >= MAXL ? ' (max)' : ' · ' + (S.sx || 0) + ' / ' + need(S.sp || 0) + ' XP') + ' · +' + (S.sp || 0) + '% on foot</div>'
       + '<div style="font-size:12px;opacity:.85">You tire ' + S.l + '% slower. Energy: ' + en + '% · Wallet: $' + funds().toLocaleString() + '</div>';
     if (game) {
       const w = game.w;
       h += '<h3 style="margin:10px 0 2px">' + w[1] + ' ' + w[2] + ' — rep ' + Math.min(game.rep + 1, w[4]) + ' of ' + w[4] + '</h3><div style="font-size:12px;opacity:.85">' + game.msg + '</div>'
         + '<div id="gymTrack" style="position:relative;height:30px;background:#1a2230;border:2px solid #fff;border-radius:8px;margin:8px 0;overflow:hidden"><div style="position:absolute;top:0;bottom:0;left:' + game.z0 * 100 + '%;width:' + (game.z1 - game.z0) * 100 + '%;background:#2f9e4a"></div><div id="gymMark" style="position:absolute;top:0;bottom:0;width:6px;background:#fff;left:0"></div></div>'
-        + '<button data-g="lift" style="width:100%;padding:14px;font-weight:900;font-size:17px">LIFT!</button> <button data-g="stop" class="gsec" style="width:100%;margin-top:6px">Stop</button>';
+        + '<button data-g="lift" style="width:100%;padding:14px;font-weight:900;font-size:17px">' + (w[0] === 'tread' ? 'STEP!' : 'LIFT!') + '</button> <button data-g="stop" class="gsec" style="width:100%;margin-top:6px">Stop</button>';
     } else if (!pass) {
       h += '<div style="margin:10px 0">Day pass: <b>$' + FEE + '</b> (good for 2 hours).</div><button data-g="pay"' + (funds() < FEE ? ' disabled style="opacity:.45"' : '') + '>Buy day pass</button>';
     } else {
@@ -78,6 +82,8 @@
     const w = WORK.find(x => x[0] === id); if (!w) return; load();
     if (S.pass <= Date.now()) { note = 'Your pass ran out.'; render(); return }
     const en = window.gcEnergyGet ? gcEnergyGet() : 100; if (en < w[3]) { note = 'Too tired for that one. Try a lighter workout or rest.'; render(); return }
+    const wait = Math.ceil(((S.tr || 0) + COOL - Date.now()) / 1000); if (id === 'tread' && wait > 0) { note = 'Catch your breath. The treadmill is ready in ' + wait + ' seconds.'; render(); return }
+    if (id === 'tread') { S.tr = Date.now(); save() }
     try { gcEnergyAdd(-w[3]) } catch (e) {}
     game = { w, rep: 0, good: 0, xp: 0, t0: performance.now(), z0: 0, z1: 0, msg: w[5], speed: 1.1 + S.l * .02 }; newZone(); render(); loop();
   }
@@ -94,7 +100,13 @@
   }
   function finish() {
     const g = game, xp = g.xp + (g.good === g.w[4] ? 5 : 0); stopGame(); load();
-    ae('stat', 'workouts', 1); if (g.good) ae('stat', 'perfect_reps', g.good); S.sets++;
+    ae('stat', 'workouts', 1);
+    if (g.w[0] === 'tread') {
+      ae('stat', 'tread_runs', 1); S.sp = S.sp || 0; S.sx = (S.sx || 0) + xp; let u = 0; while (S.sp < MAXL && S.sx >= need(S.sp)) { S.sx -= need(S.sp); S.sp++; u++ } if (S.sp >= MAXL) S.sx = 0;
+      save(); ae('max', 'speed_lv', S.sp); note = 'Run done: ' + g.good + ' of ' + g.w[4] + ' good strides, +' + xp + ' speed XP.' + (u ? ' 🏃 Speed level ' + S.sp + '!' : '');
+      if (u) sy('🏃 Speed level ' + S.sp + '! You move ' + S.sp + '% faster on foot.'); render(); return;
+    }
+    if (g.good) ae('stat', 'perfect_reps', g.good); S.sets++;
     S.x += xp; let up = 0; while (S.l < MAXL && S.x >= need(S.l)) { S.x -= need(S.l); S.l++; up++ } if (S.l >= MAXL) S.x = 0;
     save(); ae('max', 'strength_lv', S.l);
     note = 'Set done: ' + g.good + ' of ' + g.w[4] + ' good reps, +' + xp + ' XP.' + (g.good === g.w[4] ? ' Perfect set!' : '') + (up ? ' 💪 Strength level ' + S.l + '!' : '') + ' ' + LINES[Math.floor(Math.random() * LINES.length)];
