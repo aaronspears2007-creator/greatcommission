@@ -42,6 +42,7 @@
   window.gcSolidAt = solidHit;
   // ---- walking, NPCs and everything else that asks hit()/blocked()
   const hit0 = window.hit;
+  window.gcHitNoSolids = hit0;   // v244: buildings only (parking layout must not see its own parked cars)
   window.hit = function (x, z) { return hit0(x, z) || solidHit(x, z) };
   // ---- driving
   const drive0 = window.driveStep;

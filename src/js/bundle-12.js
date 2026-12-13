@@ -520,11 +520,11 @@ function build(g,it){const m=M(it.c),o=[];const add=(m2,par)=>{(par||g).add(m2);
   case 'beanie':add(mesh(new THREE.SphereGeometry(.325,12,8,0,Math.PI*2,0,Math.PI*.58),m,0,2.1,0));add(mesh(new THREE.SphereGeometry(.07,8,6),m,0,2.46,0));break;
   case 'cowboy':add(mesh(new THREE.CylinderGeometry(.58,.58,.03,16),m,0,2.2,0));add(mesh(new THREE.CylinderGeometry(.27,.32,.24,12),m,0,2.34,0));add(mesh(new THREE.CylinderGeometry(.325,.325,.05,12),M(0x2a1a0c),0,2.25,0));break;
   case 'straw':add(mesh(new THREE.CylinderGeometry(.62,.62,.025,16),m,0,2.2,0));add(mesh(new THREE.CylinderGeometry(.28,.31,.17,12),m,0,2.29,0));add(mesh(new THREE.CylinderGeometry(.315,.315,.05,12),M(0xb33a3a),0,2.25,0));break;
-  case 'glasses':[-.1,.1].forEach(x=>add(mesh(new THREE.TorusGeometry(.075,.014,6,12),m,x,2.08,.3)));add(mesh(new THREE.BoxGeometry(.08,.014,.014),m,0,2.09,.3));break;
-  case 'shades':[-.1,.1].forEach(x=>add(mesh(new THREE.BoxGeometry(.15,.09,.025),m,x,2.08,.3)));add(mesh(new THREE.BoxGeometry(.06,.02,.02),m,0,2.1,.3));break;
+  case 'glasses':[-.095,.095].forEach(x=>add(mesh(new THREE.TorusGeometry(.07,.013,6,12),m,x,2.085,.262)));add(mesh(new THREE.BoxGeometry(.06,.014,.014),m,0,2.09,.262));break;
+  case 'shades':[-.095,.095].forEach(x=>add(mesh(new THREE.BoxGeometry(.14,.085,.025),m,x,2.085,.262)));add(mesh(new THREE.BoxGeometry(.06,.02,.02),m,0,2.1,.262));break;
   case 'scarf':add(mesh(new THREE.TorusGeometry(.3,.075,6,14),m,0,1.78,0,Math.PI/2));add(mesh(new THREE.BoxGeometry(.11,.45,.06),m,.13,1.55,.31));break;
-  case 'tie':add(mesh(new THREE.BoxGeometry(.075,.5,.03),m,0,1.4,.325));add(mesh(new THREE.BoxGeometry(.1,.08,.04),m,0,1.68,.325));break;
-  case 'hoodie':add(mesh(new THREE.TorusGeometry(.3,.1,6,14),m,0,1.76,-.03,Math.PI/2));add(mesh(new THREE.BoxGeometry(.42,.16,.04),m,0,1.05,.32));sleeves(g,m,.8,.125).forEach(q=>o.push(q));break;
+  case 'tie':add(mesh(new THREE.BoxGeometry(.075,.5,.03),m,0,1.4,.3));add(mesh(new THREE.BoxGeometry(.1,.08,.04),m,0,1.7,.285));break;
+  case 'hoodie':add(mesh(new THREE.TorusGeometry(.3,.1,6,14),m,0,1.76,-.03,Math.PI/2));add(mesh(new THREE.BoxGeometry(.42,.16,.04),m,0,1.05,.275));sleeves(g,m,.8,.125).forEach(q=>o.push(q));break;
   case 'suit':add(mesh(new THREE.CylinderGeometry(.345,.31,.78,10),m,0,1.2,0));add(mesh(new THREE.BoxGeometry(.18,.5,.03),M(0xf2f2f2),0,1.42,.335));sleeves(g,m,.85,.125).forEach(q=>o.push(q));break;
   case 'coat':add(mesh(new THREE.CylinderGeometry(.4,.38,1.15,10),m,0,1.15,0));add(mesh(new THREE.TorusGeometry(.32,.09,6,14),M(0xe8e4dc),0,1.78,0,Math.PI/2));sleeves(g,m,.82,.15).forEach(q=>o.push(q));break;
   case 'shoe':break; // colors the shoes, see dress()
@@ -788,13 +788,15 @@ if(!window.gcNpcKit)return;const{mk,CC,pick,mat,LAMPG,LAMPR,LAMPB,POL}=window.gc
 const K0=[.08,.08,.09],GL=[.45,.62,.75],W=[.95,.95,.97],NV=[.08,.09,.12],SK2=[.8,.6,.45],RED=[.9,.1,.1],LT=[1,.95,.7];
 const wheels=(x,z,s)=>[[-x,0,z,.26,s,s,K0],[x,0,z,.26,s,s,K0],[-x,0,-z,.26,s,s,K0],[x,0,-z,.26,s,s,K0]];
 const ends=(x,y,z)=>[[-x,y,z,.4,.16,.05,LT],[x,y,z,.4,.16,.05,LT],[-x,y,-z,.4,.16,.05,RED],[x,y,-z,.4,.16,.05,RED]];
-const rider=(c,y)=>[[0,y,-.2,.45,.62,.3,c],[0,y+.64,-.15,.34,.32,.34,c===NV?W:K0],[0,y+.7,.04,.24,.12,.03,SK2],[-.2,y-.15,.05,.16,.18,.6,K0],[.2,y-.15,.05,.16,.18,.6,K0]];
+// v245: riders are the same body as everybody else, seated (merged into the vehicle shape). rider() now returns no boxes; withRider() adds the person.
+const rider=(c,y)=>[];
+const withRider=(geo,c,y,police)=>{const col=police?{shirt:NV,pants:NV,cap:NV,hair:[.15,.1,.07]}:{shirt:c,pants:[.15,.2,.35],cap:null,hair:[.15,.1,.07]};if(!police)delete col.cap;return gcBody.merge([geo,gcBody.staticGeo(col,.72,{sit:true,at:[0,y-.58,-.2]})])};
 const hatch=(c,t)=>mk([[0,.32,0,1.72,.62,3.1,c],[0,.94,-.2,1.5,.55,1.8,GL],[0,1.49,-.2,1.55,.08,1.84,t],...wheels(.86,1,.6),...ends(.55,.5,1.56)]);
 const sports=(c,t)=>mk([[0,.26,0,2.02,.45,4.4,c],[0,.71,-.35,1.6,.4,1.7,GL],[0,1.11,-.35,1.62,.07,1.4,t],[0,1.02,-2.05,2,.09,.42,t],[-.7,.7,-2.05,.12,.32,.12,t],[.7,.7,-2.05,.12,.32,.12,t],...wheels(1.01,1.4,.62),...ends(.65,.45,2.21)]);
 const pickup=(c,t)=>mk([[0,.45,0,2.05,.6,5,c],[0,1.05,.5,1.9,.65,1.7,GL],[0,1.7,.5,1.94,.1,1.74,t],[-.97,1.05,-1.5,.12,.4,2,c],[.97,1.05,-1.5,.12,.4,2,c],[0,1.05,-2.45,1.9,.4,.12,t],...wheels(1.05,1.6,.75),...ends(.68,.7,2.51)]);
 const moto=(c,kind,police)=>{const big=kind!=='mini',l=kind==='cruiser'?1.25:big?1.05:.8,p=[[0,0,.8*l,.18,big?.7:.52,big?.7:.52,K0],[0,0,-.8*l,.24,big?.7:.52,big?.7:.52,K0],[0,.45,0,.28,.3,1.3*l,K0],[0,.75,.22,big?.38:.28,.28,.6,c],[0,1.1,.62*l,.85,.07,.07,K0],[0,.92,.86*l,.22,.22,.1,LT],...rider(police?NV:c,.85)];
  if(kind==='sport')p.push([0,.7,.8,.48,.45,.3,c],[0,.85,-.8,.3,.18,.45,c]);if(kind==='cruiser')p.push([-.24,.35,-.5,.12,.12,1.2,[.8,.8,.8]],[.24,.35,-.5,.12,.12,1.2,[.8,.8,.8]]);
- if(police)p.push([-.3,.65,-.75,.22,.35,.55,W],[.3,.65,-.75,.22,.35,.55,W]);return mk(p)};
+ if(police)p.push([-.3,.65,-.75,.22,.35,.55,W],[.3,.65,-.75,.22,.35,.55,W]);return withRider(mk(p),c,.85,police)};
 const CIV=[];CC.forEach(c=>{CIV.push(hatch(c,c),sports(c,K0),pickup(c,c),moto(c,'mini'),moto(c,'std'),moto(c,'cruiser'),moto(c,'sport'))});
 // police: [geometry, lamp height, lamp z, speed multiplier]
 const COPS=[[moto(NV,'std',true),1.3,-.8,1.15],[pickup(NV,W),1.87,.5,.92],[sports(NV,W),1.25,-.35,1.8,1]]; // v201: 4th = patrol speed multiplier, 5th = police sports car (much faster in a chase, see SPORTCOP in 90-police-chase-plus.js and chaseStep)
@@ -802,7 +804,7 @@ window.gcNpcDress=n=>{
  if(n.cop){n.sportCop=0;if(Math.random()<.65){const[g,y,z,sp,sc2]=pick(COPS);n.m.geometry=g;n.top*=sp;if(sc2)n.sportCop=1;if(n.lr){n.lr.position.set(-.26,y,z);n.lb.position.set(.26,y,z)}}}
  else if(Math.random()<.7)n.m.geometry=pick(CIV)};
 // ---- jet skis on the water
-const hull=(c,police)=>mk([[0,0,0,1.1,.5,2.7,c],[0,.1,1.6,.7,.35,.6,c],[0,.5,.5,.5,.35,.5,police?W:K0],[0,.5,-.5,.5,.18,1.1,K0],[0,.9,.5,.75,.07,.07,K0],...rider(police?NV:[.95,.5,.1],.75)]);
+const hull=(c,police)=>withRider(mk([[0,0,0,1.1,.5,2.7,c],[0,.1,1.6,.7,.35,.6,c],[0,.5,.5,.5,.35,.5,police?W:K0],[0,.5,-.5,.5,.18,1.1,K0],[0,.9,.5,.75,.07,.07,K0]]),police?NV:[.95,.5,.1],.75,police);
 const SKI=[[.95,.76,0],[.75,.1,.1],[.1,.55,.8],[.85,.85,.87]].map(c=>hull(c)),PSKI=hull(NV,true),skis=[];
 const wet=(x,z)=>inWater(x,z)&&!onBridge(x,z);
 function addSki(police){const px=P.position.x,pz=P.position.z;for(let i=0;i<14;i++){const a=Math.random()*6.283,d=40+Math.random()*100,x=px+Math.sin(a)*d,z=pz+Math.cos(a)*d;

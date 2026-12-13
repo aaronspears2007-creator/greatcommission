@@ -73,7 +73,7 @@ function gcDMComplete(type){const list=gcDMToday(),e=list.find(x=>x.id===type.id
  try{achEvent('stat','dm_done',1);achEvent('stat','dm_money',pay+bonus);if(bonus)achEvent('stat','dm_all',1);if(sk)achEvent('max','dm_streak',sk);if(sb)achEvent('stat','dm_streakpay',sb)}catch(x){}try{if(window.cpDirty)window.cpDirty()}catch(x){}
  return{pay,bonus,n,sk,sb}}
 // v126: regular (not-assigned) missions pay a little too: 35% of the base pay the first time you finish that type each day, 15% after that
-function gcRegPay(type){try{const o=gcDMState();if(!o.reg||typeof o.reg!=='object')o.reg={};const id=type.id,c=o.reg[id]||0,mul=gcDMMul(),pay=Math.max(5,Math.round((DM_BASE[id]||150)*(c?.15:.35)*mul/5)*5);o.reg[id]=c+1;missionReward+=pay;
+function gcRegPay(type){try{if(window.gcWeekday&&gcWeekday()===6)achEvent('stat','sat_missions',1);const o=gcDMState();if(!o.reg||typeof o.reg!=='object')o.reg={};const id=type.id,c=o.reg[id]||0,mul=gcDMMul(),pay=Math.max(5,Math.round((DM_BASE[id]||150)*(c?.15:.35)*mul/5)*5);o.reg[id]=c+1;missionReward+=pay;
  try{localStorage.setItem(gcDMKey(),JSON.stringify(o));if(window.gcCloudSave)window.gcCloudSave()}catch(x){}
  try{achEvent('stat','reg_done',1);achEvent('stat','reg_money',pay)}catch(x){}try{if(window.cpDirty)window.cpDirty()}catch(x){}
  return{pay,first:!c}}catch(e){return null}}
@@ -554,6 +554,8 @@ function mInteract(){if(!mission||paused)return false;const s=mission.steps[miss
   setTimeout(()=>{if(mission!==m0||mission.i!==i0)return;st.busy=0;if(o.done)return;o.done=true;st.n++;if(o.mk){sc.remove(o.mk);o.mk=null}
    if(Math.random()<.6){try{gcDoorOpened()}catch(e){};tractResident(o);say(pickC(s.say)+' ('+st.n+'/'+s.n+(s.gift?' '+s.nouns+')':' tracts)'))}else say(s.gift?'No answer. You leave the '+s.noun+' on the porch. ('+st.n+'/'+s.n+' '+s.nouns+')':'No answer. You tuck a tract in the door. ('+st.n+'/'+s.n+' tracts)');
    try{achEvent('stat',s.gift?s.stat:'tracts_given',1)}catch(e){}
+   if(s.gift){try{if(window.gcGiftUse&&gcGiftUse(s.stat)){missionReward+=3;const f=document.getElementById('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);achEvent('stat','own_gifts_used',1);say('One of your own '+s.nouns+', used. The church pays you back $3.')}}catch(e){}}
+   if(!s.gift){try{if(window.gcTractUse&&gcTractUse()){missionReward+=2;const f=document.getElementById('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);achEvent('stat','own_tracts_used',1);say('One of your own tracts, used. The church pays you back $2.')}}catch(e){}}
    if(st.n>=s.n)try{achEvent('stat',s.gift?s.run:'tract_runs',1)}catch(e){}},1200);return true}
  if(s.t==='report'){if(atChurchOffice()){completeMission();return true}return false}
  if(s.t==='work'&&s.dest&&Math.hypot(s.dest.x-P.position.x,s.dest.z-P.position.z)<14){if(drv){say('Get out of the vehicle first (F)');return true}st.n++;buildStage(st.n,s.dest);say(s.stages[st.n-1]);return true}

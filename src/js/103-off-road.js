@@ -21,7 +21,7 @@
       const x = v.g.position.x, z = v.g.position.z; let d = null;
       try { d = window.gcRoadDist ? gcRoadDist(x, z) : null } catch (e) {}
       let br = false; try { br = !!(window.onBridge && onBridge(x, z)) } catch (e) {}
-      v._off = d != null && d > 3 && !br;
+      v._off = d != null && d > 3 && !br && !(window.gcParking && gcParking.paved(x, z));   // v244: parking lots are pavement
       if (v._off && now - msgT > 25000 && Math.abs(v.v) > 4) { msgT = now; try { say('🌾 Off-road: slow and slippery. A pickup or a small dirt-style bike handles it best. Off-road tires (Garage > Tires) help any vehicle.') } catch (e) {} }
       if (v._off && Math.abs(v.v) > 2) { v._om = (v._om || 0) + Math.abs(v.v) * .2; if (v._om >= 100) { try { achEvent('stat', 'offroad_m', Math.floor(v._om)) } catch (e) {} v._om = 0 } }
     }

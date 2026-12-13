@@ -116,9 +116,10 @@ window.gcWorldHols=function(codes,span){const t=curDate(),out=[];codes.forEach(c
 // ----- effects -----
 const topBoost=h=>h.reduce((a,x)=>Math.max(a,x.b),1);
 function today(){const t=curDate(),h=holsOn(t.y,t.m,t.d);return{t,h,wd:wdOf(t.y,t.m,t.d)}}
-window.gcChurchMul=function(){const T=today();return Math.min(1.8,topBoost(T.h)*(T.wd===0?1.15:1))};
-window.gcChurchNote=function(){const T=today(),m=window.gcChurchMul();if(m<=1.001)return'';const h=T.h.slice().sort((a,b)=>b.b-a.b)[0];return h&&h.b>1?h.i+' '+h.n+' \u2014 extra people came':'Real Sunday \u2014 a few extra people came'};
-window.gcRewardMul=function(){const T=today();return T.h.length?1.25:(T.wd===1?1.1:1)};
+window.gcChurchMul=function(){const T=today();return Math.min(1.8,topBoost(T.h)*(T.wd===0?1.15:(T.wd===3?1.1:1)))};   // v241: Wednesday midweek service +10%
+window.gcChurchNote=function(){const T=today(),m=window.gcChurchMul();if(m<=1.001)return'';const h=T.h.slice().sort((a,b)=>b.b-a.b)[0];return h&&h.b>1?h.i+' '+h.n+' \u2014 extra people came':(T.wd===3?'Midweek service \u2014 a few extra people came':'Real Sunday \u2014 a few extra people came')};
+window.gcRewardMul=function(){const T=today();return T.h.length?1.25:(T.wd===1?1.1:(T.wd===6?1.15:1))};   // v241: Service Saturday +15%
+window.gcWeekday=function(){return today().wd};
 window.gcAwayMul=function(){const T=today();return T.h.length?.6:(T.wd===0||T.wd===6?.75:1)};
 // ----- info for other scripts (house clock, decorations) -----
 function fmtTime(){const h=Math.floor(tod),m=Math.floor((tod-h)*60),ap=h>=12?'PM':'AM';return((h%12)||12)+':'+pad(m)+' '+ap}
@@ -158,7 +159,7 @@ function render(){
  h+='</div>';
  const nh=nextHoliday(now);if(nh)h+='<div style="margin-top:8px">Next holiday: <b>'+nh.h[0].i+' '+nh.h[0].n+'</b> \u00B7 in '+nh.days+' day'+(nh.days>1?'s':'')+' ('+MONS[nh.date.m-1].slice(0,3)+' '+nh.date.d+')</div>';
  const bon=[];const cm=window.gcChurchMul(),rm=window.gcRewardMul(),am=window.gcAwayMul();
- if(cm>1.001)bon.push('Church turnout +'+Math.round((cm-1)*100)+'%');if(rm>1.001)bon.push('Job pay +'+Math.round((rm-1)*100)+'%'+(T.h.length?' (holiday pay)':' (Monday bonus)'));if(am<.999)bon.push('More people home to answer the door');
+ if(cm>1.001)bon.push('Church turnout +'+Math.round((cm-1)*100)+'%');if(rm>1.001)bon.push('Job pay +'+Math.round((rm-1)*100)+'%'+(T.h.length?' (holiday pay)':T.wd===6?' (Service Saturday)':' (Monday bonus)'));if(am<.999)bon.push('More people home to answer the door');
  h+='<div style="margin-top:8px"><b>Today ('+DAYS[T.wd]+'):</b> '+(bon.length?bon.join(' \u00B7 '):'no special bonuses')+'</div>';
  h+='<div style="margin-top:8px;font-size:11px;opacity:.75">Holidays for: '+lab+(cc()?'':' (global ones only until your location is known)')+'. '+(isReal()?'Real time \u2014 matches the real date and clock where you are.':'Simulated time \u2014 days pass as you play.')+'</div>';
  h+='<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button data-c="t">Today</button><input id="calDate" type="date" value="'+now.y+'-'+pad(now.m)+'-'+pad(now.d)+'" style="padding:4px"><button data-c="g">Set date</button><button data-c="r">Back to real time</button></div>';
@@ -338,11 +339,11 @@ function bedNear(){return window.HIN&&room&&state&&Math.hypot(P.position.x-(CX-H
 function sleep(pay){if(typeof pay!=='function')pay=null;
  if(Math.abs(rateMin-1/60)<1e-9){if(pay&&!pay())return; // real-time clock: rest to refill energy, the clock does not skip
   const o2=document.createElement('div');o2.style.cssText='position:fixed;inset:0;background:#000;opacity:0;transition:opacity .8s;z-index:50;pointer-events:none';document.body.appendChild(o2);requestAnimationFrame(()=>{o2.style.opacity='1'});
-  setTimeout(()=>{if(window.gcRest)gcRest();o2.style.opacity='0';setTimeout(()=>o2.remove(),900);say(pay?'You rest in your room. Energy is full again.':'You rest in your bed. Energy is full again.')},1400);return}
+  setTimeout(()=>{if(window.gcRest)gcRest();try{window.gcComfortRest&&gcComfortRest()}catch(e){}o2.style.opacity='0';setTimeout(()=>o2.remove(),900);say(pay?'You rest in your room. Energy is full again.':'You rest in your bed. Energy is full again.')},1400);return}
  if(!pay&&!true)return;if(pay&&!pay())return;
  const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:#000;opacity:0;transition:opacity .8s;z-index:50;pointer-events:none';document.body.appendChild(ov);
  requestAnimationFrame(()=>{ov.style.opacity='1'});
- setTimeout(()=>{if(tod>=7&&window.gcDayRoll)gcDayRoll(1);tod=7;if(window.gcRest)gcRest();ae('stat','sleeps',1);ov.style.opacity='0';setTimeout(()=>ov.remove(),900);say('Good morning! It is 7:00 AM')},1000)
+ setTimeout(()=>{if(tod>=7&&window.gcDayRoll)gcDayRoll(1);tod=7;if(window.gcRest)gcRest();try{window.gcComfortRest&&gcComfortRest()}catch(e){}ae('stat','sleeps',1);ov.style.opacity='0';setTimeout(()=>ov.remove(),900);say('Good morning! It is 7:00 AM')},1000)
 }
 function buy(p){
  load();const k=hkey(p);if(owned[k]){say('You already own this house');return}
@@ -421,15 +422,23 @@ function setPaint(k,v,b){const p=dHome;if(!p)return;load();const o=owned[hkey(p)
  save();relook();drender()}
 function toggleX(k,b){const p=dHome;if(!p)return;load();const o=owned[hkey(p)];if(!o)return;o.dec=o.dec||{};o.dec.x=o.dec.x||{};if(o.dec.x[k]){delete o.dec.x[k]}else{if(!spend(p,o,dcost(p,b),'That'))return;o.dec.x[k]=1;ae('stat','house_extras',1)}
  save();relook();drender()}
+// v236 HOME COMFORT (endless): Decorate > Comfort. Each level of a house costs more (x1.45) and adds less (dmc). Sleeping in a bed of a house with comfort leaves you WELL RESTED: energy drains slower for a while (window.gcRestedMul is read in 33-needs).
+const dmc=n=>n<=0?0:(1-Math.pow(.93,n))/.07,cmfLv=o=>Math.max(0,Math.min(500,(o&&o.cmf)|0)),cmfCost=(p,l)=>Math.round(1500*cm(p)*Math.pow(1.45,l)/50)*50,cmfMul=l=>1/(1+.06*dmc(l)),cmfMin=l=>Math.round(20+2*dmc(l));
+let restedUntil=0,restedMul=1;
+window.gcRestedMul=()=>Date.now()<restedUntil?restedMul:1;
+window.gcComfortRest=()=>{try{load();const p=(typeof decTarget==='function')?decTarget():null;if(!p)return;const o=owned[hkey(p)],l=cmfLv(o);if(!l)return;restedMul=cmfMul(l);restedUntil=Date.now()+cmfMin(l)*60000;ae('stat','well_rested',1);say('\u2B50 Well rested: you tire '+Math.round((1-restedMul)*100)+'% slower for '+cmfMin(l)+' minutes.')}catch(e){}};
+function cmfHtml(p,o){const l=cmfLv(o),c=cmfCost(p,l);return '<div class="dr"><div class="tg"><b>\u2B50 Home comfort \u00b7 level '+l+'</b><span>'+(l?'Sleep here and you tire '+Math.round((1-cmfMul(l))*100)+'% slower for '+cmfMin(l)+' min':'Better beds, curtains and a quiet room')+'</span></div><div class="tg" style="margin-top:6px"><span>Next level: tire '+Math.round((1-cmfMul(l+1))*100)+'% slower for '+cmfMin(l+1)+' min. Each level costs more and adds a little less, so it never ends.</span><button data-cmup="1">Upgrade $'+c.toLocaleString()+'</button></div></div>'}
+function cmfUp(){const p=dHome;if(!p)return;load();const o=owned[hkey(p)];if(!o)return;const l=cmfLv(o);if(!spend(p,o,cmfCost(p,l),'That'))return;o.cmf=l+1;ae('stat','house_comfort',1);ae('max','house_cmfmax',o.cmf);save();drender()}
 function drender(){const p=dHome;if(!p){dp.style.display='none';return}load();const o=owned[hkey(p)]||{},d=o.dec||{},x=d.x||{};
  let h='<div style="font-size:12px;opacity:.85">'+tier(p)+' house \u00B7 Wallet <b>$'+funds().toLocaleString()+'</b> \u00B7 spent decorating <b>$'+(o.spent||0).toLocaleString()+'</b><br>Pick a colour to pay for the paint job. Tap the same row\u2019s \u2715 to go back to the original look for free.</div>';
- h+='<div class="tab"><button data-t="ext" class="'+(dTab==='ext'?'on':'')+'">\uD83C\uDFE0 Outside</button><button data-t="int" class="'+(dTab==='int'?'on':'')+'">\uD83D\uDECB\uFE0F Inside</button></div>';
+ h+='<div class="tab"><button data-t="ext" class="'+(dTab==='ext'?'on':'')+'">\uD83C\uDFE0 Outside</button><button data-t="int" class="'+(dTab==='int'?'on':'')+'">\uD83D\uDECB\uFE0F Inside</button><button data-t="cmf" class="'+(dTab==='cmf'?'on':'')+'">\u2B50 Comfort</button></div>';
+ if(dTab==='cmf'){h+=cmfHtml(p,o);document.getElementById('decBody').innerHTML=h;return}
  if(dTab==='int'&&!window.HIN)h+='<div class="dr" style="color:#ffd9a0">You can change the inside from here, and you will see it when you walk in.</div>';
  for(const[k,lab,b]of ROWS[dTab]){const c=dcost(p,b);h+='<div class="dr"><div class="tg"><b>'+lab+'</b><span>$'+c.toLocaleString()+' each change</span></div><div class="sw">'+PAL.map(cl=>'<i data-k="'+k+'" data-v="'+cl+'" data-b="'+b+'" style="background:'+cl+'" class="'+(String(d[k]).toLowerCase()===cl?'on':'')+'"></i>').join('')+'<input type="color" data-k="'+k+'" data-b="'+b+'" value="'+(okc(d[k])?d[k]:'#cccccc')+'" title="Any colour"><i data-k="'+k+'" data-v="" style="background:#0000;text-align:center;line-height:22px;font-size:14px;color:#fff">\u2715</i></div></div>'}
  h+='<div class="dr"><b>Extras</b>';for(const[k,lab,b]of XTRA[dTab]){const c=dcost(p,b);h+='<div class="tg" style="margin-top:6px"><span>'+lab+(x[k]?' \u2705':'')+'</span><button data-x2="'+k+'" data-b="'+b+'">'+(x[k]?'Remove':'Buy $'+c.toLocaleString())+'</button></div>'}h+='</div>';
  document.getElementById('decBody').innerHTML=h}
 function openDec(){const p=decTarget();if(!p){say('Stand next to a house you own (or go inside it) to decorate it');return}dHome=p;drender();dp.style.display='flex'}
-dp.addEventListener('click',e=>{if(e.target===dp||e.target.closest('[data-x]')){dp.style.display='none';return}const t=e.target.closest('[data-t]');if(t){dTab=t.dataset.t;drender();return}const sw=e.target.closest('i[data-k]');if(sw){const v=sw.dataset.v;setPaint(sw.dataset.k,v===''?null:v,+sw.dataset.b||0);return}const x2=e.target.closest('[data-x2]');if(x2)toggleX(x2.dataset.x2,+x2.dataset.b||0)});
+dp.addEventListener('click',e=>{if(e.target===dp||e.target.closest('[data-x]')){dp.style.display='none';return}if(e.target.closest('[data-cmup]')){cmfUp();return}const t=e.target.closest('[data-t]');if(t){dTab=t.dataset.t;drender();return}const sw=e.target.closest('i[data-k]');if(sw){const v=sw.dataset.v;setPaint(sw.dataset.k,v===''?null:v,+sw.dataset.b||0);return}const x2=e.target.closest('[data-x2]');if(x2)toggleX(x2.dataset.x2,+x2.dataset.b||0)});
 dp.addEventListener('change',e=>{const i=e.target.closest('input[type=color]');if(i)setPaint(i.dataset.k,i.value.toLowerCase(),+i.dataset.b||0)});
 addEventListener('keydown',e=>{if(e.code==='Escape')dp.style.display='none'});
 
@@ -525,7 +534,7 @@ function start(len){if(!J||S)return;len=[240,420,720].includes(+len)?+len:SHIFT;
  const go=()=>{if(S||!J)return;if(drv||window.HIN){say('Could not start the shift. Please try again.');return}S={t:0,len:len,done:0,missed:0,tips:0,next:2,tasks:[],hold:null,brk:null,breaks:0,rest:0,tcnt:{},big:0,goal:makeGoal(len),chat:25};TK=null;pop.style.display='none';try{enterWP()}catch(e){S=null;TK=null;try{leaveWP()}catch(x){}if(window.HIN&&window.HIN.wp)window.HIN=null;say('Could not start the shift. Please try again.');return}banner('SHIFT STARTED',WP.boss.nm+' says the goal for a bonus today: '+goalTxt()+'. Do the tasks at the right stations (E). Clock out at the door.',6500);hud()};   // v118: the workplace door swings open first
  if(window.GCD&&!p._gt)GCD.gate(p,()=>{p._gt=1;try{go()}finally{p._gt=0}},{tp:1});else go()}
 function end(early){if(!S||!J)return;const tot=S.done+S.missed,perf=tot?S.done/tot:.8,frac=clamp(S.t/S.len,0,1),m=mul(),sc_=(S.len/SHIFT)*(S.len>SHIFT?1.1:1);
- const base=Math.round(PAY[J.rank]*frac*sc_*(.6+.4*perf)*m),gm=!early&&goalMet(),bonus=gm?Math.round(PAY[J.rank]*.3*sc_*m):0,pay=base+S.tips+bonus,pts=Math.round((4+perf*6)*frac*(S.len/SHIFT))+(gm?3:0);
+ const base=Math.round(PAY[J.rank]*frac*sc_*(.6+.4*perf)*m),gm=!early&&goalMet(),bonus=gm?Math.round(PAY[J.rank]*.3*sc_*m):0,pay=Math.max(1,Math.round((base+S.tips+bonus)*(window.gcPace?gcPace():1))),pts=Math.max(1,Math.round((Math.round((4+perf*6)*frac*(S.len/SHIFT))+(gm?3:0))*(window.gcPace?gcPace():1)));
  addMoney(pay);J.pts+=pts;J.shifts++;J.earned+=pay;H.shifts++;
  for(const k in S.tcnt)J.tc[k]=(J.tc[k]||0)+S.tcnt[k];J.tips+=S.tips;J.secs+=Math.floor(S.t);J.best=Math.max(J.best,pay);if(tot>=3&&!S.missed)J.perf++;if(gm)J.gm++;J.brk+=S.breaks;J.log.unshift({d:Date.now(),len:S.len,done:S.done,miss:S.missed,pay,gm:gm?1:0,early:early?1:0,r:J.rank});J.log.length=Math.min(J.log.length,8);if(gm)ae('stat','job_goal',1);try{window.gcBizShift&&gcBizShift(J.id,tot>=3&&!S.missed)}catch(e){}
  ae('stat','job_shift',1);ae('stat','job_earn',pay);if(S.done)ae('stat','job_task',S.done);if(tot>=3&&!S.missed)ae('stat','job_perfect',1);
@@ -644,7 +653,7 @@ function buildWP(){const L=LAY[J.kind],g=new THREE.Group(),HW=RW/2,HD=RD/2,fur=[
  for(const[w,h,d,x,z,c]of[[1.8,.8,1,7.2,4.7,0x8b6b4a],[.8,1.7,.8,8.3,3,0x9a9ea2],[.5,.9,.5,6.1,3.9,0x6b4a2b]]){wbox(g,w,h,d,WX+x,h/2,WZ+z,c);fur.push({x:WX+x,z:WZ+z,w,d})}
  wbox(g,.35,.08,.35,WX+7.2,.84,WZ+4.7,0xb0b0b0);wlbl(g,'BREAK ROOM',BRK[0],2.4,BRK[1]);
   let hs=0;for(const ch of J.id)hs=(hs*31+ch.charCodeAt(0))>>>0;const boss={x:WX+.5,z:WZ-5.2,nm:BN[hs%8]},c1=(hs>>3)%8,c2=(hs>>6)%8===c1?(c1+1)%8:(hs>>6)%8,co=[CN[c1],CN[c2]];
-  const ppl=(x,z,c)=>{wbox(g,.5,.8,.3,x,.85,z,c);wbox(g,.45,.5,.28,x,.25,z,0x2b2f3a);wbox(g,.3,.3,.3,x,1.4,z,0xd6a27c)};ppl(boss.x,boss.z,0x14264f);fur.push({x:boss.x,z:boss.z,w:.8,d:.8});wlbl(g,'MANAGER',.5,2.3,-5.2);ppl(WX-8,WZ-1.6,0xe8821e);fur.push({x:WX-8,z:WZ-1.6,w:.8,d:.8});ppl(WX-6.9,WZ+4.6,0x2a9a3a);fur.push({x:WX-6.9,z:WZ+4.6,w:.8,d:.8});
+  const ppl=(x,z,c)=>{standMan(g,x,z,c,{pants:0x2b2f3a},0)};ppl(boss.x,boss.z,0x14264f);fur.push({x:boss.x,z:boss.z,w:.8,d:.8});wlbl(g,'MANAGER',.5,2.3,-5.2);ppl(WX-8,WZ-1.6,0xe8821e);fur.push({x:WX-8,z:WZ-1.6,w:.8,d:.8});ppl(WX-6.9,WZ+4.6,0x2a9a3a);fur.push({x:WX-6.9,z:WZ+4.6,w:.8,d:.8});
  g.add(gcAmb());
  for(const[lx,lz]of[[-4,-2],[4,-2],[-4,2.5],[4,2.5]]){const l=new THREE.PointLight(0xc4cbd2,.22,12);l.position.set(WX+lx,3,WZ+lz);g.add(l);wbox(g,.8,.06,.8,WX+lx,RH-.03,WZ+lz,0x777e85,0x15191e)}
  wlbl(g,J.name.slice(0,22),0,2.8,-HD+.3);wlbl(g,'EXIT  \u25BC',0,2.9,HD-.3);

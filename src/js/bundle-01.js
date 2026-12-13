@@ -138,14 +138,14 @@ const hs=id=>{let h=Math.imul((id%2147483647)|0,0x9E3779B1);h^=h>>>15;h=Math.imu
 const WALL=[[.86,.82,.72],[.92,.9,.85],[.75,.62,.5],[.62,.42,.34],[.7,.72,.76],[.82,.76,.6],[.55,.58,.62],[.9,.86,.78]];
 const ROOF=[[.35,.3,.28],[.28,.3,.34],[.45,.32,.27],[.22,.22,.24]];
 // ---------- GEO CACHE: raw Overpass result per global tile. Memory LRU + IndexedDB (30 days) => revisiting an area never re-downloads ----------
-const CVER='v4',CTTL=30*864e5,rawC=new Map(),inflight=new Map();let idbP=null;
+const CVER='v5',CTTL=30*864e5,rawC=new Map(),inflight=new Map();let idbP=null;
 const idbOpen=()=>idbP||(idbP=new Promise(res=>{try{const q=indexedDB.open('zgeo',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);q.onblocked=()=>res(null)}catch(e){res(null)}}));
 const rawSet=(k,e)=>{rawC.delete(k);rawC.set(k,e);if(rawC.size>12)rawC.delete(rawC.keys().next().value)};
 async function cGet(k){if(rawC.has(k)){const v=rawC.get(k);rawSet(k,v);return v}const db=await idbOpen();if(!db)return null;
 return new Promise(res=>{try{const q=db.transaction('c').objectStore('c').get(k);q.onsuccess=()=>{const v=q.result;if(v&&Date.now()-v.t<CTTL){rawSet(k,v.e);res(v.e)}else res(null)};q.onerror=()=>res(null)}catch(e){res(null)}})}
 function cPut(k,e){rawSet(k,e);idbOpen().then(db=>{if(db)try{db.transaction('c','readwrite').objectStore('c').put({t:Date.now(),e},k)}catch(x){}})}
 // ONE query per tile fetches every feature category together (global [bbox:] keeps the URL short)
-const SEL=['way["building"]','rel["building"]','way["natural"="water"]','rel["natural"="water"]','way["landuse"="reservoir"]','way["waterway"="riverbank"]','way["waterway"~"^(river|stream|canal|drain|ditch)$"]','way["leisure"="swimming_pool"]','way["leisure"~"^(park|garden|playground|pitch|recreation_ground|golf_course|nature_reserve)$"]','rel["leisure"~"^(park|garden|nature_reserve)$"]','node["leisure"="playground"]',
+const SEL=['way["amenity"="parking"]','rel["amenity"="parking"]','way["building"]','rel["building"]','way["natural"="water"]','rel["natural"="water"]','way["landuse"="reservoir"]','way["waterway"="riverbank"]','way["waterway"~"^(river|stream|canal|drain|ditch)$"]','way["leisure"="swimming_pool"]','way["leisure"~"^(park|garden|playground|pitch|recreation_ground|golf_course|nature_reserve)$"]','rel["leisure"~"^(park|garden|nature_reserve)$"]','node["leisure"="playground"]',
 'way["landuse"~"^(grass|forest|cemetery|recreation_ground|village_green|orchard|vineyard|meadow|military|industrial|retail)$"]','rel["landuse"="forest"]',
 'way["natural"~"^(wood|scrub|grassland|heath|wetland|sand|beach|desert|bare_rock|scree|shingle|tree_row)$"]','rel["natural"~"^(wood|scrub|grassland|heath|wetland|sand|beach|bare_rock|scree)$"]','node["natural"~"^(tree|rock|stone)$"]',
 'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|pedestrian|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]','way["barrier"~"^(fence|wall|hedge|retaining_wall)$"]','node["highway"~"^(street_lamp|traffic_signals|stop)$"]','node["railway"="level_crossing"]',
@@ -173,7 +173,7 @@ function parseH(v){if(v==null)return NaN;v=String(v).trim().toLowerCase();let m=
 function bizKey(t){const a=t.amenity||'',s=t.shop||'',b=t.building||'',u=t.landuse||'';
 if(a==='fuel')return'fuel';if(s==='convenience'||s==='kiosk')return'conv';
 if(/^(supermarket|greengrocer|grocery)$/.test(s)||a==='marketplace'||b==='supermarket')return'groc';
-if(a==='fast_food')return'fast';if(/^(restaurant|bar|pub|food_court)$/.test(a))return'food';
+if(a==='fast_food')return'fast';if(a==='cafe')return'coffee';if(/^(restaurant|bar|pub|food_court)$/.test(a))return'food';
 if(s==='mall'||s==='department_store')return'mall';if(/^(hardware|doityourself|trade)$/.test(s))return'hard';
 if(a==='pharmacy'||s==='chemist')return'pharm';if(a==='bank')return'bank';
 if(a==='hospital'||b==='hospital')return'hosp';if(/^(clinic|doctors|dentist)$/.test(a))return'clin';
@@ -356,10 +356,10 @@ const FC=(s,d,y0,y1,r0,r1,c,sg)=>{const p=F(s,d);if(onRd(p[0],p[1],.5))return;cy
 const RB=(dx,dz,y,sx,sy,sz,c)=>box(cx+dx,y,cz+dz,sx,sy,sz,c,yaw);                                      // box on the roof around centre
 const signCol=lb[3]||[.2,.35,.55],white=[.93,.93,.9],dark=[.14,.16,.18],metal=[.5,.52,.55],green=[.18,.45,.22],red=[.82,.14,.1],glass=[.2,.36,.5],asph=[.2,.2,.22],yel=[.95,.8,.15],blue=[.15,.3,.7],tire=[.1,.1,.11];
 const fw=Math.min(fl*.46,20);
-const car=(s,d,c,yw)=>{const p=F(s,d),r=yaw+(yw||0);if(onRd(p[0],p[1],1.5))return;box(p[0],.3,p[1],4.2,.75,1.9,c,r);box(p[0],1.05,p[1],2.3,.6,1.75,[.5,.65,.78],r)};
-const truck=(s,d,c,cab,yw)=>{const p=F(s,d),r=yaw+(yw||0),ca=Math.cos(r),sa=Math.sin(r);if(onRd(p[0],p[1],2)||onRd(p[0]+ca*4,p[1]+sa*4,1.5))return;box(p[0],.45,p[1],6,2.6,2.3,c,r);box(p[0]+ca*3.9,.45,p[1]+sa*3.9,1.8,1.8,2.2,cab,r);box(p[0]+ca*4.1,1.5,p[1]+sa*4.1,.5,.7,2.0,[.55,.7,.8],r)};
-const vbus=(s,d,c)=>{const p=F(s,d);if(onRd(p[0],p[1],5))return;box(p[0],.5,p[1],9,2.5,2.4,c,yaw);for(let j=-3;j<=3;j++){const q=F(s+j*1.15,d+1.22);box(q[0],1.5,q[1],.8,.7,.05,[.2,.3,.4],yaw)}box(p[0],3.0,p[1],8.8,.1,2.3,[.25,.25,.25],yaw)};
-const lot=(s0,s1,d0,d1,n_)=>{const sw=s1-s0,dd=d1-d0,p=F((s0+s1)/2,(d0+d1)/2);for(const [ss,dq] of[[s0,d0],[s1,d0],[s0,d1],[s1,d1],[(s0+s1)/2,d0],[(s0+s1)/2,d1]]){const q=F(ss,dq);if(onRd(q[0],q[1],.8))return}box(p[0],0,p[1],sw,.07,dd,asph,yaw);for(let k=0;k<=n_;k++){const q=F(s0+sw*k/n_,(d0+d1)/2);box(q[0],.07,q[1],.12,.02,dd*.7,white,yaw)}};
+const car=(s,d,c,yw)=>{const p=F(s,d),r=yaw+(yw||0);if(onRd(p[0],p[1],1.5)||inLot(p[0],p[1]))return;box(p[0],.3,p[1],4.2,.75,1.9,c,r);box(p[0],1.05,p[1],2.3,.6,1.75,[.5,.65,.78],r)};
+const truck=(s,d,c,cab,yw)=>{const p=F(s,d),r=yaw+(yw||0),ca=Math.cos(r),sa=Math.sin(r);if(onRd(p[0],p[1],2)||onRd(p[0]+ca*4,p[1]+sa*4,1.5)||inLot(p[0],p[1]))return;box(p[0],.45,p[1],6,2.6,2.3,c,r);box(p[0]+ca*3.9,.45,p[1]+sa*3.9,1.8,1.8,2.2,cab,r);box(p[0]+ca*4.1,1.5,p[1]+sa*4.1,.5,.7,2.0,[.55,.7,.8],r)};
+const vbus=(s,d,c)=>{const p=F(s,d);if(onRd(p[0],p[1],5)||inLot(p[0],p[1]))return;box(p[0],.5,p[1],9,2.5,2.4,c,yaw);for(let j=-3;j<=3;j++){const q=F(s+j*1.15,d+1.22);box(q[0],1.5,q[1],.8,.7,.05,[.2,.3,.4],yaw)}box(p[0],3.0,p[1],8.8,.1,2.3,[.25,.25,.25],yaw)};
+const lot=(s0,s1,d0,d1,n_)=>{const sw=s1-s0,dd=d1-d0,p=F((s0+s1)/2,(d0+d1)/2);for(const [ss,dq] of[[s0,d0],[s1,d0],[s0,d1],[s1,d1],[(s0+s1)/2,d0],[(s0+s1)/2,d1]]){const q=F(ss,dq);if(onRd(q[0],q[1],.8)||inLot(q[0],q[1]))return}if(inLot(p[0],p[1]))return;box(p[0],0,p[1],sw,.07,dd,asph,yaw);for(let k=0;k<=n_;k++){const q=F(s0+sw*k/n_,(d0+d1)/2);box(q[0],.07,q[1],.12,.02,dd*.7,white,yaw)}};
 const cars=(s0,d,k,sp)=>{const cc=[[.7,.12,.1],[.15,.25,.6],[.85,.85,.85],[.15,.15,.17],[.55,.55,.58],[.2,.45,.3]];for(let j=0;j<k;j++)if(hs(id+j*7)>.35)car(s0+j*sp,d,cc[Math.floor(hs(id+j*3)*6)],1.5708)};
 const awning=(c,c2,hh,dp)=>{hh=hh||3.1;dp=dp||1.5;const sw=fw*2*.85;for(let k=0;k<8;k++){FB(-sw/2+(k+.5)*sw/8,dp/2,hh,sw/8,.12,dp,k%2?c2:c)}};
 const store=(c,c2,dr)=>{if(pl.fd&&fw*.9>1.2){FQ(-fw*.9,-.8,.5,2.7,glass);FQ(.8,fw*.9,.5,2.7,glass);FQ(-.75,.75,0,2.4,dark,.09)}else{FQ(-fw*.9,fw*.9,.5,2.7,glass);FQ(-.9,.9,0,2.4,dark,.09)}if(c)awning(c,c2||white)};
@@ -464,6 +464,9 @@ if(bk==='church'&&ar<10000){const sd=F(fl*.3,3);}
 }
 YO=0;gridAdd(pl);ch.polys.push(pl)}
 let nbc=0;const wp=[],WY=.08;ch.wpolys=[];
+// v244: where the map has a real parking lot (112-parking.js), the made-up forecourt asphalt and parked vehicles beside buildings are left out
+const PLOTS=[];for(const el of els){const t=el.tags;if(!t||t.amenity!=='parking'||t.building||/underground|multi-storey|rooftop|street_side|lane/.test(t.parking||''))continue;for(const g of el.geometry?[el.geometry]:(el.members||[]).filter(m=>m.role==='outer'&&m.geometry).map(m=>m.geometry))if(g.length>3){const q=g.map(p=>[lx(p.lon),lz(p.lat)]);PLOTS.push({pts:q.flat()})}}
+const inLot=(x,z)=>!!window.gcParking&&PLOTS.some(p=>inPoly(p,x,z));
 const loc=q=>[lx(q.lon),lz(q.lat)],bx=a=>({pts:a.flat(),x0:Math.min(...a.map(q=>q[0])),x1:Math.max(...a.map(q=>q[0])),z0:Math.min(...a.map(q=>q[1])),z1:Math.max(...a.map(q=>q[1]))});
 const ring=g=>{const a=g.map(loc);if(a.length>1&&a[0][0]===a[a.length-1][0]&&a[0][1]===a[a.length-1][1])a.pop();return a};
 function wPoly(outer,holes){const o=ring(outer);if(o.length<3)return;const hh=holes.map(ring).filter(a=>a.length>=3),all=o.concat(...hh);
@@ -544,7 +547,7 @@ for(const el of els){const t=el.tags;if(!t||t.building)continue;const k=bizKey(t
 if(el.type==='node'){if(el.lat!==undefined){const q=loc({lat:el.lat,lon:el.lon});PN.push({x:q[0],z:q[1],k,n:t.name});if(inCh(q[0],q[1])){if(k==='church'&&ch.churches.length<100)ch.churches.push({x:q[0],z:q[1],name:t.name||'Local church'});if(ch.pois.length<400)ch.pois.push([q[0],q[1],BZ[k][0],t.name||''])}}}
 else if(el.type==='way'&&el.geometry&&el.geometry.length>3){const a=ring(el.geometry);if(a.length>=3){const b=bx(a);b.k=k;b.name=t.name||'';PA.push(b)}}}
 for(const a of PA)if(a.k==='church'&&ch.churches.length<100){const x=(a.x0+a.x1)/2,z=(a.z0+a.z1)/2;if(inCh(x,z)&&!ch.churches.some(q=>Math.hypot(q.x-x,q.z-z)<12))ch.churches.push({x,z,name:a.name||'Local church'});}
-const RIP=[],LN=[],CAN=[],RD=[];
+const RIP=[],LN=[],CAN=[],RD=[],PK=[];
 // ---- road lookup: every drivable road is known BEFORE anything else is placed, so props never land on asphalt ----
 const RSEG=new Map(),RCS=16,rk=(a,b)=>a+','+b;ch.RS=RSEG;
 for(const el of els){const t=el.tags||{};if(el.type!=='way'||!t.highway||!ROADW[t.highway]||!el.geometry||el.geometry.length<2)continue;if(t.tunnel&&t.tunnel!=='no'&&t.tunnel!=='building_passage')continue;
@@ -562,6 +565,8 @@ if(isN&&el.lat!==undefined)c0=loc({lat:el.lat,lon:el.lon});else if(g&&g.length){
 if(el.type==='way'&&t.highway&&ROADW[t.highway]){if(g&&g.length>1)RD.push([g,t]);continue}
 else if(el.type==='way'&&t.aeroway==='runway'&&g&&g.length>1){const pts=g.map(q=>loc({lat:q.lat,lon:q.lon}));let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);const a=pts[0],b=pts[pts.length-1],cx=pts.reduce((v,q)=>v+q[0],0)/pts.length,cz=pts.reduce((v,q)=>v+q[1],0)/pts.length;if(len>250&&inCh(cx,cz)&&ch.airports.length<20)ch.airports.push({x1:a[0],z1:a[1],x2:b[0],z2:b[1],x:cx,z:cz,length:len,width:Math.max(18,Math.min(100,parseFloat(t.width)||35)),name:t.ref||t.name||'Airport runway'});continue}
 if(t.building){if(++nbc>2500)continue;if(el.type==='way')add(el.geometry,el.id,t);else if(el.type==='relation'&&el.members)el.members.forEach((m,i)=>{if(m.role==='outer'&&m.geometry)add(m.geometry,el.id+i*131,t)})}
+else if(t.amenity==='parking'&&!/underground|multi-storey|rooftop|street_side|lane/.test(t.parking||'')){ // v244 lots (112-parking.js)
+(el.type==='way'&&g&&g.length>3?[g]:el.type==='relation'&&el.members?stitch(el.members.filter(m=>m.role==='outer'&&m.geometry).map(m=>m.geometry)):[]).forEach(o=>{const a=ring(o);if(a.length>=3){NOT.push({pts:a.flat()});PK.push({a,t,id:el.id})}})}
 else if(t.amenity==='fountain'||t.water==='fountain'){if(c0&&inCh(c0[0],c0[1])&&!onRd(c0[0],c0[1],2)){const rg=!isN&&g&&g.length>3?ring(g):null;fountain(c0[0],c0[1],rg&&rg.length>=3?rg:null)}}
 else if(t.natural==='water'||t.landuse==='reservoir'||t.waterway==='riverbank'||t.leisure==='swimming_pool'){
 if(el.type==='way'&&el.geometry)wPoly(el.geometry,[]);
@@ -629,6 +634,7 @@ let nseg=0;LN.forEach(([g,ty])=>{const p=g.map(loc);
 for(let k=0;k<p.length-1;k++){const a=p[k],b=p[k+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.3)continue;
 if(ty===0||ty==='hedge'){const st=ty===0?7:1.8;for(let s=.5;s<l;s+=st){const x=a[0]+dx*s/l,z=a[1]+dz*s/l;if(inCh(x,z)&&!hit(x,z))ty===0?tree(x,z,Math.floor(x*3)*7919+Math.floor(z*3),sp({},Math.floor(x*3)+Math.floor(z*3))):tree(x,z,Math.floor(x*7)*7919+Math.floor(z*7),'shrub',1.15)}}
 else{const mxp=(a[0]+b[0])/2,mzp=(a[1]+b[1])/2;if(inCh(mxp,mzp)&&!onRd(mxp,mzp,1)&&nseg++<900){const hg=ty==='fence'?1.8:ty==='wall'?2.2:2.6,cl=ty==='fence'?C.fgr:C.stone;wallSeg(a,b,hg,cl);solidSeg(a,b,.3)}}}});
+if(window.gcParking){try{gcParking.build(ch,PK,{quad,tri,box,cyl,onRd,hit,inWater,inCh,solid,solidSeg,hs,segNear,setY:v=>{YO=v},clip:a=>clipR(a,ch.x0,ch.z0,ch.x1,ch.z1)})}catch(e){console.error('[parking]',e)}YO=0}
 buildRoads(RD,loc,inCh,ch);
 CAN.forEach(c=>{if(!hit(c[0],c[1])&&!onRd(c[0],c[1],7)&&!onRd(c[0]+5,c[1]+3,1)&&!onRd(c[0]-5,c[1]-3,1))canopy(c[0],c[1])});
 // build one LOD (high/low detail) of instanced meshes per ~100 m cell: frustum culling + distance LOD stay cheap

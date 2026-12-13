@@ -5,6 +5,10 @@ Pick items when there's time, and move finished ones to `docs/DONE_ARCHIVE.md` (
 
 > **AI agents:** if you were just handed this project, start coding the next update from this list right away (see the first section of `DEVELOPMENT_NOTES.md`) and send new files plus instructions on what changed at every 25% of completion.
 
+## People polish (idea after v245)
+
+- [ ] **Walking pedestrians**: street pedestrians are one merged mesh (no swinging legs or arms). Give the closest few a simple walk cycle with `gcBody.make` figures, and swap back to the merged mesh when they are far away.
+
 ## Police chase update (requested v196, built in two halves)
 
 - [x] **Half 1 (v196)**: sports car (x2.3 top speed, x2.1 accel) and sport bike (x1.9) are much faster; automatic transmission removed (gears are always manual); chasing cops rubber-band up to 34 / 44 / 56 / 66 m/s by heat; a long chase adds a star every 40 s (max 4) with an evading fine; PIT maneuver (spin-out, or a roll at speed); fines climb with your record (x(1 + 0.3 per point), ticket +1, arrest +2, fades 1 point every 3 real days). Code: `src/js/90-police-chase-plus.js`.
@@ -14,6 +18,24 @@ Pick items when there's time, and move finished ones to `docs/DONE_ARCHIVE.md` (
 
 ## Requested for next updates (owner, v201)
 
+> v244: Parking lots (`112-parking.js`, hook in `buildChunk`; geo cache CVER is now v5). Parking code must use `gcHitNoSolids`, not `hit`, or a rebuilt tile drops the bays its own parked cars sat in. `inLot` in bundle-01 hides made-up forecourts and parked vehicles inside mapped lots.
+> v243: Restaurants remember your last order per chain (`gc_rusual_<id>`, Order your usual button in `111-restaurants.js`).
+> v242: Service Saturday achievement (`gcWeekday` in the calendar block, hook in `gcRegPay`).
+> v241: Weekday bonuses in the calendar block (22-calendar in bundle-05): Saturday pay +15% (`gcRewardMul`), Wednesday church turnout +10% (`gcChurchMul`). Weekly mission board still to do.
+> v240: Gift bags, food boxes and Easter baskets as Inventory items (`gcGiftUse`, GK table in bundle-13; used first by seasonal missions, $3 payback). Inventory item list is now done.
+> v239: Tract mission uses your own tracts (`gcTractUse` in bundle-13, hook in bundle-03), $2 pay-back each. Still to do: gift bags and food boxes as Inventory items.
+> v238: Kids Meal added to every restaurant menu except coffee and donut (`menuOf` and `KIND.kids` in `111-restaurants.js`). Ideas left: drive-through lanes, delivery apps, NPC staff walking, a kid at the table to treat.
+> v237: Restaurant daily coupon (`gc_rcoupon_<id>`, 10-25%, once a day) and Pay it forward ($5 extra) in `111-restaurants.js`. Ideas left: drive-through lanes for cars, kids meals, delivery apps, NPC staff walking.
+> v236: Endless home comfort (Decorate > Comfort in 22-houses, `window.gcRestedMul` read in 33-needs): level cost x1.45, benefit diminishing (`dmc`), sleeping in the house gives Well Rested. Ideas: more rooms, a cook-at-home bonus, guest beds.
+> v235: Endless tires (`dmT`, `mulT`, `needT` in `109-tires.js`; tiers up to 100, effects diminish after 3, tag for other players clamps at 3). Still to do for endless: houses (prices, decorations), more Garage vehicle looks past tier 3.
+> v234: Endless Garage (levels and upgrade tiers, `dmG` in 16-garage inside bundle-04: diminishing past 10) and no business limit (price x1.15 per business after the fifth, chain bonus `.05*dm(n-1,.85)` in bundle-10). Still to do for endless: tires, houses.
+> v233: Restaurants (`111-restaurants.js`): ~49 chains matched by real map name (CH table), counter style (order, pick up, carry tray, sit, eat) and sit-down style (sit, order, tip, served), take away to the pack (`rk_*` items via `gcAddItems` in 27), combo deal, grace, bin. Cafes now map to `coffee` (bizKey in 04). Ideas: drive-through lanes for cars, chain restaurants spawned where the map has only a point and no building, jobs inside these interiors, delivery apps, kids meals, daily coupons, NPC staff walking.
+> v232: Business has no caps (53-business in bundle-10): upgrades, staff and levels are endless with rising costs (dm/th/upCap helpers) and shrinking gains, income x0.7. Still to do: the same endless, diminishing upgrades for the Garage vehicle levels and upgrades, tires, houses, and the 6-business limit.
+> v231: Game pace (`110-game-pace.js`, window.gcPace / gcRealism): Realistic (x0.5, default), Long haul (x0.25), Quick (x1). Scales vehicle XP, job rank points and pay, gym strength and speed XP, business income and mission pay (gcRewardMul). Fuel use follows speed. Still to do for pace and realism: achievement cash and tiers, church growth, hunger and sleep realism, skill XP in fishing/hunting/photo, braking and reaction realism, house and car prices vs income, realistic travel times.
+> v230: Tire warning light (`#tireLight`, `109-tires.js`). Still to do: tow after a blowout, tire shop at dealerships.
+> v228: Air pump row in the gas station panel ($1, `gcTireAirRow` / `gcTireAirFill` in `109-tires.js`). Still to do: a tire pressure light on the dash, tow after a blowout, tire shop at dealerships.
+> v227: Tire pressure (`109-tires.js`): leaks with distance, low pressure hurts grip, wear and flats, AIR UP in Garage > Tires, spike strips drop it. Ideas: air pumps at gas stations, a tire pressure light on the dash, tow after a blowout, tire shop at dealerships.
+> v226: Winter tires (3rd set, tiers 1-3), tire wear on every set with a wear bar and REPLACE in Garage > Tires, spike strips hurt slicks more (`gcTireSpike` hook in `91-police-roadblocks-air.js`), all in `109-tires.js`. Ideas: a tire shop at dealerships and repair shops, tire pressure, tow after a blowout, wear shown on the wheels, studded tires for ice.
 > v225: Tires and weather (`109-tires.js`): slicks lose grip in rain and snow, off-road tires hold it; flat tires in the breakdown roll depend on your tires (`gcTireFlatMul`, hook in `38-flat-tire-overheating.js`). Ideas: real winter tires, tire wear, a tire shop at dealerships, spike strips hurting slicks more.
 > v224: Same vehicle look for everyone in multiplayer: `GARAGE.lookKey` (model, trim, light, stripe, flags, tire tag) is sent with each driven and parked vehicle next to `pc`; `GARAGE.lookRemote` + `gcApplyModel` + `gcTireLook` paint the copy the same way. Model change = rebuild, look change = repaint in place. Ideas: NPC and cop cars use the same models.
 > v223: Tires (Garage > Tires, `109-tires.js`): off-road and slick tire sets per vehicle type (car, motorcycle, bicycle, scooter), 3 tiers each, hooks in `gcOffRoad`. Ideas: winter tires, tire wear, tire shop at dealerships.
@@ -24,7 +46,7 @@ Pick items when there's time, and move finished ones to `docs/DONE_ARCHIVE.md` (
 - [x] **Jail, prison and solitary confinement by crime (v206)**: the punishment depends on what you did. Small things (tickets, evading briefly) = a short stay in a county jail cell; serious or repeated crimes (high heat, hitting police, escaping) = prison with a longer sentence; the worst, or escaping again, = solitary confinement (small dark cell, no chaplain visits, longer clock, very little to do). You are always taken to the **nearest jail** on the map (fall back to the pop-up station if none is mapped). Keep the existing rules: turning yourself in, the chaplain and serving your time stay the easier road. Show a short, kind line on the arrest screen about second chances.
   - [x] **Friends can bail you out (v206)** (multiplayer): a friend gets a "your friend is in jail" message and can pay bail from their wallet or debit card; you walk out at the jail door.
   - [x] **Friends can help you escape (v206)**: a friend can bring a tool, dig with you or distract the guards. If the escape is caught, **both of you go to jail** (the helper gets their own sentence at the same jail). Escaping still puts you at a high wanted level.
-- [ ] **Better parking lots**: painted bays, rows and aisles, entry and exit lanes, handicap spaces, lights, curbs and islands, parked NPC cars in the bays, parking at stores, churches and the dealership, and a way to park and leave your vehicle neatly (maybe a small fee in paid lots).
+- [~] **Better parking lots** (v244, `112-parking.js`: mapped `amenity=parking` lots with painted bays, aisles, curbs, islands, lamps, entry arrows, parked cars, blue bays with a ticket, paid lots, Park here button). Still to do: check real lots with live map data and on hills; follow the map's own aisle direction; parking for places with no mapped lot (and the pop-up dealership lot); NPC cars that drive in and out.
 
 ## Fitness: treadmill, strength and arm wrestling (requested v201)
 

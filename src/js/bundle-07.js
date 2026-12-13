@@ -150,9 +150,7 @@ const S=(g,w,h,d,x,z,c)=>{B(g,w,h,d,x,h/2,z,c);FU.push({x:JX+x,z:JZ+z,w,d})};
 const stn=(x,z,k,l)=>ST.push({x:JX+x,z:JZ+z,k,l});
 function sign(g,t,x,y,z,w,col,ry){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c=cv.getContext('2d');c.fillStyle=col;c.fillRect(0,0,512,96);c.strokeStyle='#fff';c.lineWidth=5;c.strokeRect(4,4,504,88);c.fillStyle='#fff';c.font='bold 50px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,256,50);
  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*96/512),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(JX+x,y,JZ+z);m.rotation.y=ry||0;g.add(m)}
-function person(g,x,z,c,hat){const p=new THREE.Group(),m=(w,h,d,px,py,pz,col)=>{const q=new THREE.Mesh(geo(w,h,d),mt(col));q.position.set(px,py,pz);p.add(q)};
- m(.5,.8,.3,0,.8,0,c);m(.18,.7,.2,-.14,.35,0,0x2b2f3a);m(.18,.7,.2,.14,.35,0,0x2b2f3a);m(.15,.6,.15,-.33,.85,0,c);m(.15,.6,.15,.33,.85,0,c);m(.3,.3,.3,0,1.4,0,0xd6a27c);
- if(hat){m(.36,.1,.36,0,1.62,0,0x14264f);m(.12,.12,.04,.12,1.0,.17,0xf2c14e)}p.position.set(JX+x,0,JZ+z);g.add(p);return p}
+function person(g,x,z,c,hat){const p=man(c,{pants:0x2b2f3a,cap:hat?0x14264f:0});p.scale.setScalar(.72);p.position.set(JX+x,0,JZ+z);g.add(p);return p}
 const guard=(g,x,z,pts)=>{const p=person(g,x,z,0x1f3f7a,1);if(pts)GD.push({m:p,pts:pts.map(a=>[JX+a[0],JZ+a[1]]),i:0})};
 function build(){if(tier==='solo')buildSolo();else buildMain()}
 function buildSolo(){FU.length=0;ST.length=0;GD.length=0;try{window.gcSoloReset&&gcSoloReset()}catch(e){}sp={door:0,key:0,pow:0,fails:0,cool:0};
@@ -297,7 +295,7 @@ setInterval(()=>{if(!room){bt.style.display='none';return}const l=end-Date.now()
  let b=null,bd=2.4;for(const s of ST){const d=Math.hypot(P.position.x-s.x,P.position.z-s.z);if(d<bd){bd=d;b=s}}if(!b&&tier!=='solo')for(const o of GD){const d=Math.hypot(P.position.x-o.m.position.x,P.position.z-o.m.position.z);if(d<1.8){b={k:'keycard',l:'🗝️ LIFT KEYCARD · E',g:o,x:o.m.position.x,z:o.m.position.z};break}}cur=b;
  if(b){bt.style.display='block';bt.textContent=b.k==='door'?(l<=0?'🔓 GET RELEASED · E':'🚪 PAY BAIL $'+bf(l)+' · E'):(b.k==='dig'&&jb.digs>=NEED?'🕳️ CRAWL THROUGH THE TUNNEL · E':b.l)}else bt.style.display='none';
  if(l<=0&&!cd.done){cd.done=1;sy('✅ Sentence served! Walk to the front door and press E to be released.')}},250);
-setInterval(()=>{if(!room)return;for(const o of GD){const t=o.pts[o.i],p=o.m.position,dx=t[0]-p.x,dz=t[1]-p.z,d=Math.hypot(dx,dz);if(d<.3)o.i=(o.i+1)%o.pts.length;else{p.x+=dx/d*.09;p.z+=dz/d*.09;o.m.rotation.y=Math.atan2(dx,dz)}}},60);
+setInterval(()=>{if(!room)return;for(const o of GD){const t=o.pts[o.i],p=o.m.position,dx=t[0]-p.x,dz=t[1]-p.z,d=Math.hypot(dx,dz);if(d<.3)o.i=(o.i+1)%o.pts.length;else{p.x+=dx/d*.09;p.z+=dz/d*.09;o.m.rotation.y=Math.atan2(dx,dz);try{walk(o.m,performance.now()/170,.5)}catch(e){}}}},60);
 window.gcJailGo=(lvl,paid,reason,opt)=>{try{const N=window.gcNPC,pr=Math.max(0,Math.min(4,((N&&N.POL&&N.POL.prior)||1)-1));let secs=Math.max(60,Math.min(600,[60,180,330][Math.max(0,Math.min(2,lvl-1))]+60*pr)),tr='county',pl=null;
   if(window.gcJailPlan){pl=gcJailPlan(lvl,reason,opt||{});if(pl){secs=pl.secs;tr=pl.tier}}cd={};enter(secs,reason||'Reckless driving',paid,tr,pl);return !!room}catch(e){return false}};
 (function rj(){const sm=document.getElementById('startMenu');if(sm&&sm.style.display!=='none'){setTimeout(rj,1000);return}setTimeout(()=>{try{const j=JSON.parse(localStorage.getItem('gc_jail')||'null');if(j&&j.end>Date.now()&&!room&&!window.HIN&&typeof P!=='undefined'){setTier(j.tier);build();end=j.end;why=j.why;st={x:j.x,z:j.z,yaw:j.yaw};window.HIN={blk,cam:camc,jail:1};P.position.set(JX,0,JZ+(tier==='solo'?-9.8:HD-1.8));yaw=Math.PI;pitch=0;ev('resume',tier);sy('⛓️ You are still serving your sentence.')}else if(j)localStorage.removeItem('gc_jail')}catch(e){}},1500)})();

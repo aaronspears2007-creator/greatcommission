@@ -16,20 +16,11 @@ fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&accept-la
 const parts=[a.neighbourhood||a.suburb||a.hamlet||a.village||a.town||a.city||a.county,a.state||a.country].filter((v,i,arr)=>v&&arr.indexOf(v)===i);
 placeName=parts.join(', ')||(d.display_name||'').split(',').slice(0,2).join(',')||'Unknown';placeCC=(a.country_code||'').toLowerCase()}).catch(()=>{})}
 const mini=document.getElementById('mini'),mc=mini.getContext('2d'),WIN=1200;
-function man(color){const g=new THREE.Group();
-const shirt=new THREE.MeshLambertMaterial({color:color??0x4aa3ff}),skin=new THREE.MeshLambertMaterial({color:0xd6a27c}),pants=new THREE.MeshLambertMaterial({color:0x26364f}),hair=new THREE.MeshLambertMaterial({color:0x34251d});
-const b=new THREE.Mesh(new THREE.CylinderGeometry(.32,.29,1,10),shirt);b.position.y=1.3;g.add(b);
-const h=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),skin);h.position.y=2.05;g.add(h);
-const cap=new THREE.Mesh(new THREE.SphereGeometry(.305,12,8,0,Math.PI*2,0,Math.PI*.48),hair);cap.position.y=2.12;g.add(cap);
-const limb=(x,y,l,mat,r=.1)=>{const p=new THREE.Group();p.position.set(x,y,0);const e=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,7),mat);e.position.y=-l/2;p.add(e);g.add(p);return p};
-g.aL=limb(-.38,1.75,.9,shirt);g.aR=limb(.38,1.75,.9,shirt);g.lL=limb(-.15,.8,.8,pants,.13);g.lR=limb(.15,.8,.8,pants,.13);
-const shoeM=new THREE.MeshLambertMaterial({color:0x1b1b1f}),eyeM=new THREE.MeshBasicMaterial({color:0x151515});
-[g.aL,g.aR].forEach(a=>{const hd=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),skin);hd.position.y=-.92;a.add(hd)});
-[g.lL,g.lR].forEach(l=>{const sh=new THREE.Mesh(new THREE.BoxGeometry(.24,.12,.4),shoeM);sh.position.set(0,-.78,.07);l.add(sh)});
-[-.1,.1].forEach(ex=>{const e=new THREE.Mesh(new THREE.BoxGeometry(.06,.07,.03),eyeM);e.position.set(ex,2.08,.29);g.add(e)});
-const belt=new THREE.Mesh(new THREE.CylinderGeometry(.325,.325,.08,10),new THREE.MeshLambertMaterial({color:0x2a1d12}));belt.position.y=.86;g.add(belt);
-g.mat=shirt;g.skinMat=skin;g.pantsMat=pants;g.hairMat=hair;g.userData.parts={shirt:b,head:h,hair:cap};return g}
-function killMan(g){sc.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose()});if(g.mat)g.mat.dispose()}
+// v245: every person is built by the one shared body in 00b-human-body.js (same shape for everybody; only clothes and colours differ). opt = {pants, skin, hair, shoe, cap}
+function man(color,opt){return gcBody.make(color,opt)}
+// v245: stand a person on the ground inside a building group (cashiers, tellers, guards, managers) at the same size as the player and NPCs
+function standMan(g,x,z,color,opt,yaw){const m=man(color,opt);m.scale.setScalar(.72);m.position.set(x,0,z);m.rotation.y=yaw||0;g.add(m);return m}
+function killMan(g){sc.remove(g);g.traverse(o=>{if(o.material&&o.material.dispose)o.material.dispose()})}
 function walk(g,t,a){const s=Math.sin(t)*a;g.lL.rotation.x=s;g.lR.rotation.x=-s;if(!g.zom){g.aL.rotation.x=-s;g.aR.rotation.x=s}}
 const $=id=>document.getElementById(id);
 const P=man(0x4aa3ff);const CS=.72;P.scale.setScalar(CS);P.visible=false;sc.add(P);
@@ -305,14 +296,14 @@ for(const k in MN)F.push(['m'+k,'Missions',MN[k][0],'mis_'+k,1,200,17,'n','Compl
 ['lang','World','Polyglot','langs',[1,2,3,5,8,10,15,20,25],0,0,'n','Greet locals in {} different countries'],
 ['gwall','Wonders','Wall Walker','gw_reach',[100,300,600],0,0,'m','Reach {} along the Great Wall from its middle'],
 ['siq','Wonders','Siq Explorer','petra_siq',[25,100,200,300],0,0,'m','Walk {} into the winding gorge at Petra'],
-['gup','Garage','Gearhead','garage_up',[1,5,10,25,50,100],0,0,'n','Buy {} vehicle performance upgrades'],
+['gup','Garage','Gearhead','garage_up',[1,5,10,25,50,100,250,500],0,0,'n','Buy {} vehicle performance upgrades'],
 ['gpaint','Garage','Custom Shop','garage_paint',[1,5,10,25,50,100],0,0,'n','Change your vehicles\u2019 look {} times'],
 ['gspend','Garage','Big Spender','garage_spent',[100,500,1000,2500,5000,10000,25000,50000],0,0,'n','Spend ${} in the garage'],
-['gmax','Garage','Vehicle Master','veh_lvl',[2,3,4,5,6,7,8,9,10],0,0,'n','Raise any vehicle to level {}'],
-['glcar','Garage','Master Driver','glvl_car',[3,5,7,10],0,0,'n','Raise your car to level {}'],
-['glmoto','Garage','Road King','glvl_moto',[3,5,7,10],0,0,'n','Raise your motorcycle to level {}'],
-['glski','Garage','Sea Legend','glvl_ski',[3,5,7,10],0,0,'n','Raise your jet ski to level {}'],
-['glplane','Garage','Ace Pilot','glvl_plane',[3,5,7,10],0,0,'n','Raise your airplane to level {}']].forEach(a=>F.push(a));
+['gmax','Garage','Vehicle Master','veh_lvl',[2,3,4,5,6,7,8,9,10,15,20,30],0,0,'n','Raise any vehicle to level {}'],
+['glcar','Garage','Master Driver','glvl_car',[3,5,7,10,15,25],0,0,'n','Raise your car to level {}'],
+['glmoto','Garage','Road King','glvl_moto',[3,5,7,10,15,25],0,0,'n','Raise your motorcycle to level {}'],
+['glski','Garage','Sea Legend','glvl_ski',[3,5,7,10,15,25],0,0,'n','Raise your jet ski to level {}'],
+['glplane','Garage','Ace Pilot','glvl_plane',[3,5,7,10,15,25],0,0,'n','Raise your airplane to level {}']].forEach(a=>F.push(a));
 F.push(['sfxvol','Sound','Sound Check','sfx_vol',[1,10],0,0,'n','Change the effects volume {} times']);
 F.push(['knocks','Churches','Knock Knock','knocks',[1,10,50,200],0,0,'n','Knock on {} doors']);
 F.push(['dailydone','Missions','Daily Duty','daily_done',[1,7,30,100,365],0,0,'n','Finish the daily mission {} times']);
@@ -484,12 +475,12 @@ F.push(['chaplain','World','Jailhouse Chaplain','jail_chaplain',[1,5,15],0,0,'n'
 F.push(['jvisit','World','Visiting Hours','jail_visits',[1,3,9],0,0,'n','Have {} visitors in jail or prison']);
 F.push(['jsolo','World','Houdini','solo_escapes',[1,3],0,0,'n','Break out of solitary confinement {} times']);
 F.push(['jlock','World','Lock Breaker','solo_locks',[1,5],0,0,'n','Crack the cell lock puzzle {} times']);
-F.push(['tirebuy','Garage','Fresh Rubber','tire_buys',[1,5,12],0,0,'n','Buy or upgrade tires {} times']);
-F.push(['tiretier','Garage','Top Tread','tire_tier',[3],0,0,'n','Upgrade a set of tires to tier 3']);
+F.push(['tirebuy','Garage','Fresh Rubber','tire_buys',[1,5,12,25,50],0,0,'n','Buy or upgrade tires {} times']);
+F.push(['tiretier','Garage','Top Tread','tire_tier',[3,6,10,20],0,0,'n','Upgrade a set of tires to tier {}']);
 F.push(['tireoff','Garage','Mud Runner','tire_off_m',[500,5000,25000],0,0,'m','Drive {} off-road on off-road tires']);
 F.push(['tireslick','Garage','Slick Move','tire_slick_m',[2000,20000,100000],0,0,'m','Drive {} fast on the road on slick tires']);
 F.push(['tireswap','Garage','Pit Crew','tire_swaps',[1,10],0,0,'n','Swap your tires {} times']);
-F.push(['tirewet','Garage','Foul Weather Driver','tire_wet_m',[1000,10000,50000],0,0,'m','Drive {} in rain or snow on off-road tires']);
+F.push(['tirewet','Garage','Foul Weather Driver','tire_wet_m',[1000,10000,50000],0,0,'m','Drive {} in rain or snow on off-road tires']);F.push(['tirewinter','Garage','Snow Day','winter_m',[1000,10000,50000],0,0,'m','Drive {} on snowy roads on winter tires']);F.push(['tirenew','Garage','Fresh Set','tire_renews',[1,5,15],0,0,'n','Replace worn tires {} times']);F.push(['tireair','Garage','Topped Up','tire_air',[1,10,40],0,0,'n','Fill your tires with air {} times']);F.push(['tirepump','Garage','Pump Stop','tire_pump',[1,10,30],0,0,'n','Fill your tires at a gas station air pump {} times']);F.push(['tireheed','Garage','Heed the Light','tire_heed',[1,5,15],0,0,'n','Fix a tire warning light {} times']);F.push(['bizdeep','Business','Beyond the Limit','biz_upmax',[6,10,20],0,0,'n','Take one business upgrade to level {}']);F.push(['pacechoice','Extras','Take Your Time','pace_set',[1],0,0,'n','Change the game pace setting']);F.push(['tirespike','Garage','Torn Slicks','spike_slick',[1,5],0,0,'n','Hit a spike strip on slick tires {} times']);
 F.push(['samaritan','World','Good Samaritan','road_help',[1,5,20,50],0,0,'n','Help {} stranded drivers on the road']);
 F.push(['roadpray','World','Prayer on the Pavement','road_prayed',[1,5,15],0,0,'n','Pray with {} drivers you helped']);
 F.push(['hitchride','World','Room in the Car','hitch_rides',[1,5,20],0,0,'n','Give {} travelers a ride']);
@@ -557,7 +548,7 @@ F.push(['stocker','Jobs','Stockroom Hero','job_stock',[1,10,50,200],0,0,'n','Fin
 F.push(['jobvisit','Jobs','Job Hunter','job_visits',[1,5,25,100],0,0,'n','Open the jobs panel at a workplace {} times']);
 F.push(['jrank','Jobs','Climbing the Ladder','job_rank',[3,5,8,10,12,15,18,20],0,0,'n','Reach rank {} (of 20) at a job']);
 F.push(['hpaint','Houses','Fresh Coat','house_paint',[1,5,15,40,100],0,0,'n','Paint or recolor parts of your home {} times']);
-F.push(['hdecor','Houses','Interior Designer','house_decor_spent',[1000,5000,20000,60000,150000],0,0,'n','Spend ${} decorating your homes']);
+F.push(['hcomf','Houses','Cozy Home','house_comfort',[1,3,5,10,25,50],0,0,'n','Upgrade your home comfort {} times']);F.push(['hwell','Houses','Well Rested','well_rested',[1,10,50,200],0,0,'n','Wake up well rested {} times']);F.push(['hdecor','Houses','Interior Designer','house_decor_spent',[1000,5000,20000,60000,150000],0,0,'n','Spend ${} decorating your homes']);
 F.push(['hextra','Houses','Curb Appeal','house_extras',[1,3,5,7],0,0,'n','Add {} extras to your homes (fence, flower beds, plants and more)']);
 F.push(['hbig','Houses','Living Large','house_big',[1,3],0,0,'n','Buy {} Estate or Mansion homes']);
 F.push(['smugbuy','World','Bible Bearer','smug_buy',[10,50,200,1000],0,0,'n','Buy {} Bibles to carry to the persecuted church']);
@@ -662,7 +653,7 @@ F.push(['flipw','Vehicles','Cat Landing','flip_wheels',[1,5],0,0,'n','Roll a car
 F.push(['flipfix','Vehicles','Right Side Up','flip_fixed',[1,5],0,0,'n','Flip your car back over {} times']);
 F.push(['planearr','Vehicles','Special Delivery','plane_delivered',[1],0,0,'n','Have your ordered plane delivered']);
 F.push(['planeday','Vehicles','Worth the Wait','plane_nextday',[1,3],0,0,'n','Order a plane with next-day delivery {} times']);
-F.push(['tractbuy','Missions','Stocked Up','tract_buys',[1,5,20,50],0,0,'n','Pick up {} packs of tracts at a church']);
+F.push(['satmis','Missions','Service Saturday','sat_missions',[1,5,20,50],0,0,'n','Finish {} missions on a Saturday']);F.push(['owngf','Missions','Generous Giver','own_gifts_used',[1,10,50,200],0,0,'n','Use {} of your own gifts on seasonal missions']);F.push(['giftb','Missions','Gift Table','gift_buys',[1,5,20],0,0,'n','Pick up {} gift packs at a church']);F.push(['owntr','Missions','Your Own Supply','own_tracts_used',[1,25,100,500],0,0,'n','Use {} of your own tracts on the tract mission']);F.push(['tractbuy','Missions','Stocked Up','tract_buys',[1,5,20,50],0,0,'n','Pick up {} packs of tracts at a church']);
 F.push(['tracthand','Missions','Open Hand','tract_hand',[1,10,50,200,1000],0,0,'n','Hand out {} tracts to people you meet']);
 F.push(['tractread','Missions','Read It Tonight','tract_read',[1,5,25],0,0,'n','Have {} people say they will read your tract']);
 F.push(['unitsset','Extras','Both Ways','units_set',[1],0,0,'n','Switch between imperial and metric units']);
@@ -711,7 +702,7 @@ F.push(['wkcomp','Jobs','Customer Whisperer','job_t_complaint',[1,10,50],0,0,'n'
 F.push(['wkinv','Jobs','Inventory Pro','job_t_inventory',[1,10,50],0,0,'n','Finish {} inventory counts on shift']);
 F.push(['wkdep','Jobs','Bank Run','job_t_deposit',[1,10,50],0,0,'n','Get {} bank deposits ready on shift']);
 F.push(['wkpap','Jobs','Paper Pusher','job_t_paper',[1,10,50],0,0,'n','Finish {} rounds of paperwork on shift']);
-F.push(['bizown','Business','Owner','biz_own',[1,2,3,4,6],0,0,'n','Own {} businesses at once']);
+F.push(['bizown','Business','Owner','biz_own',[1,2,3,4,6,8,10,15,25],0,0,'n','Own {} businesses at once']);
 F.push(['bizinc','Business','Profit Maker','biz_income',[1000,5000,20000,50000,100000,250000,500000,1000000],0,0,'n','Collect ${} in business profit']);
 F.push(['bizup','Business','Upgrader','biz_up',[1,5,10,25],0,0,'n','Buy {} business upgrades']);
 F.push(['bizhire','Business','Hiring Manager','biz_hire',[1,5,15,40],0,0,'n','Hire {} workers']);
@@ -724,6 +715,10 @@ F.push(['gpsuse','World','Navigator','gps_uses',[1,5,20,50],0,0,'n','Start the G
 F.push(['gpsfav','World','Bookmarked','gps_fav',[1,3,8],0,0,'n','Save {} places in the GPS']);
 F.push(['gpsname','World','Ask Around','gps_name',[1,5,20],0,0,'n','Find {} places by searching their name in the GPS']);
 F.push(['gpsarr','World','Right on Time','gps_arrive',[1,10,30,100],0,0,'n','Arrive at {} GPS destinations']);
+F.push(['dinein','World','Pull Up a Chair','dinein_meals',[1,10,50,200],0,0,'n','Eat {} meals sitting at a restaurant table']);F.push(['eatout','World','Eating Out','restaurant_spent',[10,100,500,2000],0,0,'n','Spend ${} at restaurants']);F.push(['chains','World','Chain Taster','chains_tried',[1,5,10,20,30],0,0,'n','Eat at {} different restaurant chains']);
+F.push(['rusual','World','Regular','usual_orders',[1,10,50,200],0,0,'n','Order your usual at a restaurant {} times']);F.push(['rkids','World','Little Appetite','kids_meals',[1,10,50],0,0,'n','Order {} kids meals']);F.push(['rcoup','World','Coupon Clipper','coupons_used',[1,7,30,100],0,0,'n','Use {} daily restaurant coupons']);F.push(['rgive','World','Pay It Forward','meals_given',[1,5,20,100],0,0,'n','Buy {} meals for people in need at restaurants']);F.push(['combo','World','Make It a Combo','combos_bought',[1,10,50],0,0,'n','Order {} combo deals']);F.push(['tidy','World','Tidy Table','trays_cleared',[1,10,50],0,0,'n','Throw away your tray {} times']);F.push(['tipper','World','Generous Tipper','tips_given',[5,50,250],0,0,'n','Tip ${} to restaurant staff']);
+F.push(['pneat','World','Neat Parker','neat_parks',[1,10,50,200],0,0,'n','Park neatly in a marked bay {} times']);F.push(['pfee','World','Fair Fee','lot_fees',[1,10,50],0,0,'n','Pay to park in a paid lot {} times']);
+F.push(['grace','World','Grateful Heart','graces_said',[1,10,50],0,0,'n','Say grace {} times before a meal']);F.push(['togo','World','To Go','takeaway_orders',[1,10,50],0,0,'n','Order {} meals to go']);
 F.push(['meta','Collector','Collector','ach',[5,10,25,50,75,100,150,200,250,300,400,500,600,700,800,900,950,990,999,1050,1100,1125],0,0,'n','Unlock {} other achievements']);
 // v113: every achievement pays cash by difficulty: $25 at the first tier, +17% per tier (about $2,300 at tier 30), capped at $6,000. Short families (5 tiers or fewer, mostly one-off goals) count each tier as harder; the 7 Wonders pay $500.
 const payFor=(i,cnt,id)=>{if(id==='wonder0')return 500;const e=cnt<=5?i*4+3:i;let v=Math.min(2500,25*Math.pow(1.12,e));return v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50};

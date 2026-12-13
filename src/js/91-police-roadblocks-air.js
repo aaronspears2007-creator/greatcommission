@@ -40,7 +40,7 @@
         [-.95, 0, 1.35, .26, .62, .62, TR], [.95, 0, 1.35, .26, .62, .62, TR], [-.95, 0, -1.35, .26, .62, .62, TR], [.95, 0, -1.35, .26, .62, .62, TR]]),
       barrier: mk([[0, .45, 0, 2.2, .5, .16, OR], [-.7, .45, 0, .4, .5, .18, WH], [.7, .45, 0, .4, .5, .18, WH], [-.95, 0, 0, .1, .45, .1, TR], [.95, 0, 0, .1, .45, .1, TR]]),
       cone: mk([[0, 0, 0, .42, .08, .42, OR], [0, .08, 0, .3, .6, .3, OR], [0, .38, 0, .32, .1, .32, WH]]),
-      man: mk([[0, 0, 0, .42, .85, .26, NV], [0, .85, 0, .52, .7, .3, NV], [0, 1.55, 0, .3, .3, .3, SK], [0, 1.82, 0, .34, .1, .34, NV]]),
+      man: window.gcBody.staticGeo({ skin: SK, shirt: NV, pants: NV, hair: [.15, .1, .07], cap: NV }, .72),   // v245: the same body as everybody else, in uniform
       heli: mk([[0, .55, 0, 1.8, 1.5, 3.4, [.1, .12, .16]], [0, .85, 1.35, 1.6, .9, 1.3, GL], [0, .95, -3.2, .4, .4, 3.6, [.1, .12, .16]], [0, 1.1, -4.9, .15, 1.1, .7, WH],
         [0, .85, 0, 1.84, .22, 3.0, WH], [-.9, 0, 0, .12, .12, 3.2, TR], [.9, 0, 0, .12, .12, 3.2, TR], [-.9, .1, 1, .08, .5, .08, TR], [.9, .1, 1, .08, .5, .08, TR], [-.9, .1, -1, .08, .5, .08, TR], [.9, .1, -1, .08, .5, .08, TR], [0, 2.05, 0, .35, .3, .35, TR]]),
       rotor: mk([[0, 0, 0, 9, .06, .35, [.15, .15, .17]], [0, 0, 0, .35, .06, 9, [.15, .15, .17]]]),
@@ -122,7 +122,7 @@
     if (!canFix() || fixing) return false;
     fixing = true; btn.style.display = 'none'; sy('🛞 Swapping the blown tires...');
     setTimeout(() => {
-      const cost = Math.min(CFG.tireCost, Math.max(0, Math.floor(missionReward))); missionReward -= cost;
+      const cost = Math.min(Math.max(10, CFG.tireCost + (window.gcTireSpikeExtra ? gcTireSpikeExtra() : 0)), Math.max(0, Math.floor(missionReward))); missionReward -= cost;
       const f = document.getElementById('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward);
       try { window.cpDirty && cpDirty(); gcSfx('door') } catch (e) {}
       blown = null; fixing = false; sy('🛞 Tires replaced ($' + cost + '). Back on the road. Next time, slow down and stay safe.');
@@ -147,6 +147,7 @@
       if (Math.abs(lat) <= o.w / 2 + .6 && !blown && (q.v.t === 'car' || q.v.t === 'moto')) {
         blown = q.v; ae('stat', 'spikes_hit', 1); try { gcSfx('crash') } catch (e) {}
         try { window.gcDamage && gcDamage.add(q.v.t, 6) } catch (e) {}
+        try { window.gcTireSpike && gcTireSpike(q.v.t) } catch (e) {}
         q.v.v *= .7; if (q.v.t === 'moto' && q.spd > 25) { try { window.gcHurt && gcHurt(1, 'Your tires blew out') } catch (e) {} }
         sy('💥 Spike strip! Your tires blew out. You can only crawl now. Stop and swap them.');
       } else if (Math.abs(lat) > o.w / 2 + .6) { ae('stat', 'spike_dodges', 1); sy('😮‍💨 You went around the spike strip.') }

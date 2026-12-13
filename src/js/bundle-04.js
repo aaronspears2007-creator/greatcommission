@@ -12,7 +12,7 @@ function mk(parts){const pos=[],col=[];for(const [x,y,z,sx,sy,sz,c] of parts){co
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));g.computeVertexNormals();return g}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const SK=[[.84,.64,.49],[.55,.35,.22],[.95,.78,.6],[.42,.26,.17]],SH=[[.8,.2,.2],[.2,.45,.8],[.2,.6,.35],[.9,.75,.2],[.9,.9,.9],[.5,.3,.6],[.15,.15,.18]],PA=[[.15,.2,.35],[.2,.2,.22],[.35,.3,.2],[.4,.45,.55]],HR=[[.15,.1,.07],[.08,.08,.08],[.55,.4,.2],[.7,.65,.5]];
-const pg=[];for(let i=0;i<10;i++){const sk=pick(SK),sh=pick(SH),pa=pick(PA),hr=pick(HR);pg.push(mk([[-.12,0,0,.2,.82,.22,pa],[.12,0,0,.2,.82,.22,pa],[0,.82,0,.52,.68,.3,sh],[-.34,.86,0,.14,.58,.2,sh],[.34,.86,0,.14,.58,.2,sh],[0,1.52,0,.3,.3,.3,sk],[0,1.74,0,.32,.1,.32,hr],[0,1.5,-.1,.34,.28,.16,hr],[-.12,-.0,.04,.22,.08,.32,[.1,.1,.12]],[.12,-.0,.04,.22,.08,.32,[.1,.1,.12]],[-.34,.84,0,.13,.13,.13,sk],[.34,.84,0,.13,.13,.13,sk],[-.08,1.6,.16,.06,.06,.03,[.1,.1,.1]],[.08,1.6,.16,.06,.06,.03,[.1,.1,.1]]]))}
+const pg=[];for(let i=0;i<10;i++){const sk=pick(SK),sh=pick(SH),pa=pick(PA),hr=pick(HR);pg.push(gcBody.staticGeo({skin:sk,shirt:sh,pants:pa,hair:hr},.758))} // v245: same body as every other person
 const CC=[[.75,.1,.1],[.15,.3,.7],[.85,.85,.87],[.1,.1,.12],[.5,.52,.55],[.15,.45,.3],[.9,.75,.15],[.6,.35,.15]];
 const cgs=[];CC.forEach((c,i)=>{const wh=[.08,.08,.09],gl=[.45,.62,.75];const body=(top)=>[[0,.32,0,1.9,.62,4.3,c],[0,.94,-.15,1.62,.55,2.3,gl],[0,1.49,-.15,1.66,.07,2.34,c],[-.95,0,1.35,.26,.62,.62,wh],[.95,0,1.35,.26,.62,.62,wh],[-.95,0,-1.35,.26,.62,.62,wh],[.95,0,-1.35,.26,.62,.62,wh],[-.62,.5,2.16,.4,.16,.05,[1,.95,.7]],[.62,.5,2.16,.4,.16,.05,[1,.95,.7]],[-.62,.5,-2.16,.4,.16,.05,[.9,.1,.1]],[.62,.5,-2.16,.4,.16,.05,[.9,.1,.1]],[0,.18,2.17,1.84,.2,.1,[.12,.12,.14]],[0,.18,-2.17,1.84,.2,.1,[.12,.12,.14]],[0,.5,2.17,.7,.22,.04,[.1,.1,.12]],[0,.36,-2.19,.5,.2,.03,[.95,.95,.9]],[-1.0,1.05,.72,.14,.1,.22,c],[1.0,1.05,.72,.14,.1,.22,c],[-.96,.72,.1,.02,.5,.03,[.1,.1,.12]],[.96,.72,.1,.02,.5,.03,[.1,.1,.12]],[-.96,.72,-1.1,.02,.5,.03,[.1,.1,.12]],[.96,.72,-1.1,.02,.5,.03,[.1,.1,.12]],[-.8,1.35,.34,.12,.03,.4,[.1,.1,.12]],[.8,1.35,.34,.12,.03,.4,[.1,.1,.12]]];
  cgs.push(mk(body()));
@@ -194,7 +194,7 @@ window.gcNpcKit={mk,CC,pick,mat,LAMPG,LAMPR,LAMPB,POL,peds}; // v173: used by np
 // Level unlocks: stripe Lv2, extra part Lv3, custom colour picker Lv4, underglow Lv5, premium paints Lv3/5/7/9. Saved per account (or guest) on this device.
 (()=>{
 const TY=['car','moto','ski','plane','bike','scoot'],NM={car:'Car',moto:'Motorcycle',ski:'Jet ski',plane:'Airplane',bike:'Bicycle',scoot:'Scooter'},IC={bike:'\u{1F6B2}',scoot:'\u{1F6F4}',car:'\u{1F697}',moto:'\u{1F3CD}\uFE0F',ski:'\u{1F6A4}',plane:'\u2708\uFE0F'};
-const MAXL=10,UNL={stripe:2,extra:3,glow:5},CUSTOM_AT=4;
+const MAXL=500,UNL={stripe:2,extra:3,glow:5},CUSTOM_AT=4;
 const XTRA={car:'Spoiler',moto:'Saddlebags',ski:'Tail fin',plane:'Wingtip tanks'};
 const UPN=[['Engine','top speed'],['Acceleration','pickup'],['Handling','steering and braking'],['Fuel efficiency','fuel range']];
 const UPB={bike:40,scoot:60,car:90,moto:80,ski:70,plane:200};          // base price of one upgrade tier
@@ -211,14 +211,16 @@ function clean(o){const b=blank();if(!o||typeof o!=='object')return b;b.lv=Math.
  ['paint','trim','light','strC'].forEach(k=>b[k]=col(o[k]));['stripe','extra','glow'].forEach(k=>b[k]=o[k]?1:0);
  if(Array.isArray(o.up))b.up=[0,1,2,3].map(i=>Math.max(0,Math.min(MAXL,Math.floor(+o.up[i])||0)));return b}
 const gar=t=>G[t]||(G[t]=blank());
-const need=l=>250*l*l;
+const need=l=>l<=10?250*l*l:25000*Math.pow(1.3,l-10);
+// v234 NO END: levels and upgrade tiers have no cap. Up to 10 every step adds the full amount; after that each step adds 7% less than the one before (dmG).
+const dmG=n=>n<=10?n:10+.93*(1-Math.pow(.93,n-10))/.07;
 const hex=c=>'#'+('000000'+c.toString(16)).slice(-6);
 const funds=()=>Math.floor(missionReward);
 function spend(c){if(funds()<c)return false;missionReward-=c;const f=$('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);if(window.cpDirty)window.cpDirty();ae('stat','garage_spent',c);return true}
 function save(){if(!curKey)return;try{localStorage.setItem(curKey,JSON.stringify(G))}catch(e){}dirty=false}
 function evts(){let m=1;TY.forEach(t=>{const l=gar(t).lv;m=Math.max(m,l);ae('max','glvl_'+t,l)});ae('max','veh_lvl',m)}
 // effective stats (base + upgrade tiers + level bonus)
-function eff(t){let e=ES[t];if(!e){const g=gar(t),S=VS[t],lb=.015*(g.lv-1);e=ES[t]=Object.assign({},S,{max:S.max*(1+(t==='plane'?.04:.05)*g.up[0]+lb),ac:S.ac*(1+.06*g.up[1]+lb),turn:S.turn*(1+.05*g.up[2]),br:S.br*(1+.04*g.up[2])})}return e}
+function eff(t){let e=ES[t];if(!e){const g=gar(t),S=VS[t],lb=.015*dmG(g.lv-1);e=ES[t]=Object.assign({},S,{max:S.max*(1+(t==='plane'?.04:.05)*dmG(g.up[0])+lb),ac:S.ac*(1+.06*dmG(g.up[1])+lb),turn:S.turn*(1+.05*dmG(g.up[2])),br:S.br*(1+.04*dmG(g.up[2]))})}return e}
 // paint a vehicle from its saved look
 function look(v){if(!v||!v.body||v.crashed)return;const g=gar(v.t);lookG(v,g,g.lv)}
 function lookG(v,g,L){
@@ -239,7 +241,7 @@ function levelUp(t){const g=gar(t);let up=0;while(g.lv<MAXL&&g.xp>=need(g.lv)){g
  delete ES[t];relook(t);dirty=true;evts();
  const un=g.lv===2?' Racing stripe unlocked.':g.lv===3?' Extra part unlocked.':g.lv===4?' Custom colours unlocked.':g.lv===5?' Underglow unlocked.':'';
  say('\u{1F527} '+NM[t]+' reached level '+g.lv+'!'+un+' Open the Garage (G menu or K) to upgrade.');if($('garagePanel').style.display==='flex')render()}
-function addXp(t,d){if(!(d>0)||d>60)return;const g=gar(t);if(g.lv>=MAXL)return;g.xp+=d*XPM[t];dirty=true;if(g.xp>=need(g.lv))levelUp(t)}
+function addXp(t,d){if(!(d>0)||d>60)return;const g=gar(t);if(g.lv>=MAXL)return;g.xp+=d*XPM[t]*(window.gcPace?gcPace():1);dirty=true;if(g.xp>=need(g.lv))levelUp(t)}
 const upCost=(t,i)=>Math.max(5,Math.round(UPB[t]*Math.pow(gar(t).up[i]+1,1.6)/5)*5);
 const pack=t=>{const l=gar(t).lv,n=Math.max(100,Math.round(need(l)*.1));return[n,Math.max(5,Math.round(n/2.5/5)*5)]};
 // ---------- the garage screen ----------
@@ -247,12 +249,12 @@ const P_=$('garagePanel'),card=$('garageCard');
 function render(){const g=gar(tab),L=g.lv,nx=L<MAXL?need(L):0,pk=pack(tab),sc0=card.scrollTop;
  let h='<h2>\u{1F527} Garage</h2><div class="gfunds">Wallet: <b>$'+funds().toLocaleString()+'</b></div><div class="gtabs">';
  TY.forEach(t=>{h+='<button data-g="tab" data-t="'+t+'" class="'+(t===tab?'on':'')+'">'+IC[t]+'<span>'+NM[t]+'</span><i>Lv '+gar(t).lv+'</i></button>'});
- h+='</div><div class="gbox"><b>'+NM[tab]+' \u00b7 Level '+L+(L>=MAXL?' (MAX)':'')+'</b><div class="gbar"><i style="width:'+(L>=MAXL?100:Math.min(100,g.xp/nx*100))+'%"></i></div><div class="gsm">'+(L>=MAXL?'Max level reached.':Math.floor(g.xp).toLocaleString()+' / '+nx.toLocaleString()+' XP \u2014 earned by driving, riding or flying')+'</div>';
+ h+='</div><div class="gbox"><b>'+NM[tab]+' \u00b7 Level '+L+''+'</b><div class="gbar"><i style="width:'+(L>=MAXL?100:Math.min(100,g.xp/nx*100))+'%"></i></div><div class="gsm">'+(L>=MAXL?'Max level reached.':Math.floor(g.xp).toLocaleString()+' / '+nx.toLocaleString()+' XP \u2014 earned by driving, riding or flying')+'</div>';
  if(L<MAXL)h+='<button data-g="train" class="gbuy"'+(funds()<pk[1]?' disabled':'')+'>TRAIN +'+pk[0].toLocaleString()+' XP \u00b7 $'+pk[1]+'</button>';
  h+='</div><div class="gbox"><b>Performance upgrades</b><div class="gsm">Each tier needs a matching vehicle level. Higher levels also add a small speed and pickup bonus.</div>';
- UPN.forEach((u,i)=>{const tr=g.up[i],cap=Math.min(MAXL,L),pct=i===0?(tab==='plane'?4:5)*tr+1.5*(L-1):i===1?6*tr+1.5*(L-1):i===3?8*tr:5*tr,c=upCost(tab,i);
+ UPN.forEach((u,i)=>{const tr=g.up[i],cap=Math.min(MAXL,L),pct=i===0?(tab==='plane'?4:5)*dmG(tr)+1.5*dmG(L-1):i===1?6*dmG(tr)+1.5*dmG(L-1):i===3?8*dmG(tr):5*dmG(tr),c=upCost(tab,i);
   let lab,dis=true;if(tr>=MAXL)lab='MAXED';else if(tr>=cap)lab='Needs Lv '+(tr+1);else{lab='UPGRADE \u00b7 $'+c;dis=funds()<c}
-  h+='<div class="gup"><div><b>'+u[0]+'</b> <span class="gsm">tier '+tr+'/'+MAXL+' \u00b7 +'+(Math.round(pct*10)/10)+'% '+u[1]+'</span></div><button data-g="up" data-i="'+i+'"'+(dis?' disabled':'')+'>'+lab+'</button></div>'});
+  h+='<div class="gup"><div><b>'+u[0]+'</b> <span class="gsm">tier '+tr+' \u00b7 +'+(Math.round(pct*10)/10)+'% '+u[1]+'</span></div><button data-g="up" data-i="'+i+'"'+(dis?' disabled':'')+'>'+lab+'</button></div>'});
  h+='</div>'+(window.gcTiresHtml?gcTiresHtml(tab):'')+'<div class="gbox"><b>Look</b>';
  SLOTS.forEach(([s,n])=>{const cur=g[s];h+='<div class="grow"><label>'+n+'</label><div class="gsws">';
   PAL.forEach(([c,nm,ml])=>{const lock=L<ml,sel=cur===c;h+='<button class="gsw'+(sel?' sel':'')+(lock?' lock':'')+'" data-g="col" data-slot="'+s+'" data-c="'+(c===null?'':c)+'" title="'+nm+(lock?' (Lv '+ml+')':'')+'" style="'+(c===null?'':'background:'+hex(c))+'"'+(lock?' disabled':'')+'>'+(c===null?'\u21ba':lock?'\u{1F512}':'')+'</button>'});
@@ -281,7 +283,7 @@ setInterval(()=>{if(dirty)save();evts()},4000);
 window.addEventListener('pagehide',()=>{if(dirty)save()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save()});
 load();
-window.GARAGE={xp:addXp,eff,look,lookKey,lookRemote,lv:t=>gar(t).lv,fuelMul:t=>1+.08*gar(t).up[3],spend,funds,rerender:render};
+window.GARAGE={xp:addXp,eff,look,lookKey,lookRemote,lv:t=>gar(t).lv,fuelMul:t=>1+.08*dmG(gar(t).up[3]),spend,funds,rerender:render};
 window.openGarage=open;
 })();
 

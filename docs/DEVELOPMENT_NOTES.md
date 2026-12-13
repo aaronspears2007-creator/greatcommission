@@ -519,3 +519,18 @@ Before: only the paint colour (`pc`) of a vehicle was sent, so other players saw
 
 ## v225 Tires and weather, flats by tire
 `gcTireMods` (109-tires.js) now reads `wxCur` (wet = rain*1.2 + storm*.5, snow = snow*1.2, each capped at 1): slick on-road grip = 1 + .03n - .20*wet - .30*snow (floor .45), off-road tires on-road grip + .04n * (wet+snow). Slick warning message at most every 90 s. `gcTireFlatMul(type)`: off-road 1 - .15n, slick 1 + .10n, stock 1; used by the breakdown roll in `38-flat-tire-overheating.js` (inside bundle-07.js) to scale the flat-tire share (base 50% of breakdowns). Spike strips are not affected. Stat tire_wet_m, achievement Foul Weather Driver.
+
+## v233 Restaurants
+Code: src/js/111-restaurants.js. Chains are matched on the OSM name (apostrophes stripped) in CH; unknown names get a generic look from a name hash. Interiors are drawn at (-30000,-43000) like the grocery rooms (HIN with store:1, rest:1). Takeaway food = pack items rk_<kind>. Test hook: window.gcRestaurants (enter, ctx, perform, seats, state).
+
+## v244 Parking lots (112-parking.js)
+- buildChunk collects `amenity=parking` outlines (not multi-storey/underground) and calls `gcParking.build` before roads. Layout is a pure function of the outline, so every player sees the same lot.
+- Use `gcHitNoSolids` (buildings only) for placement. Lot ground counts as paved in 103-off-road. Paint sits .012 to .07 m above the surface.
+- Headless testing without live map servers: intercept `/.netlify/functions/overpass` with Playwright and return hand-made elements for the bbox in the query.
+
+## One human body for everybody (v245, `src/js/00b-human-body.js`, window.gcBody)
+- Owner request: all people look the same except clothes and colours, and more realistic. There is exactly ONE body shape now; never add a second person model.
+- `man(color, {pants, skin, hair, shoe, cap})` (bundle-02) returns the animated figure (`.aL .aR .lL .lR`, `.mat .skinMat .pantsMat .hairMat .shoeMat`, leg `children[1]` = shoe: the wardrobe code (70-clothing.js, inside bundle-12) relies on that). `standMan(g, x, z, color, opt, yaw)` puts one on the ground inside a building (cashiers, tellers, managers, guards use it).
+- Crowd and vehicle people are merged vertex-coloured meshes from `gcBody.staticGeo({skin, shirt, pants, hair, shoe, cap}, scale, {sit, at})` (colours are [r,g,b] 0..1): pedestrians (bundle-04 `pg`), officers on foot (93), roadblock officers (91), bike and jet ski riders seated (`withRider` in 74-npc-variety, bundle-12). Low-poly version (about 1500 triangles) is used for these.
+- Head centre is y 2.05, torso y .96-1.83, arm pivots (+-.38, 1.75), leg pivots (+-.15, .8): wardrobe items (hats, glasses, tie, coats) are placed against these numbers. If you change the body, re-check `build()` in the wardrobe code (bundle-12).
+- Figure geometry is cached and shared, only the materials are per person, so `killMan` disposes materials, not geometry.

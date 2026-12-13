@@ -231,3 +231,7 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 
 ## v205
 - [x] **Customize everything on screen** (HUD editor): a Customize screen where you can grab any item on the screen (info panel, wallet, needs, minimap, buttons, joystick, mirror, achievement bar), **move it, resize it or delete (hide) it**, with a Reset button. Saved per account and synced across devices; works with the existing HIDE button and the per-item show/hide settings.
+
+- v244: Parking lots from the map (painted bays, aisles, curbs, lamps, parked cars, blue bays, paid lots, Park here button, Neat Parker and Fair Fee achievements).
+
+- v245: **One human body for everybody** (owner request: all people look the same except clothes and colours, more realistic). New `00b-human-body.js` (`gcBody`); player, NPCs, church, restaurant staff, pedestrians, police on foot, roadblock officers, jail guards, cashiers, tellers, managers and bike/jet ski riders all use it.

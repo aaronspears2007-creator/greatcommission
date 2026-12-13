@@ -2,7 +2,7 @@
 // Saved as gc_layout_<id> = {elementId:{x,y,s,off}}; x and y are fractions of the screen so it carries across devices (in CPRE, so it syncs).
 // Uses the CSS "translate" and "scale" properties, which do not disturb each item's own transform or show/hide settings.
 (() => {
-  const ITEMS = { top: 'Info panel', funds: 'Wallet', needs: 'Needs', fuelHud: 'Fuel', missionStatus: 'Mission text', mini: 'Minimap', achBar: 'Achievement bar', actStack: 'Action buttons', menuBtn: 'Menu button', hudToggle: 'Hide button', js: 'Joystick', gcMirror: 'Mirror' };
+  const ITEMS = { top: 'Info panel', funds: 'Wallet', needs: 'Needs', fuelHud: 'Fuel', missionStatus: 'Mission text', mini: 'Minimap', achBar: 'Achievement bar', actStack: 'Action buttons', menuBtn: 'Menu button', hudToggle: 'Hide button', js: 'Joystick', gcMirror: 'Mirror', tireLight: 'Tire light' };
   const KEEP = { menuBtn: 1 }; // never hideable, or the phone could not be opened again
   const uid = () => (typeof acct !== 'undefined' && acct) ? 'u' + acct.id : 'guest';
   const load = () => { try { return JSON.parse(localStorage.getItem('gc_layout_' + uid())) || {} } catch (e) { return {} } };

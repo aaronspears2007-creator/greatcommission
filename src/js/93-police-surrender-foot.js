@@ -38,7 +38,7 @@
   let geo = null, cd = 0, catchT = 0;
   function model() {
     const k = window.gcNpcKit, NV = [.1, .14, .3], SK = [.84, .64, .49];
-    geo = geo || k.mk([[0, 0, 0, .42, .85, .26, NV], [0, .85, 0, .52, .7, .3, NV], [0, 1.55, 0, .3, .3, .3, SK], [0, 1.82, 0, .34, .1, .34, NV]]);
+    geo = geo || window.gcBody.staticGeo({ skin: SK, shirt: NV, pants: NV, hair: [.15, .1, .07], cap: NV }, .72);   // v245: the same body as everybody else, in uniform
     return new THREE.Mesh(geo, k.mat);
   }
   function drop(o) { sc.remove(o.m); const i = officers.indexOf(o); if (i >= 0) officers.splice(i, 1) }

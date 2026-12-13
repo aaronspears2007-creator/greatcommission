@@ -206,6 +206,8 @@ const ITEMS=[
  {id:'roast',n:'Chicken and rice',e:'🍽️',f:90,w:5,d:'food',h:1,in:[['chicken',1],['rice',1],['veg',1]]},
  {id:'fishrice',n:'Fish and rice',e:'🍽️',f:75,w:5,d:'food',h:1,in:[['fish',1],['rice',1]]},{id:'fishveg',n:'Grilled fish with vegetables',e:'🐟',f:70,w:5,d:'food',h:1,in:[['fish',1],['veg',1]]},{id:'gamestew',n:'Game stew',e:'🍲',f:85,w:15,d:'food',h:1,in:[['game',1],['veg',1]]}];
 const BYID={};ITEMS.forEach(i=>BYID[i.id]=i);window.gcItem=id=>BYID[id];
+// v233: restaurants (111-restaurants.js) add their takeaway food to the pack list, and read the needs bars
+window.gcAddItems=l=>{l.forEach(i=>{if(!BYID[i.id]){ITEMS.push(i);BYID[i.id]=i}})};
 // v57: holiday sale. On any day with a holiday in the calendar, shop prices drop about 20% (never below $1).
 function holName(){try{const I=gcDateInfo();return I&&I.hols&&I.hols.length?I.hols[0].n:''}catch(e){return''}}
 // v73: one weekly special (25% off) picked from the items every shop sells, changes each week; stacks with the holiday sale.
@@ -253,7 +255,7 @@ setInterval(()=>{try{load();if(typeof paused!=='undefined'&&(paused||over)){retu
  let em=1;try{if(typeof isRun!=='undefined'&&isRun)em*=1.8;/* v168: driving no longer tires you; only pedaling a bicycle does (71-bike-scooter.js) */if(window.gcOnShift&&gcOnShift())em*=1.5}catch(e){}
  window.gcEnergyMul=em;
  if(em>1){hardS++;if(hardS>=10){ae('stat','hard_secs',hardS);hardS=0}if(em>=1.7&&t-(warned.x||0)>900000){warned.x=t;say('Running, driving fast and working make you tired faster')}}
- N.energy=clamp(N.energy-em*(window.gcHealthEn||1)*100/(DECAY_ENERGY*60),0,100);
+ N.energy=clamp(N.energy-em*(window.gcHealthEn||1)*(window.gcRestedMul?gcRestedMul():1)*100/(DECAY_ENERGY*60),0,100);
  if(N.energy<20&&t-(warned.e||0)>240000){warned.e=t;say(N.energy<=0?'You are exhausted: you move slower. Rest in your own bed at home.':'You are getting tired. Rest in your own bed at home, or drink some coffee.');try{gcSfx('lowbar')}catch(e){}if(N.energy<=0)ae('stat','tired_out',1)}
  needsUI()}catch(e){}},1000);
 setInterval(()=>{try{load();save()}catch(e){}},10000);addEventListener('pagehide',()=>{try{save()}catch(e){}});
@@ -299,6 +301,7 @@ function use(id){load();const i=BYID[id];if(!i||!(pack[id]>0))return;
  if(i.id==='coffee')ae('stat','coffees',1);
  ae('stat',i.w>i.f?'drinks_drunk':'meals_eaten',1);packRender()}
 pk.addEventListener('click',e=>{if(e.target===pk||e.target.hasAttribute('data-x')){pk.style.display='none';return}if(e.target.closest('[data-quick]')){quick();return}const ck=e.target.closest('[data-cook]');if(ck){cook(ck.dataset.cook);return}const b=e.target.closest('[data-use]');if(b)use(b.dataset.use)});
+window.gcNeedsGet=()=>{load();return{food:N.food,water:N.water,energy:N.energy}};
 window.gcFeedAll=(f,w)=>{load();N.food=clamp(N.food+f,0,100);N.water=clamp(N.water+w,0,100);save();needsUI()};
 window.gcEnergyAdd=n=>{load();N.energy=clamp(N.energy+n,0,100);save();needsUI()};
 window.gcEnergyGet=()=>{load();return N.energy}; // v168: the bicycle reads your energy
@@ -398,7 +401,7 @@ bp.addEventListener('click',e=>{const lb=e.target.closest('[data-lb]'),lp=e.targ
  bankRender()});
 // v73: full budget screen. Lifetime income from jobs and spending by category, read from the achievement counters (gcStat); missionary support from the giving record.
 function budgetHTML(){const g=k=>window.gcStat?Math.round(gcStat(k)):0;gvLoad();
- const rows=[['🛒 Groceries',g('grocery_spent')],['⛽ Gas',g('gas_spent')],['🚓 Fines',g('fines_paid')],['🛏️ Hotels and motels',g('hotel_spent')],['🔧 Garage',g('garage_spent')],['🏠 Houses',g('house_spent')],['🏪 Business (buying, upgrades, staff)',g('biz_spent')],['⛪ Offerings ($25 each)',g('offerings_given')*25],['🌍 Missionary support',gv.total||0]];
+ const rows=[['🛒 Groceries',g('grocery_spent')],['🍔 Restaurants',g('restaurant_spent')],['⛽ Gas',g('gas_spent')],['🚓 Fines',g('fines_paid')],['🛏️ Hotels and motels',g('hotel_spent')],['🔧 Garage',g('garage_spent')],['🏠 Houses',g('house_spent')],['🏪 Business (buying, upgrades, staff)',g('biz_spent')],['⛪ Offerings ($25 each)',g('offerings_given')*25],['🌍 Missionary support',gv.total||0]];
  const tot=rows.reduce((t,r)=>t+r[1],0),inc=g('job_earn'),oth=g('bank_interest')+g('house_sale_inc'),t=Date.now();if(t-budT>60000){budT=t;ae('stat','budget_views',1)}
  return(window.gcLedgerHTML?gcLedgerHTML():'')+'<div style="margin:10px 0 4px;font-size:12px;letter-spacing:1px;color:#a9d8b8;font-weight:900">FULL BUDGET (SINCE YOU STARTED)</div><div style="font-size:13px;margin-bottom:4px">Income <b>$'+(inc+oth).toLocaleString()+'</b> (jobs $'+inc.toLocaleString()+' · bank interest $'+g('bank_interest').toLocaleString()+' · house sales $'+g('house_sale_inc').toLocaleString()+') &nbsp;·&nbsp; Spending <b>$'+tot.toLocaleString()+'</b> &nbsp;·&nbsp; '+((inc+oth)>=tot?'Ahead by':'Behind by')+' <b>$'+Math.abs(inc+oth-tot).toLocaleString()+'</b></div>'
   +rows.map(r=>{const pc=tot?Math.round(r[1]/tot*100):0;return'<div style="font-size:12px;margin:3px 0"><div style="display:flex;justify-content:space-between"><span>'+r[0]+'</span><span>$'+r[1].toLocaleString()+' · '+pc+'%</span></div><div style="height:6px;background:#0006;border-radius:3px"><div style="height:6px;width:'+pc+'%;background:#8fc7a1;border-radius:3px"></div></div></div>'}).join('')+spHtml()}
@@ -423,7 +426,7 @@ function glSave(){try{localStorage.setItem(kGl(),JSON.stringify(gl))}catch(e){}}
 // ---------- v151: monthly spending goal ----------
 // Counts personal spending (groceries, gas, fines, hotels, garage, houses, business) from the achievement counters, starting when the goal is set (and again each calendar month). Giving is never counted as spending. Saved as gc_spend_<id> = {goal,m,base,hit,w,o}.
 const SP_OPTS=[0,250,500,1000,2500],kSp=()=>'gc_spend_'+uid();let spg={goal:0,m:'',base:0,hit:0,w:0,o:0},spFor=null;
-function spTotal(){const g=k=>window.gcStat?Math.round(gcStat(k)):0;return g('grocery_spent')+g('gas_spent')+g('fines_paid')+g('hotel_spent')+g('garage_spent')+g('house_spent')+g('biz_spent')}
+function spTotal(){const g=k=>window.gcStat?Math.round(gcStat(k)):0;return g('grocery_spent')+g('restaurant_spent')+g('gas_spent')+g('fines_paid')+g('hotel_spent')+g('garage_spent')+g('house_spent')+g('biz_spent')}
 function spSave(){try{localStorage.setItem(kSp(),JSON.stringify(spg))}catch(e){}}
 function spNext(m){const a=m.split('-'),d=new Date(+a[0],+a[1],1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function spLoad(){const u=uid();if(u!==spFor){spFor=u;try{const o=JSON.parse(localStorage.getItem(kSp())||'null');spg=o&&typeof o.goal==='number'?{goal:o.goal,m:o.m||'',base:o.base||0,hit:o.hit||0,w:o.w||0,o:o.o||0}:{goal:0,m:'',base:spTotal(),hit:0,w:0,o:0}}catch(e){spg={goal:0,m:'',base:spTotal(),hit:0,w:0,o:0}}}
@@ -521,14 +524,14 @@ function build(k){
  // checkout counter with register and cashier
  solid(g,'all',3.4,1,1.1,-6.5,4,0x9a968d);box(g,3.4,.06,1.1,-6.5,1.02,4,0x333638);box(g,.5,.4,.4,-5.9,1.25,4,0x2c3036);box(g,.42,.28,.05,-5.9,1.5,3.85,0x6dd6a0,0x2a8a5c);
  box(g,.6,.5,.35,-7.2,.25+.05,4.1,0x2e7d4f);
- box(g,.5,.9,.3,-6.5,.45+.35,5.15,0x2e7d4f);box(g,.3,.3,.3,-6.5,1.55,5.15,0xd6a27c); // cashier
+ standMan(g,-6.5,5.15,0x2e7d4f,{pants:0x2b2f3a},Math.PI); // cashier (v245: same body as everybody, facing the customers)
  sign(g,'CHECKOUT',-6.5,2.75,3.2,2.6,'#6b3a8a');
  // baskets near the door
  for(let i=0;i<3;i++)box(g,.5,.25+.0,.4,3.4,.13+i*.2,6.1,0xd94a3a);
   }else if(kind==='bank'){
  // bank lobby: long teller counter with glass, three tellers, ATMs, vault door and a waiting area
  solid(g,'bank',9,1.1,1.2,0,-3,0xcdbf9f);box(g,9,.06,1.2,0,1.13,-3,0x3a3a3e);
- for(const tx of[-3,0,3]){box(g,.05,1.1,.05,tx-1.4,1.7,-3.4,0x777777);box(g,2.6,1.1,.05,tx,1.75,-3.45,0xbfe4ff,0x3a6e96);box(g,.5,.9,.3,tx,.8,-4.2,0x1f3f7a);box(g,.3,.3,.3,tx,1.55,-4.2,0xd6a27c);box(g,.4,.3,.3,tx+.6,1.3,-3.2,0x2c3036)}
+ for(const tx of[-3,0,3]){box(g,.05,1.1,.05,tx-1.4,1.7,-3.4,0x777777);box(g,2.6,1.1,.05,tx,1.75,-3.45,0xbfe4ff,0x3a6e96);standMan(g,tx,-4.2,0x1f3f7a,{pants:0x2b2f3a},0);box(g,.4,.3,.3,tx+.6,1.3,-3.2,0x2c3036)}
  sign(g,'TELLERS',0,2.8,-2.2,3,'#1f3f7a');
  for(const az of[.8,2.2]){solid(g,'bank',.7,1.5,.9,-HW+.6,az,0x4a5058);box(g,.05,.5,.6,-HW+.97,1.2,az,0x6dd6a0,0x2a8a5c)}
  sign(g,'ATM',-HW+1.2,2.6,1.5,1.4,'#2a8a5c',Math.PI/2);
@@ -541,7 +544,7 @@ function build(k){
  gondola(g,-5,0,-1.4,PAL,5);sign(g,'SNACKS',-2.5,2.75,-.3,2.6,'#1f6f43');
  solid(g,'food',2.4,.85,1,3.8,-1.2,0xc99a62);{let k=21;for(let a=0;a<4;a++)for(let b=0;b<2;b++){k=(k*1103515245+12345)>>>0;box(g,.4,.22,.35,3.1+a*.5,.96,-1.4+b*.4,PAL[(k>>8)%PAL.length])}}
  solid(g,'all',3,1,1.1,-3.6,2.2,0x9a968d);box(g,3,.06,1.1,-3.6,1.02,2.2,0x333638);box(g,.5,.4,.4,-3.1,1.25,2.2,0x2c3036);box(g,.42,.28,.05,-3.1,1.5,2.05,0x6dd6a0,0x2a8a5c);
- box(g,.5,.9,.3,-3.6,.8,3.35,kind==='fuel'?0xc0392b:0x2e7d4f);box(g,.3,.3,.3,-3.6,1.55,3.35,0xd6a27c);
+ standMan(g,-3.6,3.35,kind==='fuel'?0xc0392b:0x2e7d4f,{pants:0x2b2f3a},Math.PI);
  sign(g,'CHECKOUT',-3.6,2.75,1.4,2.4,'#6b3a8a');
  for(let i=0;i<3;i++)box(g,.5,.25,.4,2.6,.13+i*.2,3.6,0xd94a3a);
  }
@@ -611,6 +614,8 @@ const RANGE_M={car:50000,moto:75000,ski:30000,plane:375000}, /* v110: metres on 
 const NAME={car:'Car',moto:'Motorcycle',ski:'Jet ski',plane:'Airplane'};
 const fm=t=>{try{return window.GARAGE&&GARAGE.fuelMul?GARAGE.fuelMul(t):1}catch(e){return 1}};
 // v67: fuel cans (out of fuel help). Buy one at a station, carry up to CAN_MAX, and pour one into a vehicle on foot to add CAN_PCT percent.
+// v231: with realism on (every pace but Quick) gentle driving saves fuel and flat out burns up to 1.65x
+function fuelSpeed(v){try{if(!window.gcRealism||!gcRealism()||(v.t!=='car'&&v.t!=='moto'))return 1;const mx=(window.GARAGE&&GARAGE.eff?GARAGE.eff(v.t).max:30)||30,r=Math.min(1,Math.abs(v.v)/mx);return .75+.9*r*r}catch(e){return 1}}
 const CAN_PCT=30,CAN_MAX=5,CAN_MARK=1.25;
 const cnKey=()=>'gc_fuelcan_'+((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
 const canRead=()=>{try{return Math.max(0,Math.min(CAN_MAX,Math.floor(+localStorage.getItem(cnKey()))||0))}catch(e){return 0}};
@@ -633,7 +638,7 @@ function setFunds(d){missionReward=Math.max(0,missionReward+d);const f=$('funds'
 window.gcFuelUse=function(v,dt,f){
  if(!RANGE_M[v.t])return f;
  if(v.fuel==null)tankInit(v);
- if(v.fuel>0){v.fuel=Math.max(0,v.fuel-Math.abs(v.v)*dt*100/(RANGE_M[v.t]*fm(v.t)));v.fd=1;
+ if(v.fuel>0){v.fuel=Math.max(0,v.fuel-Math.abs(v.v)*dt*100/(RANGE_M[v.t]*fm(v.t))*fuelSpeed(v));v.fd=1;
   if(v.fuel<=WARN&&!v.fw){v.fw=1;say(v.t==='plane'?'Low fuel! Land at an airport to refuel.':'Low fuel! Find a gas station.')}
   if(v.fuel<=0){say('Out of fuel! The engine cuts out.');ae('stat','ran_dry',1)}}
  else if(Math.abs(v.v)<.3&&f!==0&&!v.fe){v.fe=1;say(v.t==='plane'?'Out of fuel. Refuel at an airport or use a fuel can.':'Out of fuel. Find a gas station or use a fuel can (walk or push on)...')}
@@ -658,7 +663,7 @@ function render(){const v=target();if(!v){$('gasTitle').textContent=(mode==='air
  if(v.fuel==null)tankInit(v);const f=Math.round(v.fuel),miss=Math.floor(100-v.fuel),r=rateOf(v.t),rows=[[10,'+10%'],[25,'+25%'],[miss,'Fill up']];
  $('gasTitle').textContent=(mode==='air'?'✈️ ':'⛽ ')+stName;
  $('gasBody').innerHTML='<div style="font-size:13px;margin-bottom:6px">'+NAME[v.t]+' tank: <b>'+f+'%</b> &nbsp; Wallet <b>$'+funds().toLocaleString()+'</b></div><div style="height:14px;border-radius:7px;background:#0007;border:1px solid #fff4;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:'+f+'%;background:'+(f<=WARN?'#d9534f':'#4caf50')+'"></div></div>'
-  +(miss<1?'<p style="font-size:13px">The tank is full.</p>':rows.map(([n,l],i)=>{const q=Math.min(n,miss);if(i<2&&q<1)return'';const c=Math.max(1,Math.ceil(q*r));return'<div class="srow"><span class="si">⛽</span><span class="sn">'+l+(i<2&&q<n?' (to full)':'')+' <small>$'+r.toFixed(2)+' per 1%'+(cMul()!==1?' ('+(cMul()>1?'pricey':'cheap')+' here, '+Math.round(cMul()*100)+'% of the US price)':'')+'</small></span><button data-gas="'+q+'"'+(funds()<c?' style="opacity:.5"':'')+'>$'+c+'</button></div>'}).join(''))+canRow()}
+  +(miss<1?'<p style="font-size:13px">The tank is full.</p>':rows.map(([n,l],i)=>{const q=Math.min(n,miss);if(i<2&&q<1)return'';const c=Math.max(1,Math.ceil(q*r));return'<div class="srow"><span class="si">⛽</span><span class="sn">'+l+(i<2&&q<n?' (to full)':'')+' <small>$'+r.toFixed(2)+' per 1%'+(cMul()!==1?' ('+(cMul()>1?'pricey':'cheap')+' here, '+Math.round(cMul()*100)+'% of the US price)':'')+'</small></span><button data-gas="'+q+'"'+(funds()<c?' style="opacity:.5"':'')+'>$'+c+'</button></div>'}).join(''))+canRow()+(window.gcTireAirRow?gcTireAirRow(v.t):'')}
 function canPrice(){return Math.max(5,Math.ceil(CAN_PCT*RATE.car*cMul()*CAN_MARK))}
 function canRow(){const n=canRead(),c=canPrice();return '<div class="srow" style="margin-top:10px;border-top:1px solid #fff3;padding-top:8px"><span class="si">🛢️</span><span class="sn">Fuel can <small>adds '+CAN_PCT+'% to any vehicle when you pour it in on foot &middot; you carry '+n+'/'+CAN_MAX+'</small></span><button data-can="1"'+(funds()<c||n>=CAN_MAX?' style="opacity:.5"':'')+'>'+(n>=CAN_MAX?'FULL':'$'+c)+'</button></div>'}
 function buyCan(){const n=canRead(),c=canPrice();if(n>=CAN_MAX){say('You can only carry '+CAN_MAX+' fuel cans');return}if(funds()<c){say('Not enough money for a fuel can');return}setFunds(-c);canWrite(n+1);try{gcSfx('cash')}catch(e){}ae('stat','gas_spent',c);ae('stat','cans_bought',1);say('Bought a fuel can for $'+c+'. You carry '+(n+1));render()}
@@ -668,7 +673,7 @@ function buy(q){const v=target();if(!v)return;if(v.fuel==null)tankInit(v);const 
  let c=Math.max(1,Math.ceil(q*r));if(funds()<c){q=Math.floor(funds()/r);c=Math.max(1,Math.ceil(q*r));if(q<1||funds()<c){say('Not enough money for gas');return}}
  setFunds(-c);v.fuel=Math.min(100,v.fuel+q);v.fw=0;v.fe=0;v.fd=1;try{gcSfx('cash')}catch(e){}
  ae('stat','gas_spent',c);ae('stat','fillups',1);if(v.t==='plane')ae('stat','plane_fills',1);if(cMul()>=1.7)ae('stat','pricey_fill',1);if(cMul()<=.6)ae('stat','cheap_fill',1);say('Pumped '+q+'% for $'+c+'. Tank '+Math.round(v.fuel)+'%');render()}
-gp.addEventListener('click',e=>{if(e.target===gp||e.target.hasAttribute('data-x')){gp.style.display='none';return}const cn=e.target.closest('[data-can]');if(cn){buyCan();return}const b=e.target.closest('[data-gas]');if(b)buy(b.dataset.gas)});
+gp.addEventListener('click',e=>{if(e.target===gp||e.target.hasAttribute('data-x')){gp.style.display='none';return}const ar=e.target.closest('[data-air]');if(ar){if(window.gcTireAirFill&&gcTireAirFill(ar.dataset.air))render();return}const cn=e.target.closest('[data-can]');if(cn){buyCan();return}const b=e.target.closest('[data-gas]');if(b)buy(b.dataset.gas)});
 function open(p){const v=target();if(!v){if(typeof drv!=='undefined'&&drv&&drv.t==='plane'){say('Planes cannot refuel at gas stations');return}
   if(typeof drv!=='undefined'&&drv)return}
  mode='gas';stName=p.nm||'Gas station';render();gp.style.display='flex'}

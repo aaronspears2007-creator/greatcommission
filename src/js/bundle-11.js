@@ -242,7 +242,7 @@ function build(k,hid){K=k;const dm={hosp:[22,16],clin:[16,12],pharm:[14,10]}[k];
  F(W,.2,D,0,-.1,0,0xb9c7cf);F(W,.2,D,0,RH+.1,0,0xdde3e8);
  F(W,RH,.25,0,RH/2,-HD-.125,wl);F(.25,RH,D,-HW-.125,RH/2,0,wl);F(.25,RH,D,HW+.125,RH/2,0,wl);
  F(HW-1.2,RH,.25,-HW/2-.6,RH/2,HD+.125,wl);F(HW-1.2,RH,.25,HW/2+.6,RH/2,HD+.125,wl);F(2.4,RH-2.4,.25,0,2.4+(RH-2.4)/2,HD+.125,wl);F(2.4,.04,.9,0,.03,HD-.3,0x5b3a21);
- const ppl=(x,z,c)=>{F(.5,.8,.3,x,.85,z,c);F(.45,.5,.28,x,.25,z,0x2b3a4a);F(.3,.3,.3,x,1.4,z,0xd6a27c);add(.8,.8,x,z)};
+ const ppl=(x,z,c)=>{standMan(g,x,z,c,{pants:0x2b3a4a},0);add(.8,.8,x,z)};
  lbl(g,NAMES[k].toUpperCase(),HX,2.9,HZ-HD+.3);lbl(g,'EXIT  \u25BC',HX,2.9,HZ+HD-.3,'rgba(120,30,30,.85)');
  if(k==='pharm'){for(const sx of[-4.5,0,4.5]){F(3,2,.6,sx,1,-HD+.5,0x8a6a45);add(3,.6,sx,-HD+.5);for(let r=0;r<3;r++)for(let c=0;c<5;c++)F(.4,.35,.3,sx-1.1+c*.55,.45+r*.6,-HD+.78,[0xd94b4b,0x4b8fd9,0xe8e8e8,0x4bb06b,0xe0b040][(r+c)%5])}
   F(5,1.1,1,0,.55,-HD+4.2,0xe8e8e0);add(5,1,0,-HD+4.2);ppl(0,-HD+3.0,0xffffff);lbl(g,'PHARMACY COUNTER',0,2.5,HZ-HD+4.2-0);stA={t:'rx',x:HX,z:HZ-HD+5.8,r:2.4};

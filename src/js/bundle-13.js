@@ -462,7 +462,9 @@
   setInterval(()=>{try{const v=drv;if(!v||!TYPES.includes(v.t)||window.HIN){hud.style.display='none';return}const d=Math.round(get(v.t));
     if(!d){hud.style.display='none';return}const still=Math.abs(v.v)<=.5;
     hud.innerHTML='🔧 Damage '+d+'%'+(still?' <button style="margin-left:6px;min-height:30px;border-radius:8px;border:1px solid #fff6;background:#1f6f43;color:#fff;font:inherit">Repair $'+Math.max(5,d*3)+'</button>':' <small>(stop to repair)</small>');
-    hud.style.display='block'}catch(e){}},500);
+    hud.style.display='block';
+    // v229: sit just above the joystick (wherever the player put it) instead of on top of it
+    const js=document.getElementById('js');if(js){const r=js.getBoundingClientRect();if(r.width>0){hud.style.left=Math.max(10,Math.round(r.left))+'px';hud.style.bottom=Math.round(innerHeight-r.top+8)+'px'}}}catch(e){}},500);
 })();
 ;
 
@@ -514,6 +516,8 @@
   const YES=['Thank you. I’ll read it tonight.','Oh, a little booklet. Thanks, I’ll look at it.','Thanks. Somebody at work mentioned church the other day.','That’s kind of you. I’ll keep it.'];
   const NO=['No thanks, but you have a nice day.','Not today, thank you.','I’m okay, but I appreciate you asking.'];
   const pick=a=>a[Math.floor(Math.random()*a.length)];
+  // v239: the Distribute Gospel Tracts mission uses up your own tracts first (one per house), and the church pays back $2 each
+  window.gcTractUse=()=>{const o=ld();if(o.n<=0)return false;o.n--;o.given++;sv(o);ae('tract_hand');return true};
   const T={
     n:()=>ld().n,
     canBuy:()=>nearChurch(),
@@ -529,10 +533,19 @@
       else sy('🙂 '+pick(NO)+' (You keep your tract.)')}
   };
   window.gcTracts=T;
+  // v240 GIFTS in the Inventory: Christmas gift bags, Thanksgiving food boxes and Easter baskets. A pack of 5 costs $12 at a church. Hand one to someone nearby (always welcome), or the seasonal mission uses yours first and the church pays back $3 each.
+  const GK={xmas:['Christmas gift bags','🎁','gift bag',['“Merry Christmas! Thank you, that is so kind.”','“A gift just for me? God bless you.”']],food:['Thanksgiving food boxes','🥫','food box',['“This will feed my family. Thank you.”','“Happy Thanksgiving to you too.”']],egg:['Easter baskets','🧺','basket',['“He is risen! Thank you for this.”','“The kids will love it.”']]},GP=5,GC=12,GMAX=25;
+  const gkey=()=>'gc_gifts_'+uid();
+  const gld=()=>{try{const o=JSON.parse(localStorage.getItem(gkey())||'{}')||{};return{xmas:o.xmas|0,food:o.food|0,egg:o.egg|0}}catch(e){return{xmas:0,food:0,egg:0}}};
+  const gsv=o=>{try{localStorage.setItem(gkey(),JSON.stringify(o));if(window.gcCloudSave)gcCloudSave()}catch(e){}};
+  const gbuy=k=>{const o=gld();if(!nearChurch())return sy('Gifts are given out at churches. Walk up to one first.');if(o[k]>=GMAX)return sy('You are carrying as many as you can ('+GMAX+').');if(Math.floor(missionReward)<GC)return sy('A pack of '+GP+' costs $'+GC+'.');money(-GC);o[k]=Math.min(GMAX,o[k]+GP);gsv(o);ae('gift_buys');try{gcSfx('cash')}catch(e){}sy(GK[k][1]+' You picked up '+GP+' '+GK[k][0].toLowerCase()+' from the church.')};
+  const ggive=k=>{if(typeof drv!=='undefined'&&drv)return sy('Get out of your vehicle first.');if(window.HIN)return sy('Take it outside to hand one out.');const o=gld();if(o[k]<1)return sy('You have none left.');const p=nearPed();if(!p)return sy('Walk up to someone first (within a few steps), then try again.');o[k]--;gsv(o);ae('gift_hand');try{gcSfx('click')}catch(e){}sy(GK[k][1]+' '+pick(GK[k][3]))};
+  window.gcGiftUse=stat=>{const k={gifts_given:'xmas',food_given:'food',eggs_given:'egg'}[stat];if(!k)return false;const o=gld();if(o[k]<=0)return false;o[k]--;gsv(o);ae('gift_hand');return true};
   // Inventory tab (77-inventory.js reads this lazily)
   window.gcInvTracts=()=>{const o=ld(),r=[];
     if(o.n>0)r.push(['Gospel tracts','×'+o.n,[['Hand one out',()=>T.give()]]]);
     if(nearChurch())r.push(['Tract pack ('+PACK+')','$'+COST,[['Buy',()=>T.buy()]]]);
+    const g=gld();Object.keys(GK).forEach(k=>{if(g[k]>0)r.push([GK[k][0],'×'+g[k],[['Hand one out',()=>ggive(k)]]]);if(nearChurch())r.push([GK[k][0]+' ('+GP+')','$'+GC,[['Buy',()=>gbuy(k)]]])});
     return r};
 })();
 ;

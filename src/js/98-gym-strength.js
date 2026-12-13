@@ -102,7 +102,7 @@
     newZone(); render(); loop();
   }
   function finish() {
-    const g = game, xp = g.xp + (g.good === g.w[4] ? 5 : 0); stopGame(); load();
+    const g = game, xp = Math.max(1, Math.round((g.xp + (g.good === g.w[4] ? 5 : 0)) * (window.gcPace ? gcPace() : 1))); stopGame(); load();
     ae('stat', 'workouts', 1);
     if (g.w[0] === 'tread') {
       ae('stat', 'tread_runs', 1); if (gym && gym.home) ae('stat', 'home_tread_runs', 1); S.sp = S.sp || 0; S.sx = (S.sx || 0) + xp; let u = 0; while (S.sp < MAXL && S.sx >= need(S.sp)) { S.sx -= need(S.sp); S.sp++; u++ } if (S.sp >= MAXL) S.sx = 0;

@@ -502,24 +502,27 @@ window.gcUnoMsg=m=>{try{if(!m)return;
 (()=>{
 const $=id=>document.getElementById(id);
 const PRICE={coffee:9000,conv:12000,fast:14000,diner:15000,shop:16000,strip:16000,food:22000,hard:24000,fuel:26000,groc:30000,pharm:34000,mall:40000};
-const LV=[0,2000,6000,14000,28000,50000,85000,140000,220000,350000],MAXB=6,MAXUP=5,HR=36e5;
-const UP=[['equip','🍳 Equipment','+18% sales each'],['seat','🪑 Seating & decor','+14% sales each'],['sign','📣 Signage & ads','+12% sales each'],['safe','🔐 Back-office safe','holds 4 more hours of profit'],['deliv','🚚 Delivery service','+15% sales each (needs level 3)']];
+const LV=[0,2000,6000,14000,28000,50000,85000,140000,220000,350000],MAXB=500,MAXUP=1e6,HR=36e5;
+// v232 NO END: levels, upgrades and staff have no cap. Each step costs more (upgrades x2.2, hires x1.35, levels x1.8 after level 10) and adds less than the one before (geometric: dm(n,r) = 1 + r + r^2 ... for n steps),
+// so progress never stops but keeps slowing. Upgrade n+1 also needs business level (n-3)/2 or more. All income x0.7 on top of the Game pace setting (110-game-pace.js).
+const dm=(n,r)=>n<=0?0:(1-Math.pow(r,n))/(1-r),th=l=>l<10?LV[l]:LV[9]*Math.pow(1.8,l-9),upCap=b=>3+2*b.lvl,INC=.7;
+const UP=[['equip','🍳 Equipment','+18% sales for the first, less for each after'],['seat','🪑 Seating & decor','+14% sales for the first, less for each after'],['sign','📣 Signage & ads','+12% sales for the first, less for each after'],['safe','🔐 Back-office safe','holds up to 4 more hours of profit, less for each after'],['deliv','🚚 Delivery service','+15% sales for the first, less for each after (needs level 3)']];
 const uid=()=>((typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest');
 const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}},sfx=n=>{try{gcSfx(n)}catch(e){}},sy=t=>{try{say(t)}catch(e){}},jr=t=>{try{window.gcJrAdd&&gcJrAdd(t)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fm=n=>'$'+Math.floor(n).toLocaleString(),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>Math.max(0,+v||0);
 let D={bz:[]},ck='',sel=null,rc=0,full={};
 const key=()=>'gc_biz_'+uid();
-function clean(o){if(!o||!o.id||!PRICE[o.bk])return null;const u=o.up||{};return{id:String(o.id),name:String(o.name||'Business').slice(0,40),kind:String(o.kind||'store'),bk:o.bk,base:String(o.base||'Business').slice(0,30),lvl:cl(Math.floor(+o.lvl||1),1,10),bought:num(o.bought),last:num(o.last)||Date.now(),pend:num(o.pend),staff:cl(Math.floor(+o.staff||0),0,8),price:cl(Math.floor(+o.price||2),1,3),rep:cl(+o.rep||50,0,100),earned:num(o.earned),spent:num(o.spent),
+function clean(o){if(!o||!o.id||!PRICE[o.bk])return null;const u=o.up||{};return{id:String(o.id),name:String(o.name||'Business').slice(0,40),kind:String(o.kind||'store'),bk:o.bk,base:String(o.base||'Business').slice(0,30),lvl:cl(Math.floor(+o.lvl||1),1,500),bought:num(o.bought),last:num(o.last)||Date.now(),pend:num(o.pend),staff:cl(Math.floor(+o.staff||0),0,500),price:cl(Math.floor(+o.price||2),1,3),rep:cl(+o.rep||50,0,100),earned:num(o.earned),spent:num(o.spent),
  up:{equip:cl(u.equip|0,0,MAXUP),seat:cl(u.seat|0,0,MAXUP),sign:cl(u.sign|0,0,MAXUP),safe:cl(u.safe|0,0,MAXUP),deliv:cl(u.deliv|0,0,MAXUP)},mkt:num(o.mkt),slow:num(o.slow),evt:o.evt&&typeof o.evt.i==='number'?{i:o.evt.i|0}:null,evtAt:num(o.evtAt)||Date.now()+2*HR,log:Array.isArray(o.log)?o.log.slice(0,8).map(x=>String(x).slice(0,140)):[]}}
 function load(){ck=key();D={bz:[]};try{const d=JSON.parse(localStorage.getItem(ck));if(d&&Array.isArray(d.bz))D.bz=d.bz.map(clean).filter(Boolean).slice(0,MAXB)}catch(e){}sel=D.bz[0]?D.bz[0].id:null}
 function save(){try{localStorage.setItem(ck||key(),JSON.stringify({v:1,bz:D.bz}));window.cpDirty&&cpDirty()}catch(e){}}
-const BASE=b=>PRICE[b.bk]/80,lvlOf=b=>{let l=1;for(let i=0;i<LV.length;i++)if(b.earned>=LV[i])l=i+1;return l},maxStaff=b=>Math.min(8,2+b.lvl);
-const capH=b=>8+4*b.up.safe,upCost=(b,k)=>Math.round(BASE(b)*6*Math.pow(2,b.up[k])/50)*50,hireCost=b=>Math.round(BASE(b)*2/10)*10;
-function calc(b){const B=BASE(b),now=Date.now(),lv=1+.12*(b.lvl-1),st=1+.6*b.staff,eq=1+.18*b.up.equip,se=1+.14*b.up.seat,sg=1+.12*b.up.sign,dl=1+.15*b.up.deliv;
- const pm=b.price===1?1.25:b.price===2?1:.6+.004*b.rep,mg=b.price===1?.45:b.price===2?.6:.78,rp=.7+.6*b.rep/100,mk=now<b.mkt?1.4:1,sl=now<b.slow?.7:1,ch=1+.05*Math.min(4,D.bz.length-1);
- const rev=B*lv*st*eq*se*sg*dl*pm*rp*mk*sl*ch,gross=rev*mg,wage=b.staff*B*.18;return{rev,gross,wage,net:Math.max(0,gross-wage),ch}}
-function accrue(b){const now=Date.now();let dt=(now-b.last)/HR;if(dt<=0){b.last=now;return}dt=Math.min(dt,24);const r=calc(b).net,cap=r*capH(b);b.pend=Math.max(b.pend,Math.min(b.pend+r*dt,cap));b.rep=cl(b.rep+dt*(({1:.8,2:.25,3:-.2})[b.price]+.12*b.staff),0,100);b.last=now;
+const BASE=b=>PRICE[b.bk]/80,lvlOf=b=>{let l=1;while(l<500&&b.earned>=th(l))l++;return l},maxStaff=b=>2+b.lvl;
+const capH=b=>8+4*dm(b.up.safe,.92),upCost=(b,k)=>Math.round(BASE(b)*6*Math.pow(2.2,b.up[k])/50)*50,hireCost=b=>Math.round(BASE(b)*2*Math.pow(1.35,b.staff)/10)*10;
+function calc(b){const B=BASE(b),now=Date.now(),lv=1+.12*dm(b.lvl-1,.96),st=1+.6*dm(b.staff,.93),eq=1+.18*dm(b.up.equip,.9),se=1+.14*dm(b.up.seat,.9),sg=1+.12*dm(b.up.sign,.9),dl=1+.15*dm(b.up.deliv,.9);
+ const pm=b.price===1?1.25:b.price===2?1:.6+.004*b.rep,mg=b.price===1?.45:b.price===2?.6:.78,rp=.7+.6*b.rep/100,mk=now<b.mkt?1.4:1,sl=now<b.slow?.7:1,ch=1+.05*dm(Math.max(0,D.bz.length-1),.85);
+ const rev=B*INC*lv*st*eq*se*sg*dl*pm*rp*mk*sl*ch,gross=rev*mg,wage=b.staff*B*.18;return{rev,gross,wage,net:Math.max(0,gross-wage),ch}}
+function accrue(b){const now=Date.now();let dt=(now-b.last)/HR;if(dt<=0){b.last=now;return}dt=Math.min(dt,24);const r=calc(b).net*(window.gcPace?gcPace():1),cap=r*capH(b);b.pend=Math.max(b.pend,Math.min(b.pend+r*dt,cap));b.rep=cl(b.rep+dt*(({1:.8,2:.25,3:-.2})[b.price]+.12*b.staff),0,100);b.last=now;
  if(!b.evt&&now>=b.evtAt)newEvt(b)}
 const wallet=()=>Math.floor(missionReward);
 function setW(){const f=$('funds');if(f)f.textContent='Wallet: $'+wallet();try{window.cpDirty&&cpDirty()}catch(e){}}
@@ -538,8 +541,9 @@ function doEvt(b,ci){const e=EV[b.evt.i],ch=e.c(b,BASE(b))[ci];if(!ch)return;con
 // ---- actions
 function collect(b){accrue(b);const a=Math.floor(b.pend);if(a<1){sy('Nothing to collect yet.');return}b.pend-=a;missionReward+=a;setW();b.earned+=a;ae('max','biz_rep',Math.floor(b.rep));ae('stat','biz_income',a);sfx('cash');logb(b,'Collected '+fm(a));
  const l=lvlOf(b);if(l>b.lvl){b.lvl=l;ae('max','biz_lvl',l);try{banner('BUSINESS LEVEL '+l,b.name+' is growing! You can hire more staff and it earns more.',5000)}catch(e){}jr(b.name+' grew to level '+l+'.')}save()}
-function buy(inf){if(!inf||!PRICE[inf.bk]){sy('Stand at a store, gas station, café or restaurant to buy it.');return}if(D.bz.length>=MAXB){sy('You can own up to '+MAXB+' businesses. Sell one first.');return}
- if(D.bz.some(x=>x.id===inf.id)){open(inf.id);return}let cost=PRICE[inf.bk],ji=window.gcJobInfo&&gcJobInfo(),disc=ji&&ji.id===inf.id&&ji.rank>=2;if(disc)cost=Math.round(cost*.9);
+const bizExtra=()=>D.bz.length<6?1:Math.pow(1.15,D.bz.length-5);
+function buy(inf){if(!inf||!PRICE[inf.bk]){sy('Stand at a store, gas station, café or restaurant to buy it.');return}if(D.bz.length>=MAXB){sy('That is a lot of businesses. Sell one first.');return}
+ if(D.bz.some(x=>x.id===inf.id)){open(inf.id);return}let cost=Math.round(PRICE[inf.bk]*bizExtra()),ji=window.gcJobInfo&&gcJobInfo(),disc=ji&&ji.id===inf.id&&ji.rank>=2;if(disc)cost=Math.round(cost*.9);
  if(!true)return;if(wallet()<cost){sy('You need '+fm(cost)+' (you have '+fm(wallet())+').');return}
  missionReward-=cost;setW();ae('stat','biz_spent',cost);sfx('cash');const now=Date.now();const b=clean({id:inf.id,name:inf.name,kind:inf.kind,bk:inf.bk,base:inf.base,lvl:1,bought:now,last:now,pend:0,staff:0,price:2,rep:50,earned:0,spent:cost,up:{},evtAt:now+2*HR});D.bz.push(b);sel=b.id;logb(b,'Bought for '+fm(cost));
  ae('stat','biz_buy',1);ae('max','biz_own',D.bz.length);jr('I bought '+inf.name+' and became a business owner.');try{banner('YOU OWN A BUSINESS!',inf.name+' is yours. Hire staff, upgrade it and collect the profit.',6000)}catch(e){}save();const jp=$('jobPop');if(jp)jp.style.display='none';open(b.id)}
@@ -549,22 +553,22 @@ const pop=document.createElement('div');pop.id='bizPop';pop.className='pop';pop.
 const css=document.createElement('style');css.textContent='#bizPop .jc{background:#1d2f2a;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.45}#bizPop .jbar{height:8px;border-radius:5px;background:#0006;margin:5px 0;overflow:hidden}#bizPop .jbar i{display:block;height:100%;background:linear-gradient(90deg,#7fd49a,#ffd447)}#bizPop .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#bizPop button.on{background:#35664d}#bizPop button:disabled{opacity:.5}';document.head.appendChild(css);
 const bar=(v,m)=>'<div class="jbar"><i style="width:'+cl(v/m*100,0,100)+'%"></i></div>';
 const btn=(t,a,x,extra)=>'<button data-a="'+a+'"'+(x!==undefined?' data-k="'+x+'"':'')+(extra||'')+'>'+t+'</button>';
-function render(){const body=$('bizBody'),cd=pop.querySelector('.popCard'),st=cd?cd.scrollTop:0;let h='<div style="font-size:12px;opacity:.85">Wallet: <b>'+fm(wallet())+'</b> · '+D.bz.length+' of '+MAXB+' businesses'+(D.bz.length>1?' · chain bonus +'+Math.round(Math.min(4,D.bz.length-1)*5)+'% sales':'')+'</div>';
+function render(){const body=$('bizBody'),cd=pop.querySelector('.popCard'),st=cd?cd.scrollTop:0;let h='<div style="font-size:12px;opacity:.85">Wallet: <b>'+fm(wallet())+'</b> · '+D.bz.length+' businesses'+(D.bz.length>1?' · chain bonus +'+Math.round((calc(D.bz[0]).ch-1)*100)+'% sales':'')+'</div>';
  if(D.bz.length)h+='<div class="row">'+D.bz.map(b=>'<button data-a="sel" data-k="'+esc(b.id)+'"'+(b.id===sel?' class="on"':'')+'>'+esc(b.name.slice(0,16))+(b.evt?' ❗':'')+'</button>').join('')+'</div>';
  const b=D.bz.find(x=>x.id===sel);
  if(!b){h+='<div class="jc"><b>Own a business</b><br>Walk up to a store, gas station, café or restaurant, open JOBS (E or Y) and choose <b>Buy</b>. You can buy the place you work at (10% off from the second rank). Then hire staff, upgrade it, set prices and collect the profit. Profit keeps building while the game is closed, up to a limit, so check back.</div>'}
- else{accrue(b);const c=calc(b),cap=c.net*capH(b),B=BASE(b),nx=b.lvl<10?LV[b.lvl]:0,pr=b.lvl>=10?100:Math.round((b.earned-LV[b.lvl-1])/(nx-LV[b.lvl-1])*100);
-  h+='<div class="jc"><b>'+esc(b.name)+'</b> <span style="opacity:.75">· '+esc(b.base)+' · level '+b.lvl+(b.lvl>=10?' (max)':'')+'</span>'+bar(pr,100)+'<span style="font-size:12px;opacity:.85">'+(b.lvl>=10?'Top level.':'Next level at '+fm(nx)+' collected ('+fm(b.earned)+' so far).')+'</span>'
+ else{accrue(b);const c=calc(b),cap=c.net*capH(b),B=BASE(b),nx=th(b.lvl),pr=Math.max(0,Math.min(100,Math.round((b.earned-th(b.lvl-1))/(nx-th(b.lvl-1))*100)));
+  h+='<div class="jc"><b>'+esc(b.name)+'</b> <span style="opacity:.75">· '+esc(b.base)+' · level '+b.lvl+'</span>'+bar(pr,100)+'<span style="font-size:12px;opacity:.85">'+'Next level at '+fm(nx)+' collected ('+fm(b.earned)+' so far). Levels never end, but each one takes longer.'+'</span>'
    +'<div style="margin-top:6px">⭐ Reputation: <b>'+Math.round(b.rep)+'</b> / 100'+bar(b.rep,100)+'</div>'
    +'<div style="font-size:12px">Sales '+fm(c.rev)+'/h · Wages '+fm(c.wage)+'/h · <b>Profit '+fm(c.net)+'/h</b>'+(Date.now()<b.mkt?' · 📣 campaign on':'')+(Date.now()<b.slow?' · 🔧 slowed':'')+'</div></div>';
   h+='<div class="jc"><b>Register</b>: '+fm(b.pend)+' of '+fm(cap)+bar(b.pend,cap||1)+'<div class="row">'+btn('💰 Collect '+fm(b.pend),'collect',undefined,b.pend<1?' disabled':'')+'</div>'+(b.pend>=cap-1&&cap>0?'<div style="font-size:12px;color:#ffd77a;margin-top:4px">The register is full. Profit stops building until you collect.</div>':'')+'</div>';
   if(b.evt){const e=EV[b.evt.i],cs=e.c(b,B);h+='<div class="jc" style="border:2px solid #ffd447"><b>'+e.t+'</b><br>'+e.d+'<div class="row">'+cs.map((x,i)=>btn(esc(x[0]),'evt',i)).join('')+'</div></div>'}
   h+='<div class="jc"><b>Prices</b><div class="row">'+[[1,'Low (more customers, builds reputation)'],[2,'Fair'],[3,'Premium (best with high reputation)']].map(([k,t])=>btn(t,'price',k,b.price===k?' class="on"':'')).join('')+'</div></div>';
-  h+='<div class="jc"><b>Staff</b>: '+b.staff+' of '+maxStaff(b)+' <span style="opacity:.75">(each adds sales, costs '+fm(B*.18)+'/h)</span><div class="row">'+btn('➕ Hire · '+fm(hireCost(b)),'hire',undefined,b.staff>=maxStaff(b)?' disabled':'')+btn('➖ Let one go','fire',undefined,b.staff<1?' disabled':'')+'</div></div>';
-  h+='<div class="jc"><b>Upgrades</b>'+UP.map(([k,t,d])=>{const lv=b.up[k],lock=k==='deliv'&&b.lvl<3;return'<div style="margin-top:7px"><b>'+t+'</b> · level '+lv+'/'+MAXUP+'<br><span style="font-size:12px;opacity:.85">'+d+'</span><div class="row">'+(lv>=MAXUP?'<span style="opacity:.8">Maxed</span>':btn(lock?'🔒 Level 3 needed':'⬆ Upgrade · '+fm(upCost(b,k)),'up',k,lock?' disabled':''))+'</div></div>'}).join('')+'</div>';
+  h+='<div class="jc"><b>Staff</b>: '+b.staff+' of '+maxStaff(b)+' <span style="opacity:.75">(each adds a little less than the last, costs '+fm(B*.18)+'/h)</span><div class="row">'+btn('➕ Hire · '+fm(hireCost(b)),'hire',undefined,b.staff>=maxStaff(b)?' disabled':'')+btn('➖ Let one go','fire',undefined,b.staff<1?' disabled':'')+'</div></div>';
+  h+='<div class="jc"><b>Upgrades</b>'+UP.map(([k,t,d])=>{const lv=b.up[k],lock=k==='deliv'&&b.lvl<3,hold=lv>=upCap(b);return'<div style="margin-top:7px"><b>'+t+'</b> · level '+lv+'<br><span style="font-size:12px;opacity:.85">'+d+' (each level adds a little less)</span><div class="row">'+btn(lock?'🔒 Level 3 needed':hold?'🔒 Business level '+Math.ceil((lv+1-3)/2)+' needed':'⬆ Upgrade · '+fm(upCost(b,k)),'up',k,lock||hold?' disabled':'')+'</div></div>'}).join('')+'</div>';
   h+='<div class="jc"><b>Marketing</b><br><span style="font-size:12px;opacity:.85">A 6 hour campaign: +40% sales.</span><div class="row">'+btn('📣 Run a campaign · '+fm(B*4),'mkt',undefined,Date.now()<b.mkt?' disabled':'')+'</div></div>';
   h+='<div class="jc"><b>History</b>'+(b.log.length?b.log.map(x=>'<div style="font-size:12px;margin-top:3px">'+esc(x)+'</div>').join(''):'<br>Nothing yet.')+'<div class="row">'+btn('Sell this business · '+fm(b.spent*.7+b.pend),'sell')+'</div></div>'}
- const here=window.gcBizHere&&gcBizHere();if(here&&!D.bz.some(x=>x.id===here.id)&&D.bz.length<MAXB)h+='<div class="jc"><b>'+esc(here.name)+'</b> is right here and for sale: <b>'+fm(PRICE[here.bk])+'</b><div class="row">'+btn('🏪 Buy it','buyhere')+'</div></div>';
+ const here=window.gcBizHere&&gcBizHere();if(here&&!D.bz.some(x=>x.id===here.id)&&D.bz.length<MAXB)h+='<div class="jc"><b>'+esc(here.name)+'</b> is right here and for sale: <b>'+fm(Math.round(PRICE[here.bk]*bizExtra()))+'</b><div class="row">'+btn('🏪 Buy it','buyhere')+'</div></div>';
  body.innerHTML=h;if(cd)cd.scrollTop=st}
 function open(id){if(id)sel=id;render();pop.style.display='flex'}
 pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')){pop.style.display='none';return}const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,k=t.dataset.k,b=D.bz.find(x=>x.id===sel);
@@ -573,7 +577,7 @@ pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')
  else if(a==='price'){b.price=+k;save()}
  else if(a==='hire'){accrue(b);if(b.staff<maxStaff(b)&&spend(hireCost(b),b)){b.staff++;ae('stat','biz_hire',1);logb(b,'Hired a worker');save()}}
  else if(a==='fire'){if(b.staff>0){accrue(b);b.staff--;logb(b,'Let a worker go');save()}}
- else if(a==='up'){accrue(b);const c=upCost(b,k);if(b.up[k]<MAXUP&&spend(c,b)){b.up[k]++;ae('stat','biz_up',1);logb(b,'Upgraded '+k+' to level '+b.up[k]);save()}}
+ else if(a==='up'){accrue(b);const c=upCost(b,k);if(b.up[k]<upCap(b)&&spend(c,b)){b.up[k]++;ae('stat','biz_up',1);ae('max','biz_upmax',b.up[k]);logb(b,'Upgraded '+k+' to level '+b.up[k]);save()}}
  else if(a==='mkt'){accrue(b);if(Date.now()>=b.mkt&&spend(BASE(b)*4,b)){b.mkt=Date.now()+6*HR;ae('stat','biz_mkt',1);logb(b,'Ran a marketing campaign');save()}}
  else if(a==='evt'){accrue(b);if(b.evt)doEvt(b,+k)}
  else if(a==='sell')sell(b);
