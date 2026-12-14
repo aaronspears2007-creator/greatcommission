@@ -1,3 +1,4 @@
+// v252: bodies are jointed (knees, elbows, waist, neck) with a live face (blink, gaze, moods): see "v252 JOINTS" and "v252 FACE" below and 114-living-people.js
 // ================= v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped; v249: new hair; v251: simpler body again, no bust/muscle/finger/elbow details) =================
 // Every person in the game (you, other players, pedestrians, church members, restaurant staff, police on foot, jail guards,
 // cashiers, tellers, bikers, jet ski riders) is built from THIS one body. Only clothes and colours differ, never the shape.
@@ -47,7 +48,9 @@
     look = norm(look);
     const out = [], F = look.sex === 'f', top = look.top, hs = look.hair, dr = dressy(look), bot = dr ? 'none' : look.bot;
     const seg = n => lo ? Math.max(5, Math.round(n * .55)) : n;
+    let HEAD = false;   // v252: everything from the skull to the cap belongs to the 'head' limb so the head can turn, nod and tilt on its own
     const add = (role, limb, geo, x, y, z, s, r, sub, bd) => {
+      if (HEAD && limb === 'body') limb = 'head';
       if (s) geo.scale(s[0], s[1], s[2]);
       if (r) { if (r[0]) geo.rotateX(r[0]); if (r[1]) geo.rotateY(r[1]); if (r[2]) geo.rotateZ(r[2]) }
       geo.translate(x, y, z);
@@ -102,21 +105,17 @@
     if (dr) add('pants', 'body', cyl(.312, .312, .07, 16), 0, 1.0, 0, [1.02, 1, HZ + .02]);   // sash in the "pants" colour
 
     // head: egg shape, jaw, ears, nose, eyes (white + iris), brows, mouth
+    HEAD = true;
     add('skin', 'body', sph(16, 12), 0, 2.05, 0, [.245, .29, .265]);
     add('skin', 'body', sph(8, 6), 0, 2.0, .248, [.03, .048, .035]);
     if (!lo) {
-      for (const s of [-1, 1]) {
-        add('skin', 'body', sph(8, 6), s * .243, 2.03, -.01, [.02, .05, .035]);
-        add('white', 'body', sph(8, 6), s * .095, 2.085, .236, [.042, .03, .02]);
-        add('dark', 'body', sph(8, 6), s * .095, 2.085, .246, [.022, .022, .012]);
-        add('hair', 'body', box(.085, F ? .012 : .016, .02), s * .095, 2.145, .232, null, [0, 0, -s * .08]);
-        if (F) add('dark', 'body', box(.07, .011, .016), s * .098, 2.115, .243, null, [0, 0, -s * .22]);   // eyelashes
-      }
+      // v252: eyes, lids, brows and mouth are NOT baked in here any more: makeFace() builds them as moving parts (blink, gaze, moods)
+      for (const s of [-1, 1]) add('skin', 'body', sph(8, 6), s * .243, 2.03, -.01, [.02, .05, .035]);   // ears
       if (hs === 'short' || hs === 'spiky' || hs === 'curly' || hs === 'shaggy') add('hair', 'body', sph(10, 8), 0, 1.96, -.19, [.2, .16, .12]);   // hair at the back of the neck
     } else {
       for (const s of [-1, 1]) { add('dark', 'body', box(.05, .035, .02), s * .095, 2.085, .245); add('hair', 'body', box(.085, .016, .02), s * .095, 2.145, .232) }
     }
-    add('mouth', 'body', F ? box(.11, .02, .016) : box(.1, .013, .014), 0, 1.92, .236);
+    if (lo) add('mouth', 'body', F ? box(.11, .02, .016) : box(.1, .013, .014), 0, 1.92, .236);
 
     // hair (v249): a scalp shell for the shape, then (not in crowd figures) tapered locks for a real hairline, bangs, sideburns and flowing ends
     const cap = (sx, sy, sz, y, z, tilt) => add('hair', 'body', new T.SphereGeometry(1, seg(16), seg(10), 0, PI * 2, 0, 1.66), 0, y || 2.075, z == null ? -.025 : z, [sx, sy, sz], [tilt == null ? -.515 : tilt, 0, 0]);
@@ -283,6 +282,7 @@
       add('cap', 'body', box(.36, .025, .22), 0, 2.29, .29);
       add('gold', 'body', box(.08, .08, .02), 0, 2.36, .325);
     }
+    HEAD = false;
 
     // arms: shoulder, upper arm, elbow (slightly bent), forearm, hand with palm, fingers and thumb (long or short sleeves)
     const shortSl = top === 'tee' || top === 'polo' || top === 'dress';
@@ -335,14 +335,117 @@
     g.setAttribute('color', new T.BufferAttribute(a, 3)); return g;
   }
 
-  // ---- animated figure (you, other players, NPCs, church, staff): cached merged geometry per limb and colour role
+  // ---- v252 JOINTS: every animated figure is a small skeleton. g > rig (bounce, sway) > torso (turns and leans at the hips) > head (neck) and arms (shoulder > elbow);
+  // rig > legs (hip > knee > ankle with the shoe). Old code still moves g.aL g.aR g.lL g.lR, which are the shoulder and hip joints.
+  const TORSO_Y = .8, HEAD_Y = 1.86, ELB = .46, KNEE = .42, ANK = .24;
+
+  // ---- v252 FACE: eyes with lids and a gaze, brows, a bendy mouth with teeth, and a blush. face.set({brow,tilt,lid,curve,open,width,gx,gy,wide,blush}) changes the look.
+  const zs = (x, y) => { const u = x / .245, v = (y - 2.05) / .29; return .265 * Math.sqrt(Math.max(.02, 1 - u * u - v * v)) };   // how far the skull surface is in front at (x, y)
+  const surfN = (x, y, z) => { const a = x / .06, b = (y - 2.05) / .0841, c = z / .0702, l = Math.hypot(a, b, c) || 1; return [a / l, b / l, c / l] };
+  let UNIT_SPH = null, UNIT_BOX = null;
+  function makeFace(M, head) {
+    if (!UNIT_SPH) { UNIT_SPH = new T.SphereGeometry(1, 10, 8); UNIT_BOX = new T.BoxGeometry(1, 1, 1) }
+    const Y = y => y - HEAD_Y, own = [];   // positions inside the head group are relative to the neck
+    const mesh = (geo, mat, parent) => { const m = new T.Mesh(geo, mat); (parent || head).add(m); return m };
+    const ex = { white: [], iris: [], lid: [], brow: [], lash: [], blush: [] };
+    const lidMat = M.skin, inner = new T.MeshLambertMaterial({ color: 0x2b0c0f }), blushMat = new T.MeshLambertMaterial({ color: 0xe0707a, transparent: true, opacity: 0, depthWrite: false });
+    for (const s of [-1, 1]) {
+      const w = mesh(UNIT_SPH, M.white); w.position.set(s * .095, Y(2.085), .236); w.scale.set(.042, .03, .02); ex.white.push(w);
+      const ir = mesh(UNIT_SPH, M.dark); ir.scale.set(.022, .022, .011); ex.iris.push(ir);
+      const lid = new T.Group(); head.add(lid); const ls = mesh(UNIT_SPH, lidMat, lid); ls.scale.set(.05, .033, .017); lid.visible = false; ex.lid.push(lid);
+      const lh = mesh(UNIT_BOX, M.dark, lid); lh.scale.set(.07, .009, .012); lh.position.set(0, -.03, .014); ex.lash.push(lh);   // lashes ride on the lid
+      const sl = mesh(UNIT_BOX, M.dark); sl.scale.set(.07, .011, .016); sl.position.set(s * .098, Y(2.115), .243); sl.rotation.z = -s * .22; ex.lash.push(sl); sl.userData.still = true;   // girls: lashes at the top of the eye
+      const br = mesh(UNIT_BOX, M.hair); br.scale.set(.085, .016, .02); ex.brow.push(br);
+      const bl = mesh(UNIT_SPH, blushMat); bl.scale.set(.05, .03, .012); bl.rotation.y = s * .6; bl.position.set(s * .15, Y(1.985), zs(.15, 1.985) - .002); bl.visible = false; ex.blush.push(bl);
+    }
+    // mouth: four strips (upper lip, lower lip, inside, teeth) that follow the skull surface
+    const MN = 11;
+    const strip = (mat, order) => {
+      const g = new T.BufferGeometry(), pos = new Float32Array(MN * 6), nor = new Float32Array(MN * 6), idx = [];
+      for (let i = 0; i < MN - 1; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c) }
+      g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setIndex(idx);
+      const m = mesh(g, mat); m.frustumCulled = false; m.renderOrder = order || 0; own.push(g); return m;
+    };
+    const mUp = strip(M.mouth), mLo = strip(M.mouth), mIn = strip(inner), mTe = strip(M.white);
+    own.push(inner, blushMat);
+    const put = (m, f, off) => {   // f(u) -> [x, yTop, yBottom]
+      const pa = m.geometry.attributes.position, na = m.geometry.attributes.normal;
+      for (let i = 0; i < MN; i++) {
+        const q = f(i / (MN - 1) * 2 - 1);
+        for (let r = 0; r < 2; r++) { const y = r ? q[2] : q[1], z = zs(q[0], y) + off, n = surfN(q[0], y, z), k = (i * 2 + r); pa.setXYZ(k, q[0], Y(y), z); na.setXYZ(k, n[0], n[1], n[2]) }
+      }
+      pa.needsUpdate = na.needsUpdate = true;
+    };
+    const cur = {};
+    const diff = (k, v, e) => { if (cur[k] === undefined || Math.abs(cur[k] - v) > (e || .004)) { cur[k] = v; return true } return false };
+    let isF = false;
+    const face = {
+      meshes: { mUp, mLo, mIn, mTe },
+      setSex(F) { isF = !!F; ex.lash.forEach(m => { m.visible = m.userData.still ? isF : m.visible }); cur._sex = null; for (const b of ex.brow) b.scale.y = isF ? .012 : .016 },
+      set(e) {
+        let any = false;
+        const brow = e.brow || 0, tilt = e.tilt || 0, lid = Math.max(0, Math.min(1, e.lid || 0)), curve = e.curve || 0, open = Math.max(0, Math.min(1, e.open || 0)), width = e.width || 1, gx = e.gx || 0, gy = e.gy || 0, wide = e.wide || 0, blush = e.blush || 0;
+        // eyes
+        if (diff('lid', lid, .01) | diff('wide', wide) | diff('gx', gx, .01) | diff('gy', gy, .01) | diff('tilt', tilt, .01)) {
+          for (let i = 0; i < 2; i++) {
+            const s = i ? 1 : -1, w = ex.white[i], ir = ex.iris[i], ld = ex.lid[i], k = 1 + .22 * wide;
+            w.scale.set(.042 * k, .03 * k, .02);
+            const ix = w.position.x + gx * .014 * k, iy = w.position.y + gy * .009 * k;
+            ir.position.set(ix, iy, .245 + .002 * wide); ir.scale.set(.022 * (1 + .1 * wide), .022 * (1 + .1 * wide), .011);
+            const bottom = 2.116 + .005 * wide - .066 * lid, cy = bottom + .033;
+            ld.visible = lid > .03; ld.position.set(s * .095, Y(cy), zs(s * .095, cy) + .002); ld.rotation.z = -s * Math.max(0, tilt) * .3 + s * Math.max(0, -tilt) * .12;
+            ld.children[1].visible = lid > .5 && isF;   // lashes on the closed lid only for girls
+          }
+        }
+        // brows
+        if (diff('brow', brow) | diff('tilt2', tilt, .01)) {
+          for (let i = 0; i < 2; i++) {
+            const s = i ? 1 : -1, b = ex.brow[i], x = s * (.095 - tilt * .012), y = 2.145 + brow * .032 + Math.abs(tilt) * -.004 - Math.max(0, tilt) * .004;
+            b.position.set(x, Y(y), zs(x, y) + .006); b.rotation.z = s * tilt * .42; b.rotation.y = -s * .12;
+          }
+        }
+        // mouth
+        if (diff('curve', curve) | diff('open', open) | diff('width', width, .01)) {
+          const hw = .054 * width, y0 = 1.915 - open * .004;
+          const yc = u => y0 + curve * .03 * u * u - Math.max(0, curve) * .004 * (1 - u * u) + Math.max(0, -curve) * .006 * (1 - u * u);
+          const yU = u => yc(u) + open * .006 * (1 - u * u), yL = u => yc(u) - open * .056 * Math.pow(1 - u * u, .8) - open * .003;
+          put(mUp, u => [u * hw, yU(u) + .0052, yU(u) - .0052], .004);
+          put(mLo, u => [u * hw, yL(u) + .0042, yL(u) - .0095], .0035);
+          mIn.visible = mTe.visible = open > .05;
+          if (open > .05) {
+            put(mIn, u => [u * hw * .96, yU(u) - .002, yL(u) + .002], .0015);
+            put(mTe, u => { const d = Math.min(.013, (yU(u) - yL(u)) * .55); return [u * hw * .9, yU(u) - .002, yU(u) - .002 - d] }, .0022);
+            mTe.visible = open > .1;
+          }
+        }
+        if (diff('blush', blush, .02)) { blushMat.opacity = Math.min(.5, blush * .5); ex.blush.forEach(b => b.visible = blush > .04) }
+      },
+      dispose() { own.forEach(o => { try { o.dispose() } catch (x) {} }) }
+    };
+    face.set({}); face.setSex(false);
+    return face;
+  }
+
+  // ---- animated figure (you, other players, NPCs, church, staff): cached merged geometry per body part and colour role
   const cache = {};
+  const HEADP = [0, HEAD_Y, 0], TORSOP = [0, TORSO_Y, 0];
   function groups(capOn, look) {
     const k = keyOf(look, capOn); if (cache[k]) return cache[k];
     const by = {}, PV = pivOf(look);
     for (const p of defs(capOn, false, look)) {
-      const piv = PV[p.limb]; if (piv) p.geo.translate(-piv[0], -piv[1], -piv[2]);
-      ((by[p.limb] = by[p.limb] || {})[p.role] = by[p.limb][p.role] || []).push(p.geo);
+      let key = p.limb, piv;
+      if (key === 'body') piv = TORSOP;
+      else if (key === 'head') piv = HEADP;
+      else {
+        piv = PV[key];
+        if (p.sub === 'lo') {
+          if (key[0] === 'a') { key += '2'; piv = [piv[0], piv[1] - ELB, piv[2]] }
+          else if (p.role === 'shoe') { key += '3'; piv = [piv[0], piv[1] - KNEE - ANK, piv[2]] }
+          else { key += '2'; piv = [piv[0], piv[1] - KNEE, piv[2]] }
+        }
+      }
+      p.geo.translate(-piv[0], -piv[1], -piv[2]);
+      ((by[key] = by[key] || {})[p.role] = by[key][p.role] || []).push(p.geo);
     }
     const out = {};
     for (const L in by) { out[L] = {}; for (const r in by[L]) out[L][r] = merge(by[L][r]) }
@@ -350,20 +453,26 @@
   }
   // put the meshes of one look onto a figure (called by make() and restyle())
   function fill(g, look) {
-    const ud = g.userData, M = ud.bodyM, G = groups(ud.capOn, look), PV = pivOf(look), made = [], meshes = {};
-    const mk = (parent, limb, r) => { const set = G[limb] || {}; if (!set[r]) return null; const m = new T.Mesh(set[r], M[r]); parent.add(m); made.push(m); return m };
-    for (const r of ['shirt', 'skin', 'hair', 'pants', 'belt', 'white', 'dark', 'mouth', 'gold', 'cap']) meshes[r] = mk(g, 'body', r);
+    const ud = g.userData, M = ud.bodyM, G = groups(ud.capOn, look), PV = pivOf(look), R = ud.rg, made = [], mT = {}, mH = {};
+    const mk = (parent, key, r) => { const set = G[key] || {}; if (!set[r]) return null; const m = new T.Mesh(set[r], M[r]); parent.add(m); made.push(m); return m };
+    for (const r of ['shirt', 'skin', 'pants', 'belt', 'white', 'dark', 'gold', 'mouth']) mT[r] = mk(R.torso, 'body', r);
+    for (const r of ['skin', 'hair', 'white', 'dark', 'gold', 'cap']) mH[r] = mk(R.head, 'head', r);
     for (const l of ['aL', 'aR', 'lL', 'lR']) {
-      const grp = g[l]; grp.position.set(PV[l][0], PV[l][1], PV[l][2]);
-      if (l[0] === 'a') { for (const r of ['shirt', 'white', 'skin']) mk(grp, l, r) }
-      else {   // legs: children[0] = trousers (or bare leg / empty), children[1] = shoe (the cosmetics code relies on this)
+      const grp = g[l];
+      if (l[0] === 'a') {
+        grp.position.set(PV[l][0], PV[l][1] - TORSO_Y, PV[l][2]);
+        for (const r of ['shirt', 'white', 'skin']) { mk(grp, l, r); mk(R.el[l], l + '2', r) }
+      } else {   // legs: upper leg in the hip joint, lower leg in the knee, shoe in the ankle
+        grp.position.set(PV[l][0], PV[l][1], PV[l][2]);
         if (!mk(grp, l, 'pants')) { const e = new T.Object3D(); grp.add(e); made.push(e) }
-        mk(grp, l, 'shoe'); mk(grp, l, 'skin');
+        mk(grp, l, 'skin'); mk(R.kn[l], l + '2', 'pants'); mk(R.kn[l], l + '2', 'skin'); mk(R.ft[l], l + '3', 'shoe');
       }
     }
     ud.bodyMeshes = made; ud.look = look; ud.lookKey = keyOf(look, ud.capOn);
-    ud.parts = { shirt: meshes.shirt, head: meshes.skin, hair: meshes.hair };
+    ud.parts = { shirt: mT.shirt, head: mH.skin, hair: mH.hair };
+    if (ud.face) ud.face.setSex(look.sex === 'f');
   }
+  const FIGS = window.gcFigs = [];   // weak list of every animated figure ever made (114-living-people.js animates them)
   function make(color, o) {
     o = o || {};
     const look = norm(o.look), L = c => new T.MeshLambertMaterial({ color: c });
@@ -371,9 +480,20 @@
     const M = { shirt, skin, pants, hair, shoe, belt: L(0x2a1d12), white: L(0xf2f2ee), dark: L(0x151515), mouth: L(0x8a4a45), gold: L(0xc9a43a), cap: L(o.cap || 0x14264f) };
     const g = new T.Group();
     g.userData.bodyM = M; g.userData.capOn = !!o.cap;
-    for (const l of ['aL', 'aR', 'lL', 'lR']) { const grp = new T.Group(); g.add(grp); g[l] = grp }
+    const rig = new T.Group(); g.add(rig);
+    const torso = new T.Group(); torso.position.set(0, TORSO_Y, 0); rig.add(torso);
+    const head = new T.Group(); head.position.set(0, HEAD_Y - TORSO_Y, 0); torso.add(head);
+    const R = { rig, torso, head, el: {}, kn: {}, ft: {} };
+    for (const l of ['aL', 'aR', 'lL', 'lR']) {
+      const grp = new T.Group(); (l[0] === 'a' ? torso : rig).add(grp); g[l] = grp;
+      if (l[0] === 'a') { const el = new T.Group(); el.position.set(0, -ELB, 0); grp.add(el); R.el[l] = el; g['e' + l.slice(1)] = el }
+      else { const kn = new T.Group(); kn.position.set(0, -KNEE, 0); grp.add(kn); R.kn[l] = kn; const ft = new T.Group(); ft.position.set(0, -ANK, 0); kn.add(ft); R.ft[l] = ft; g['k' + l.slice(1)] = kn; g['f' + l.slice(1)] = ft }
+    }
+    g.userData.rg = R; g.rig = rig; g.torso = torso; g.head = head;
+    g.userData.face = makeFace(M, head);
     fill(g, look);
     g.mat = shirt; g.skinMat = skin; g.pantsMat = pants; g.hairMat = hair; g.shoeMat = shoe;
+    FIGS.push(typeof WeakRef === 'function' ? new WeakRef(g) : { deref: () => g });
     return g;
   }
   // change the look of a figure that make() built. Colours, wardrobe items and animation pivots are kept.
@@ -402,8 +522,9 @@
     }
     const g = merge(list); g.scale(scale, scale, scale);
     if (o.at) g.translate(o.at[0], o.at[1], o.at[2]);
+    g.userData.gcSpec = { c: col, scale, look };   // v252: lets 114-living-people.js build the same person as a walking figure
     return g;
   }
 
-  window.gcBody = { make, restyle, staticGeo, merge, paint, defs, PIV: PIV_M, pivOf, norm, LISTS, randomLook, rideSafe };
+  window.gcBody = { make, restyle, makeFace, staticGeo, merge, paint, defs, PIV: PIV_M, pivOf, norm, LISTS, randomLook, rideSafe };
 })();

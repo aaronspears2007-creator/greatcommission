@@ -533,7 +533,7 @@ function build(g,it){const m=M(it.c),o=[];const add=(m2,par)=>{(par||g).add(m2);
 function dress(g,st){if(!g||!g.userData)return;const ud=g.userData;(ud.lookObjs||[]).forEach(q=>{q[0].remove(q[1]);try{if(q[1].geometry)q[1].geometry.dispose();if(q[1].material&&q[1].material.dispose)q[1].material.dispose()}catch(e){}});ud.lookObjs=[];
  const w=st||shown();let shoe=0x1b1b1f;
  for(const k in w){const it=BYID[w[k]];if(!it)continue;if(it.sh==='shoe'){shoe=it.c;continue}build(g,it).forEach(q=>ud.lookObjs.push(q))}
- [g.lL,g.lR].forEach(l=>{const s=l&&l.children[1];if(s&&s.material&&s.material.color)s.material.color.setHex(shoe)})}
+ if(g.shoeMat&&g.shoeMat.color)g.shoeMat.color.setHex(shoe);else [g.lL,g.lR].forEach(l=>{const s=l&&l.children[1];if(s&&s.material&&s.material.color)s.material.color.setHex(shoe)})}   /* v252: shoes live in the ankle joint now, so colour the shared shoe material */
 let sig='';
 function redress(){try{if(typeof P==='undefined')return;const w=shown();sig=JSON.stringify(w);dress(P,w);if(typeof drv!=='undefined'&&drv&&drv.rider)dress(drv.rider,w)}catch(e){}}
 // riders: wrap syncRider (called when you get into a vehicle)

@@ -3,6 +3,10 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [252, ['🚶 People walk like real people now! Hips swing, knees and elbows bend, feet roll from heel to toe, the body bounces a little and the head stays steady. Everybody does it: people on the street, church members, staff, guards, helpers on missions and other players.',
+      '😊 Faces come alive! People blink, look around, turn their head to watch you when you walk past, and talk with their mouth. Eyes, eyebrows and mouth change with how they feel.',
+      '🎭 Everybody has a mood: happy, content, sad, angry, scared, tired, worried, shy and more. Moods change how they look, stand and walk (sad people slouch, happy people bounce, angry people stomp). Police chases scare people, a car racing at them makes them jump, and people who were knocked down are in pain.',
+      '🧍 Pedestrians near you are full walking people now (the far ones stay simple so the game stays fast). People who sit now bend their knees.']],
     [251, ['🧍 Simpler, cleaner bodies. The extra bumps are gone (chest and bust shapes, calf muscles, finger sticks, elbow lumps). The arms stay attached to the body and the nicer hairstyles stay.']],
     [250, ['🔧 The Handling upgrade is gone from the Garage. Steering and braking now stay the same for every vehicle. Engine, Acceleration and Fuel efficiency upgrades still work, and money already spent on Handling is not charged again.']],
     [249, ['💇 Better hair! Every hairstyle was redone with a real hairline, bangs over the forehead, sideburns and strands that taper to a point. No more helmet look.',
