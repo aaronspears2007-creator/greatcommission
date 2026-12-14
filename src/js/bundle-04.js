@@ -220,7 +220,7 @@ function spend(c){if(funds()<c)return false;missionReward-=c;const f=$('funds');
 function save(){if(!curKey)return;try{localStorage.setItem(curKey,JSON.stringify(G))}catch(e){}dirty=false}
 function evts(){let m=1;TY.forEach(t=>{const l=gar(t).lv;m=Math.max(m,l);ae('max','glvl_'+t,l)});ae('max','veh_lvl',m)}
 // effective stats (base + upgrade tiers + level bonus)
-function eff(t){let e=ES[t];if(!e){const g=gar(t),S=VS[t],lb=.015*dmG(g.lv-1);e=ES[t]=Object.assign({},S,{max:S.max*(1+(t==='plane'?.04:.05)*dmG(g.up[0])+lb),ac:S.ac*(1+.06*dmG(g.up[1])+lb),turn:S.turn*(1+.05*dmG(g.up[2])),br:S.br*(1+.04*dmG(g.up[2]))})}return e}
+function eff(t){let e=ES[t];if(!e){const g=gar(t),S=VS[t],lb=.015*dmG(g.lv-1);e=ES[t]=Object.assign({},S,{max:S.max*(1+(t==='plane'?.04:.05)*dmG(g.up[0])+lb),ac:S.ac*(1+.06*dmG(g.up[1])+lb),turn:S.turn,br:S.br})}return e}
 // paint a vehicle from its saved look
 function look(v){if(!v||!v.body||v.crashed)return;const g=gar(v.t);lookG(v,g,g.lv)}
 function lookG(v,g,L){
@@ -252,7 +252,7 @@ function render(){const g=gar(tab),L=g.lv,nx=L<MAXL?need(L):0,pk=pack(tab),sc0=c
  h+='</div><div class="gbox"><b>'+NM[tab]+' \u00b7 Level '+L+''+'</b><div class="gbar"><i style="width:'+(L>=MAXL?100:Math.min(100,g.xp/nx*100))+'%"></i></div><div class="gsm">'+(L>=MAXL?'Max level reached.':Math.floor(g.xp).toLocaleString()+' / '+nx.toLocaleString()+' XP \u2014 earned by driving, riding or flying')+'</div>';
  if(L<MAXL)h+='<button data-g="train" class="gbuy"'+(funds()<pk[1]?' disabled':'')+'>TRAIN +'+pk[0].toLocaleString()+' XP \u00b7 $'+pk[1]+'</button>';
  h+='</div><div class="gbox"><b>Performance upgrades</b><div class="gsm">Each tier needs a matching vehicle level. Higher levels also add a small speed and pickup bonus.</div>';
- UPN.forEach((u,i)=>{const tr=g.up[i],cap=Math.min(MAXL,L),pct=i===0?(tab==='plane'?4:5)*dmG(tr)+1.5*dmG(L-1):i===1?6*dmG(tr)+1.5*dmG(L-1):i===3?8*dmG(tr):5*dmG(tr),c=upCost(tab,i);
+ UPN.forEach((u,i)=>{if(i===2)return;const tr=g.up[i],cap=Math.min(MAXL,L),pct=i===0?(tab==='plane'?4:5)*dmG(tr)+1.5*dmG(L-1):i===1?6*dmG(tr)+1.5*dmG(L-1):i===3?8*dmG(tr):5*dmG(tr),c=upCost(tab,i);
   let lab,dis=true;if(tr>=MAXL)lab='MAXED';else if(tr>=cap)lab='Needs Lv '+(tr+1);else{lab='UPGRADE \u00b7 $'+c;dis=funds()<c}
   h+='<div class="gup"><div><b>'+u[0]+'</b> <span class="gsm">tier '+tr+' \u00b7 +'+(Math.round(pct*10)/10)+'% '+u[1]+'</span></div><button data-g="up" data-i="'+i+'"'+(dis?' disabled':'')+'>'+lab+'</button></div>'});
  h+='</div>'+(window.gcTiresHtml?gcTiresHtml(tab):'')+'<div class="gbox"><b>Look</b>';

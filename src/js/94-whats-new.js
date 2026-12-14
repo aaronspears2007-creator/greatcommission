@@ -3,6 +3,8 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [251, ['🧍 Simpler, cleaner bodies. The extra bumps are gone (chest and bust shapes, calf muscles, finger sticks, elbow lumps). The arms stay attached to the body and the nicer hairstyles stay.']],
+    [250, ['🔧 The Handling upgrade is gone from the Garage. Steering and braking now stay the same for every vehicle. Engine, Acceleration and Fuel efficiency upgrades still work, and money already spent on Handling is not charged again.']],
     [249, ['💇 Better hair! Every hairstyle was redone with a real hairline, bangs over the forehead, sideburns and strands that taper to a point. No more helmet look.',
       '🌀 Curly hair has tight little curls between the big ones, the afro is rounder with coils all over, spiky hair is gelled forward and all round, the braid is a real plait, ponytail and pigtails flow and curl at the ends, and long hair falls over the shoulders. Crowd people keep a simpler version so the game stays fast.']],
     [248, ['🧍 Everybody has a more real body now! A chest that is wider than it is deep, a bust on girls and a chest on boys, a neck that slopes into the shoulders, and a jaw and chin on the face.',

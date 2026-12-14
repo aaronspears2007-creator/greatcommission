@@ -1,4 +1,4 @@
-// ================= v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped; v249: new hair) =================
+// ================= v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped; v249: new hair; v251: simpler body again, no bust/muscle/finger/elbow details) =================
 // Every person in the game (you, other players, pedestrians, church members, restaurant staff, police on foot, jail guards,
 // cashiers, tellers, bikers, jet ski riders) is built from THIS one body. Only clothes and colours differ, never the shape.
 // v246: a body can be a boy ('m') or a girl ('f') and wear a hairstyle, a top and a bottom (see LISTS). Everybody who does not pick
@@ -87,14 +87,10 @@
       add('shirt', 'body', tor(.125, .028), 0, 1.825, 0, [1, 1, .95], [PI / 2, 0, 0]);
     }
     add('skin', 'body', cyl(F ? .086 : .1, F ? .1 : .116, .2, 10), 0, 1.84, -.025);
-    for (const s of [-1, 1]) add('shirt', 'body', sph(8, 6), s * .17, 1.785, -.02, [.15, .06, .13], [0, 0, -s * .18]);   // trapezius: the slope from neck to shoulder
-    if (F) for (const s of [-1, 1]) add('shirt', 'body', sph(10, 8), s * .098, 1.5, rz(1.5) - .07, [.112, .1, .1]);       // bust
-    else for (const s of [-1, 1]) add('shirt', 'body', sph(8, 6), s * .115, 1.56, rz(1.56) - .075, [.15, .09, .07]);     // chest muscle
 
     // hips and what covers them
     const belted = bot === 'long' || bot === 'shorts' || bot === 'cargo';
     if (!(bot === 'none' || bot === 'skirt' || bot === 'maxi')) add('pants', 'body', cyl(F ? .315 : .3, F ? .29 : .275, belted ? .26 : .34, 14), 0, belted ? .78 : .8, 0, [1.02, 1, HZ]);   // no belt: reach up to the shirt hem
-    if (!dr && (belted || bot === 'leggings')) for (const s of [-1, 1]) add('pants', 'body', sph(10, 8), s * .12, .79, -.125, [.15, .14, .105]);   // seat (side view)
     if (belted) {
       add('belt', 'body', cyl(F ? .32 : .305, F ? .32 : .305, .07, 14), 0, .93, 0, [1.02, 1, HZ + .02]);
       add('gold', 'body', box(.07, .06, .02), 0, .93, (F ? .32 : .305) * (HZ + .02) + .004);
@@ -120,7 +116,6 @@
     } else {
       for (const s of [-1, 1]) { add('dark', 'body', box(.05, .035, .02), s * .095, 2.085, .245); add('hair', 'body', box(.085, .016, .02), s * .095, 2.145, .232) }
     }
-    add('skin', 'body', sph(10, 8), 0, 1.865, .11, [F ? .12 : .14, .095, .125]);   // jaw and chin
     add('mouth', 'body', F ? box(.11, .02, .016) : box(.1, .013, .014), 0, 1.92, .236);
 
     // hair (v249): a scalp shell for the shape, then (not in crowd figures) tapered locks for a real hairline, bangs, sideburns and flowing ends
@@ -292,25 +287,19 @@
     // arms: shoulder, upper arm, elbow (slightly bent), forearm, hand with palm, fingers and thumb (long or short sleeves)
     const shortSl = top === 'tee' || top === 'polo' || top === 'dress';
     for (const s of [-1, 1]) {
-      const L = s < 0 ? 'aL' : 'aR', px = s * (F ? .345 : .385), py = 1.68, w = AW * (chunky ? 1.12 : 1), EY = py - .46, bd = [EY, -.2];
+      const L = s < 0 ? 'aL' : 'aR', px = s * (F ? .345 : .385), py = 1.68, w = AW * (chunky ? 1.12 : 1);
       add('shirt', L, sph(10, 8), px, py, 0, [.108 * w, .112 * w, .108 * w]);   // shoulder joint, sunk into the torso
       if (shortSl) {
         add('shirt', L, cyl(.108 * w, .098 * w, .27, 10), px, py - .135, 0);
         add('skin', L, cyl(.09 * w, .082 * w, .19, 10), px, py - .365, 0);
-        add('skin', L, sph(8, 6), px, EY, 0, [.082 * w, .082 * w, .082 * w]);                                  // elbow
-        add('skin', L, cyl(.082 * w, .056 * w, .4, 10), px, py - .66, 0, null, null, 'lo', bd);
+        add('skin', L, cyl(.082 * w, .056 * w, .4, 10), px, py - .66, 0, null, null, 'lo');
       } else {
         add('shirt', L, cyl(.105 * w, .082 * w, .46, 10), px, py - .23, 0);
-        add('shirt', L, sph(8, 6), px, EY, 0, [.085 * w, .085 * w, .085 * w]);                                  // elbow
-        add('shirt', L, cyl(.082 * w, .06 * w, .4, 10), px, py - .66, 0, null, null, 'lo', bd);
-        if (top === 'sweater') add('white', L, tor(.07 * w, .026, 10), px, py - .87, 0, null, [PI / 2, 0, 0], 'lo', bd);
+        add('shirt', L, cyl(.082 * w, .06 * w, .4, 10), px, py - .66, 0, null, null, 'lo');
+        if (top === 'sweater') add('white', L, tor(.07 * w, .026, 10), px, py - .87, 0, null, [PI / 2, 0, 0], 'lo');
       }
-      add('skin', L, sph(8, 6), px, py - .905, .005, [.052 * AW, .062, .032 * AW], null, 'lo', bd);            // palm
-      if (lo) add('skin', L, sph(8, 6), px, py - .975, .01, [.05 * AW, .09, .03 * AW], null, 'lo', bd);
-      else {
-        for (const f of [-1.5, -.5, .5, 1.5]) add('skin', L, cyl(.0125 * AW, .0095 * AW, .105 - Math.abs(f) * .008, 5), px + f * .0225 * AW, py - .99, .014, null, [-.2, 0, 0], 'lo', bd);   // four fingers
-      }
-      add('skin', L, sph(6, 5), px - s * .05 * AW, py - .9, .025, [.02, .05, .021], [0, 0, s * .35], 'lo', bd);
+      add('skin', L, sph(8, 6), px, py - .94, .005, [.058 * AW, .1, .042 * AW], null, 'lo');
+      add('skin', L, sph(6, 5), px - s * .05 * AW, py - .9, .02, [.022, .045, .022], null, 'lo');
     }
     // legs: thigh, knee, calf (trousers, shorts or bare), ankle, shoe with sole
     const bare = bot === 'none' || bot === 'skirt' || bot === 'maxi', LW = F ? .95 : 1;
@@ -320,18 +309,13 @@
       if (bot === 'shorts') {
         add('pants', L, cyl(.152 * LW, .136 * LW, .4, 10), lx, ly - .2, 0, null, null, 'up');
         add('skin', L, cyl(.118 * LW, .098 * LW, .06, 10), lx, ly - .43, 0, null, null, 'up');
-        add('skin', L, sph(8, 6), lx, ly - .45, .008, [.1 * LW, .098 * LW, .1 * LW], null, 'lo');       // knee
         add('skin', L, cyl(.098 * LW, .062 * LW, .36, 10), lx, ly - .62, 0, null, null, 'lo');
-        if (!lo) add('skin', L, sph(8, 6), lx, ly - .54, -.028, [.085 * LW, .125, .085 * LW], null, 'lo');   // calf muscle
       } else {
-        add(role, L, cyl(.152 * (bare ? LW : tW), .112 * (bare ? LW : tW), .42, 10), lx, ly - .21, 0, null, null, 'up');
-        add(role, L, sph(8, 6), lx, ly - .42, .008, [.1 * (bare ? LW : tW), .1, .1 * (bare ? LW : tW)], null, 'lo');   // knee
-        add(role, L, cyl(.1 * (bare ? LW : cW), .064 * (bare ? LW : cW), .38, 10), lx, ly - .61, 0, null, null, 'lo');
-        if (!lo) add(role, L, sph(8, 6), lx, ly - .54, -.026, [.086 * (bare ? LW : cW), .125, .088 * (bare ? LW : cW)], null, 'lo');   // calf muscle
+        add(role, L, cyl(.152 * (bare ? LW : tW), .104 * (bare ? LW : tW), .42, 10), lx, ly - .21, 0, null, null, 'up');
+        add(role, L, cyl(.104 * (bare ? LW : cW), .066 * (bare ? LW : cW), .38, 10), lx, ly - .61, 0, null, null, 'lo');
       }
       if (bot === 'cargo') add('pants', L, box(.05, .16, .12), lx + s * (.113 * tW), ly - .3, .02, null, null, 'up');
       add('shoe', L, sph(10, 8), lx, ly - .735, .075, [.092, .065, .19], null, 'lo');
-      add('shoe', L, sph(8, 6), lx, ly - .7, -.0, [.076, .06, .085], null, 'lo');   // ankle collar
       add('shoe', L, box(.19, .035, .38), lx, ly - .783, .07, null, null, 'lo');
     }
     return out;
