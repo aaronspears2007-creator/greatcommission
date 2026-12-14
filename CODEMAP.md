@@ -7,7 +7,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 |---|------|----|-----------|---------|
 | 1 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
 | 2 | 01-hud-toggles.js | 5 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll, reset, confirmBox, stop |
-| 3 | 00b-human-body.js | 20 | v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes) | norm, rideSafe, randomLook, defs, merge, paint, groups, fill, make, restyle |
+| 3 | 00b-human-body.js | 30 | v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped | norm, rideSafe, randomLook, defs, merge, paint, groups, fill, make, restyle |
 | 4 | bundle-01.js | 108 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
 | 5 | bundle-02.js | 109 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
 | 6 | bundle-03.js | 103 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
@@ -26,7 +26,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 19 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
 | 20 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
 | 21 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
-| 22 | 94-whats-new.js | 19 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 22 | 94-whats-new.js | 21 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
 | 23 | 95-phone-apps.js | 13 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
 | 24 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
 | 25 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |

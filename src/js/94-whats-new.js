@@ -3,6 +3,12 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [249, ['💇 Better hair! Every hairstyle was redone with a real hairline, bangs over the forehead, sideburns and strands that taper to a point. No more helmet look.',
+      '🌀 Curly hair has tight little curls between the big ones, the afro is rounder with coils all over, spiky hair is gelled forward and all round, the braid is a real plait, ponytail and pigtails flow and curl at the ends, and long hair falls over the shoulders. Crowd people keep a simpler version so the game stays fast.']],
+    [248, ['🧍 Everybody has a more real body now! A chest that is wider than it is deep, a bust on girls and a chest on boys, a neck that slopes into the shoulders, and a jaw and chin on the face.',
+      '💪 Arms bend a little at the elbow, and hands have a palm, four fingers and a thumb. Legs have knees, calf muscles and ankles, and hips have a rounded seat. It works on every outfit, for you, other players and everybody in town.']],
+    [247, ['💪 Arms are now really attached! Everybody (you, other players, people on the street, church members, staff, police) has shoulders that join the chest, and the arms hang right against the body instead of floating out to the sides.',
+      '🧍 The shoulder line is broader and smoother (no more puffy shoulder pads), for both boys and girls. Walking, sitting, driving and holding things all work the same.']],
     [246, ['👦👧 Pick a boy or a girl! Open MENU > Me & My Stuff > Character and choose Boy or Girl. A spinning picture shows how you look, and other players see it too.',
       '💇 6 boy hairstyles (short, buzz cut, spiky, curly, afro, shaggy) and 7 girl hairstyles (long, ponytail, pigtails, bob, bun, braid, pixie).',
       '👕 Tops: long sleeve, T-shirt, polo, hoodie, sweater (girls also get a blouse, a sundress and a Sunday dress). Bottoms: long pants, shorts, cargo pants (girls also get a skirt, a long skirt and leggings). Your colours still work on everything, and your wardrobe hats, glasses and coats fit on top.',
