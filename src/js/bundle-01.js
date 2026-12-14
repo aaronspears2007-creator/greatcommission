@@ -225,6 +225,30 @@ function clipR(P,x0,z0,x1,z1){for(const[ax,v,sg]of[[0,x0,1],[0,x1,-1],[1,z0,1],[
 const ROADW={motorway:14,trunk:12,primary:11,secondary:10,tertiary:9,unclassified:7,residential:7,living_street:6,pedestrian:5,service:4.5,track:3.5,motorway_link:7,trunk_link:7,primary_link:7,secondary_link:7,tertiary_link:7};
 const ROADC={track:[.45,.38,.27],service:[.3,.3,.32],pedestrian:[.56,.54,.5]},ROADD=[.2,.2,.22],ROADL=[.92,.8,.3],SIDEWALK=[.57,.57,.55],CURBC=[.72,.71,.67];
 const rmat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+// v253 CLEAN INTERSECTIONS: curbs and sidewalks are trimmed wherever they would lie on another road's asphalt.
+// cutPoly splits a flat convex polygon [[x,z],...] by the line a*x+b*z=c and keeps the side where s*(a*x+b*z-c)<=0.
+function cutPoly(P,a,b,c,s){const o=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],dp=s*(a*p[0]+b*p[1]-c),dq=s*(a*q[0]+b*q[1]-c);if(dp<=0)o.push(p);if((dp<0&&dq>0)||(dp>0&&dq<0)){const f=dp/(dp-dq);o.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f])}}return o}
+const polyArea=P=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2};
+// Every road segment of the chunk as a rectangle of asphalt (4 half planes), in a 16 m grid, plus every road node with the directions leaving it.
+function roadPlan(RD,loc){const grid=new Map(),nodes=new Map(),C=16;
+ for(const[g,t]of RD){if(t.tunnel&&t.tunnel!=='no'&&t.tunnel!=='building_passage')continue;
+  const hw=ROADW[t.highway]/2,br=!!t.bridge&&t.bridge!=='no',lv=br?(parseInt(t.layer,10)||1):0,p=g.map(loc);
+  for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!(l>.05))continue;
+   const ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l,au=ux*a[0]+uz*a[1],av=-uz*a[0]+ux*a[1],e=hw-.02;
+   const R={lv,x0:Math.min(a[0],b[0])-hw,x1:Math.max(a[0],b[0])+hw,z0:Math.min(a[1],b[1])-hw,z1:Math.max(a[1],b[1])+hw,
+    H:[[ux,uz,au+l],[-ux,-uz,-au],[-uz,ux,av+e],[uz,-ux,e-av]]};
+   for(let i_=Math.floor(R.x0/C);i_<=Math.floor(R.x1/C);i_++)for(let j=Math.floor(R.z0/C);j<=Math.floor(R.z1/C);j++){const k=i_+','+j;let c=grid.get(k);if(!c)grid.set(k,c=[]);c.push(R)}
+   for(const[pt,s]of[[a,1],[b,-1]]){const k=Math.round(pt[0]*10)+','+Math.round(pt[1]*10);let n=nodes.get(k);if(!n)nodes.set(k,n={x:pt[0],z:pt[1],arms:[]});
+    n.arms.push({dx:ux*s,dz:uz*s,s,hw,br,t})}}}
+ // the parts of a polygon that are not on any road of the same level
+ const trim=(P,lv)=>{let x0=1e12,x1=-1e12,z0=1e12,z1=-1e12;for(const q of P){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1])}
+  const near=new Set();for(let i=Math.floor(x0/C);i<=Math.floor(x1/C);i++)for(let j=Math.floor(z0/C);j<=Math.floor(z1/C);j++)for(const R of grid.get(i+','+j)||[])if(R.lv===lv&&R.x1>x0&&R.x0<x1&&R.z1>z0&&R.z0<z1)near.add(R);
+  let parts=[P];for(const R of near){const next=[];for(const Q of parts){let inside=Q;for(const h of R.H){inside=cutPoly(inside,h[0],h[1],h[2],1);if(inside.length<3)break}
+     if(inside.length<3||polyArea(inside)<.002){next.push(Q);continue}
+     let rest=Q;for(const h of R.H){const out=cutPoly(rest,h[0],h[1],h[2],-1);if(out.length>2&&polyArea(out)>.002)next.push(out);rest=cutPoly(rest,h[0],h[1],h[2],1);if(rest.length<3)break}}
+    parts=next;if(!parts.length)break}
+  return parts};
+ return{trim,nodes}}
 function buildRoads(RD,loc,inCh,ch){
  ch.bpolys=[];if(!RD.length)return;const pos=[],col=[];let nseg=0,nd=0;
  // roads follow the terrain: every corner sits on the ground, long segments are cut into <=8 m pieces on hilly chunks, bridge decks run straight between their ends
@@ -234,26 +258,39 @@ function buildRoads(RD,loc,inCh,ch){
  const sidewalkRoads=new Set(['trunk','primary','secondary','tertiary','unclassified','residential','living_street','service','trunk_link','primary_link','secondary_link','tertiary_link']);
  const hasSidewalk=(t,side)=>{const v=t['sidewalk:'+side],mode=(t.sidewalk||'').toLowerCase();if(v!==undefined)return !/^(no|none|separate)$/i.test(v);if(/^(no|none|separate)$/.test(mode))return false;if(mode==='both'||mode==='yes')return true;if(mode==='left'||mode==='right')return mode===side;return sidewalkRoads.has(t.highway)};
  RD.sort((a,b)=>ROADW[a[1].highway]-ROADW[b[1].highway]);
+ const plan=roadPlan(RD,loc),CW=.16,OUT=1.85;
+ const paved=(P,y,cl,lv)=>{for(const Q of plan.trim(P,lv))for(let i=1;i<Q.length-1;i++)tri(Q[0],Q[i],Q[i+1],y,cl)};
+ // junctions of three or more streets: a painted centre line stops before a cross street that is as wide or wider
+ const street=a=>!ROADC[a.t.highway],JX=[...plan.nodes.values()].filter(n=>n.arms.filter(street).length>=3);
  for(const[g,t]of RD){const w=ROADW[t.highway],hw=w/2,cl=ROADC[t.highway]||ROADD,br=!!t.bridge&&t.bridge!=='no',y=br?.12:.03+w*.0015+RL;
   if(t.tunnel&&t.tunnel!=='no'&&t.tunnel!=='building_passage')continue;
   const p0=g.map(loc),p=dn?dens(p0):p0;if(br&&p0.length>1){const A0=p0[0],A1=p0[p0.length-1],h0=gH(A0[0],A0[1]),h1=gH(A1[0],A1[1]),ddx=A1[0]-A0[0],ddz=A1[1]-A0[1],L2=ddx*ddx+ddz*ddz||1;hf=(x,z)=>Math.max(gH(x,z),h0+(h1-h0)*Math.max(0,Math.min(1,((x-A0[0])*ddx+(z-A0[1])*ddz)/L2)))}else hf=gH;
-  const lines=!ROADC[t.highway]&&w>=7,swL=hasSidewalk(t,'left'),swR=hasSidewalk(t,'right');
+  const lv=br?(parseInt(t.layer,10)||1):0,lines=!ROADC[t.highway]&&w>=7,swL=hasSidewalk(t,'left'),swR=hasSidewalk(t,'right');
   for(let k=0;k<p.length;k++){const a=p[k];if(!isFinite(a[0])||!isFinite(a[1]))continue;
    if(k<p.length-1){const b=p[k+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);
     if(l>.05&&inCh((a[0]+b[0])/2,(a[1]+b[1])/2)&&nseg<24000){nseg++;const ux=dx/l,uz=dz/l,nx_=-uz*hw,nz_=ux*hw,
      A=[a[0]+nx_,a[1]+nz_],B=[a[0]-nx_,a[1]-nz_],C=[b[0]-nx_,b[1]-nz_],D=[b[0]+nx_,b[1]+nz_];tri(A,B,C,y,cl);tri(A,C,D,y,cl);
      if(br){const xs=[A[0],B[0],C[0],D[0]],zs_=[A[1],B[1],C[1],D[1]];ch.bpolys.push({pts:[A[0],A[1],B[0],B[1],C[0],C[1],D[0],D[1]],x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs_),z1:Math.max(...zs_)})}
      // Paved sidewalks with a raised curb run along walkable streets on the mapped sides.
-     if(swL||swR){const nx=-uz,nz=ux,curb=.16,outer=1.85,sy=y+.105,cy=y+.145;
+     if(swL||swR){const nx=-uz,nz=ux,sy=y+.105,cy=y+.145;
       for(const sign of [1,-1]){if((sign===1&&!swL)||(sign===-1&&!swR))continue;
        const at=(pt,off)=>[pt[0]+nx*sign*off,pt[1]+nz*sign*off];
-       const a0=at(a,hw),a1=at(a,hw+curb),a2=at(a,hw+outer),b0=at(b,hw),b1=at(b,hw+curb),b2=at(b,hw+outer);
-       tri(a0,a1,b1,cy,CURBC);tri(a0,b1,b0,cy,CURBC);
-       tri(a1,a2,b2,sy,SIDEWALK);tri(a1,b2,b1,sy,SIDEWALK);
+       const a1=at(a,hw+CW),b1=at(b,hw+CW);
+       paved([at(a,hw),a1,b1,at(b,hw)],cy,CURBC,lv);
+       paved([a1,at(a,hw+OUT),at(b,hw+OUT),b1],sy,SIDEWALK,lv);
       }}
-     if(lines)for(let s=1;s+3.5<l&&nd<4000;s+=8){nd++;const p0=[a[0]+ux*s,a[1]+uz*s],p1=[a[0]+ux*(s+3.5),a[1]+uz*(s+3.5)],e=.13,
-      q0=[p0[0]-uz*e,p0[1]+ux*e],q1=[p0[0]+uz*e,p0[1]-ux*e],q2=[p1[0]+uz*e,p1[1]-ux*e],q3=[p1[0]-uz*e,p1[1]+ux*e];tri(q0,q1,q2,y+.02,ROADL);tri(q0,q2,q3,y+.02,ROADL)}}}
+     if(lines){const cross=[];for(const n of JX){const px=n.x-a[0],pz=n.z-a[1],u=px*ux+pz*uz;if(u<-12||u>l+12||Math.abs(px*uz-pz*ux)>.5)continue;let r=0;for(const q of n.arms)if(street(q)&&q.hw>=hw&&Math.abs(q.dx*ux+q.dz*uz)<.85)r=Math.max(r,q.hw);if(r)cross.push([u,r+.6])}
+      for(let s=1;s+3.5<l&&nd<4000;s+=8){if(cross.some(([u,r])=>s<u+r&&s+3.5>u-r))continue;nd++;const p0=[a[0]+ux*s,a[1]+uz*s],p1=[a[0]+ux*(s+3.5),a[1]+uz*(s+3.5)],e=.13,
+      q0=[p0[0]-uz*e,p0[1]+ux*e],q1=[p0[0]+uz*e,p0[1]-ux*e],q2=[p1[0]+uz*e,p1[1]-ux*e],q3=[p1[0]-uz*e,p1[1]+ux*e];tri(q0,q1,q2,y+.02,ROADL);tri(q0,q2,q3,y+.02,ROADL)}}}}
    if(!a[2]&&inCh(a[0],a[1])&&nseg<9000)for(let i=0;i<8;i++){const a0=i/8*6.2832,a1=(i+1)/8*6.2832;tri(a,[a[0]+Math.cos(a0)*hw,a[1]+Math.sin(a0)*hw],[a[0]+Math.cos(a1)*hw,a[1]+Math.sin(a1)*hw],y,cl)}}}
+ // round the curb and sidewalk around the outside of bends and corners (any gap wider than a straight line between two roads)
+ hf=gH;for(const n of plan.nodes.values()){if(n.arms.length<2||!inCh(n.x,n.z)||n.arms.some(a=>a.br))continue;
+  const A=n.arms.map(a=>({a,g:Math.atan2(a.dz,a.dx)})).sort((u,v)=>u.g-v.g);
+  for(let i=0;i<A.length;i++){const P=A[i],Q=A[(i+1)%A.length],gap=(Q.g-P.g+(i===A.length-1?6.283185:0)),span=gap-3.141593;if(!(span>.03)||span>2.9)continue;
+   // the gap is counter-clockwise from arm P and clockwise from arm Q: that is P's left when P leaves the node forwards, Q's right when Q does
+   const sP=hasSidewalk(P.a.t,P.a.s>0?'left':'right'),sQ=hasSidewalk(Q.a.t,Q.a.s>0?'right':'left');if(!sP||!sQ)continue;
+   const steps=Math.ceil(span/.3),y=.03+Math.min(P.a.hw,Q.a.hw)*.003+RL,pt=(k,off)=>{const f=k/steps,g=P.g+1.570796+span*f,r=P.a.hw+(Q.a.hw-P.a.hw)*f+off;return[n.x+Math.cos(g)*r,n.z+Math.sin(g)*r]};
+   for(let k=0;k<steps;k++){tri([n.x,n.z],pt(k,0),pt(k+1,0),y,ROADC[P.a.t.highway]||ROADD);paved([pt(k,0),pt(k,CW),pt(k+1,CW),pt(k+1,0)],y+.145,CURBC,0);paved([pt(k,CW),pt(k,OUT),pt(k+1,OUT),pt(k+1,CW)],y+.105,SIDEWALK,0)}}}
  if(pos.length){const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));gm.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));gm.computeVertexNormals();ch.rmesh=new THREE.Mesh(gm,rmat);sc.add(ch.rmesh)}}
 const onBridge=(x,z)=>{for(const c of chunks.values())if(c.bpolys)for(const p of c.bpolys)if(x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&inPoly(p,x,z))return true;return false};
 function freeVis(ch){try{if(window.GCD)GCD.free(ch)}catch(e){}if(ch.rmesh){sc.remove(ch.rmesh);ch.rmesh.geometry.dispose();ch.rmesh=null}if(ch.mesh){sc.remove(ch.mesh);ch.mesh.geometry.dispose();ch.mesh=null}if(ch.wmesh){sc.remove(ch.wmesh);ch.wmesh.geometry.dispose();ch.wmesh=null}
