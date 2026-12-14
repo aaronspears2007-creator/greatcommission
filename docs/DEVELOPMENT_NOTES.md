@@ -541,3 +541,22 @@ Code: src/js/111-restaurants.js. Chains are matched on the OSM name (apostrophes
 - v250: Garage Handling upgrade removed. In `bundle-04.js` the Garage list skips `UPN[2]` and `eff()` no longer scales turn/brake by `g.up[2]`. The slot stays in the save array (`up` has 4 entries) so old saves load unchanged.
 - v251 body: went back to a simple body. Removed bust/chest bumps, trapezius, seat, chin, knees, calf muscles, ankle collar, elbow bend and fingers. Kept: arms joined to torso (v247), torso depth DZ/HZ, new hair (v249). `add()` still accepts the optional bend argument but nothing uses it.
 - v253 intersections: in `bundle-01.js`, `roadPlan()` turns every road segment of a chunk into an asphalt rectangle; `buildRoads` trims curb and sidewalk polygons against them (`paved()`), rounds the outside of bends from the node map, and skips centre-line dashes at cross streets as wide or wider. Roads only trim roads on the same bridge level.
+
+## v266 Voice loudness (Story build step 5)
+- `124-voice-loudness.js` wraps `gcVoiceStart/Stop` to read a loudness number from the same mic stream (second AnalyserNode, not connected to speakers). Only the number is used, locally. Never record, send or transcribe audio.
+- Tiers and radii are in `CFG`. `gcLoud.radius()` is read by `123-world-danger.js`; a heard voice or engine fills suspicion like a sight cone, even through walls. Mic AGC is on, so very quiet rooms may read louder; tune `CFG.talk`.
+- Players with no mic or a muted mic are never heard (engines still are). Test: `gcLoud.fake(0.12)` then `gcLoud.fake(null)`.
+- New achievement sets: whisper_passes, voice_heard, engine_hushed. Christian spirit: courage and quiet trust; no punishment beyond suspicion.
+
+## v267 Relay crew (Story build step 4, first slice)
+- `125-relay-crew.js`. Host = relay owner; guests get no relay of their own while in a crew (`gcSignalCrew.guest()` blocks new notes in 122). Messages use the existing server `op` relay with title "SG" (so `120-coop-operations.js` ignores them) and only whitelisted fields, so server.mjs needs no change. Host sends a small state message every 2.5 s (mast, cover, van, decoy); guests read crew positions from `remotePlayers`.
+- Role numbers are in `CFG` at the top (engineer half time within 14 m, runner half within 20 m, lookout 0.7x suspicion within 60 m, keeper -6 s, decoy hold 20 s). Crew is session-only, one of each role, up to 5.
+- Tested with stubbed host and guest (join, role taken, hold multiplier, payout). Not yet tested with two real browsers: first thing to check next time.
+- New achievement sets: crew_relays, crew_roles_sg, crew_signals. Christian spirit: working together and trusting each other; no punishment for leaving.
+
+## v268 The finale (Story build step 7)
+- `126-the-finale.js` starts by itself when `R.done.length >= gcRelay.CFG.goal` and nothing else is going on (30 s quiet, 6 s idle). A paper note offers 3 of 5 passages; effects are in `PASSAGES` and spelled in the note. Night length, van speed, delays and pay are in `CFG`.
+- The running night is not saved. Results are saved in `rly.ends` and `rly.stories`; `R.done` is cleared at the end, so 122 starts a new relay note after its cool-down. 'Start a new story' calls `gcPerson.deal(true)`.
+- Rule that keeps every ending hopeful: the relay nearest you at the end always holds, so the worst result is Last Light. Co-op crew members do not take masts yet.
+- Tested with a stubbed world (trigger, passage choice, vans, dark relay, Last Light, payout, reset). Not yet tested in a real browser or with real roads.
+- New achievement sets: stories_done, ending_full, ending_flick, ending_last, relays_held, passages_aired, false_signals, endings_seen. Christian spirit: courage, neighbours standing together, scripture as comfort, never a lecture.

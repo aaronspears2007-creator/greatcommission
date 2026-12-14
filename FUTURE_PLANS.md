@@ -5,7 +5,78 @@ Pick items when there's time, and move finished ones to `docs/DONE_ARCHIVE.md` (
 
 > **AI agents:** if you were just handed this project, start coding the next update from this list right away (see the first section of `DEVELOPMENT_NOTES.md`) and send new files plus instructions on what changed at every 25% of completion.
 
-## The End Times storyline (requested v254, vision only, nothing built yet)
+## Story mode redesign (owner direction, v261): one goal per story, 15 to 30 minutes
+
+The full design is in `docs/GAME_VISION.md` ("The new shape of Story mode"). **Nothing here is built yet. The owner said not to code until they say go.** Where this section conflicts with the older End Times items below or the v255 to v260 systems, this section wins.
+
+**Build order (small slices, each one testable by the owner):**
+- [x] **1. Dealt person (built v263: 8 people, belief backgrounds, money levels, area personalities, "My person" card in the phone; every effect is a real number the card spells out):** job, belief background, money, one strength and one weakness (6 to 8 backgrounds first), each with a visible effect in play (no hidden percentages). City pick or random, with a city personality.
+- [x] **2. One relay, solo (built v264, `122-light-the-signal.js`: note, parts, power, Voice, site mast, cover window, decoy, locator van, Full Signal / Flicker / Static; 2 relays per solo story; Notes and Signal map phone apps; see the v264 note below):** Goal 1 "Light the Signal" built fully in the world for a single player: parts, site, power, voice and cover, then going live with a locator van to mislead. No popups; briefing and clues in the world.
+- [x] **3. World signs of danger (built v265, `123-world-danger.js`: patrol sight cones, ? and ! signs, drones at night or hot areas, informants with a spot-the-tell eye; heat number removed from the HUD and Story panel; patrols now react to your vehicle and voice since v266; still to do: checkpoint spacing shown by the world):**** patrol sight cones, "?" and "!" suspicion over NPCs, drones, checkpoint spacing, informants who can be spotted. Replaces the heat number on screen.
+- [x] **4. Multiplayer roles (first slice built v267, `125-relay-crew.js`: 📣 Crew button, invite friends within 2 km, one of each role: Engineer, Runner, Lookout, Voice-keeper, Decoy, each with a spelled-out number; signal wheel GO / HOLD / DANGER / SCATTER with a sign over the sender's head; half pay and a believer for guests; no server change; still to do: radios that can be intercepted, in-world signals like headlight flashes and chalk marks, more different information per player (the driver sees cargo and map), crews of 3 relays, the compromised-friend role, roles outside the relay):** Engineer, Lookout, Runner or Driver, Voice-keeper, Decoy; different information per player; a signal wheel and in-world signals; radios that can be intercepted.
+- [x] **5. Voice loudness (built v266, `124-voice-loudness.js`: reads only mic loudness, whisper safe, talking 10 m, loud 28 m, shout 45 m, x1.5 indoors, heard through walls; fast engines heard up to 30 m; one thin chip; 3 achievement sets; still to do: tell friends' loudness apart in a crew (each player only hears their own risk today), loud voices alerting guards at checkpoints and in jail):**  read only how loud a player is (never the content). Loud voices near guards raise suspicion, more so indoors. Whisper is safe.
+- [ ] **6. Shared capture and jail chapter:** rescue or finish the job; shared cell and co-op escape; burned cover gives a newly dealt person and the old one stays as a contact; partial wins and fallout carried to the next task.
+- [x] **7. Finale and endings (built v268, `126-the-finale.js`: passage choice (3 of 5, each with a real effect), 120 s night with a van at every mast, false signals, neighbours hold a mast, endings Full Signal / Flickers / Last Light with epilogue, new story or keep playing; still to do: crew members taking masts in co-op, NPC cell members shown at the masts, a third relay for bigger crews, passage broadcast heard through the phone's Radio):**  all relays live at once, a chosen passage to broadcast, endings Full Signal, Flickers and Last Light with an epilogue.
+- [ ] **8. Single player:** NPC cell members fill roles, can fail and be caught, can be rescued later; fewer captures.
+- [x] **8b. Streamlined Story phone (first half built v263):** see "Streamlined phone for Story mode" below.
+- [ ] **7b. Highlight reel (owner request, v264):** when the goal is complete, show a short highlight reel of the story: who you were dealt, the Voice and their family, each relay (full, flicker or static), a decoy that fooled the van, close calls, promises kept or broken, and the epilogue. Phone friendly: a few swipeable cards, no long text, a Share/Save as picture button. Needs the finale (7); record events as the story goes (a small `s.reel` list in `gc_story_<id>`).
+- [ ] **Phone-first screen rule (owner request, v264):** keep Story mode's on-screen detail minimal. One small action button, one thin status chip only while something is live, no timers or meters unless the moment needs them, short one-line banners (one at a time), and clues kept in Notes instead of popups. Check every new Story feature at 420 px wide. v264 started this (compact button, tiny ON AIR chip); still to do: shrink the heat line and the Story Path chip, fold the Left Behind cards into world notes, one banner queue instead of overlapping `say()` lines.
+- [ ] **9. Longer-term:** more goals (Exodus, The Press, The Rescue, The Haven), the compromised-friend role, providence moments, Longplay mode.
+
+**Goal 1 task catalog (pieces to randomize from; every piece must match real places nearby):**
+- **Parts sources:** hospital radio room, a radio hobbyist's attic, a depot delivery truck, church sound booth, school AV closet, marine supply shop, electronics shop, utility yard.
+- **Sites:** bell tower, silo, rooftop, lighthouse, water tower, parking garage roof.
+- **Power:** generator (loud), solar panels (slow), tapped line (risky), battery swap; each needs a fuel or supply run.
+- **The Voice:** a named person (nurse, teacher, ex-announcer and so on) with a story, a hesitation and a family; returns at later relays.
+- **Cover windows:** an Accord rally, a blackout, a festival, a storm, a curfew change.
+- **Counter-measures by city:** locator vans, jammers, informant tips, night drones.
+- **Twists:** an informant betrays a relay, a judgment-style blackout, a friend caught, a wrong contact, a tail.
+- **Length:** 2 relays for solo or duo, 3 for a bigger crew, about 5 to 8 minutes each, plus a 3 to 5 minute finale.
+
+**Proposed cleanup of v255 to v260 Story-mode features (needs the owner's approval before anything is removed):**
+- *Remove:* the Story Path checklist with $100 goals; the intel strip, light pillars, timers and risk-percentage choice buttons (the "operations director" as popups); the notoriety meter; the 30-day deadline counter; co-op "Call crew" with invisible percentage bonuses; the network as a counter with tiers; the heat number on the HUD (keep the value inside as an engine input).
+- *Keep:* checkpoints (scans, forged papers, Bible searches, hidden compartment); safe houses with the chalk fish; loyalty centers and the Mark; supply caches; judgments as world events tied to story phases; the Story / Explore toggle; the Left Behind opening cards until a played opening replaces them; the server's message relay used by co-op.
+- *Change:* checkpoint and safe house triggers should depend on city personality and the story, not heat or network numbers; a believer who hides you should be a specific named person.
+- Save data stays: `gc_story_<id>` fields from removed features stay unused. Do not rename any `gc_` keys. Explore mode is untouched.
+
+**Notes for the next agent:** reuse the Overpass proxy and real map data to find real places for tasks; reuse the server's "op" relay from `120-coop-operations.js` for crew messages; add achievements with each feature (see AGENTS.md); every effect must be visible; nonviolent only; no text chat.
+
+**v264 notes (slice 2):** Relay tuning is in `CFG`, `POWERS`, `PARTS`, `SITES`, `VOICES`, `COVERS` at the top of `122-light-the-signal.js` (air 50 s, van 10 m/s from 480 m, decoy holds the van 12 s). Not built yet: patrol sight cones and "?" / "!" (step 3), a second player for roles (step 4), choosing a passage to broadcast (step 7), and a way to rescue a burned Voice. The old operations, heat number and Story Path still run beside the relay; removing them needs the owner's approval. Sites are masts beside real buildings (you cannot climb the tower yet). Test hook: `gcRelay.skip('parts')`, `gcRelay.dbgCover('open')`.
+
+## Streamlined phone for Story mode (owner request, v262; plan only, nothing built yet)
+
+In Story mode the phone should hold **only what a story needs**. Explore mode keeps the full phone exactly as it is today, and nothing about saves changes. The idea fits the world: in a regime that bans the Mark's refusers from banks and shops, the player carries a plain **burner phone**, not a shopping-and-hobbies phone.
+
+**Status (v263): the hide list is built** (100 phone apps in Explore, 60 in Story; Friends is renamed Crew; Quiet time moved next to Prayer list). **Built v264:** Notes and Signal map (Story only). **Not yet built:** the five-folder layout, the Story-only apps Crew, Contacts and Radio, and a lock-screen time and weather readout. Time & Weather stays in the phone until that readout exists. Wardrobe, Journal and Passport keep their names until they really act as Disguises, Notes and Papers. Keyboard shortcuts such as L and K still work.
+
+**How it is built:** `95-phone-apps.js` draws the phone from the hidden `#menuPop` buttons and already has MOVE and NAME tables keyed `a:`, `m:`, `d:` and `i:`. Add a Story-mode filter (a hide list in the same key style plus a short Story folder layout) that runs only when Story mode is on (the mode flag lives in `115-end-times-story.js`). No button is deleted, so Explore mode and every handler keep working.
+
+**Keep in Story mode** (about 5 folders instead of 11):
+- **Maps:** GPS, Save this spot, Saved spots. "Go home" becomes "Go to a safe house" if the story gives you one. Later: a Signal map showing lit and dark relays.
+- **Me:** Character (becomes your ID card: job, belief background, strength, weakness, cover story), Inventory, Pack (eat and drink), Journal (becomes your notes and briefings), Messages (crew and named contacts), Passport (becomes your forged papers), Wardrobe (becomes **Disguises**).
+- **Crew:** Multiplayer, Proximity voice (with the loudness warning), Friends in jail (rescue), and later a signal wheel and radio.
+- **Faith:** Prayer list and Quiet time (always the player's choice).
+- **Vehicles:** only the get in and out buttons for vehicles you own.
+- **Settings:** Sound and Music, Screen, Text and Accessibility, HUD toggles.
+- **Help:** How to play, Suggest a feature, Report a bug, Backup and restore, Refresh game.
+
+**Hide in Story mode** (they distract from a 15 to 30 minute goal or break the tension):
+- **Cheats and tests:** Teleport, Copy coordinates, Copy share link, Test earthquake, Test tornado, Test wildfire, Test blizzard, the Disasters setting (judgments become story events), the Police on/off toggle (the regime is always on).
+- **Shopping the Mark would block:** Bank, Market, Dealership, Plane shop, Garage, Race the clock. Money is cash only, and vehicles come through the story.
+- **Hobbies:** Fishing, Safari and hunting, Camp out, Picnic, Stargaze, Watch birds, Hunt for rocks and shells, Coin hunt, Nature log, Fireworks, Photo challenges, Photo mode, Tickets, Pets.
+- **Games and extras:** Uno nearby and online, Calendar, Time and Weather (keep a small time and weather readout on the lock screen instead).
+- **Church tools not used by the story yet:** My churches, Plant a church, Letters home, Supply runs, Bible smuggling and the News board. Fold any that fit a goal into that goal's tasks later.
+
+**Story-only phone apps to add later** (each only when its feature exists and shows a visible effect):
+- **Crew:** who is in the crew, roles, who is caught.
+- **Notes:** the briefing you pieced together in the world (not a quest popup).
+- **Contacts:** the named people in your network and what they can do.
+- **Radio:** signals and the risk of being intercepted.
+- **Signal map:** which relays are lit or dark (Goal 1).
+
+**Rules:** the phone never forces anything, using it does not pause the world in Story mode (so checking it is a small risk), and everything hidden comes back in Explore mode. Decide with the owner whether the phone screen glows at night where guards can see it.
+
+## The End Times storyline (requested v254; older plan, partly built in v255 to v260 and now superseded where it conflicts with the v261 redesign above)
 
 The full story is in `docs/GAME_VISION.md` ("The Story: End Times"). Read it before building any item below. Build in small steps, one at a time, and keep Explore mode (today's game) working.
 
@@ -445,6 +516,7 @@ Goal: let players race the clock on the activities they already love, compare wi
 - [x] **v158 Hunting upgrade**: hunt buttons in a column on the right edge (left side when left-handed), gun shop (hunting rifle, compound bow, shotgun, bolt-action, precision rifle), scopes (red dot 1.5x, 4x, 8x) with real zoom, easier aiming (aim assist, aim settles when still, ring turns green on target), binoculars (Spot) labels, more animals around. Idea next: ammo and reloading, a hunting stand, calls and lures.
 
 ## End Times story: next slices (v255 built mode pick, heat, the Mark, network, opening in 115-end-times-story.js)
+- (v261: the redesign near the top of this file replaces the "next slices" below where they conflict. Do not build more endless operations or co-op percentage bonuses.)
 - (v256-v258 done: checkpoints, safe houses, papers, loyalty centers, deadline, caches, Story Path acts 1-3.) v259 living operations done (endless ops, judgments, manhunts, tiers). v260 co-op operations done (crew invites, Driver/Lookout/Speaker). Next: co-op ideas: crew-only ops that need 2+ players (a border crossing with a driver and a lookout), a shared crew name and crew history; jail as a chapter, enforcer patrols that walk in the world, more op types (border crossing, printing press, radio broadcast).
 
 - Jail as a chapter: lead inmates to faith, network-planned breakouts, co-op rescue.

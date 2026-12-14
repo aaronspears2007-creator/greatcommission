@@ -96,7 +96,7 @@
     close(); const s = S(), b = smug(), cut = Math.min(.6, (s.net || 0) * .012);
     if (withPapers) {
       s.papers--; ae('stat', 'papers_used', 1);
-      if (Math.random() < CFG.passPapers + cut * .2) { pass('📄 The enforcer squints at your papers, hands them back and waves you on.'); return }
+      if (Math.random() < CFG.passPapers + cut * .2 + (window.gcPerson ? gcPerson.mod('pass') : 0)) { pass('📄 The enforcer squints at your papers, hands them back and waves you on.'); return }
       sy('📄 "These are fakes." The papers are taken.');
     }
     G().addHeat(10);
@@ -118,7 +118,7 @@
     const N = NPC(); if (!N) return; const q = N.me();
     if (!cp) {
       if (!q || !q.v || typeof q.v.h !== 'number' || chased() || jailed()) return;
-      if (G().heat() < (window.gcMarkLate && gcMarkLate() ? 20 : CFG.heat) || q.spd < 6) return;
+      if (G().heat() < Math.max(5, (window.gcMarkLate && gcMarkLate() ? 20 : CFG.heat) + (window.gcPerson ? gcPerson.mod('cp') : 0)) || q.spd < 6) return;
       tCp -= dt * (1 + G().heat() / 100); if (tCp > 0) return; tCp = CFG.every;
       if (!['plane', 'ski', 'boat', 'heli'].includes(q.v.t)) placeCheckpoint(q); return;
     }

@@ -5,9 +5,116 @@ It is written from the creator's own words. Add to it when the vision grows; do 
 
 ## The Story: End Times
 
-*Added in v254. This is the storyline for the game. It is the vision only: nothing in this section is built yet, and no update should treat it as a reason to rush gameplay. Every future update should be checked against it.*
+*Added in v254 and redesigned in v261. This is the storyline for the game. Some early systems were built in v255 to v260 (heat, the Mark, checkpoints, safe houses, loyalty centers, caches, a Story Path, operations and co-op crews); the v261 redesign below decides which of them stay. Every future update should be checked against it.*
 
 The game is now called **Great Commission: End Times**. Everything below the story (the real world, missions, friends, fun first) still stands. The story gives all of it a reason to exist.
+
+### The new shape of Story mode (v261 redesign, owner direction)
+
+*After playing v260, the owner asked for a different feel. Where this section conflicts with the v255 to v260 systems or with older lines below, this section wins. Nothing in it is built yet, and nothing should be coded until the owner says go.*
+
+#### One goal, one story, 15 to 30 minutes
+
+- A story is a short, replayable run of **15 to 30 minutes**, not an endless campaign. Think of it as a longer minigame: a player or a crew works toward **one goal** through a handful of tasks, reaches an ending and an epilogue, and can then start a new story.
+- There are several possible goals, but **each story has exactly one** (chosen or randomized at the start).
+- **Everything is randomized** so each story feels different: the person you are, the city, the goal's tasks, the places, the twists. But **tasks must never feel out of place**: every task is a real step toward the goal, and the real map decides which tasks are possible where you are.
+- Story mode comes first. A **Longplay mode** (open-ended, same engine, long-term network building) may come later. Explore mode stays the game as it always was.
+
+#### You are dealt a person
+
+- At the start you are assigned a person: a **job**, a **belief background** (atheist, lapsed, another faith, pastor's kid, hostile to faith), a **background story**, **money** (a lot or very little), one **strength** and one **weakness**.
+- Strengths and weaknesses must have **visible effects in play**, never hidden percentages. Examples: a trucker carries heavy loads and has hidden compartments but has a known plate; a nurse can treat the wounded and get into hospitals but is on a registry; an ex-cop reads patrols and checkpoints but is recognized by old colleagues; a rich person can buy forged papers but is watched and pressured to take the Mark early; a broke person is unseen but cannot buy anything.
+- The job is also a **cover story**: a believable reason to be in certain places. The belief background shapes the story scenes (a former atheist and a pastor's kid come to the underground differently, and not everyone has a "coming to faith" scene). Praying is always the player's choice. The weakness carries a story hook, such as a sibling loyal to the Accord.
+- You **pick a city or are given one at random**. Each city has a personality: tightly controlled, a strong underground, a port built for smuggling, and so on.
+
+#### Missions are things you do in the world
+
+- **No on-screen popups or quest boards.** A mission is a place, a problem and some tools. Briefings happen in the world: a note under a door, a map on a basement table, a believer speaking quietly in a van.
+- Success takes **skill and awareness**: stealth (you can see patrol sight cones and flashlights), driving (lights off at night, speed cameras), disguises, timing, noticing who is an informant by how they behave, and hiding cargo yourself.
+- Suspicion is shown in the world, like a stealth game: a "?" over a person's head that can turn into a "!".
+- **No heat number on screen.** Danger is read from the world: patrol density, drones, checkpoint spacing, informants, how people act. (An internal value may drive these, but the player sees signs.)
+- Checkpoints, safe houses, supply caches, loyalty centers and the Mark are the **terrain** missions play out in.
+
+#### Multiplayer: coordination under pressure
+
+- Each task needs two to four **interdependent roles**, each with a different piece of the picture. A lookout sees patrols but cannot carry anything; a driver has the vehicle but cannot leave it; a courier holds the cargo and is the most exposed. Players plan together at a safe hub, then must trust each other once it starts.
+- **Voice chat is a risk and a tool.** The game reads only **how loud** a player is (never what is said). A loud voice near a guard can raise suspicion or alert them, more so indoors. Whispering is safe.
+- **Signals** work for everyone, and for players who cannot or will not talk: a quick signal wheel (go, hold, danger, scatter) and in-world signs (flashing headlights, a chalk mark, a curtain in a window).
+- **Radios** reach farther but heavy use gets intercepted by the Accord.
+- **Quiet worship** is both a tense and a warm moment: the crew must sing softly while a patrol passes overhead.
+- Players see **different information** (the lookout sees patrol routes, the driver sees the cargo and map), which forces them to coordinate.
+- Optional role for later: **the compromised friend**, a crew member who has been pressured to leak. They can be redeemed, which fits the spirit.
+- **No text chat** (owner rule).
+- **Single player** is a little different: NPC cell members fill the crew roles, but they can fail and be caught too, and can be rescued later. It is softer: fewer captures, fewer simultaneous tasks.
+
+#### Failing and getting caught (never always a win)
+
+- If a friend is caught, the others choose between a **rescue** and finishing the job. If the whole crew is caught, they share a cell and plan an escape together (the jail chapter, in co-op).
+- A failure can **burn your cover**. You then continue as a newly dealt person, and your old character stays in the network as a contact your friends might meet.
+- **Partial wins** are real: you might save two of three people. Every failure costs something (cargo, a safe house, a believer's safety) and **carries into the next task**.
+- Endings are hopeful in different ways. Even a partial success ends with an epilogue about the people who were reached.
+
+#### What makes it intense (lessons from horror co-op games, ideas only)
+
+- **Hear before you see:** distant sirens, dogs and radio static build dread before anything appears.
+- **A warm, safe hub** (a lit basement) that makes the cold outside feel worse. Go out, come back.
+- **Escalation:** the longer you stay, the worse it gets, shown through the world (more patrols, flickering lights), not a meter.
+- **Push your luck:** limited bag space and "one more house?" decisions.
+- **Rescue and revival:** carrying or freeing a friend.
+- **An invisible pacing director** (like Left 4 Dead's) that calms things after a spike and never shows itself.
+- **Funny, warm moments** among believers to balance the tension.
+- **Fun failure:** being caught creates a new kind of play (the jail escape), not a "game over" screen.
+
+#### Ideas taken from the Left Behind books (ideas only, never names, characters or plot)
+
+- A crew of strangers from different walks of life (a pilot, a journalist, a pastor, a doctor) who become a cell and then a family. This matches the dealt characters.
+- An insider inside the regime who secretly believes and must be protected.
+- The leader's smiling public "peace" broadcasts on screens around the world.
+- An underground trading network among believers.
+- Judgments arriving as phases over the story.
+- Environmental storytelling of vanished people (empty cars, abandoned rooms), especially early on.
+- Rare **providence moments**: an unplanned lucky break, like fog or a distracted guard. Not guaranteed, but they carry hope.
+
+#### Goal 1: Light the Signal
+
+**Premise.** The Accord is closing the world. The crew builds a chain of **hidden broadcast relays** that carry Scripture and hope to every city. Each city is a relay point on a shared map that **lights up** when its relay stands (the visible progress). If the Accord takes a relay, it goes dark, but it can be relit.
+
+**Length.** 15 to 30 minutes: **2 relays** for solo or duo, **3 relays** for a bigger crew, each about 5 to 8 minutes, then a finale of about 3 to 5 minutes.
+
+**What every relay needs.** Each one is a real in-world job:
+1. **Parts:** the transmitter equipment.
+2. **A site:** a hidden, high spot to broadcast from.
+3. **Power:** a generator (loud, so guards may hear), panels (slow), or tapping a line (risky), which means a fuel or supply run.
+4. **A voice:** a named person willing to speak, with a story, a hesitation and a family. They return at later relays.
+5. **Cover:** a window of time when the regime is distracted.
+
+**Why tasks fit.** Sources come from **real places on the map**: a hospital radio room, an attic of a radio hobbyist, a depot truck, a church sound booth, a school AV closet, a marine supply shop at a port, an electronics shop. Sites might be a bell tower, silo, rooftop, lighthouse, water tower or parking garage roof. A port city offers a lighthouse; a college town offers an AV lab. The city decides what is available.
+
+**What gets randomized.** Starting city and person (the job decides your best source), which 2 or 3 sources each relay uses, the site type, the Voice, the city's counter-measure (locator vans, jammers, informant tips, night drones), the cover window, weather and time, a mid-story twist (an informant betrays a relay, a judgment-style blackout), and crew size.
+
+**How a relay plays.**
+1. **Prep:** a calm planning scene at the safe hub around a map table, where roles are chosen.
+2. **Run:** gather parts, scout the site (watch the patrol pattern), bring power, find and protect the Voice.
+3. **Live:** go on air and hold the signal. A locator van closes in, and the longer you broadcast the closer it gets: the push-your-luck choice. You can never fight the van. You **mislead** it: a decoy transmitter on a bike, moving the relay, or cutting the signal at the right moment. Radio static and a rising hum warn you before you see anything.
+4. **Aftermath:** the relay stays lit until the regime finds it.
+
+**Roles (everyone can do every role, just slower).** Engineer (installs, exposed on a roof), Lookout (street and drones), Runner or Driver (moves parts and people), Voice-keeper (keeps the Voice calm and quiet), Decoy (draws the vans away).
+
+**The finale.** All relays go live at once and the crew must hold the signal while the regime closes in. Then the message goes out. Players can choose which passage to broadcast. Solo: NPC cell members run the other relays and you choose which one to save.
+
+**Endings.** *Full Signal* (every relay holds), *Flickers* (some go dark), *Last Light* (one survives). All are hopeful, with an epilogue about a family in a basement who heard it.
+
+#### Other goals for later (each story still has only one)
+
+These reuse the same task pieces with different ingredient lists:
+- **Exodus:** lead a group of people across a border to safety.
+- **The Press:** print and distribute Bibles (paper, ink, a press site, delivery routes).
+- **The Rescue:** free a captured leader (scout, forge papers, distract, extract).
+- **The Haven:** build a hidden refuge, school or hospital.
+
+#### Spirit checks for every piece of this design
+
+Nonviolent always. Scary but never gory. Hope is what players remember. Prayer is always the player's choice. Features have a **visible, working effect** (no invisible bonuses, no features that do nothing). The regime stays fictional. Tasks teach courage, mercy and trust through play, never lectures.
 
 ### The premise
 
@@ -19,7 +126,7 @@ The game is now called **Great Commission: End Times**. Everything below the sto
 ### Who the player is
 
 - The player was left behind. The game opens with them confused in a changed world. They find a Bible in an empty house, meet a hidden believer and come to faith.
-- This opening doubles as the tutorial: movement, driving, hiding and the first delivery are all taught through the story.
+- This opening doubles as the tutorial: movement, driving, hiding and the first delivery are all taught through the story. *(v261: in the redesign you are dealt a person with a job and belief background, so "left behind and finding a Bible" is one possible opening, not the only one.)*
 - Coming to faith happens in the story, but praying is always the player's choice in gameplay. Never force it.
 
 ### Realism and names (owner request, v256)
@@ -37,13 +144,13 @@ The game is now called **Great Commission: End Times**. Everything below the sto
 
 ### The regime and heat
 
-- Each region has a heat level. Some cities are tightly controlled, with checkpoints, patrols and informants. Others have strong underground networks.
+- Each region has a heat level. Some cities are tightly controlled, with checkpoints, patrols and informants. Others have strong underground networks. *(v261: the player sees this through the world, not a number.)*
 - Player actions raise or lower heat in an area. Careless actions bring more patrols; careful work builds safe zones.
 - The existing police, chase and checkpoint systems become the regime's enforcers.
 
 ### The underground church
 
-- People the player reaches can join their network and become safe houses, drivers, lookouts or smugglers the player can call on.
+- People the player reaches can join their network and become safe houses, drivers, lookouts or smugglers the player can call on. *(v261: these are named people with stories, not a counter.)*
 - Secret churches grow from a few people in a basement into networks across cities and countries.
 - People you led to faith can come back later in the story to help you.
 
@@ -70,6 +177,7 @@ The game is now called **Great Commission: End Times**. Everything below the sto
 - **Act 2, The Underground:** build the network, smuggle Bibles, run secret churches, expand to new cities and countries by car, boat and bush plane.
 - **Act 3, The Crackdown:** the regime tightens, missions get bigger and more dangerous, and friends get caught and need rescuing.
 - **Final act:** a hopeful ending. Room is left to design the details later.
+- *(v261: each 15 to 30 minute story now moves through the same shape in miniature: setup, build, crackdown, finale.)*
 
 ### Multiplayer
 
@@ -91,9 +199,10 @@ The game is now called **Great Commission: End Times**. Everything below the sto
 
 ### Modes (planned, not built)
 
-- **Story mode:** the full End Times campaign.
+- **Story mode:** a 15 to 30 minute End Times story with one goal (see "The new shape of Story mode"). Built in early form in v255 to v260.
 - **Explore mode:** free roam with no regime pressure, for players who just want to drive, fly and explore. Everything built before v254 works this way today.
 - Players choose a mode on the title screen.
+- **Longplay mode:** an open-ended mode that may come later, reusing the same engine.
 
 ### How the story changes older lines in this document
 
@@ -146,3 +255,5 @@ Quiet, everyday ministry matters too (visiting the sick, praying with people, he
 ## Spirit of the game (v136)
 
 - The game teaches good Christian principles through play (loving your neighbor, honesty, mercy, second chances, generosity, courage) without feeling like an educational game, and it never rewards real wrongdoing (stealing, hurting people, reckless driving). In the End Times story, believing and sharing the faith are the "illegal" acts, and those are brave, not wrong. Consequences and chances to make things right are part of the fun. Details are in `DEVELOPMENT_NOTES.md`.
+- (v261) "Heat", "network" and "Story Path" in older lines are replaced by the redesign: danger is shown in the world, the network is named people, and the Story Path checklist is replaced by one goal per story.
+- (v261) The End Times story keeps this spirit: Story mode is a short, hopeful, nonviolent run toward one goal (see "The new shape of Story mode"), intense and a little scary but never gory, where bravery, mercy and trust win, prayer is always the player's choice, and every feature has a visible, working effect.

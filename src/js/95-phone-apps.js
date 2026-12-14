@@ -80,12 +80,23 @@
     if (/screen/i.test(title)) return 'Screen';
     return /help/i.test(title) ? 'Game' : '';
   }
+  // v263 STORY PHONE: in Story mode the phone only shows what a story needs (plan: FUTURE_PLANS.md "Streamlined phone for Story mode").
+  // Nothing is deleted, so Explore mode and every handler keep working; the hidden apps simply are not drawn while Story mode is on.
+  const STORY_HIDE = new Set(['m:tp', 'a:copy', 'a:share', 'a:home', 'a:sethome', 'a:manage', 'a:plant', 'a:letters', 'a:supply', 'a:smuggle', 'a:news', 'a:calendar',
+    'i:bank', 'i:mktBtn', 'a:pets', 'a:tickets', 'a:photochal', 'a:photo', 'i:sprintBtn', 'i:planeShopBtn', 'i:dealerBtn', 'a:garage',
+    'a:fish', 'a:wild', 'a:camp', 'a:picnic', 'a:stars', 'a:birds', 'a:rocks', 'a:shells', 'a:coins', 'a:nature', 'a:fireworks', 'a:cards', 'a:unoonline',
+    'd:toggle', 'd:quake', 'd:tornado', 'd:fire', 'd:blizzard', 'a:police']);
+  const STORY_ONLY = new Set(['i:relayNotesBtn', 'i:relayMapBtn']);   // v264: Notes and Signal map exist only in Story mode
+  const sty = () => { try { return !!(window.gcStory && gcStory.story()) } catch (e) { return false } };
   function read() {
-    const out = [], seen = new Set();
+    const out = [], seen = new Set(), st = sty();
+    F.fun[0] = st ? 'Crew' : 'Friends'; F.fun[1] = st ? '👥' : '🃏';
     const add = (b, f, sec) => {
       if (b.style.display === 'none') return;
       let k = keyOf(b); const raw = b.textContent.trim();
       if (b.parentNode.id === 'phApps' && !b.dataset.a) { if (/bank/i.test(raw)) { k = 'i:bank'; f = 'me' } else f = 'shop' }
+      if (st && STORY_HIDE.has(k)) return;
+      if (!st && STORY_ONLY.has(k)) return;
       if (seen.has(k)) return; seen.add(k);
       const m = /^([^\p{L}\p{N}\s]+)\s*(.*)$/u.exec(raw), icon = m ? m[1] : '▫️';
       let name = m ? m[2] : raw, state = '', badge = '';
@@ -94,6 +105,7 @@
       const s = /^(.*?):\s*(.+)$/.exec(name); if (s) { name = s[1]; state = s[2] }
       if (k === 'a:npc') name = 'People';
       f = MOVE[k] || f;
+      if (st && k === 'a:quiet') f = 'church';   // Quiet time is all that is left of Outdoors, so it joins Ministry
       out.push({ b, k, f, sec: f === 'set' ? sec || '' : '', icon, name: NAME[k] || name, state, badge });
     };
     menu.querySelectorAll('#phApps button').forEach(b => add(b, 'me'));

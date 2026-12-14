@@ -1,6 +1,6 @@
 # Great Commission: End Times — agent guide (read this first, it is short)
 
-A Christian open-world 3D game (Three.js, real OpenStreetMap worlds, multiplayer). Fun first, never preachy, never rewards crime. Vision: `docs/GAME_VISION.md` (skim once; it opens with "The Story: End Times", the storyline that guides every update. The story is planned, not built yet).
+A Christian open-world 3D game (Three.js, real OpenStreetMap worlds, multiplayer). Fun first, never preachy, never rewards crime. Vision: `docs/GAME_VISION.md` (skim once; it opens with "The Story: End Times", the storyline that guides every update. v261 redesigned Story mode (one goal per story, 15 to 30 minutes); see "The new shape of Story mode" and do not code it until the owner says go).
 
 ## "What's new" popup (owner request)
 Every update adds its list at the top of `NOTES` in `src/js/94-whats-new.js` (`npm run check` enforces it). It shows once per profile per update. Details: grep "What's new" in `docs/DEVELOPMENT_NOTES.md`.

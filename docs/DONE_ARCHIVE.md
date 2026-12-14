@@ -235,3 +235,13 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 - v244: Parking lots from the map (painted bays, aisles, curbs, lamps, parked cars, blue bays, paid lots, Park here button, Neat Parker and Fair Fee achievements).
 
 - v245: **One human body for everybody** (owner request: all people look the same except clothes and colours, more realistic). New `00b-human-body.js` (`gcBody`); player, NPCs, church, restaurant staff, pedestrians, police on foot, roadblock officers, jail guards, cashiers, tellers, managers and bike/jet ski riders all use it.
+
+- v264: Story build step 2, Light the Signal (one relay, solo): `src/js/122-light-the-signal.js`, Notes and Signal map phone apps (Story only), 5 achievement sets.
+
+- v265: Story build step 3, world signs of danger: `src/js/123-world-danger.js` (patrol cones, ? ! signs, drones, informants), heat number off the HUD.
+
+- v266 Voice loudness (Story step 5): mic loudness only, never words; whisper safe, talking/loud/shout radii, indoors louder; fast engines heard; patrols, drones and informants react. File `124-voice-loudness.js`, hook in `123-world-danger.js` (`gcLoud.radius()`).
+
+- v267 Relay crew (Story step 4, first slice): 5 roles with real effects, signal wheel, crew pay. File `125-relay-crew.js`; hooks in `122-light-the-signal.js` (`gcSignalCrew.holdMul/keeperCut/keeperReach/decoyHold/onFinish/guest`) and `123-world-danger.js` (`fillMul`).
+
+- v268 The finale (Story step 7): passage choice, 120 s Long Night with vans at every lit mast, three hopeful endings with epilogue, then a new story. File `126-the-finale.js`; `gcRelay` now exports `lit` and `clearLit`.
