@@ -1,4 +1,4 @@
-// Great Commission: Open World — single Node server
+// Great Commission: End Times — single Node server
 //  - serves the game files (index.html, icons, music, manifest)
 //  - /ws                           WebSocket relay for multiplayer (no message cap)
 //  - /.netlify/functions/overpass  the existing Overpass proxy, unchanged
@@ -103,7 +103,7 @@ function broadcast(obj, exceptId) {
 }
 
 wss.on("connection", ws => {
-  let id = null, winStart = Date.now(), winCount = 0, rtcStart = Date.now(), rtcCount = 0, jailCount = 0;
+  let id = null, winStart = Date.now(), winCount = 0, rtcStart = Date.now(), rtcCount = 0, jailCount = 0, opCount = 0;
   ws.isAlive = true;
   ws.on("pong", () => { ws.isAlive = true; });
 
@@ -111,7 +111,7 @@ wss.on("connection", ws => {
     const now = Date.now();
     if (now - winStart > 1000) { winStart = now; winCount = 0; }
     if (++winCount > MAX_MSGS_PER_SEC) return;           // drop flood, keep connection
-    if (now - rtcStart > 10000) { rtcStart = now; rtcCount = 0; jailCount = 0; }
+    if (now - rtcStart > 10000) { rtcStart = now; rtcCount = 0; jailCount = 0; opCount = 0; }
 
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== "object") return;
@@ -161,6 +161,15 @@ wss.on("connection", ws => {
       if (m.p.ok !== undefined) out.ok = m.p.ok ? 1 : 0;
       for (const f of ["amt", "lat", "lon"]) if (Number.isFinite(+m.p[f])) out[f] = +m.p[f];
       send(to.ws, { t: "jail", from: id, p: out });
+    } else if (m.t === "op" && typeof m.to === "string" && m.p && typeof m.p === "object") {
+      // v260 co-op story operations: a small message from one player to one other (invite, join, in position, result, end).
+      if (++opCount > 80) return;
+      const to = players.get(m.to), K = ["inv", "join", "no", "here", "left", "move", "res", "end"];
+      if (!to || m.to === id || !K.includes(m.p.k)) return;
+      const out = { k: m.p.k };
+      for (const [f, n] of [["name", 24], ["role", 10], ["title", 40], ["icon", 8], ["intel", 200], ["txt", 240]]) if (typeof m.p[f] === "string") out[f] = m.p[f].slice(0, n);
+      for (const f of ["lat", "lon", "t", "col", "net", "win"]) if (Number.isFinite(+m.p[f])) out[f] = +m.p[f];
+      send(to.ws, { t: "op", from: id, p: out });
     } else if (m.t === "uno" && m.p && typeof m.p === "object") {
       unoMessage(id, m.p, unoSend);      // online Uno: the server owns the game (see uno.mjs)
     }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Great Commission: Open World</title>
+<title>Great Commission: End Times</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,9 +14,9 @@
 <script src="src/js/01-hud-toggles.js"></script>
 </head><body>
 <canvas id="g"></canvas>
-<div id="startMenu" role="dialog" aria-modal="true" aria-label="Choose starting position"><div id="startCard"><div style="font-size:11px;letter-spacing:3px;color:#a9d8b8;font-weight:900;margin-bottom:8px">WELCOME TO</div><h1>GREAT COMMISSION: OPEN WORLD</h1><p>Choose where your journey begins. Your world will load around the location you select.</p><div id="startChoices"></div><div id="startActions"><button id="startHome" type="button" disabled>🏠 TELEPORT HOME</button><button id="startMyLocation" type="button">USE MY CURRENT LOCATION</button><button id="startRandom" type="button">RANDOM WORLD LOCATION</button></div><div id="startCustom"><input id="startPlace" placeholder="Or enter a city, landmark, or address" autocomplete="off"><button id="startSearch" type="button">START HERE</button></div><div id="startError" aria-live="polite"></div></div></div>
+<div id="startMenu" role="dialog" aria-modal="true" aria-label="Choose starting position"><div id="startCard"><div style="font-size:11px;letter-spacing:3px;color:#a9d8b8;font-weight:900;margin-bottom:8px">WELCOME TO</div><h1>GREAT COMMISSION: END TIMES</h1><p>Choose where your journey begins. Your world will load around the location you select.</p><div id="startChoices"></div><div id="startActions"><button id="startHome" type="button" disabled>🏠 TELEPORT HOME</button><button id="startMyLocation" type="button">USE MY CURRENT LOCATION</button><button id="startRandom" type="button">RANDOM WORLD LOCATION</button></div><div id="startCustom"><input id="startPlace" placeholder="Or enter a city, landmark, or address" autocomplete="off"><button id="startSearch" type="button">START HERE</button></div><div id="startError" aria-live="polite"></div></div></div>
 
-<div class="hud" id="top"><div><b>GREAT COMMISSION: OPEN WORLD</b></div><div>Place: <span id="zone">-</span></div><div id="pos" style="font-size:12px;opacity:.8"></div><div id="bs" style="font-size:11px;opacity:.8"></div><div id="veh" style="font-size:12px;font-weight:700;color:#ffd77a"></div><div id="missionStatus" style="max-width:280px;color:#ffe39a;font-weight:700;margin-top:5px"></div><div id="funds" style="font-size:12px;color:#bce4c6">Wallet: $0</div></div>
+<div class="hud" id="top"><div><b>GREAT COMMISSION: END TIMES</b></div><div>Place: <span id="zone">-</span></div><div id="pos" style="font-size:12px;opacity:.8"></div><div id="bs" style="font-size:11px;opacity:.8"></div><div id="veh" style="font-size:12px;font-weight:700;color:#ffd77a"></div><div id="missionStatus" style="max-width:280px;color:#ffe39a;font-weight:700;margin-top:5px"></div><div id="funds" style="font-size:12px;color:#bce4c6">Wallet: $0</div></div>
 <canvas id="mini" width="130" height="130"></canvas>
 <div class="hud" id="msg"></div>
 <div id="reticle" aria-label="Look direction dot" style="display:block"><i></i></div>
@@ -112,5 +112,11 @@
 <script src="src/js/112-parking.js"></script>
 <script src="src/js/113-character-style.js"></script>
 <script src="src/js/114-living-people.js"></script>
+<script src="src/js/115-end-times-story.js"></script>
+<script src="src/js/116-checkpoints-safehouses.js"></script>
+<script src="src/js/117-loyalty-centers-caches.js"></script>
+<script src="src/js/118-story-path.js"></script>
+<script src="src/js/119-living-operations.js"></script>
+<script src="src/js/120-coop-operations.js"></script>
 <!-- NEW-FEATURES: `npm run new -- <name>` inserts new feature scripts above this line. Order = load order. -->
 </body></html>

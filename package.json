@@ -1,5 +1,6 @@
 {
-  "name": "great-commission-server",
+  "name": "great-commission-end-times",
+  "description": "Great Commission: End Times - a Christian 3D game (Three.js, real OpenStreetMap worlds, multiplayer) about spreading the gospel and building the underground church.",
   "version": "1.0.0",
   "type": "module",
   "private": true,
@@ -17,5 +18,5 @@
   "dependencies": {
     "ws": "^8.18.0"
   },
-  "gcVersion": 253
+  "gcVersion": 260
 }

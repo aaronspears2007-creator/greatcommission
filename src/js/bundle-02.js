@@ -56,6 +56,7 @@ class WSChannel{
    else if(m.t==='emote')this.emit('broadcast:emote',{payload:m.p});
    else if(m.t==='rtc'&&m.p&&typeof m.from==='string')this.emit('broadcast:rtc',{payload:{...m.p,from:m.from}});
    else if(m.t==='jail'&&m.p&&typeof m.from==='string')this.emit('broadcast:jail',{payload:{...m.p,from:m.from}});
+   else if(m.t==='op'&&m.p&&typeof m.from==='string')this.emit('broadcast:op',{payload:{...m.p,from:m.from}});
    else if(m.t==='uno')this.emit('broadcast:uno',{payload:m.p})};
   ws.onclose=ev=>{if(this.closed||ev.code===4000){this.cb&&this.cb('CLOSED');return}
    this.cb&&this.cb('CLOSED');const d=Math.min(10000,500*2**this.retry++);setTimeout(()=>{if(!this.closed)this.open()},d)};
@@ -65,7 +66,7 @@ class WSChannel{
  async track(d){this.mine=d}
  send(msg){
   if(!this.ws||this.ws.readyState!==1)return Promise.resolve();
-  const map={player_update:'update',disaster:'disaster',emote:'emote',uno:'uno',rtc:'rtc',jail:'jail'};
+  const map={player_update:'update',disaster:'disaster',emote:'emote',uno:'uno',rtc:'rtc',jail:'jail',op:'op'};
   const o={t:map[msg.event],p:msg.payload};if(msg.to)o.to=msg.to;this.ws.send(JSON.stringify(o));
   if(msg.event==='player_update')this.mine=msg.payload;
   return Promise.resolve();
@@ -100,6 +101,7 @@ async function connectMultiplayer(){
   mpChannel.on('broadcast',{event:'uno'},({payload})=>{if(window.gcUnoMsg)gcUnoMsg(payload)});
   mpChannel.on('broadcast',{event:'rtc'},({payload})=>{if(window.gcVoiceSig)gcVoiceSig(payload)}); // v156 proximity voice
   mpChannel.on('broadcast',{event:'jail'},({payload})=>{if(window.gcJailMsg)gcJailMsg(payload)}); // v206 friends in jail
+  mpChannel.on('broadcast',{event:'op'},({payload})=>{if(window.gcOpMsg)gcOpMsg(payload)}); // v260 co-op story operations
   mpChannel.on('broadcast',{event:'player_update'},({payload})=>{if(!payload||payload.id===MP_ID)return;const rr=mpMakeRemote(payload.id,payload);if(rr)rr.rx=performance.now();if(payload.dis)disRemote({...payload.dis,from:payload.id});mpUpdateCount()});
   mpChannel.subscribe(async status=>{
    if(status==='SUBSCRIBED'){
@@ -188,7 +190,7 @@ $('mpName').value='Missionary-'+MP_ID.slice(0,4);
  const showIn=on=>{$('authOut').style.display=on?'flex':'none';$('authIn').style.display=on?'none':'flex';document.querySelectorAll('.profBar').forEach(b=>b.style.display=on?'none':'flex')};
  let rec=/type=recovery/.test(location.hash);function showRec(){$('authRec').style.display='flex';msg('Choose a new password for your account.');lock(true)}
  // ---- v42 cloud save: everything saved per account (wallet and churches, houses, garage, job, calendar streak, daily mission, saved spots, church membership) is copied to profiles.save so it follows the account to any device ----
- const CPRE=['gc_ledger_','gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_','gc_coat_','gc_wear_','gc_scoot_','gc_market_','gc_plane_','gc_payplan_','gc_runs_','gc_veh_','gc_saved_','gc_record_','gc_whatsnew_','gc_strength_','gc_wall_','gc_layout_','gc_looktried_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
+ const CPRE=['gc_story_','gc_ledger_','gc_church_','gc_coins_','gc_picnic_','gc_photos_','gc_tickets_','gc_outdoor_','gc_garage_','gc_job_','gc_biz_','gc_houses_','gc_cal_','gc_daily_','gc_spots_','gc_member_','gc_weekly_','gc_pack_','gc_needs_','gc_health_','gc_dm_','gc_bank_','gc_give_','gc_journal_','gc_tank_','gc_cgive_','gc_goal_','gc_fuelcan_','gc_cooked_','gc_prayers_','gc_loan_','gc_letters_','gc_home_','gc_inmates_','gc_nature_','gc_quiet_','gc_smug_','gc_wildlife_','gc_gpsfav_','gc_passport_','gc_phone_','gc_supply_','gc_coat_','gc_wear_','gc_scoot_','gc_market_','gc_plane_','gc_payplan_','gc_runs_','gc_veh_','gc_saved_','gc_record_','gc_whatsnew_','gc_strength_','gc_wall_','gc_layout_','gc_looktried_'];let cloudLast='',cloudBusy=false,cloudOK=true,cloudReady=false;
  const cloudSnap=id=>{const d={};CPRE.forEach(p=>{try{const v=localStorage.getItem(p+'u'+id);if(v!==null)d[p]=v}catch(e){}});return d};
  async function cloudPull(id){try{const c=sb();if(!c)return;const r=await c.from('profiles').select('save').eq('id',id).maybeSingle();if(r.error){cloudOK=false;console.warn('[cloud save] pull failed',r.error.message);return}
   const sv=r.data&&r.data.save;if(sv&&sv.d&&sv.t){let lt=0;try{lt=+localStorage.getItem('gc_cloudt_'+id)||0}catch(e){}
@@ -673,6 +675,12 @@ F.push(['treadrun','Extras','Run the Race','tread_runs',[1,10,50],0,0,'n','Finis
 F.push(['speedlv','Extras','Swift Feet','speed_lv',[5,10,20],0,0,'n','Reach speed level {}']);
 F.push(['wallpick','Extras','Fresh Look','wallpapers',[1],0,0,'n','Pick a wallpaper']);
 F.push(['hudedit','Extras','Your Way','hud_edit',[1],0,0,'n','Customize your screen']);
+F.push(['etstory','Extras','Left Behind','story_mode',[1],0,0,'n','Start the End Times story']);F.push(['etmark','Extras','No Mark','mark_refused',[1,10,50,200],0,0,'n','Refuse the Mark {} times']);F.push(['etnet','Extras','Underground Church','network_size',[5,10,25,50,100,250,500],0,0,'n','Grow your believer network to {} people']);F.push(['ethide','Extras','Safe House','regime_hides',[1,5,25],0,0,'n','Get hidden from the regime by a believer {} times']);F.push(['etcool','Extras','Lie Low','heat_cooled',[1,10,50],0,0,'n','Let the heat die down in an area {} times']);
+F.push(['etcp','Extras','Papers Please','checkpoints_passed',[1,10,50],0,0,'n','Get through {} Accord checkpoints']);F.push(['etavoid','Extras','Back Roads','checkpoints_avoided',[1,10,50],0,0,'n','Turn off before {} checkpoints']);F.push(['etsafe','Extras','The Sign of the Fish','safehouses_found',[1,5,20,50],0,0,'n','Find {} safe houses']);F.push(['etrest','Extras','Hidden Away','safehouse_rests',[1,10,50],0,0,'n','Hide out at a safe house {} times']);
+F.push(['etwarn','Extras','A Voice in the Line','line_warnings',[1,10,50],0,0,'n','Warn people in line at a loyalty center {} times']);F.push(['etturn','Extras','Turned Away','line_turned',[1,10,50,200],0,0,'n','Help {} people walk away from the Mark']);F.push(['etcache','Extras','Daily Bread','caches_opened',[1,10,50,200],0,0,'n','Open {} supply caches']);F.push(['etunm','Extras','Unmarked','unmarked_days',[1,7,30,100],0,0,'n','Stay faithful {} days past the Mark deadline']);
+F.push(['etgoal','Extras','On the Path','story_goals',[1,5,10,15],0,0,'n','Finish {} Story Path goals']);F.push(['etact','Extras','Chapter Closed','story_acts',[1,2,3],0,0,'n','Finish {} acts of the End Times story']);F.push(['etesc','Extras','Slipped Away','regime_escapes',[1,10,50],0,0,'n','Get away from {} regime pursuits']);
+F.push(['etops','Extras','Field Operative','ops_done',[1,10,50,200],0,0,'n','Complete {} story operations']);F.push(['etbold','Extras','Bold Faith','ops_bold',[1,10,40],0,0,'n','Make {} bold choices in operations']);F.push(['etally','Extras','Friends Inside','op_allies',[1,3,8],0,0,'n','Win {} Accord defectors as allies']);F.push(['etjudg','Extras','Light in the Dark','judg_helped',[1,10,40],0,0,'n','Help {} people during judgments']);F.push(['ethunt','Extras','Ghost','manhunts_survived',[1,5,15],0,0,'n','Survive {} manhunts']);F.push(['ettier','Extras','Growing Church','net_tier',[1,2,3,4],0,0,'n','Reach network tier {}']);
+F.push(['etcoop','Extras','Crew','coop_ops',[1,10,50],0,0,'n','Finish {} operations with a crew']);F.push(['etroles','Extras','Every Role','coop_roles',[1,2,3],0,0,'n','Play {} different crew roles']);
 F.push(['gymperf','Extras','Good Form','perfect_reps',[10,100,500],0,0,'n','Do {} good reps at the gym']);
 F.push(['testdr','Vehicles','Kicking Tires','test_drives',[1,5,25],0,0,'n','Take {} test drives']);
 F.push(['phmenu','Extras','Pocket Computer','phone_menu',[1,50,500],0,0,'n','Open your phone {} times']);

@@ -1,4 +1,4 @@
-# Running Great Commission on your own Node server
+# Running Great Commission: End Times on your own Node server
 
     npm install
     npm start          # http://localhost:3000  (PORT env var respected)

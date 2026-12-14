@@ -5,6 +5,22 @@ Pick items when there's time, and move finished ones to `docs/DONE_ARCHIVE.md` (
 
 > **AI agents:** if you were just handed this project, start coding the next update from this list right away (see the first section of `DEVELOPMENT_NOTES.md`) and send new files plus instructions on what changed at every 25% of completion.
 
+## The End Times storyline (requested v254, vision only, nothing built yet)
+
+The full story is in `docs/GAME_VISION.md` ("The Story: End Times"). Read it before building any item below. Build in small steps, one at a time, and keep Explore mode (today's game) working.
+
+- [ ] **Title screen modes**: Story mode and Explore mode (free roam, no regime pressure). Explore is the game as it is now.
+- [ ] **Act 1, Left Behind**: opening in an empty house, find a Bible, meet a hidden believer, come to faith (praying is always the player's choice). This is also the tutorial: movement, driving, hiding, first delivery.
+- [ ] **The Mark**: the player refuses it; normal shops, gas stations and banks refuse or are risky; supplies come from believers, hidden caches and a black market (ties into the existing shop, fuel and needs systems).
+- [ ] **Regional heat**: each region has a heat level; careless actions raise it, careful work lowers it and builds safe zones; checkpoints, patrols and informants vary by region.
+- [ ] **Regime enforcers**: the existing police, chase and checkpoint systems become the regime's enforcers in Story mode.
+- [ ] **Underground church network**: people you reach become safe houses, drivers, lookouts or smugglers you can call on; secret churches grow from a basement to networks across cities and countries; people you led to faith return later to help.
+- [ ] **Jail as a chapter**: lead prisoners to faith, plan an escape (stealth, friends, timing, disguises, never fighting) or serve time and be released into a tougher area; co-op breakouts. Getting caught always costs something but creates a story.
+- [ ] **Judgments**: the existing disasters become story-driven world events (damaged roads, people in need, new chances to help, shifting heat).
+- [ ] **Acts 2 and 3 and the final act**: The Underground (build the network, smuggle Bibles, expand by car, boat and bush plane), The Crackdown (bigger, more dangerous missions; rescue captured friends), then a hopeful ending (details still to design).
+- [ ] **Co-op roles and leaderboards**: one drives, one smuggles, one keeps watch; friends plan rescues; leaderboards count only good things (people reached, churches started, Bibles delivered), never crime.
+- Rules for all of it: the regime and its leader and religion stay fictional (no real people, flags, symbols, churches or countries); defying the unjust law is heroic but real wrongdoing is never rewarded; resistance is nonviolent; messages stay one or two sentences; no lectures or quizzes; do not rename `gc_` save keys or internal ids.
+
 ## People polish (idea after v245)
 
 - [ ] **Walking pedestrians**: street pedestrians are one merged mesh (no swinging legs or arms). Give the closest few a simple walk cycle with `gcBody.make` figures, and swap back to the merged mesh when they are far away.
@@ -427,3 +443,9 @@ Goal: let players race the clock on the activities they already love, compare wi
 - Add achievements with the feature (see AGENTS.md). Tell the owner to run `supabase/SUPABASE_RUNS_SETUP.sql` in the checkpoint report.
 
 - [x] **v158 Hunting upgrade**: hunt buttons in a column on the right edge (left side when left-handed), gun shop (hunting rifle, compound bow, shotgun, bolt-action, precision rifle), scopes (red dot 1.5x, 4x, 8x) with real zoom, easier aiming (aim assist, aim settles when still, ring turns green on target), binoculars (Spot) labels, more animals around. Idea next: ammo and reloading, a hunting stand, calls and lures.
+
+## End Times story: next slices (v255 built mode pick, heat, the Mark, network, opening in 115-end-times-story.js)
+- (v256-v258 done: checkpoints, safe houses, papers, loyalty centers, deadline, caches, Story Path acts 1-3.) v259 living operations done (endless ops, judgments, manhunts, tiers). v260 co-op operations done (crew invites, Driver/Lookout/Speaker). Next: co-op ideas: crew-only ops that need 2+ players (a border crossing with a driver and a lookout), a shared crew name and crew history; jail as a chapter, enforcer patrols that walk in the world, more op types (border crossing, printing press, radio broadcast).
+
+- Jail as a chapter: lead inmates to faith, network-planned breakouts, co-op rescue.
+- Disasters become story judgments in Story mode; Act 1-3 mission chain; co-op roles (driver, smuggler, lookout).

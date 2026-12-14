@@ -1,4 +1,4 @@
-# Development notes for Great Commission: Open World
+# Development notes for Great Commission: End Times
 
 Read this before making any update.
 
