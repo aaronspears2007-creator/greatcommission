@@ -168,6 +168,7 @@ v52 toned the interiors down from near-white to gray.
 - [x] **Getting sick and getting hurt** (v119): colds and injuries, with rest, pharmacy medicine or a doctor visit to recover. Still to do: more causes (falls, fire), flu and other illnesses, hospital bills as a debt.
 - [x] **Hospital and clinic interiors** (v119): walk-in hospital, clinic and pharmacy, with a ward to visit and pray with patients. Still to do: visit a named friend or church member, a chaplain job, more wards (children, maternity).
 - [x] **Coat in blizzards** (v153, v167): the coat cuts colds and hunger in snow (v153) and now shows on your character in snow (v167).
+- [x] **Boy or girl, hairstyles and outfits** (v246): MENU > Character picks Boy or Girl, 6 boy and 7 girl hairstyles, 5 to 8 tops and 3 to 5 bottoms per sex, spinning preview, saved with the profile/account colours and shown to other players, mixed boys and girls walking the streets. Still to do: let the clothing store sell outfits for the new tops, hats that move long hair out of the way, kids and older characters, male and female police/staff variants, a look for church members and pastors, hair colour highlights, beards and glasses as picker options.
 
 ## People and relationships follow-ups
 

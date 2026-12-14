@@ -3,6 +3,10 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [246, ['👦👧 Pick a boy or a girl! Open MENU > Me & My Stuff > Character and choose Boy or Girl. A spinning picture shows how you look, and other players see it too.',
+      '💇 6 boy hairstyles (short, buzz cut, spiky, curly, afro, shaggy) and 7 girl hairstyles (long, ponytail, pigtails, bob, bun, braid, pixie).',
+      '👕 Tops: long sleeve, T-shirt, polo, hoodie, sweater (girls also get a blouse, a sundress and a Sunday dress). Bottoms: long pants, shorts, cargo pants (girls also get a skirt, a long skirt and leggings). Your colours still work on everything, and your wardrobe hats, glasses and coats fit on top.',
+      '🧑‍🤝‍🧑 People walking the streets are now a mix of boys and girls. 2 new achievement sets, New Look and Fashion Show.']],
     [245, ['🧍 Everybody now looks the same, and more real! You, other players, people walking the streets, church members, restaurant staff, police on foot, jail guards, cashiers, bank tellers, managers, and bike and jet ski riders all share one new human body: a shaped chest and waist, neck, face with eyes, brows, nose, mouth and ears, hair, bendy-looking arms and legs, hands and proper shoes.',
       '👕 Only clothes and colours differ: skin, hair, shirt and trousers. Uniforms (police, guards) add a cap. Hats, glasses, ties, scarves and coats from your wardrobe fit the new body.']],
     [244, ['🅿️ Parking lots! Lots on the real map now have painted bays, driving aisles, curbs, lamp posts, entry arrows and parked cars. Drive slowly near a free bay and tap Park here (or press X) to line up neatly.',

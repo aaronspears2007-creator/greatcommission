@@ -7,9 +7,9 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 |---|------|----|-----------|---------|
 | 1 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
 | 2 | 01-hud-toggles.js | 5 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll, reset, confirmBox, stop |
-| 3 | 00b-human-body.js | 10 | v245 REALISTIC PEOPLE: one human body for everybody | defs, merge, paint, groups, make, staticGeo |
+| 3 | 00b-human-body.js | 20 | v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes) | norm, rideSafe, randomLook, defs, merge, paint, groups, fill, make, restyle |
 | 4 | bundle-01.js | 108 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
-| 5 | bundle-02.js | 108 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
+| 5 | bundle-02.js | 109 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
 | 6 | bundle-03.js | 103 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
 | 7 | bundle-04.js | 103 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
 | 8 | bundle-05.js | 100 | bundle-05.js: 3 game files joined in load order (21-calendar-time.js ... 23-jobs.js). Each original file starts at its "#### file" line. | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
@@ -45,5 +45,6 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 38 | 110-game-pace.js | 3 | v231 GAME PACE: Game pace setting (Quick, Realistic, Long haul): slower progression and speed-based fuel use |  |
 | 39 | 111-restaurants.js | 59 | v233 RESTAURANTS: about 40 popular chains (and local places) you can walk into, order, sit down and eat at | setFunds, chainFor, chainsLoad, chainMark, box, cyln, solid, board, fitText, nameSign |
 | 40 | 112-parking.js | 16 | v244 PARKING: mapped parking lots (amenity=parking) with painted bays, aisles, blue bays, curbs, islands, lights and parked cars | layout, build, lotAt, bayNear, parkIn, park, setFunds, left, tick |
+| 41 | 113-character-style.js | 9 | v246 CHARACTER STYLE: boy or girl, hairstyles, tops and bottoms with a live preview in MENU > Character | applyAll, set, remote, track, chips, refreshUI, commit, startPreview, stopPreview |
 
 CSS (in load order): src/css/game.css
