@@ -106,6 +106,7 @@
     const pl = cur(), g = GOALS[data().goal]; let h = '<h2 style="margin:0 0 6px">📝 Notes</h2><p><b>' + g.icon + ' ' + g.name + '</b></p>';
     if (!pl || pl.step < 0) h += '<p>Look for a white note under a stone with a blue lantern over it.</p>';
     else { const t = target(pl), m = S().me(), d = Math.atan2(t.x - m.x, -(t.z - m.z)) * 180 / Math.PI; h += '<p>' + g.brief + '</p><p>Step ' + (pl.step + 1) + ' of ' + g.steps.length + ': <b>' + step(pl)[0] + '</b><br>' + Math.round(S().dist(m, t)) + ' m to the ' + ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((d + 360) % 360) / 45) % 8] + '.</p>' + (pl.group ? '<p>With you: ' + pl.group + (pl.lost ? ', lost on the way: ' + pl.lost : '') + '</p>' : '') }
+    h += ((window.gcClock && gcClock.line && gcClock.line()) || '');
     G().modal(h, [['Close', G().close, true]]);
   }
 

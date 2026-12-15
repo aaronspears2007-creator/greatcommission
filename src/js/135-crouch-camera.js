@@ -12,7 +12,7 @@
   const sy = t => { try { say(t) } catch (e) {} };
   const $ = id => document.getElementById(id);
   let crouch = false, want = false, orb = 0, eye = 1.5, back = 4.6, gesturesOn = true, frontNow = false;
-  try { gesturesOn = localStorage.getItem('gc_tapgest') !== 'off' } catch (e) {}
+  try { gesturesOn = localStorage.getItem('gc_tapgest') !== 'off'; want = localStorage.getItem('gc_tp') === '1' } catch (e) {}   // v286: the view choice is remembered
   const allowed = () => { try { return !drv && !window.HIN && !insideChurch && !over && !paused } catch (e) { return false } };
   const eff = () => want && allowed();
   const wrap = a => { while (a > Math.PI) a -= 6.2832; while (a < -Math.PI) a += 6.2832; return a };
@@ -25,7 +25,8 @@
     labels();
   }
   function setTP(v) {
-    want = !!v; if (want && !allowed()) { want = false; sy('🎥 Third person is for walking outdoors.'); return }
+    if (v && !allowed()) { sy('🎥 Third person is for walking outdoors.'); return }
+    want = !!v; try { localStorage.setItem('gc_tp', want ? '1' : '0') } catch (e) {}
     if (!want) { try { yaw += orb } catch (e) {} orb = 0 }
     if (want) ae('stat', 'tp_looks', 1);
     sy(want ? '🎥 Third person: drag to look all around you.' : '👁️ First person.'); labels();
@@ -92,6 +93,48 @@
   };
   window.gcCrouching = () => crouch; window.gcSightMul = () => crouch ? .7 : 1;
 
+  // ---------- v286 crouch pose: bend the joints only while the picture is drawn, then put them back, so the walk animation is never disturbed
+  let bend = 0;
+  function pose(P, k, undo) {   // P = any jointed figure: yours or a friend's
+    const R = P.userData.rg;
+    const add = (o, key, v) => { if (!o) return; const p = key === 'y' ? o.position : o.rotation; const was = p[key]; p[key] = was + v; undo.push(() => { p[key] = was }) };
+    for (const l of ['lL', 'lR']) { add(P[l], 'x', -1.0 * k); add(R.kn[l], 'x', 1.9 * k); add(R.ft[l], 'x', -.9 * k) }
+    for (const l of ['aL', 'aR']) add(P[l], 'x', -.55 * k);
+    add(R.rig, 'y', -.28 * k); add(R.torso, 'x', .5 * k); add(R.head, 'x', -.4 * k);
+  }
+  // v287: friends who are crouching are drawn crouched too (the cr flag in their multiplayer update)
+  let drawn = performance.now();
+  function poseFriends(undo) {
+    const now = performance.now(), dt = Math.min(.1, (now - drawn) / 1000); drawn = now;
+    for (const r of remotePlayers.values()) {
+      const g = r.g; if (!g || !g.userData.rg) continue;
+      const d = r.data, down = !!(d.cr && !r.seated && !d.driving && !d.ride);
+      r.cb = r.seated ? 0 : (r.cb || 0) + ((down ? 1 : 0) - (r.cb || 0)) * Math.min(1, dt * 10);
+      if (r.cb > .01 && g.visible) pose(g, r.cb, undo);
+      if (!down) r.together = 0;
+      else if (!r.together && crouch && g.position.distanceTo(P.position) < 10) { r.together = 1; ae('stat', 'crouch_friends', 1) }
+    }
+  }
+  try {
+    const draw = R.render.bind(R);   // R = the game renderer (bundle-01)
+    R.render = (s, c) => {
+      const undo = [];
+      try { if (s === sc) { if (bend > 0 && P.visible && !drv && P.userData.rg) pose(P, bend, undo); poseFriends(undo) } } catch (e) { window.gcCrouchCam = String(e && e.stack || e).slice(0, 300) }
+      try { draw(s, c) } finally { for (let i = undo.length - 1; i >= 0; i--) undo[i]() }
+    };
+  } catch (e) {}
+
+  // ---------- v286 one-time hint about the gestures, on touch screens, after a little play
+  let played = 0, hinted = false;
+  try { hinted = localStorage.getItem('gc_taphint') === '1' } catch (e) {}
+  function hint(dt) {
+    if (hinted || !gesturesOn || !allowed() || !matchMedia('(pointer:coarse)').matches) return;
+    const m = $('startMenu'); if (m && m.style.display !== 'none') return;
+    played += dt; if (played < 25) return;
+    hinted = true; try { localStorage.setItem('gc_taphint', '1') } catch (e) {}
+    sy('🖐️ Tip: double-tap the right side to crouch, triple-tap for third person.');
+  }
+
   // ---------- every frame
   let last = performance.now();
   function frame(now) {
@@ -107,7 +150,6 @@
         const r = $('reticle'); if (r) r.style.display = t ? 'none' : 'block';
         if (!t) { yaw += orb; orb = 0 }
       }
-      if (want && !ok) want = false;
       // moving makes the body face where the camera points
       if (t && orb !== 0 && (Math.abs(jx) > .1 || Math.abs(jz) > .1 || K.KeyW || K.KeyS || K.KeyA || K.KeyD || K.ArrowUp || K.ArrowDown)) { yaw += orb; orb = 0 }
       window.gcOrb = t ? orb : 0;
@@ -115,7 +157,9 @@
       // eye height and the figure
       const te = crouch ? .95 : 1.5; eye += (te - eye) * Math.min(1, dt * 10); if (Math.abs(te - eye) < .005) eye = te;
       window.gcEyeH = eye; window.gcCrouchMul = crouch ? .5 : 1;
-      P.scale.y = CS * (1 - .28 * Math.max(0, Math.min(1, (1.5 - eye) / .55)));
+      bend = Math.max(0, Math.min(1, (1.5 - eye) / .55));
+      P.scale.y = P.userData.rg ? CS : CS * (1 - .28 * bend);   // shrinking is only the fallback for a figure without joints
+      hint(dt);
       // camera distance: pull in when something solid is behind the player
       let want2 = 4.6;
       if (t) {

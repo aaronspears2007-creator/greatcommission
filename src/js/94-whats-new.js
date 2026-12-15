@@ -3,6 +3,19 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [287, ['🧎 Friends in multiplayer now see you crouch, and you see them.',
+      '🏆 1 new achievement set: Keep Your Heads Down, for crouching beside a friend.']],
+    [286, ['🧎 Crouching now really looks like crouching: your character bends the knees and leans in, in third person.',
+      '🎥 The game remembers third person, and returns to it when you get out of a car or walk outside.',
+      '🖐️ A one-time tip on phones explains the double and triple tap.',
+      '🏆 1 new achievement set: Under Their Noses, for crouching past patrols.']],
+    [285, ['⏳ The time left on your story clock now shows in Notes and on your ID card.',
+      '🙈 Rather not see the timer? Settings > Screen, Text & HUD > Story clock hides it. The 15, 5 and 1 minute reminders still show.',
+      '🏆 1 new achievement set: Redeeming the Time.']],
+    [284, ['🧹 Tidy-up: the Story panel no longer has "Replay opening" (the old four-card intro). The full-screen briefing and "Read the briefing again" in Notes replace it.']],
+    [283, ['🎒 Story and Longplay now keep their own belongings. Your wallet, pack, vehicles, houses, bank and tools are saved separately in each mode, so what you own in Longplay is safe and a Story starts with only what its dealt person would have (their cash and papers).',
+      '✝️ Everything you already owned stays in Longplay. A new Story starts with an empty slot.',
+      '🌱 Finishing a Story and choosing "Start a new story" now takes you back to the start screen (pick a city, or get a random one) and deals a new person with a fresh kit. The "New person" button on your card still re-rolls on the spot.']],
     [282, ['🌱 A new Story now starts clean. When you begin a new story with a new person, your people, the Accord\'s attention on each area, supply caches, held friends and your cell no longer carry over, so every story is the same fair 15 to 30 minute run. Longplay still keeps everything.',
       '🔥 If your cover is burned in the middle of a story, you keep your people: your old person stays in the network as a contact.']],
     [281, ['✝️ Story and Longplay now differ the way they should. A Story has one goal: when it ends you start a new story with a new person, and the next goal no longer appears by itself. Longplay still carries on with the same person and your people, one goal after another.',

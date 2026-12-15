@@ -78,5 +78,12 @@
     } catch (e) { window.gcClock && (window.gcClock.err = String(e && e.stack || e).slice(0, 300)) }
   }, 1000);
 
-  window.gcClock = { start, stop, left: () => { const c = C(); return c ? c.left : null }, CFG, err: '' };
+  // v285: the time left, as a block for Notes and the ID card ('' when this story has no clock).
+  function line() {
+    const c = C(); if (!c || !storyOn()) return '';
+    ae('stat', 'clock_checks', 1);
+    return '<p style="margin:8px 0"><b>⏳ Story clock</b><br><span style="opacity:.85">' + mmss(c.left) + ' of play left to finish your goal.</span></p>';
+  }
+
+  window.gcClock = { line, start, stop, left: () => { const c = C(); return c ? c.left : null }, CFG, err: '' };
 })();

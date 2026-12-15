@@ -499,6 +499,7 @@
     }
     if (R.promises.length) h += '<p style="margin:10px 0 0"><b>🤝 Promises</b><br>' + R.promises.join('<br>') + '</p>';
     if (R.done.length) h += '<p style="margin:10px 0 0"><b>🕯️ Lit relays</b><br>' + R.done.map(r => (r.lit === 'full' ? '🌟 ' : '💡 ') + r.name + ' (' + r.voice + ')').join('<br>') + '</p>';
+    h += ((window.gcClock && gcClock.line && gcClock.line()) || '');
     G().modal(h, [['Close', G().close, true]]);
   }
   let mapT = 0;

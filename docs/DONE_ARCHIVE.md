@@ -253,3 +253,9 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 - [x] **9. Longer-term:** more goals (Exodus, The Press, The Rescue, The Haven), the compromised-friend role, providence moments, Longplay mode.
 - [x] Removed (owner approved): Story Path checklist, operations popups, 30-day deadline, network number, old operations co-op (118, 119, 120). Judgments and regime escapes moved to 127.
 - Built in 127-story-shared, 128-capture, 129-cell, 130-highlight-reel, 131-more-goals.
+
+- v285: Story clock time left shows in Notes (all three Notes screens) and on the ID card; HUD toggle hides the clock chip; achievement Redeeming the Time.
+
+- v286: real crouch pose (135, applied only during render), third-person choice remembered (gc_tp), one-time tap gesture hint, sneak-past achievement (123).
+
+- v287: friends see your crouch (cr flag in player_update; 135 poses remote figures at render); achievement Keep Your Heads Down.

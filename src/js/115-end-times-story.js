@@ -116,7 +116,7 @@
     modal('<h2 style="margin:0 0 8px">' + (story() ? '✝️ Story mode' : '🧭 Explore mode') + '</h2>' +
       (story() ? '<p><b>This area:</b> <span style="opacity:.85">' + state + '</span></p><p style="margin-bottom:2px"><b>Your people</b></p>' + who
         : '<p>No regime, no Mark. Switch to Story mode for the End Times campaign.</p>'),
-      [...(story() && window.gcOpening && gcOpening.locked() ? [] : [[story() ? 'Switch to Explore' : 'Switch to Story', () => setMode(story() ? 'explore' : 'story')]]), ...(story() ? [['Your person', () => window.gcPerson && gcPerson.card()], ...(S.longplay ? [['Goal', () => window.gcGoals && gcGoals.menu()]] : []), ['Highlight reel', () => window.gcReel && gcReel.show()], ['Replay opening', () => opening(0)]] : []), ['Close', close, true]]);
+      [...(story() && window.gcOpening && gcOpening.locked() ? [] : [[story() ? 'Switch to Explore' : 'Switch to Story', () => setMode(story() ? 'explore' : 'story')]]), ...(story() ? [['Your person', () => window.gcPerson && gcPerson.card()], ...(S.longplay ? [['Goal', () => window.gcGoals && gcGoals.menu()]] : []), ['Highlight reel', () => window.gcReel && gcReel.show()]] : []), ['Close', close, true]]);
   }
 
   // ---------- regime pursuit (informant)

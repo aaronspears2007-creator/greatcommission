@@ -14,8 +14,10 @@
   function modeStep() {
     if (intro) intro.textContent = 'Choose how you want to play.';
     box.innerHTML = '<button type="button" class="gcMain" id="gcStoryBtn">✝️ STORY<small>One goal, then a new person. About 15 to 30 minutes.</small></button><button type="button" id="gcLongBtn">♾️ LONGPLAY<small>Keep your person and your people. One goal leads to the next.</small></button>';
-    document.getElementById('gcStoryBtn').onclick = () => { longplay = 0; cityStep() };
-    document.getElementById('gcLongBtn').onclick = () => { longplay = 1; cityStep() };
+    // v283: Story and Longplay have separate belongings (00a-save-slots.js). Switching slot needs one page reload; the choice is remembered across it.
+    const pick = lp => { longplay = lp; const want = lp ? 'long' : 'story'; if (window.gcSlots && gcSlots.active() !== want) { try { sessionStorage.setItem('gc_resume', want) } catch (e) {} if (gcSlots.switchTo(want)) return } cityStep() };
+    document.getElementById('gcStoryBtn').onclick = () => pick(0);
+    document.getElementById('gcLongBtn').onclick = () => pick(1);
   }
   function go(c) {
     try { const s = gcStory.get(); s.longplay = longplay; if (longplay) achEvent('stat', 'longplay_on', 1); gcStory.save() } catch (e) {}
@@ -30,5 +32,6 @@
     document.getElementById('gcRandBtn').onclick = () => go(CITIES[Math.floor(Math.random() * CITIES.length)]);
     document.getElementById('gcBackBtn').onclick = modeStep;
   }
-  modeStep();
+  let resume = ''; try { resume = sessionStorage.getItem('gc_resume') || ''; sessionStorage.removeItem('gc_resume') } catch (e) {}
+  if (resume && window.gcSlots && gcSlots.active() === (resume === 'long' ? 'long' : 'story')) { longplay = resume === 'long' ? 1 : 0; cityStep() } else modeStep();
 })();

@@ -95,8 +95,9 @@
       line('📄', 'Papers', papers) + line('💪', 'Strength', d.S.t) + line('⚠️', 'Weakness', d.W.t) + line('📍', 'This area: ' + c.name, c.t) +
       line(w.icon, 'Accord file: ' + w.name + (lv && p.wreason ? ' (' + p.wreason + ')' : ''), w.t);
     if (lv > 0) h += line(r ? r.icon : '🧭', r ? r.name : 'Route: not chosen yet', r ? r.t : 'Choose a careful or a risky route. Until you do, only the file above changes your risk.');
+    h += ((window.gcClock && gcClock.line && gcClock.line()) || '');
     h += '<p style="opacity:.6;font-size:12px;margin-top:8px">Every area has its own personality. Move to another and your risks change.</p>';
-    const b = [[redo ? 'Tap again: start over as someone new' : 'New person', () => { if (!redo) { redo = 1; card(first); return } redo = 0; P0.deal(true) }]];
+    const b = [[redo ? 'Tap again: start over as someone new' : 'New person', () => { if (!redo) { redo = 1; card(first); return } redo = 0; P0.deal(true, false, true) }]];
     if (lv > 0 && !first) b.push([p.route ? 'Change route' : 'Choose route', () => { redo = 0; routePick() }]);
     b.push([first ? 'Begin as ' + nm.split(' ')[0] : 'Close', () => { redo = 0; g.close(); if (first) { sy('✝️ ' + nm + ' steps out into a world that is closing in.'); if (lv > 0 && !p.route) setTimeout(routePick, 400) } }, true]);
     g.modal(h, b);

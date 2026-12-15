@@ -229,7 +229,7 @@
     const o = O(), d = OPEN[o.id]; if (!d) return false;
     const m = gs().me(), t = pxl(o.ll), dd = gs().dist(m, t);
     G().modal('<h2 style="margin:0 0 6px">📝 Notes</h2><p style="opacity:.8;margin:0 0 8px"><b>' + d.icon + ' ' + d.title + '</b> · how it begins</p><p style="margin:0 0 8px">' + textOf(o, d) + '</p>' +
-      '<p style="margin:10px 0 0;padding:8px;border-radius:8px;background:#1e2b3d"><b>🔵 Next: ' + d.next + '</b><br>' + (dd < 10 ? 'You are here. Hold the button.' : rn(dd) + ' to the ' + cpass(m, t) + '.') + '</p>', [['Read the briefing again', () => { G().close(); if (window.gcBriefing) gcBriefing.replay(o, d, textOf(o, d)) }], ['Close', G().close, true]]);
+      '<p style="margin:10px 0 0;padding:8px;border-radius:8px;background:#1e2b3d"><b>🔵 Next: ' + d.next + '</b><br>' + (dd < 10 ? 'You are here. Hold the button.' : rn(dd) + ' to the ' + cpass(m, t) + '.') + '</p>' + ((window.gcClock && gcClock.line && gcClock.line()) || ''), [['Read the briefing again', () => { G().close(); if (window.gcBriefing) gcBriefing.replay(o, d, textOf(o, d)) }], ['Close', G().close, true]]);
     return true;
   }
 

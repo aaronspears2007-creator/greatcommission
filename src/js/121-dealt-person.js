@@ -71,7 +71,7 @@
       line('💪', 'Strength', p.S.t) + line('⚠️', 'Weakness', p.W.t) +
       line('📍', 'This area: ' + c.name, c.t) +
       '<p style="opacity:.6;font-size:12px;margin-top:8px">Every area has its own personality. Move to another and your risks change.</p>',
-      [[redo ? 'Tap again: start over as someone new' : 'New person', () => { if (!redo) { redo = 1; card(first); return } redo = 0; deal(true) }], [first ? 'Begin as ' + nm.split(' ')[0] : 'Close', () => { redo = 0; g.close(); if (first) sy('✝️ ' + nm + ' steps out into a world that is closing in.') }, true]]);
+      [[redo ? 'Tap again: start over as someone new' : 'New person', () => { if (!redo) { redo = 1; card(first); return } redo = 0; deal(true, false, true) }], [first ? 'Begin as ' + nm.split(' ')[0] : 'Close', () => { redo = 0; g.close(); if (first) sy('✝️ ' + nm + ' steps out into a world that is closing in.') }, true]]);
   }
 
   // ---------- dealing
@@ -80,9 +80,17 @@
   function freshStory(s) {
     s.contacts = []; s.net = 0; s.heat = {}; s.lastHide = 0; s.ca = {}; s.lc = {}; s.held = []; s.cell = []; s.rescue = null;
   }
-  function deal(again, keep) {
+  // v283: a finished Story also starts with a FRESH KIT. The Story save slot (00a-save-slots.js) is wiped and the page reloads to the start menu; the new person
+  // (and their kit) is dealt after the reload by dealIfNeeded(). inPlace = the card's "New person" re-roll: no reload, belongings stay.
+  function deal(again, keep, inPlace) {
     const s = S(); if (!s) return;
-    if (again && !keep && !s.longplay) freshStory(s);
+    if (again && !keep && !s.longplay) {
+      freshStory(s);
+      if (!inPlace && window.gcSlots && gcSlots.active() === 'story') {
+        s.person = null; s.cashGiven = 0; s.papers = 0; try { G().save() } catch (e) {}
+        if (gcSlots.newStory()) return;
+      }
+    }
     const old = s.person && s.person.id, pool = PEOPLE.filter(x => x.id !== old), p = pool[Math.floor(Math.random() * pool.length)];
     const nm = FIRST[Math.floor(Math.random() * FIRST.length)] + ' ' + LAST[Math.floor(Math.random() * LAST.length)];
     const belief = p.belief || BELIEFS[Math.floor(Math.random() * BELIEFS.length)];

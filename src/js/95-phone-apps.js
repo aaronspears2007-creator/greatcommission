@@ -23,7 +23,7 @@
     'a:phone': 'Messages', 'i:bank': 'Bank', 'a:gps': 'Maps', 'a:cards': 'Uno nearby', 'a:unoonline': 'Uno online', 'a:voice': 'Voice chat',
     'i:planeShopBtn': 'Plane shop', 'i:dealerBtn': 'Dealership', 'i:mktBtn': 'Market', 'a:interact': 'Interact', 'a:veh': 'Get in / out',
     'a:copy': 'Copy coords', 'a:share': 'Share link', 'a:sethome': 'Set home', 'a:savespot': 'Save spot', 'a:spots': 'Saved spots', 'm:clearv': 'Remove all',
-    'a:sfxvol': 'Effects', 'a:musicvol': 'Music level', 'a:hv_needs': 'Needs & fuel', 'a:hv_ach': 'Awards bar', 'a:colorblind': 'Colorblind', 'a:reduce': 'Less motion', 'a:hud': 'Hide HUD'
+    'a:sfxvol': 'Effects', 'a:musicvol': 'Music level', 'a:hv_needs': 'Needs & fuel', 'a:hv_ach': 'Awards bar', 'a:hv_clock': 'Story clock', 'a:colorblind': 'Colorblind', 'a:reduce': 'Less motion', 'a:hud': 'Hide HUD'
   };
   const DOCK = ['a:gps', 'm:tp', 'a:phone', 'i:invBtn'];
 

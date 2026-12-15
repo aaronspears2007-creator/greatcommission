@@ -635,7 +635,7 @@ const acts={char:()=>openCustomization(),map:()=>$$('tp').click(),interact:()=>{
  where:()=>{const c=ll();say(c[0].toFixed(5)+', '+c[1].toFixed(5))},
  copy:()=>{const c=ll(),t=c[0].toFixed(6)+', '+c[1].toFixed(6);try{navigator.clipboard.writeText(t).then(()=>say('Copied '+t),()=>say(t))}catch(e){say(t)}},
  level:()=>{pitch=0;say('Looking level')},
- hv_top:()=>gcHV('top'),hv_funds:()=>gcHV('funds'),hv_needs:()=>gcHV('needs'),hv_mis:()=>gcHV('mis'),hv_mini:()=>gcHV('mini'),hv_ach:()=>gcHV('ach'),
+ hv_top:()=>gcHV('top'),hv_funds:()=>gcHV('funds'),hv_needs:()=>gcHV('needs'),hv_mis:()=>gcHV('mis'),hv_mini:()=>gcHV('mini'),hv_ach:()=>gcHV('ach'),hv_clock:()=>gcHV('clock'),
  hud:()=>{hudHidden=!hudHidden;['top','mini','cr'].forEach(i=>{const e=$$(i);if(e)e.style.visibility=hudHidden?'hidden':'visible'})},
  police:()=>window.gcPolice&&gcPolice(),
  units:()=>window.gcUnitsToggle&&gcUnitsToggle(),

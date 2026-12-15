@@ -120,6 +120,8 @@
           let inC = false;
           const sight = (window.gcLuck ? gcLuck.sight() : 1) * (window.gcSightMul ? gcSightMul() : 1); o.cone.scale.setScalar(sight);
           if (!hid && d < CFG.cone * sight) { let da = Math.atan2(dx, dz) - o.h; while (da > Math.PI) da -= 6.283; while (da < -Math.PI) da += 6.283; inC = Math.abs(da) < CFG.half && seen(o.x, o.z, me.x, me.z) }
+          // v286: crouched where a standing person would have been seen = sneaked past (once per patrol)
+          if (!hid && !inC && !o.snk && window.gcCrouching && gcCrouching() && d >= CFG.cone * sight && d < CFG.cone * sight / gcSightMul()) { let da = Math.atan2(dx, dz) - o.h; while (da > Math.PI) da -= 6.283; while (da < -Math.PI) da += 6.283; if (Math.abs(da) < CFG.half && seen(o.x, o.z, me.x, me.z)) { o.snk = 1; ae('stat', 'sneak_pasts', 1) } }
           if (!jailed() && d < hr) inC = true;   // v266: heard through walls, even when not facing you
           sus(o, inC, spd, dt, 'patrol');
           o.cone.material.color.setHex(o.sus >= CFG.bang ? 0xff3b30 : o.sus >= CFG.q ? 0xffa02e : 0xffd23f);
