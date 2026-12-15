@@ -5,67 +5,68 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 
 | # | File | KB | What it is | Defines |
 |---|------|----|-----------|---------|
-| 1 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
-| 2 | 01-hud-toggles.js | 5 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll, reset, confirmBox, stop |
-| 3 | 00b-human-body.js | 37 | v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped | norm, rideSafe, randomLook, defs, merge, paint, makeFace, groups, fill, make |
-| 4 | bundle-01.js | 112 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
-| 5 | bundle-02.js | 117 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
-| 6 | bundle-03.js | 104 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
-| 7 | bundle-04.js | 103 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
-| 8 | bundle-05.js | 100 | bundle-05.js: 3 game files joined in load order (21-calendar-time.js ... 23-jobs.js). Each original file starts at its "#### file" line. | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
-| 9 | bundle-06.js | 106 | bundle-06.js: 5 game files joined in load order (24-sound-effects.js ... 28-gas-pumps.js). Each original file starts at its "#### file" line. | SVL, VOL_, ac, ctx, wake, tone, noise, SFX, SVN, loops |
-| 10 | bundle-07.js | 114 | bundle-07.js: 13 game files joined in load order (29-backup-howto-access.js ... 41-quiet-time-fireworks.js). Each original file starts at its "#### fi | $, ae, sayS, esc, get, hcOn, hcApply, cbOn, cbApply, rmOn |
-| 11 | bundle-08.js | 118 | bundle-08.js: 1 game files joined in load order (42-smuggling-bibles.js ... 42-smuggling-bibles.js). Each original file starts at its "#### file" line | $, esc, ae, jr, R, NOTE, BASE, MNAME, BUYIN, key |
-| 12 | bundle-09.js | 90 | bundle-09.js: 6 game files joined in load order (43-coin-hunt-picnic.js ... 48-leisure-upgrade.js). Each original file starts at its "#### file" line. | sy, uid, rd, free, flag, cname, busy, PL, oN, C |
-| 13 | bundle-10.js | 104 | bundle-10.js: 6 game files joined in load order (49-wildlife.js ... 54-gps.js). Each original file starts at its "#### file" line. | sy, uid, ld, sv, MAXA, D, A, REG, ORDER, region |
-| 14 | bundle-11.js | 98 | bundle-11.js: 11 game files joined in load order (55-voice-part1.js ... 65-phone.js). Each original file starts at its "#### file" line. | $, sy, esc, uid, SK, RANGES, LINK_EXTRA, vOn, pref, savePref |
-| 15 | bundle-12.js | 107 | bundle-12.js: 11 game files joined in load order (66-supply-runs.js ... 76-salvation.js). Each original file starts at its "#### file" line. | $, esc, ae, sy, uid, KEY, TIERS, CARGO, CK, VA |
-| 16 | bundle-13.js | 53 | bundle-13.js: 12 game files joined in load order (77-inventory.js ... 88-tracts.js). Each original file starts at its "#### file" line. | render, settle, list, act, smoke, squeal, upright, roll, tumble, pay |
-| 17 | 89-engine-sounds.js | 11 | v195 ENGINE SOUNDS: every vehicle model has its own engine voice | curve, build, setProfile, apply, pop, maxSpeed, tick |
-| 18 | 90-police-chase-plus.js | 9 | v196 POLICE CHASE PLUS: faster chases, PIT maneuver (can flip you), heat that builds, fines that climb | recLoad, decay, heatTick, boost, endPit, pickPitCop, startPit, doPit, pitTick, loop |
-| 19 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
-| 20 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
-| 21 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
-| 22 | 94-whats-new.js | 38 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
-| 23 | 95-phone-apps.js | 14 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
-| 24 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
-| 25 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |
-| 26 | 98-gym-strength.js | 12 | v202 GYM AND STRENGTH: work out at any mapped gym and grow your strength | load, save, nearGym, render, show, close, act, startSet, newZone, loop |
-| 27 | 99-wallpapers.js | 5 | v204 WALLPAPERS: pick the phone background and the start/menu screen wallpaper | apply, set, own, render, open |
-| 28 | 100-hud-editor.js | 6 | v205 SCREEN EDITOR: drag, resize or hide the items on screen | apply, draw, btn, start |
-| 29 | 101-jail-tiers.js | 17 | v206 JAIL TIERS: county jail, prison and solitary by crime; nearest jail; friends bail you out or help you escape | nearest, book, callFriends, render, act, closePan, openPan |
-| 30 | 102-arm-wrestling.js | 10 | v207 ARM WRESTLING: friendly NPC challengers and a daily gym tournament | ensure, menu, open, close, act, start, newZone, push, check, loop |
-| 31 | 103-off-road.js | 4 | v211 OFF-ROAD (v212: model differences, less grip, water rules): vehicles go slower and slide off the road |  |
-| 32 | 104-police-jet-skis.js | 7 | v211 POLICE JET SKIS: the water patrol chases, catches and can be lost | mk, clearUnits, spawn, step, tick |
-| 33 | 105-jail-visitors.js | 5 | v214 JAIL VISITORS: Visitor room in the jail and prison: glass counter, three visitors, prayer and encouragement |  |
-| 34 | 106-solitary-escape.js | 12 | v215 SOLITARY ESCAPE: Hard escape from solitary: changing puzzles, sneak past guards, keycard, breaker, exit gate | open, lock, key, pow |
-| 35 | 107-cop-spacing-indoor-weather.js | 6 | v217 COP SPACING AND INDOOR WEATHER: police cars never overlap; rain and snow stay outside buildings and interiors | sat, nudge, pair, copCars, skis, loop, roofAt |
-| 36 | 108-cop-routing.js | 2 | v218 COP ROUTING: chasing police cars steer around buildings, water and solid objects instead of driving straight at you |  |
-| 37 | 109-tires.js | 21 | v223 TIRES: buy and upgrade off-road or slick tires for your car, motorcycle, bicycle and scooter (Garage > Tires) | wheels, paint, paintAll |
-| 38 | 110-game-pace.js | 3 | v231 GAME PACE: Game pace setting (Quick, Realistic, Long haul): slower progression and speed-based fuel use |  |
-| 39 | 111-restaurants.js | 59 | v233 RESTAURANTS: about 40 popular chains (and local places) you can walk into, order, sit down and eat at | setFunds, chainFor, chainsLoad, chainMark, box, cyln, solid, board, fitText, nameSign |
-| 40 | 112-parking.js | 16 | v244 PARKING: mapped parking lots (amenity=parking) with painted bays, aisles, blue bays, curbs, islands, lights and parked cars | layout, build, lotAt, bayNear, parkIn, park, setFunds, left, tick |
-| 41 | 113-character-style.js | 9 | v246 CHARACTER STYLE: boy or girl, hairstyles, tops and bottoms with a live preview in MENU > Character | applyAll, set, remote, track, chips, refreshUI, commit, startPreview, stopPreview |
-| 42 | 114-living-people.js | 24 | v252 LIVING PEOPLE: real walking, blinking, moods and faces for everybody | state, gait, face, moodFor, setEvent, context, figures, rootOf, shown, reparent |
-| 43 | 115-end-times-story.js | 15 | v255 END TIMES STORY: Story or Explore mode, regime heat, the Mark, the believer network and the Left Behind opening | load, save, area, addHeat, join, hud, modal, close, pick, setMode |
-| 44 | 116-checkpoints-safehouses.js | 17 | v256 CHECKPOINTS AND SAFE HOUSES: Story mode only (needs 115-end-times-story.js) | regimeChase, roadsNear, placeCheckpoint, removeCp, smug, stopAt, scan, pass, cleanupSoon, pressure |
-| 45 | 117-loyalty-centers-caches.js | 10 | v257 LOYALTY CENTERS AND SUPPLY CACHES: Story mode only (needs 115 and 116) | roadsNear, spot, put, area, placeLc, clearLc, placeCache, clearCaches, openCache, warnLine |
-| 46 | 121-dealt-person.js | 12 | v263 DEALT PERSON: in Story mode you are dealt a person, and every area has a personality | areaKey, kindOf, mod, line, card, deal, dealIfNeeded |
-| 47 | 122-light-the-signal.js | 50 | v264 LIGHT THE SIGNAL: Story goal 1, one relay played solo, done in the world (build step 2 of the Story redesign) | pay, outside, scan, spot, choose, makePlan, lantern, clearWorld, build, setProp |
-| 48 | 123-world-danger.js | 13 | v265 WORLD DANGER: Story build step 3. Danger is read from the world, not from a number | tex, sign, setSign, coneGeo, make, drop, spawn, callIn, loop, sus |
-| 49 | 124-voice-loudness.js | 7 | v266 VOICE LOUDNESS: Story build step 5. Noise is heard, words never are | stop, start, setChip, loop |
-| 50 | 125-relay-crew.js | 24 | v267 RELAY CREW: Story build step 4. Bring friends into your relay as Engineer, Lookout, Runner, Voice-keeper or Decoy | handle, sendBrief, showBrief, sendState, invite, tex, showSig, signal, clearBeacons, beacon |
-| 51 | 126-the-finale.js | 19 | v268 THE FINALE: Story build step 7. Every lit relay goes live at once, you choose the passage, and the story ends hopefully | tex, mkVan, ready, start, endNight, clearNight, loop |
-| 52 | 127-story-shared.js | 11 | v269 STORY SHARED: one hold button, places, figures, judgments, providence, regime escapes | place, figure, lantern, follow, guard, actTick, judge, skyTick, loop |
-| 53 | 128-capture.js | 13 | v269 SHARED CAPTURE AND THE JAIL CHAPTER: Story build step 6 | partners, booked, released, wait, choose, startRescue, finishWithout, clearO, rescued, help |
-| 54 | 129-cell.js | 10 | v269 MY CELL: Story build step 8. Solo, named people fill the crew roles. They can be caught and rescued later | risk, show, pickJob, loop |
-| 55 | 130-highlight-reel.js | 5 | v269 HIGHLIGHT REEL: Story build step 7b. A few swipeable cards of what happened, with share or save as picture | add, who, show, wrapText, draw, picture |
-| 56 | 131-more-goals.js | 15 | v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven, and Longplay | target, start, read, done, finish, set, menu, notes, clear, loop |
-| 57 | 132-start-menu.js | 3 | v269 START MENU: just Story and Longplay, then pick a city or get a random one | modeStep, go, cityStep |
-| 58 | 133-story-opening.js | 21 | v270 STORY OPENING: a situation, a place and a first task (FUTURE_PLANS item 10) | sig, tick, seen, raise, paint, pay, fxText, findPlace, create, show |
-| 59 | 134-epic-briefing.js | 14 | v272 EPIC BRIEFING: a full-screen mission briefing at the start of a Story (FUTURE_PLANS item 10, part 3, first quarter: solo) | padOn, padOff, show, mount, crew, finish |
-| 60 | 135-crouch-camera.js | 8 | v273 CROUCH AND FREE THIRD-PERSON CAMERA, v274 DRIFT (owner request v272; FUTURE_PLANS "Crouching and a free third-person camera") | setCrouch, setTP, toggleDrift, labels, frame |
-| 61 | 136-id-card.js | 12 | v279 ID CARD: the ID app on the Story phone, wanted levels, and the careful or risky route | onDeal, setRoute, routePick, card, ending |
-| 62 | 137-story-clock.js | 6 | v280 STORY CLOCK: a generous time limit for the story's goal | start, stop, running, expire |
+| 1 | 00a-save-slots.js | 3 | v283 SAVE SLOTS: Story and Longplay keep their belongings apart (FUTURE_PLANS "Story vs Longplay cleanup" item 4) |  |
+| 2 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
+| 3 | 01-hud-toggles.js | 5 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll, reset, confirmBox, stop |
+| 4 | 00b-human-body.js | 37 | v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped | norm, rideSafe, randomLook, defs, merge, paint, makeFace, groups, fill, make |
+| 5 | bundle-01.js | 112 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
+| 6 | bundle-02.js | 117 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
+| 7 | bundle-03.js | 104 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
+| 8 | bundle-04.js | 103 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
+| 9 | bundle-05.js | 100 | bundle-05.js: 3 game files joined in load order (21-calendar-time.js ... 23-jobs.js). Each original file starts at its "#### file" line. | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
+| 10 | bundle-06.js | 106 | bundle-06.js: 5 game files joined in load order (24-sound-effects.js ... 28-gas-pumps.js). Each original file starts at its "#### file" line. | SVL, VOL_, ac, ctx, wake, tone, noise, SFX, SVN, loops |
+| 11 | bundle-07.js | 114 | bundle-07.js: 13 game files joined in load order (29-backup-howto-access.js ... 41-quiet-time-fireworks.js). Each original file starts at its "#### fi | $, ae, sayS, esc, get, hcOn, hcApply, cbOn, cbApply, rmOn |
+| 12 | bundle-08.js | 118 | bundle-08.js: 1 game files joined in load order (42-smuggling-bibles.js ... 42-smuggling-bibles.js). Each original file starts at its "#### file" line | $, esc, ae, jr, R, NOTE, BASE, MNAME, BUYIN, key |
+| 13 | bundle-09.js | 90 | bundle-09.js: 6 game files joined in load order (43-coin-hunt-picnic.js ... 48-leisure-upgrade.js). Each original file starts at its "#### file" line. | sy, uid, rd, free, flag, cname, busy, PL, oN, C |
+| 14 | bundle-10.js | 104 | bundle-10.js: 6 game files joined in load order (49-wildlife.js ... 54-gps.js). Each original file starts at its "#### file" line. | sy, uid, ld, sv, MAXA, D, A, REG, ORDER, region |
+| 15 | bundle-11.js | 98 | bundle-11.js: 11 game files joined in load order (55-voice-part1.js ... 65-phone.js). Each original file starts at its "#### file" line. | $, sy, esc, uid, SK, RANGES, LINK_EXTRA, vOn, pref, savePref |
+| 16 | bundle-12.js | 107 | bundle-12.js: 11 game files joined in load order (66-supply-runs.js ... 76-salvation.js). Each original file starts at its "#### file" line. | $, esc, ae, sy, uid, KEY, TIERS, CARGO, CK, VA |
+| 17 | bundle-13.js | 53 | bundle-13.js: 12 game files joined in load order (77-inventory.js ... 88-tracts.js). Each original file starts at its "#### file" line. | render, settle, list, act, smoke, squeal, upright, roll, tumble, pay |
+| 18 | 89-engine-sounds.js | 11 | v195 ENGINE SOUNDS: every vehicle model has its own engine voice | curve, build, setProfile, apply, pop, maxSpeed, tick |
+| 19 | 90-police-chase-plus.js | 9 | v196 POLICE CHASE PLUS: faster chases, PIT maneuver (can flip you), heat that builds, fines that climb | recLoad, decay, heatTick, boost, endPit, pickPitCop, startPit, doPit, pitTick, loop |
+| 20 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
+| 21 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
+| 22 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
+| 23 | 94-whats-new.js | 40 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 24 | 95-phone-apps.js | 15 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
+| 25 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
+| 26 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |
+| 27 | 98-gym-strength.js | 12 | v202 GYM AND STRENGTH: work out at any mapped gym and grow your strength | load, save, nearGym, render, show, close, act, startSet, newZone, loop |
+| 28 | 99-wallpapers.js | 5 | v204 WALLPAPERS: pick the phone background and the start/menu screen wallpaper | apply, set, own, render, open |
+| 29 | 100-hud-editor.js | 6 | v205 SCREEN EDITOR: drag, resize or hide the items on screen | apply, draw, btn, start |
+| 30 | 101-jail-tiers.js | 17 | v206 JAIL TIERS: county jail, prison and solitary by crime; nearest jail; friends bail you out or help you escape | nearest, book, callFriends, render, act, closePan, openPan |
+| 31 | 102-arm-wrestling.js | 10 | v207 ARM WRESTLING: friendly NPC challengers and a daily gym tournament | ensure, menu, open, close, act, start, newZone, push, check, loop |
+| 32 | 103-off-road.js | 4 | v211 OFF-ROAD (v212: model differences, less grip, water rules): vehicles go slower and slide off the road |  |
+| 33 | 104-police-jet-skis.js | 7 | v211 POLICE JET SKIS: the water patrol chases, catches and can be lost | mk, clearUnits, spawn, step, tick |
+| 34 | 105-jail-visitors.js | 5 | v214 JAIL VISITORS: Visitor room in the jail and prison: glass counter, three visitors, prayer and encouragement |  |
+| 35 | 106-solitary-escape.js | 12 | v215 SOLITARY ESCAPE: Hard escape from solitary: changing puzzles, sneak past guards, keycard, breaker, exit gate | open, lock, key, pow |
+| 36 | 107-cop-spacing-indoor-weather.js | 6 | v217 COP SPACING AND INDOOR WEATHER: police cars never overlap; rain and snow stay outside buildings and interiors | sat, nudge, pair, copCars, skis, loop, roofAt |
+| 37 | 108-cop-routing.js | 2 | v218 COP ROUTING: chasing police cars steer around buildings, water and solid objects instead of driving straight at you |  |
+| 38 | 109-tires.js | 21 | v223 TIRES: buy and upgrade off-road or slick tires for your car, motorcycle, bicycle and scooter (Garage > Tires) | wheels, paint, paintAll |
+| 39 | 110-game-pace.js | 3 | v231 GAME PACE: Game pace setting (Quick, Realistic, Long haul): slower progression and speed-based fuel use |  |
+| 40 | 111-restaurants.js | 59 | v233 RESTAURANTS: about 40 popular chains (and local places) you can walk into, order, sit down and eat at | setFunds, chainFor, chainsLoad, chainMark, box, cyln, solid, board, fitText, nameSign |
+| 41 | 112-parking.js | 16 | v244 PARKING: mapped parking lots (amenity=parking) with painted bays, aisles, blue bays, curbs, islands, lights and parked cars | layout, build, lotAt, bayNear, parkIn, park, setFunds, left, tick |
+| 42 | 113-character-style.js | 9 | v246 CHARACTER STYLE: boy or girl, hairstyles, tops and bottoms with a live preview in MENU > Character | applyAll, set, remote, track, chips, refreshUI, commit, startPreview, stopPreview |
+| 43 | 114-living-people.js | 24 | v252 LIVING PEOPLE: real walking, blinking, moods and faces for everybody | state, gait, face, moodFor, setEvent, context, figures, rootOf, shown, reparent |
+| 44 | 115-end-times-story.js | 15 | v255 END TIMES STORY: Story or Explore mode, regime heat, the Mark, the believer network and the Left Behind opening | load, save, area, addHeat, join, hud, modal, close, pick, setMode |
+| 45 | 116-checkpoints-safehouses.js | 17 | v256 CHECKPOINTS AND SAFE HOUSES: Story mode only (needs 115-end-times-story.js) | regimeChase, roadsNear, placeCheckpoint, removeCp, smug, stopAt, scan, pass, cleanupSoon, pressure |
+| 46 | 117-loyalty-centers-caches.js | 10 | v257 LOYALTY CENTERS AND SUPPLY CACHES: Story mode only (needs 115 and 116) | roadsNear, spot, put, area, placeLc, clearLc, placeCache, clearCaches, openCache, warnLine |
+| 47 | 121-dealt-person.js | 13 | v263 DEALT PERSON: in Story mode you are dealt a person, and every area has a personality | areaKey, kindOf, mod, line, card, freshStory, deal, dealIfNeeded |
+| 48 | 122-light-the-signal.js | 50 | v264 LIGHT THE SIGNAL: Story goal 1, one relay played solo, done in the world (build step 2 of the Story redesign) | pay, outside, scan, spot, choose, makePlan, lantern, clearWorld, build, setProp |
+| 49 | 123-world-danger.js | 14 | v265 WORLD DANGER: Story build step 3. Danger is read from the world, not from a number | tex, sign, setSign, coneGeo, make, drop, spawn, callIn, loop, sus |
+| 50 | 124-voice-loudness.js | 7 | v266 VOICE LOUDNESS: Story build step 5. Noise is heard, words never are | stop, start, setChip, loop |
+| 51 | 125-relay-crew.js | 24 | v267 RELAY CREW: Story build step 4. Bring friends into your relay as Engineer, Lookout, Runner, Voice-keeper or Decoy | handle, sendBrief, showBrief, sendState, invite, tex, showSig, signal, clearBeacons, beacon |
+| 52 | 126-the-finale.js | 19 | v268 THE FINALE: Story build step 7. Every lit relay goes live at once, you choose the passage, and the story ends hopefully | tex, mkVan, ready, start, endNight, clearNight, loop |
+| 53 | 127-story-shared.js | 11 | v269 STORY SHARED: one hold button, places, figures, judgments, providence, regime escapes | place, figure, lantern, follow, guard, actTick, judge, skyTick, loop |
+| 54 | 128-capture.js | 13 | v269 SHARED CAPTURE AND THE JAIL CHAPTER: Story build step 6 | partners, booked, released, wait, choose, startRescue, finishWithout, clearO, rescued, help |
+| 55 | 129-cell.js | 10 | v269 MY CELL: Story build step 8. Solo, named people fill the crew roles. They can be caught and rescued later | risk, show, pickJob, loop |
+| 56 | 130-highlight-reel.js | 5 | v269 HIGHLIGHT REEL: Story build step 7b. A few swipeable cards of what happened, with share or save as picture | add, who, show, wrapText, draw, picture |
+| 57 | 131-more-goals.js | 15 | v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven, and Longplay | target, start, read, done, finish, set, menu, notes, clear, loop |
+| 58 | 132-start-menu.js | 4 | v269 START MENU: just Story and Longplay, then pick a city or get a random one | modeStep, go, cityStep |
+| 59 | 133-story-opening.js | 21 | v270 STORY OPENING: a situation, a place and a first task (FUTURE_PLANS item 10) | sig, tick, seen, raise, paint, pay, fxText, findPlace, create, show |
+| 60 | 134-epic-briefing.js | 14 | v272 EPIC BRIEFING: a full-screen mission briefing at the start of a Story (FUTURE_PLANS item 10, part 3, first quarter: solo) | padOn, padOff, show, mount, crew, finish |
+| 61 | 135-crouch-camera.js | 11 | v273 CROUCH AND FREE THIRD-PERSON CAMERA, v274 DRIFT (owner request v272; FUTURE_PLANS "Crouching and a free third-person camera") | setCrouch, setTP, toggleDrift, labels, pose, poseFriends, hint, frame |
+| 62 | 136-id-card.js | 12 | v279 ID CARD: the ID app on the Story phone, wanted levels, and the careful or risky route | onDeal, setRoute, routePick, card, ending |
+| 63 | 137-story-clock.js | 6 | v280 STORY CLOCK: a generous time limit for the story's goal | start, stop, running, expire, line |
 
 CSS (in load order): src/css/game.css
