@@ -124,7 +124,7 @@ document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1&&!e.t
 let _lt=0;document.addEventListener('touchend',e=>{const t=Date.now();if(t-_lt<350&&!e.target.closest('input,textarea,#pm'))e.preventDefault();_lt=t},{passive:false});
 function beginLookPointer(e){lookPointers.set(e.pointerId,{x:e.clientX,y:e.clientY})}
 function endLookPointer(e){lookPointers.delete(e.pointerId);gcPD=0}
-function moveLookPointer(e){const p=lookPointers.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(lookPointers.size>=2){const a=[...lookPointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(gcPD>0&&d>0)gcZoomBy(d/gcPD);gcPD=d;return}gcPD=0;yaw-=dx*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch-dy*.004))}
+function moveLookPointer(e){const p=lookPointers.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(lookPointers.size>=2){const a=[...lookPointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(gcPD>0&&d>0)gcZoomBy(d/gcPD);gcPD=d;return}gcPD=0;if(window.gcOrbDrag&&gcOrbDrag(dx,dy))return;yaw-=dx*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch-dy*.004))}
 cv.addEventListener('pointerdown',e=>{beginLookPointer(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 window.addEventListener('pointermove',moveLookPointer,{passive:true});
 window.addEventListener('pointerup',endLookPointer);window.addEventListener('pointercancel',endLookPointer);
@@ -347,7 +347,7 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/
 const fx=Math.sin(yaw),fz=Math.cos(yaw),rx=-Math.cos(yaw),rz=Math.sin(yaw);
 let f=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-jz,r=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+jx;
 if(K.KeyQ)yaw+=dt*2;
-const mx=fx*f+rx*r,mz=fz*f+rz*r,ml=Math.hypot(mx,mz),run=(K.ShiftLeft||sprint||runLock||(wRun&&K.KeyW))?1:0,spd=(run?8.6:3.8)*(ml>.05?slopeMul(mx/ml,mz/ml):1)*(inWater(P.position.x,P.position.z)?.5:1)*disSlow*(window.gcNeedMul||1)*(window.gcFitSpeed?gcFitSpeed():1)*(window.gcHealthMul||1);
+const mx=fx*f+rx*r,mz=fz*f+rz*r,ml=Math.hypot(mx,mz),run=(K.ShiftLeft||sprint||runLock||(wRun&&K.KeyW))?1:0,spd=(run?8.6:3.8)*(ml>.05?slopeMul(mx/ml,mz/ml):1)*(inWater(P.position.x,P.position.z)?.5:1)*disSlow*(window.gcNeedMul||1)*(window.gcFitSpeed?gcFitSpeed():1)*(window.gcHealthMul||1)*(window.gcCrouchMul||1);
 let face=null;isRun=false;
 if(drv){const gx0=drv.g.position.x,gz0=drv.g.position.z;driveStep(dt,f,r);if(drv&&window.GARAGE)GARAGE.xp(drv.t,Math.hypot(drv.g.position.x-gx0,drv.g.position.z-gz0))}else if(pax){paxStep()}else if(ml>.05){const k=Math.min(1,ml);const ox=P.position.x,oz=P.position.z,pdx=mx/ml*spd*k*dt,pdz=mz/ml*spd*k*dt,was=blocked(ox,oz,.45);if(was||!blocked(ox+pdx,oz,.45))P.position.x+=pdx;if(was||!blocked(P.position.x,oz+pdz,.45))P.position.z+=pdz;face=Math.atan2(mx,mz);if(thirdPerson)P.rotation.y=face;ph+=dt*(run?15:9);walk(P,ph,run?1.3:.8);isRun=!!run}else walk(P,0,0);
 P.position.x=Math.max(-LIM,Math.min(LIM,P.position.x));P.position.z=Math.max(-LIM,Math.min(LIM,P.position.z));
@@ -363,9 +363,9 @@ tu-=dt;if(tu<=0&&window.HIN)tu=.25;if(tu<=0){tu=.25;if(Math.hypot(P.position.x,P
 // Multiplayer: send geographic coordinates (not local scene coordinates) so teleporting/recentering stays synchronized.
 mpSendUpdate(now);mpRenderRemotes();
 // camera
-if(drv)chaseCam(dt);else if(pax&&paxView())chaseCam(dt,paxView());else if(thirdPerson){const back=4.6,camX=P.position.x-Math.sin(yaw)*back,camZ=P.position.z-Math.cos(yaw)*back;cam.position.set(camX,P.position.y+2.4+Math.sin(pitch)*2.4,camZ);if(window.HIN)window.HIN.cam();cam.lookAt(P.position.x,P.position.y+1.0+Math.sin(pitch)*1.6,P.position.z)}else cam.position.set(P.position.x,P.position.y+1.5,P.position.z);
+if(drv)chaseCam(dt);else if(pax&&paxView())chaseCam(dt,paxView());else if(thirdPerson){const oy=yaw+(window.gcOrb||0),back=window.gcTPBack||4.6,camX=P.position.x-Math.sin(oy)*back,camZ=P.position.z-Math.cos(oy)*back;cam.position.set(camX,P.position.y+2.4+Math.sin(pitch)*2.4,camZ);if(window.HIN)window.HIN.cam();cam.lookAt(P.position.x,P.position.y+1.0+Math.sin(pitch)*1.6,P.position.z)}else cam.position.set(P.position.x,P.position.y+(window.gcEyeH||1.5),P.position.z);
 cam.rotation.order='YXZ';
-const lookX=P.position.x+Math.sin(yaw)*Math.cos(pitch),lookY=P.position.y+1.5+Math.sin(pitch),lookZ=P.position.z+Math.cos(yaw)*Math.cos(pitch);
+const lookX=P.position.x+Math.sin(yaw)*Math.cos(pitch),lookY=P.position.y+(window.gcEyeH||1.5)+Math.sin(pitch),lookZ=P.position.z+Math.cos(yaw)*Math.cos(pitch);
 if(!drv&&!thirdPerson)cam.lookAt(lookX,lookY,lookZ);
 if(!window.HIN&&ELEV0!==null){const cg=gH(cam.position.x,cam.position.z)+.6;if(cam.position.y<cg){cam.position.y=cg;if(drv||thirdPerson)cam.lookAt(P.position.x,P.position.y+1.2,P.position.z)}}
 if(shake>0){shake=Math.max(0,shake-dt*1.2);if(!window.gcNoShake){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake}}

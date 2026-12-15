@@ -47,6 +47,26 @@ The game is now called **Great Commission: End Times**. Everything below the sto
 - **No text chat** (owner rule).
 - **Single player** is a little different: NPC cell members fill the crew roles, but they can fail and be caught too, and can be rescued later. It is softer: fewer captures, fewer simultaneous tasks.
 
+#### ID cards, wanted people and Accord patrols (owner request, v276; design only)
+
+- **Everyone in a story has an ID card**, kept in an **ID** app on the burner phone, so the player can check any person's details in one tap: name, portrait, age, job, home city, belief background, strength, weakness, cover story, money, papers and wanted status. It is both a reference and a tool: the cover card is what a guard sees, the real card is what you know.
+- **Some people are wanted by the Accord.** They might be a crew member, a contact, or even the player's own dealt person. Being wanted is about faith, conscience or refusing the Mark, never about real crime, and the status can fall over time or through a story event.
+- **Patrol cars and drones look for them.** Cars drive real routes and sweep their lights across streets; drones circle with a camera cone. A wanted person who stays in a cone fills a scan that the player can see on the cone itself. Anyone else is simply passed over, so the tension lands on the people who are being hunted.
+- **Dodging is the play.** Break line of sight, crouch, slip into a crowd, change clothes (Disguises), show forged papers, swap vehicles, stay quiet. Patrols do not know where you are after they lose you: they go to the last seen spot and search, which gives time to hide in a safe house (chalk fish).
+- **Co-op makes it better.** A wanted friend relies on a Lookout to call the cones, a Driver who is not wanted, a Voice-keeper to handle the guard's questions. Standing near a wanted person while a patrol scans raises suspicion on you too, so the crew has to coordinate and spread out.
+- **Some people start the story already wanted** (owner decision v277). The hunt is part of who they are from the first minute.
+- **The Accord wants to arrest, not to kill** (owner decision v277). Patrols box you in, block roads, follow and try to grab you. They do not shoot or ram. Getting caught leads to the jail chapter, not a "game over". Questioning about other believers is parked for later (owner, v278).
+- **The player picks how risky to be** (owner decision v278). A wanted person chooses a careful route (more hiding, slower, fewer patrols) or a risky one (faster, more patrols and drones, bigger payoff), with the exact numbers shown in Notes.
+- **The route shapes the ending, and can be changed** (owner decisions v279): a risky road reaches more people at the finale, a careful one keeps more of what you carried, and a wanted person can switch route halfway at a cost (heat and a short wait). The Accord's file on you cools when a story ends.
+- **A disguise fully makes you "not you" while it holds, and it can fail** (owner decisions v277 and v278): a close ID check compares papers to the disguise, and being seen changing breaks it.
+- **Keep the spirit.** Dodging is brave, careful and never glorifies wrongdoing.
+- Details and build order: `FUTURE_PLANS.md`, "ID cards, wanted people, and Accord patrol drones and cars".
+
+#### The story clock (owner request, v280)
+
+- Every Story has a **generous clock: 60 minutes of play** for a goal meant to take 15 to 30. It runs only while the player really plays (not paused, not in a briefing, not in a cell, not during the finale night), so only a player who wanders a lot can run out.
+- Running out ends the story as **Too Late**: no pay, the work swept away, and a new person dealt. It is a hopeful loss, never a game over. Longplay has no clock.
+
 #### Failing and getting caught (never always a win)
 
 - If a friend is caught, the others choose between a **rescue** and finishing the job. If the whole crew is caught, they share a cell and plan an escape together (the jail chapter, in co-op).

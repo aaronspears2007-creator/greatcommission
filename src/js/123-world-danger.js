@@ -58,7 +58,7 @@
   // ---------- things in the world
   const T = [];   // patrols, drones, informants
   const heat = () => G().heat();
-  const want = () => { const k = cityKind(); return Math.max(1, Math.min(CFG.max, 1 + Math.round(heat() / 30) + (/tight/.test(k) ? 1 : 0) - (/underground/.test(k) ? 1 : 0))) };
+  const want = () => { const k = cityKind(); return Math.max(1, Math.min(CFG.max, 1 + Math.round(heat() / 30) + (/tight/.test(k) ? 1 : 0) - (/underground/.test(k) ? 1 : 0) + (window.gcId ? gcId.extraPatrols() : 0))) };
   const night = () => { try { return tod >= 21 || tod < 5 } catch (e) { return false } };
   function make(kind, x, z, h) {
     const g = new THREE.Group(), s = sign(); g.add(s);
@@ -118,7 +118,7 @@
           const face = Math.atan2(o.rx * o.dir, o.rz * o.dir), sw = Math.sin(o.t * .5) * .35; o.h = face + sw;
           o.g.position.set(o.x, gy(o.x, o.z), o.z); o.body.rotation.y = o.h; o.cone.rotation.y = o.h;
           let inC = false;
-          const sight = window.gcLuck ? gcLuck.sight() : 1; o.cone.scale.setScalar(sight);
+          const sight = (window.gcLuck ? gcLuck.sight() : 1) * (window.gcSightMul ? gcSightMul() : 1); o.cone.scale.setScalar(sight);
           if (!hid && d < CFG.cone * sight) { let da = Math.atan2(dx, dz) - o.h; while (da > Math.PI) da -= 6.283; while (da < -Math.PI) da += 6.283; inC = Math.abs(da) < CFG.half && seen(o.x, o.z, me.x, me.z) }
           if (!jailed() && d < hr) inC = true;   // v266: heard through walls, even when not facing you
           sus(o, inC, spd, dt, 'patrol');
@@ -144,7 +144,7 @@
   }
   function sus(o, inside, spd, dt, why) {
     const before = o.sus;
-    o.sus = Math.max(0, Math.min(1, o.sus + (inside ? CFG.fill * spd * (window.gcSignalCrew ? gcSignalCrew.fillMul() : 1) * dt : -CFG.drain * dt)));
+    o.sus = Math.max(0, Math.min(1, o.sus + (inside ? CFG.fill * spd * (window.gcSignalCrew ? gcSignalCrew.fillMul() : 1) * (window.gcId ? gcId.fillMul() : 1) * dt : -CFG.drain * dt)));
     if (o.sus > o.peak) o.peak = o.sus;
     if (o.sus >= CFG.bang) setSign(o.s, 'b'); else if (o.sus >= CFG.q) setSign(o.s, 'q'); else setSign(o.s, '');
     if (before < CFG.q && o.sus >= CFG.q && !shown.q) { shown.q = 1; sy('❓ Someone noticed you. Break their line of sight.') }

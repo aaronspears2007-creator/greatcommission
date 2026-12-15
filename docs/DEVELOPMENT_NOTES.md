@@ -568,3 +568,9 @@ Code: src/js/111-restaurants.js. Chains are matched on the OSM name (apostrophes
 - Named people: add with `gcStory.join(n, how, who)`; do not set `s.net` directly.
 - Headless tests: close the mode picker and the What's new card before clicking a city.
 
+
+## v271 Story opening, part 2 (50% of FUTURE_PLANS item 10)
+- Code: `src/js/133-story-opening.js` (`OPEN` table, `findPlace`, `create`, `result`, `choose`, `ready`, `pending`, `notes`). State: `gc_story_<id>` `.opening = { seen, flag, pid, id, stage 'go'|'done', ll, name, real, choice, kinds[], doneAt }`. `pid` is `person.dealt`, so each newly dealt person gets a fresh opening; a story already under way when the update arrives (relay plan, lit relays or goal plan, and `pid` never set) is marked done and skipped once.
+- Gate: `gcOpening.ready()` is read by 122 (relay note) and 131 (goals). `gcOpening.pending()` makes the relay's `notes()` show the opening instead. Part 3 can replace the opening card by defining `window.gcBriefing.show(o, def, text)`; the red-dot marker already hides while `window.gcBriefing` exists, so part 3 must remove that flag again when the briefing closes or define it only while open.
+- Achievements (bundle-02): First Night (`openings_done`), Every Life Begins (`opening_kinds`), The Kind Way (`opening_kind`).
+- Tested with a stubbed vm harness only (no browser in the build box): create, move, lantern, hold action, both choices, gate. Still worth checking in a real phone: the person appears near a real hospital, the lantern and figure show, and the Notes direction is right.

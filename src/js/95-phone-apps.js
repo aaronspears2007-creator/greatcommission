@@ -85,9 +85,10 @@
   const STORY_HIDE = new Set(['m:tp', 'a:copy', 'a:share', 'a:home', 'a:sethome', 'a:manage', 'a:plant', 'a:letters', 'a:supply', 'a:smuggle', 'a:news', 'a:calendar',
     'i:bank', 'i:mktBtn', 'a:pets', 'a:tickets', 'a:photochal', 'a:photo', 'i:sprintBtn', 'i:planeShopBtn', 'i:dealerBtn', 'a:garage',
     'a:fish', 'a:wild', 'a:camp', 'a:picnic', 'a:stars', 'a:birds', 'a:rocks', 'a:shells', 'a:coins', 'a:nature', 'a:fireworks', 'a:cards', 'a:unoonline',
-    'd:toggle', 'd:quake', 'd:tornado', 'd:fire', 'd:blizzard', 'a:police']);
-  const STORY_ONLY = new Set(['i:relayNotesBtn', 'i:relayMapBtn']);   // v264: Notes and Signal map exist only in Story mode
+    'i:myPersonBtn', 'd:toggle', 'd:quake', 'd:tornado', 'd:fire', 'd:blizzard', 'a:police']);
+  const STORY_ONLY = new Set(['i:relayNotesBtn', 'i:relayMapBtn', 'i:idCardBtn']);   // v264: Notes and Signal map exist only in Story mode
   const sty = () => { try { return !!(window.gcStory && gcStory.story()) } catch (e) { return false } };
+  const lp = () => { try { return !!gcStory.get().longplay } catch (e) { return false } };
   function read() {
     const out = [], seen = new Set(), st = sty();
     F.fun[0] = st ? 'Crew' : 'Friends'; F.fun[1] = st ? '👥' : '🃏';
@@ -96,6 +97,7 @@
       let k = keyOf(b); const raw = b.textContent.trim();
       if (b.parentNode.id === 'phApps' && !b.dataset.a) { if (/bank/i.test(raw)) { k = 'i:bank'; f = 'me' } else f = 'shop' }
       if (st && STORY_HIDE.has(k)) return;
+      if (st && k === 'i:goalBtn' && !lp()) return;   // v281: changing the goal is Longplay only
       if (!st && STORY_ONLY.has(k)) return;
       if (seen.has(k)) return; seen.add(k);
       const m = /^([^\p{L}\p{N}\s]+)\s*(.*)$/u.exec(raw), icon = m ? m[1] : '▫️';
@@ -106,7 +108,7 @@
       if (k === 'a:npc') name = 'People';
       f = MOVE[k] || f;
       if (st && k === 'a:quiet') f = 'church';   // Quiet time is all that is left of Outdoors, so it joins Ministry
-      out.push({ b, k, f, sec: f === 'set' ? sec || '' : '', icon, name: NAME[k] || name, state, badge });
+      out.push({ b, k, f, sec: f === 'set' ? sec || '' : '', icon, name: NAME[k] || name, state, badge, home: st && (k === 'i:relayNotesBtn' || k === 'i:idCardBtn') });   // v270: Notes lives on the home screen in Story mode
     };
     menu.querySelectorAll('#phApps button').forEach(b => add(b, 'me'));
     menu.querySelectorAll('#mnGroups .mg').forEach(g => {
@@ -120,7 +122,7 @@
   // ---------- draw ----------
   let view = '', apps = [];
   const recent = () => { try { return JSON.parse(localStorage.getItem('gc_apprecent')) || [] } catch (e) { return [] } };
-  const tile = a => '<button type="button" class="apApp" data-app="' + esc(a.k) + '"><span class="apIc" style="background:' + F[a.f][2] + '">' + esc(a.icon) + (a.badge ? '<b>' + a.badge + '</b>' : '') + '</span><span>' + esc(a.name) + '</span>'
+  const tile = a => '<button type="button" class="apApp" data-app="' + esc(a.k) + '"><span class="apIc" style="background:' + F[a.f][2] + '">' + esc(a.icon) + (a.badge ? '<b>' + a.badge + '</b>' : '') + (a.k === 'i:relayNotesBtn' && window.gcOpening && gcOpening.marker() ? '<i class="apDot"></i>' : '') + '</span><span>' + esc(a.name) + '</span>'
     + (a.state ? '<small class="' + (/^(on|shown)/i.test(a.state) ? 'on' : '') + '">' + esc(a.state) + '</small>' : '') + '</button>';
   // inside a folder (and in search) the apps are plain text buttons, no emoji
   const row = a => '<button type="button" class="apApp apTxt" data-app="' + esc(a.k) + '"><span class="apLbl">' + esc(a.name) + (a.badge ? '<b>' + a.badge + '</b>' : '') + '</span>'
@@ -137,11 +139,11 @@
       const hits = apps.filter(a => found.has(a.k) || words.every(w => (a.name + ' ' + F[a.f][0] + ' ' + F[a.f][3]).toLowerCase().includes(w)));
       h = hits.length ? grid(hits) : '<p style="margin:12px 6px;font-size:14px">No app matches “' + esc(v) + '”. Try a shorter word like job, map or fish.</p>';
     } else if (view) {
-      const mine = apps.filter(a => a.f === view), secs = [...new Set(mine.map(a => a.sec))];
+      const mine = apps.filter(a => a.f === view && !a.home), secs = [...new Set(mine.map(a => a.sec))];
       h = '<h2>' + F[view][0] + '</h2>' + secs.map(s => (s ? '<h3>' + s + '</h3>' : '') + grid(mine.filter(a => a.sec === s))).join('');
     } else {
-      h = '<div class="apGrid">' + Object.keys(F).map(id => {
-        const mine = apps.filter(a => a.f === id); if (!mine.length) return '';
+      h = (apps.some(a => a.home) ? '<div class="apGrid">' + apps.filter(a => a.home).map(tile).join('') + '</div>' : '') + '<div class="apGrid">' + Object.keys(F).map(id => {
+        const mine = apps.filter(a => a.f === id && !a.home); if (!mine.length) return '';
         const badge = mine.reduce((n, a) => n + (+a.badge || 0), 0);
         return '<button type="button" class="apApp apFold" data-folder="' + id + '"><span class="apIc" style="background:' + F[id][2] + '">' + esc(F[id][1]) + (badge ? '<b>' + badge + '</b>' : '') + '</span><span>' + F[id][0] + '</span></button>';
       }).join('') + '</div>';

@@ -44,6 +44,8 @@
   const save = () => G().save();
   const cur = () => data().g9.plan;
   const step = pl => GOALS[pl.goal].steps[pl.step];
+  // v281: only Longplay chains goals by itself. A Story gives its next goal only to a person dealt AFTER the last ending (a new story); closing an ending without "Start a new story" ends it there.
+  const chain = () => { const s = data(); return !!s.longplay || !!(s.person && (s.person.dealt || 0) > (s.g9.lastEnd || 0)) };
   const next = () => { const s = data(), o = IDS.filter(i => i !== s.goal); s.goal = o[Math.floor(Math.random() * o.length)]; s.g9.plan = null; s.g9.lastEnd = Date.now(); save() };
 
   function target(pl) {   // where the current step happens (chosen once, saved as lat/lon)
@@ -80,6 +82,7 @@
     G().join(Math.max(1, saved), 'From ' + g.name);
     ae('stat', 'goals_done', 1); ae('stat', 'goal_' + pl.goal, 1); ae('stat', 'stories_done', 1); if (saved) ae('stat', 'saved_people', saved);
     const held = (s.held || []).map(h => h.name);
+    try { window.gcClock && gcClock.stop(true) } catch (e) {}
     try { window.gcReel && (gcReel.add(g.icon, g.name, g.end + (total ? ' ' + saved + ' of ' + total + ' made it.' : '')), gcReel.end()) } catch (e) {}
     try { window.gcSignalCrew && gcSignalCrew.onFinish('full') } catch (e) {}
     s.g9.plan = null; s.g9.done++; s.g9.lastEnd = Date.now(); save(); sfx('fanfare');
@@ -95,8 +98,9 @@
   function set(id) { const s = data(); if (!GOALS[id]) return; s.goal = id; s.g9.plan = null; s.g9.lastEnd = 0; if (id !== 'signal' && s.rly) s.rly.plan = null; save(); sy(GOALS[id].icon + ' Goal: ' + GOALS[id].name + '. Look for a note.') }
   function menu() {
     const s = data();
-    G().modal('<h2 style="margin:0 0 6px">🎯 Story goal</h2><p>Now: <b>' + GOALS[s.goal].name + '</b>. Picking another drops the task you are on.</p><p style="opacity:.8;font-size:13px">Longplay keeps your person and your people, and goals follow one another.</p>',
-      IDS.map(i => [GOALS[i].icon + ' ' + GOALS[i].name, () => { G().close(); if (i !== s.goal) set(i) }]).concat([['Longplay: ' + (s.longplay ? 'on' : 'off'), () => { s.longplay = s.longplay ? 0 : 1; if (s.longplay) ae('stat', 'longplay_on', 1); save(); menu() }], ['Close', G().close, true]]));
+    if (!s.longplay) { sy('✝️ A Story has one goal. Longplay lets you change it.'); return }   // v281: goal swapping and the mode switch belong to Longplay; the mode is picked on the start menu only
+    G().modal('<h2 style="margin:0 0 6px">🎯 Story goal</h2><p>Now: <b>' + GOALS[s.goal].name + '</b>. Picking another drops the task you are on.</p><p style="opacity:.8;font-size:13px">Longplay: your person and your people carry on, and goals follow one another.</p>',
+      IDS.map(i => [GOALS[i].icon + ' ' + GOALS[i].name, () => { G().close(); if (i !== s.goal) set(i) }]).concat([['Close', G().close, true]]));
   }
   function notes() {
     const pl = cur(), g = GOALS[data().goal]; let h = '<h2 style="margin:0 0 6px">📝 Notes</h2><p><b>' + g.icon + ' ' + g.name + '</b></p>';
@@ -124,7 +128,7 @@
       const s = data();
       if (s.goal === 'signal') { clear(); return }
       const pl = s.g9.plan;
-      if (!pl) { clear(); wait += dt; if (wait > 25 && Date.now() - (s.g9.lastEnd || 0) > 45000 && s.person && !S().jailed() && !window.HIN && !S().busy()) { wait = 0; start() } return }
+      if (!pl) { clear(); wait += dt; if (wait > 25 && chain() && (!window.gcOpening || gcOpening.ready()) && Date.now() - (s.g9.lastEnd || 0) > 45000 && s.person && !S().jailed() && !window.HIN && !S().busy()) { wait = 0; start() } return }
       if (S().jailed() || window.HIN) { if (lan) lan.visible = false; folk.forEach(f => f.visible = false); return }
       const t = pl.step < 0 ? S().px(pl.note) : target(pl), me = S().me();
       if (!lan) { lan = S().lantern(0x5aa8ff); sc.add(lan) } lan.visible = true; S().put(lan, t);
@@ -144,7 +148,7 @@
     b.onclick = () => { const m = document.getElementById('menuPop'); if (m) m.style.display = 'none'; menu() }; pg.appendChild(b);
   })();
   window.gcGoals = {
-    is: id => data().goal === id, set, next, menu, notes, plan: cur, GOALS, err: '',
+    is: id => data().goal === id, chain, set, next, menu, notes, plan: cur, GOALS, err: '',
     carrying: () => { const pl = cur(); return !!(pl && pl.step >= 0 && step(pl) && step(pl)[7].cargo) },
     skip: () => { const pl = cur(); if (!pl) return start(); if (pl.step < 0) { pl.step = 0; target(pl); save() } else done(pl) }
   };

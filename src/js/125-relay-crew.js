@@ -74,7 +74,7 @@
       const pl = R().plan(); if (!pl) { send(p.from, { k: 'end', icon: 'none', txt: 'That relay is already over.' }); return }
       if (!ROLES[p.role]) return;
       if ([...crew.values()].some(c => c.role === p.role) || crew.size >= CFG.max) { send(p.from, { k: 'no', icon: 'taken', role: p.role }); return }
-      crew.set(p.from, { name: nm, role: p.role }); sfx('ding'); sy('👥 ' + nm + ' joined as ' + ROLES[p.role][0] + ' ' + ROLES[p.role][1] + '.'); sendState(p.from); redraw(); return;
+      crew.set(p.from, { name: nm, role: p.role }); sfx('ding'); sy('👥 ' + nm + ' joined as ' + ROLES[p.role][0] + ' ' + ROLES[p.role][1] + '.'); sendState(p.from); sendBrief(p.from); redraw(); return;
     }
     if (k === 'left' && crew.has(p.from)) { sy('👥 ' + crew.get(p.from).name + ' left the crew.'); crew.delete(p.from); redraw(); return }
     if (k === 'res' && ic === 'sig' && crew.has(p.from)) { showSig(p.from, p.role, nm); for (const id of crew.keys()) if (id !== p.from) send(id, { k: 'res', icon: 'sig', role: p.role, name: crew.get(p.from).name, txt: p.from }); return }
@@ -90,6 +90,7 @@
       gst = { host: p.from, name: nm, x: q[0], z: q[1], role: '', state: 'inv', invT: CFG.inviteT, van: null, cv: '', dc: null, stage: 0 }; sfx('banner'); sy('📣 ' + nm + ' needs a crew for a relay. Open 📣 CREW and pick a role.'); redraw(); return;
     }
     if (!gst || p.from !== gst.host) { if (k === 'res' && ic === 'sig' && gst) { /* relayed from host, handled below */ } else return }
+    if (k === 'move' && ic === 'brief') { gst.brief = { pid: String(p.role || ''), pname: nm, goal: String(p.txt || 'signal').slice(0, 12) }; showBrief(false); return }
     if (k === 'no' && ic === 'taken') { gst.role = ''; gst.state = 'inv'; sy('That role is taken. Pick another.'); redraw(); return }
     if (k === 'move' && ic === 'state') {
       gst.state = 'in'; gst.stage = p.t || 0; try { const o = JSON.parse(p.txt || '{}'); gst.cv = o.cv || ''; const v = o.vl && xz(o.vl[0], o.vl[1]); gst.van = v ? { x: v[0], z: v[1] } : null; const d = o.dc && xz(o.dc[0], o.dc[1]); gst.dc = d ? { x: d[0], z: d[1] } : null; const m = o.m && xz(o.m[0], o.m[1]); if (m) { gst.x = m[0]; gst.z = m[1] } } catch (e) {}
@@ -97,6 +98,15 @@
     }
     if (k === 'res' && ic === 'sig') { showSig(p.txt === 'host' ? p.from : String(p.txt || ''), p.role, nm); return }
     if (k === 'end') { const win = !!p.win, amt = Math.max(0, +p.net || 0); sy('📡 ' + (p.txt || 'The relay is over.') + (win && amt ? ' +$' + amt + ' and a new believer.' : '')); if (win) { try { missionReward += amt; const f = document.getElementById('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward) } catch (e) {} try { G().join(1, 'From a relay you ran together') } catch (e) {} ae('stat', 'crew_relays', 1); sfx('fanfare') } gst = null; clearBeacons(); redraw(); return }
+  }
+  // ---------- v275 the full-screen crew briefing: the host sends who they are and the goal once, when a friend is confirmed (fields name, role = person id, txt = goal id)
+  function sendBrief(id) {
+    try { const s = G().get(); send(id, { k: 'move', icon: 'brief', name: (s.person && s.person.name) || myName(), role: (s.person && s.person.id) || '', txt: s.goal || 'signal' }) } catch (e) {}
+  }
+  function showBrief(replay) {
+    if (!gst || !gst.brief || !window.gcBriefing || !gcBriefing.crew) return;
+    const r = ROLES[gst.role] || ['', 'crew', ''];
+    gcBriefing.crew({ host: gst.name, pid: gst.brief.pid, pname: gst.brief.pname, goal: gst.brief.goal, role: gst.role, roleName: r[1], roleIcon: r[0], roleLine: r[2] + '.', x: gst.x, z: gst.z }, replay);
   }
   // ---------- host: state to the crew
   function sendState(id) {
@@ -147,7 +157,7 @@
     if (gst && gst.state === 'inv') {
       h += '<p style="margin:6px 0">' + gst.name + ' needs a crew. Pick a role:</p>' + Object.keys(ROLES).map(k => '<button data-a="role:' + k + '" style="' + bs + '">' + ROLES[k][0] + ' ' + ROLES[k][1] + '<br><small style="font-weight:400;opacity:.8">' + ROLES[k][2] + '</small></button>').join('') + '<button data-a="no" style="' + bs + '">Not now</button>';
     } else if (gst) {
-      h += '<p style="margin:6px 0">You are the ' + ROLES[gst.role][0] + ' <b>' + ROLES[gst.role][1] + '</b> for ' + gst.name + '. ' + ROLES[gst.role][2] + '.</p>' + sigRow() + '<button data-a="leave" style="' + bs + '">Leave the crew</button>';
+      h += '<p style="margin:6px 0">You are the ' + ROLES[gst.role][0] + ' <b>' + ROLES[gst.role][1] + '</b> for ' + gst.name + '. ' + ROLES[gst.role][2] + '.</p>' + sigRow() + '<button data-a="rebrief" style="' + bs + '">Read the briefing again</button><button data-a="leave" style="' + bs + '">Leave the crew</button>';
     } else if (R().plan()) {
       h += '<p style="margin:6px 0">' + (crew.size ? 'Your crew:' : 'No crew yet. Friends within 2 km get an invite.') + '</p>' + [...crew.values()].map(c => '<div style="padding:4px 0">' + ROLES[c.role][0] + ' <b>' + c.name + '</b> (' + ROLES[c.role][1] + ')</div>').join('') + '<button data-a="call" style="' + bs + '">📡 Call crew</button>' + (crew.size ? sigRow() + '<button data-a="disband" style="' + bs + '">Disband crew</button>' : '');
     } else h += '<p style="margin:6px 0">Start a relay first (a note under a stone, in Story mode), then call your friends here.</p>';
@@ -162,6 +172,7 @@
     if (a === 'call') { invite(); return }
     if (a === 'disband') { for (const id of crew.keys()) send(id, { k: 'end', icon: 'off', win: 0, txt: 'The crew was dismissed.' }); crew.clear(); redraw(); return }
     if (a === 'no') { gst = null; open = false; drawPanel(); return }
+    if (a === 'rebrief') { open = false; drawPanel(); showBrief(true); return }
     if (a === 'leave') { send(gst.host, { k: 'left', icon: 'left' }); gst = null; clearBeacons(); open = false; drawPanel(); sy('You left the crew.'); return }
     if (a.startsWith('role:') && gst) { const r = a.slice(5); if (!ROLES[r]) return; gst.role = r; gst.state = 'wait'; send(gst.host, { k: 'join', icon: 'join', role: r, name: myName() }); sy('Waiting for ' + gst.name + ' to confirm…'); const seen = JSON.parse(localStorage.getItem('gc_sg_roles') || '{}'); seen[r] = 1; localStorage.setItem('gc_sg_roles', JSON.stringify(seen)); ae('max', 'crew_roles_sg', Object.keys(seen).length); open = false; drawPanel(); return }
     if (a.startsWith('sig:')) { signal(a.slice(4)); return }

@@ -384,7 +384,7 @@
         btn.style.display = 'none'; stat.style.display = 'none'; act = null;
         if (W.visible) W.visible = false; syncLit();
         warm += dt; const sm = $('startMenu');
-        if ((!window.gcGoals || gcGoals.is('signal')) && !(window.gcSignalCrew && gcSignalCrew.guest()) && S0.seen && S0.person && warm > CFG.warm && R.done.length < CFG.goal && Date.now() - (R.lastEnd || 0) > CFG.cool && !jailed() && !window.HIN && !$('etModal') && !$('whatsNew') && !(sm && sm.style.display !== 'none')) {
+        if ((!window.gcGoals || (gcGoals.is('signal') && gcGoals.chain())) && !(window.gcSignalCrew && gcSignalCrew.guest()) && S0.seen && S0.person && warm > CFG.warm && (!window.gcOpening || gcOpening.ready()) && R.done.length < CFG.goal && Date.now() - (R.lastEnd || 0) > CFG.cool && !jailed() && !window.HIN && !$('etModal') && !$('whatsNew') && !(sm && sm.style.display !== 'none')) {
           R.plan = makePlan(R.done.length + 1); R.plan.started = Date.now(); build(R.plan); W.visible = true; G().save();
           sy('📄 Something white under a stone, with a blue lantern hung over it. Go and look.');
         }
@@ -482,6 +482,7 @@
 
   // ---------- phone apps: Notes and Signal map (Story mode only)
   function notes() {
+    if (window.gcOpening && gcOpening.pending() && gcOpening.notes()) return;   // v271: the story's opening comes first
     if (window.gcGoals && !gcGoals.is('signal')) return gcGoals.notes();
     const R = RS(), pl = R.plan, me = pp(); let h = '<h2 style="margin:0 0 6px">📝 Notes</h2>';
     if (!pl) {

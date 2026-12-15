@@ -51,7 +51,7 @@
   function mod(k) {
     const add = k in ADD; let v = add ? 0 : (k in MULT ? 1 : 1);
     if (!on()) return v;
-    const p = cur(), parts = [city().m]; if (p) parts.push(p.S.m, p.W.m);
+    const p = cur(), parts = [city().m]; if (p) parts.push(p.S.m, p.W.m); if (window.gcId) parts.push(gcId.routeM());
     parts.forEach(m => { if (m && k in m) v = add ? v + m[k] : v * m[k] });
     return v;
   }
@@ -75,12 +75,18 @@
   }
 
   // ---------- dealing
-  function deal(again) {
+  // v281: a NEW STORY (not Longplay) starts clean: your people, the Accord's attention, caches, held friends and your cell do not carry over.
+  // A burned cover mid-story (128-capture.js) calls deal(true, true) and keeps all of it, because the old person stays in the network.
+  function freshStory(s) {
+    s.contacts = []; s.net = 0; s.heat = {}; s.lastHide = 0; s.ca = {}; s.lc = {}; s.held = []; s.cell = []; s.rescue = null;
+  }
+  function deal(again, keep) {
     const s = S(); if (!s) return;
+    if (again && !keep && !s.longplay) freshStory(s);
     const old = s.person && s.person.id, pool = PEOPLE.filter(x => x.id !== old), p = pool[Math.floor(Math.random() * pool.length)];
     const nm = FIRST[Math.floor(Math.random() * FIRST.length)] + ' ' + LAST[Math.floor(Math.random() * LAST.length)];
     const belief = p.belief || BELIEFS[Math.floor(Math.random() * BELIEFS.length)];
-    s.person = { id: p.id, name: nm, belief, dealt: Date.now() };
+    s.person = { id: p.id, name: nm, belief, dealt: Date.now() }; try { window.gcId && gcId.onDeal(s, p) } catch (e) {}
     s.played = Array.isArray(s.played) ? s.played : []; if (s.played.indexOf(p.id) < 0) s.played.push(p.id);
     // starting kit
     if (p.cash) { const give = Math.max(0, Math.min(p.cash, CASH_CAP - (s.cashGiven || 0))); if (give > 0) { s.cashGiven = (s.cashGiven || 0) + give; try { missionReward += give; const f = $('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward); window.cpDirty && window.cpDirty() } catch (e) {} } }
@@ -88,7 +94,7 @@
     try { G().save(); G().hud() } catch (e) {}
     ae('stat', 'story_persons', 1); ae('max', 'persons_played', s.played.length);
     try { gcSfx('ding') } catch (e) {}
-    card(true);
+    if (window.gcId) gcId.card(true); else card(true);
   }
   function dealIfNeeded() { if (on() && !S().person) deal(false) }
 

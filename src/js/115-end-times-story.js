@@ -87,6 +87,7 @@
       [['Explore', () => setMode('explore')], ['Story', () => setMode('story'), true]]);
   }
   function setMode(m) {
+    if (m === 'explore' && window.gcOpening && gcOpening.locked()) { sy('✝️ Your story is already under way. It stays Story mode until it ends.'); return }   // v270: Story is locked in
     const was = S.mode; S.mode = m; save(); close(); hud();
     if (m === 'story') { try { achEvent('stat', 'story_mode', 1) } catch (e) {} if (!S.seen) opening(0); else sy('✝️ Story mode. Watch the street, and keep your people close.') }
     else if (was) sy('🧭 Explore mode. The regime is gone from your world.');
@@ -115,7 +116,7 @@
     modal('<h2 style="margin:0 0 8px">' + (story() ? '✝️ Story mode' : '🧭 Explore mode') + '</h2>' +
       (story() ? '<p><b>This area:</b> <span style="opacity:.85">' + state + '</span></p><p style="margin-bottom:2px"><b>Your people</b></p>' + who
         : '<p>No regime, no Mark. Switch to Story mode for the End Times campaign.</p>'),
-      [[story() ? 'Switch to Explore' : 'Switch to Story', () => setMode(story() ? 'explore' : 'story')], ...(story() ? [['Your person', () => window.gcPerson && gcPerson.card()], ['Goal', () => window.gcGoals && gcGoals.menu()], ['Highlight reel', () => window.gcReel && gcReel.show()], ['Replay opening', () => opening(0)]] : []), ['Close', close, true]]);
+      [...(story() && window.gcOpening && gcOpening.locked() ? [] : [[story() ? 'Switch to Explore' : 'Switch to Story', () => setMode(story() ? 'explore' : 'story')]]), ...(story() ? [['Your person', () => window.gcPerson && gcPerson.card()], ...(S.longplay ? [['Goal', () => window.gcGoals && gcGoals.menu()]] : []), ['Highlight reel', () => window.gcReel && gcReel.show()], ['Replay opening', () => opening(0)]] : []), ['Close', close, true]]);
   }
 
   // ---------- regime pursuit (informant)
@@ -183,7 +184,7 @@
   hud(); requestAnimationFrame(tick);
 
   // ---------- first launch: ask once, after the What's new popup closes
-  function ask() { if (S.mode || ov) return; if ($('whatsNew')) return setTimeout(ask, 1500); pick() }
+  function ask() { if (S.mode || ov) return; { const sm = $('startMenu'); if (sm && getComputedStyle(sm).display !== 'none') return setTimeout(ask, 1000) } /* v269: the start menu picks the mode now */ if ($('whatsNew')) return setTimeout(ask, 1500); pick() }
   setTimeout(ask, 4000);
-  window.gcStory = { get: () => S, story, heat, addHeat, pick, openPanel, save, modal, close, hud, join, contacts };
+  window.gcStory = { get: () => S, setMode, story, heat, addHeat, pick, openPanel, save, modal, close, hud, join, contacts };
 })();

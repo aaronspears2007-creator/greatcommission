@@ -80,7 +80,7 @@
     save();
     reel('🔥', 'Cover burned', (old ? old.name : 'You') + ' stays in the network as a contact. Someone new carries on.');
     setTimeout(() => {
-      try { window.gcPerson && gcPerson.deal(true) } catch (e) {}
+      try { window.gcPerson && gcPerson.deal(true, true) } catch (e) {}
       sy('🔥 Your cover is burned.' + (lost ? ' The Accord kept the radio parts.' : ''));
       if (held) wait(() => choose(held));
     }, 2500);

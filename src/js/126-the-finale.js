@@ -82,14 +82,14 @@
     let best = null; for (const r of F.rel) { const d = dist(r.m, me); if (!best || d < best.d) best = { r, d } }
     if (best && best.r.dark) { best.r.dark = false; sy('🔆 The neighbours relight ' + (best.r.rec.name || 'the nearest mast') + ' as you arrive.') }
     const total = F.rel.length, held = F.rel.filter(r => !r.dark).length, kind = held >= total ? 'full' : held <= 1 ? 'last' : 'flick', E = ENDS[kind];
-    const net = held * CFG.netPer + (pas.id === 'rom' ? held : 0);
-    try { missionReward += E.pay; const f = document.getElementById('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward); window.cpDirty && window.cpDirty() } catch (e) {}
+    const rt = window.gcId ? gcId.ending(held) : { net: 0, pay: 0, line: '' }, net = held * CFG.netPer + (pas.id === 'rom' ? held : 0) + rt.net;
+    try { missionReward += E.pay + rt.pay; const f = document.getElementById('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward); window.cpDirty && window.cpDirty() } catch (e) {}
     const s = G().get(); G().join(net, 'Heard the broadcast');
     const voices = R.done.map(d => d.voice).filter(Boolean);
     try { window.gcReel && (gcReel.add(E.icon, E.name, held + ' of ' + total + ' relays held. ' + pas.ref + ': ' + pas.epi), gcReel.end()) } catch (e) {}
     const stillHeld = (s.held || []).map(h => h.name); if (s.longplay) R.kept = (R.kept || []).concat(F.rel.filter(r => !r.dark).map(r => r.rec)).slice(-12);
     R.ends = R.ends || []; R.ends.push({ ending: kind, held, total, passage: pas.id, voices, ts: Date.now() }); R.stories = (R.stories || 0) + 1;
-    ae('stat', 'stories_done', 1); ae('stat', 'ending_' + kind, 1); ae('stat', 'relays_held', held);
+    try { window.gcClock && gcClock.stop(true) } catch (e) {} ae('stat', 'stories_done', 1); ae('stat', 'ending_' + kind, 1); ae('stat', 'relays_held', held);
     try { const seen = JSON.parse(localStorage.getItem('gc_endings_seen') || '{}'); seen[kind] = 1; localStorage.setItem('gc_endings_seen', JSON.stringify(seen)); ae('max', 'endings_seen', Object.keys(seen).length) } catch (e) {}
     clearNight(); try { window.gcGoals && gcGoals.next() } catch (e) {} R.done = []; R.burned = []; R.promises = []; R.fall = 0; R.lastEnd = Date.now(); R.plan = null; try { RL().clearLit() } catch (e) {}
     G().save(); G().hud(); sfx(kind === 'full' ? 'fanfare' : 'ding');
@@ -97,9 +97,9 @@
     paper('<div style="text-align:center;font-size:34px;margin-bottom:2px">' + E.icon + '</div><h2 style="margin:0 0 6px;text-align:center">' + E.name + '</h2>' +
       '<p style="margin:0 0 8px;text-align:center"><i>' + pas.ref + ': “' + pas.verse + '”</i></p>' +
       '<p style="margin:0 0 8px">' + E.line + '</p><p style="margin:0 0 8px">' + pas.epi + '</p><p style="margin:0 0 8px">' + vn + ' switches off the microphone and, for the first time in a long while, sleeps.</p>' +
-      (stillHeld.length ? '<p style="margin:0 0 8px">' + stillHeld.join(', ') + (stillHeld.length > 1 ? ' are' : ' is') + ' still held. You will not forget.</p>' : '') +
-      '<p style="margin:0"><b>' + held + ' of ' + total + ' relays held.</b> +$' + E.pay + ', ' + net + ' people join you.</p>',
-      [['Highlight reel', () => { window.gcReel && gcReel.show() }], [s.longplay ? 'Carry on' : 'Start a new story', () => { G().close(); if (!s.longplay) try { window.gcPerson && gcPerson.deal(true) } catch (e) {} }, true], ['Keep playing as I am', () => G().close()]]);
+      (rt.line ? '<p style="margin:0 0 8px">' + rt.line + '</p>' : '') + (stillHeld.length ? '<p style="margin:0 0 8px">' + stillHeld.join(', ') + (stillHeld.length > 1 ? ' are' : ' is') + ' still held. You will not forget.</p>' : '') +
+      '<p style="margin:0"><b>' + held + ' of ' + total + ' relays held.</b> +$' + (E.pay + rt.pay) + ', ' + net + ' people join you.</p>',
+      [['Highlight reel', () => { window.gcReel && gcReel.show() }], [s.longplay ? 'Carry on' : 'Start a new story', () => { G().close(); if (!s.longplay) try { window.gcPerson && gcPerson.deal(true) } catch (e) {} }, true]]);
   }
   function clearNight() { while (W.children.length) W.remove(W.children[0]); F = null; chip.style.display = 'none'; btn.style.display = 'none' }
   // ---------- loop
