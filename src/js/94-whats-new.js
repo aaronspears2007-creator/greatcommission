@@ -3,6 +3,13 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [269, ['⛓️ The jail chapter. A regime arrest in Story mode means a cell, with a cellmate who helps. Escape and your cover holds. Serve or pay and you are dealt a new person, and the old one stays as a contact.',
+      '🗝️ Rescue or finish the job when your Voice or a friend is held.',
+      '👥 My cell (phone): send up to 2 of your people as Lookout, Runner, Engineer, Voice-keeper or Decoy. They can be caught, and rescued. One may need forgiving.',
+      '🎯 Four new goals: Exodus, The Press, The Rescue and The Haven. Pick one from the story panel, or turn on Longplay.',
+      '🎞️ Highlight reel after each ending: swipe the cards, then share or save it as a picture.',
+      '🌫️ Now and then fog or a barking dog saves you. Judgments change the sky.',
+      '🧹 Removed: the Story Path checklist, pop-up operations, the 30-day countdown, the network number and the old crew button for operations.']],
     [268, ['🌙 The finale! Once your story\'s relays are lit, a note asks which passage goes out tonight. Every mast goes on air at once and a locator van drives at each one.',
       '📻 You cannot be everywhere. Go to a mast and hold the button to send a false signal (the van loses 40 s, then 25, then 15). Stand at a mast when the van arrives and the neighbours gather round and it backs off. Hold the night for 2 minutes.',
       '📖 Five passages, three offered each time, each with a real effect: Psalm 23, John 1, Romans 8, Isaiah 40, Matthew 5.',

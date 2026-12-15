@@ -560,3 +560,11 @@ Code: src/js/111-restaurants.js. Chains are matched on the OSM name (apostrophes
 - Rule that keeps every ending hopeful: the relay nearest you at the end always holds, so the worst result is Last Light. Co-op crew members do not take masts yet.
 - Tested with a stubbed world (trigger, passage choice, vans, dark relay, Last Light, payout, reset). Not yet tested in a real browser or with real roads.
 - New achievement sets: stories_done, ending_full, ending_flick, ending_last, relays_held, passages_aired, false_signals, endings_seen. Christian spirit: courage, neighbours standing together, scripture as comfort, never a lecture.
+
+## Story mode after v269
+- New story tasks use `gcShared.addAct()` (one shared hold button), not another floating button.
+- One goal per story: `gcStory.get().goal`; 122 only spawns its note when the goal is `signal`.
+- The jail cell is far off the map (x=-30000). World cleanup that checks distance must skip while jailed.
+- Named people: add with `gcStory.join(n, how, who)`; do not set `s.net` directly.
+- Headless tests: close the mode picker and the What's new card before clicking a city.
+

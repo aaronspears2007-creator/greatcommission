@@ -96,7 +96,7 @@
       gst.t = 0; redraw(); return;
     }
     if (k === 'res' && ic === 'sig') { showSig(p.txt === 'host' ? p.from : String(p.txt || ''), p.role, nm); return }
-    if (k === 'end') { const win = !!p.win, amt = Math.max(0, +p.net || 0); sy('📡 ' + (p.txt || 'The relay is over.') + (win && amt ? ' +$' + amt + ' and a new believer.' : '')); if (win) { try { missionReward += amt; const f = document.getElementById('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward) } catch (e) {} try { const s = G().get(); s.net = (s.net || 0) + 1; ae('max', 'network_size', s.net) } catch (e) {} ae('stat', 'crew_relays', 1); sfx('fanfare') } gst = null; clearBeacons(); redraw(); return }
+    if (k === 'end') { const win = !!p.win, amt = Math.max(0, +p.net || 0); sy('📡 ' + (p.txt || 'The relay is over.') + (win && amt ? ' +$' + amt + ' and a new believer.' : '')); if (win) { try { missionReward += amt; const f = document.getElementById('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward) } catch (e) {} try { G().join(1, 'From a relay you ran together') } catch (e) {} ae('stat', 'crew_relays', 1); sfx('fanfare') } gst = null; clearBeacons(); redraw(); return }
   }
   // ---------- host: state to the crew
   function sendState(id) {

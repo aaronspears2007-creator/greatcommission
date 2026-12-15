@@ -15,7 +15,7 @@
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} }, sfx = n => { try { gcSfx(n) } catch (e) {} };
   const gy = (x, z) => { try { return gH(x, z) } catch (e) { return 0 } };
   const uid = () => (typeof acct !== 'undefined' && acct) ? 'u' + acct.id : 'guest';
-  const CFG = { heat: 30, every: 80, papers: 250, maxPapers: 3, passPapers: 0.82, fine: 120, findBag: 0.55, findComp: 0.08, shNet: 3, shCd: 240000, mealCd: 600000 };
+  const CFG = { heat: 30, every: 80, papers: 250, maxPapers: 3, passPapers: 0.82, fine: 120, findBag: 0.55, findComp: 0.08, shCd: 240000, mealCd: 600000 };
   const RC = 16;
   const S = () => { const s = G().get(); s.papers = s.papers || 0; s.sh = s.sh || {}; return s };
   const save = () => { try { localStorage.setItem('gc_story_' + uid(), JSON.stringify(G().get())); if (window.cpDirty) window.cpDirty() } catch (e) {} };
@@ -110,16 +110,20 @@
     }
     const pay = Math.min(CFG.fine, Math.max(0, Math.floor(missionReward || 0)));
     try { missionReward = Math.max(0, missionReward - pay); const f = $('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward) } catch (e) {}
-    save(); pass('⚠️ No Mark. "Report to a loyalty center within 30 days." A $' + pay + ' fine, and they take note of your face. Heat +10.');
+    save(); pass('⚠️ No Mark. "Report to a loyalty center within 30 days." A $' + pay + ' fine, and they take note of your face.');
   }
   function pass(t) { ae('stat', 'checkpoints_passed', 1); save(); sy(t); cleanupSoon() }
   function cleanupSoon() { const c = cp; setTimeout(() => { if (cp === c) removeCp() }, 15000); if (cp) cp.out = 1 }
+  function pressure() {   // 30 at the start, +10 per lit relay (max 2), +10 while you carry cargo
+    const r = G().get().rly || {}, pl = r.plan, carry = (pl && ['power', 'voice', 'site'].includes(pl.stage) && pl.arm < 1) || (window.gcGoals && gcGoals.carrying());
+    return 30 + 10 * Math.min(2, (r.done || []).length) + (carry ? 10 : 0);
+  }
   function cpTick(dt) {
     const N = NPC(); if (!N) return; const q = N.me();
     if (!cp) {
       if (!q || !q.v || typeof q.v.h !== 'number' || chased() || jailed()) return;
-      if (G().heat() < Math.max(5, (window.gcMarkLate && gcMarkLate() ? 20 : CFG.heat) + (window.gcPerson ? gcPerson.mod('cp') : 0)) || q.spd < 6) return;
-      tCp -= dt * (1 + G().heat() / 100); if (tCp > 0) return; tCp = CFG.every;
+      if (pressure() < 40 + (window.gcPerson ? gcPerson.mod('cp') : 0) || q.spd < 6) return;   // v269: the city's personality and the story, not a heat number
+      tCp -= dt; if (tCp > 0) return; tCp = CFG.every;
       if (!['plane', 'ski', 'boat', 'heli'].includes(q.v.t)) placeCheckpoint(q); return;
     }
     if (!q) return;
@@ -138,7 +142,11 @@
   // ---------- SAFE HOUSES
   const houses = [];   // {id, x, z, m}
   let shT = 0;
-  function want() { const n = S().net || 0; return n < CFG.shNet ? 0 : Math.min(3, 1 + Math.floor(n / 15)) }
+  function want() {   // v269: safe houses open up with the story, and a strong underground has one more
+    const s = S(), r = s.rly || {}, started = (r.plan && r.plan.read) || (r.done || []).length || (s.g9 && s.g9.plan) || G().contacts().length;
+    let under = 0; try { under = /underground/.test(gcPerson.city().name) ? 1 : 0 } catch (e) {}
+    return started ? 1 + under : 0;
+  }
   function placeHouse(px, pz) {
     for (let k = 0; k < 8; k++) {
       const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 220, cand = roadsNear(px + Math.sin(a) * d, pz + Math.cos(a) * d, 40);
@@ -165,7 +173,7 @@
     if (!s.sh[h.id]) { s.sh[h.id] = 1; ae('stat', 'safehouses_found', 1) }
     const rest = now - (s.sh[h.id + 'r'] || 0) > CFG.shCd, meal = now - (s.sh[h.id + 'm'] || 0) > CFG.mealCd;
     box('<h2 style="margin:0 0 8px">🐟 Safe house</h2><p>You knock twice, then once. The door opens a crack, and a woman pulls you inside. "Quick. Nobody followed you?"</p>' +
-      '<p style="opacity:.8">Heat here: ' + Math.round(G().heat()) + ' · Forged papers: ' + s.papers + ' · Wallet: $' + Math.floor(missionReward || 0) + '</p>',
+      '<p style="opacity:.8">Forged papers: ' + s.papers + ' · Wallet: $' + Math.floor(missionReward || 0) + '</p>',
       [[rest ? 'Hide out a while' : 'Hide out (rest later)', () => { if (!rest) return sy('🐟 "Not yet. Too many people coming and going today."'); hide(h) }, rest],
        [meal ? 'Share a meal' : 'Meal (later)', () => { if (!meal) return sy('🐟 "We just ate. Come back later."'); s.sh[h.id + 'm'] = Date.now(); try { gcFeedAll(35, 35) } catch (e) {} save(); close(); sy('🍲 Soup and bread around a small table. Nobody here has the Mark, and nobody asks for money.') }],
        ['Forged papers ($' + CFG.papers + ')', () => {

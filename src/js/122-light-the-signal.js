@@ -213,7 +213,7 @@
   const lit = {};
   function syncLit() {
     const R = RS(), me = pp();
-    R.done.forEach(r => {
+    R.done.concat(R.kept || []).forEach(r => {
       const p = px(r.ll), d = dist(p, me), has = lit[r.id];
       if (d < 2500 && !has) {
         const g = new THREE.Group(); mesh(geos().mast, g, p.x, p.z, 0);
@@ -252,7 +252,7 @@
     ae('stat', 'relay_notes', 1);
   }
   function gotParts(pl) {
-    pl.stage = 'power'; pl.clue.p = 1; G().save(); sfx('cash'); ae('stat', 'relay_parts', 1);
+    pl.stage = pl.resume || 'power'; pl.resume = ''; pl.clue.p = 1;   // v269: parts fetched again after a capture go back to where you were G().save(); sfx('cash'); ae('stat', 'relay_parts', 1);
     sy('🔧 A coil of cable, a tuner, a microphone. You wrap them in a coat. A slip under the board: power, then the Voice.');
     setTimeout(() => paper('<p style="margin:0 0 8px"><b>Power:</b> ' + pl.power.label + '.</p><p style="margin:0">' + PD(pl.power.id).fx + '</p>', [['Got it', () => G().close(), true]]), 900);
   }
@@ -300,7 +300,7 @@
   function goLive(pl, exposed) {
     const need = (pl.power.id === 'batt' ? 35 : CFG.air) - (pl.voice.steady ? 6 : 0) - (window.gcSignalCrew ? gcSignalCrew.keeperCut() : 0);   // v267: a Voice-keeper at the mast takes 6 s off
     L = { t: 0, need, exposed, van: spawnVan(pl, exposed), sayT: 0, said: 0, lost: 0 };
-    if (exposed) { G().addHeat(CFG.expHeat); sy('🚨 You are on air with no cover! The van is close. Heat +' + CFG.expHeat + '.') }
+    if (exposed) { G().addHeat(CFG.expHeat); sy('🚨 You are on air with no cover! The van is close.') }
     else { ae('stat', 'relay_cover', 1); sy('📡 ON AIR. The lamp turns gold. Keep ' + first(pl.voice.name) + ' at the mast until the signal is out.') }
     sfx('banner'); G().save();
   }
@@ -312,7 +312,8 @@
       const full = how === 'full', rec = { id: pl.id, ll: pl.site.ll, lit: full ? 'full' : 'flicker', name: pl.site.name || pl.site.label, voice: v.name, voiceRec: Object.assign({}, v, { state: 'unmet', steady: v.steady }) };
       R.done.push(rec); const g = new THREE.Group(); lit[pl.id] && sc.remove(lit[pl.id]);
       pay(full ? CFG.rewardFull : CFG.rewardFlick);
-      const s = G().get(), j = full ? CFG.netFull : CFG.netFlick; s.net = (s.net || 0) + j; ae('max', 'network_size', s.net);
+      const j = full ? CFG.netFull : CFG.netFlick; G().join(j, 'Heard the signal', { name: v.name, role: 'the Voice' });
+      try { window.gcReel && gcReel.add(full ? '🌟' : '💡', full ? 'Full signal' : 'Flicker', v.name + ' spoke from ' + (pl.site.name || pl.site.label) + '.') } catch (e) {}
       ae('stat', 'relays_lit', 1); ae('stat', 'voices_aired', 1); if (!full) ae('stat', 'relay_flicker', 1);
       if (full) { G().addHeat(8); sfx('fanfare'); sy('🌟 FULL SIGNAL. ' + first(v.name) + ' lowers the microphone. Across the city, people answer. +$' + CFG.rewardFull + ', ' + j + ' people join you.') }
       else { sy('💡 FLICKER. The van is on you, but ' + sec + ' seconds went out. ' + first(v.name) + ' is gone into the dark. +$' + CFG.rewardFlick + ', ' + j + ' person joins you.'); regime() }
@@ -322,9 +323,10 @@
       const n = R.done.length;
       setTimeout(() => sy(n >= CFG.goal ? '🕯️ ' + n + ' lights burn in the dark. The signal carries. Hold on. Tonight the Accord answers.' : '🕯️ One light is lit. There will be a second note soon.'), 8000);
     } else {
+      try { window.gcReel && gcReel.add('📻', 'Static', 'The van took the mast. ' + v.name + ' went into hiding.') } catch (e) {}
       R.burned.push(v.name); R.fall = CFG.fallVan; R.promises = R.promises.filter(p => p.indexOf(v.name) !== 0 || false);
       G().addHeat(CFG.fallHeat); regime();
-      sy('📻 STATIC. Only ' + sec + ' seconds got out, and the van took the mast. ' + first(v.name) + ' is hiding, and ' + (v.f ? 'she' : 'he') + ' will not be back. Heat +' + CFG.fallHeat + '. The next van starts ' + CFG.fallVan + ' m closer.');
+      sy('📻 STATIC. Only ' + sec + ' seconds got out, and the van took the mast. ' + first(v.name) + ' is hiding, and ' + (v.f ? 'she' : 'he') + ' will not be back. The next van starts ' + CFG.fallVan + ' m closer.');
       R.lastEnd = Date.now(); R.plan = null; clearWorld(); ae('stat', 'relay_static', 1);
     }
     G().save(); G().hud();
@@ -336,7 +338,7 @@
   // ---------- the loop
   let last = performance.now(), warm = 0, saveT = 0, holdBlock = 0, risk = null, stuckMsg = 0;
   function objective(pl) {
-    switch (pl.stage) { case 'note': return px(pl.note.ll); case 'parts': return px(pl.parts.ll); case 'power': return px(pl.power.ll); case 'voice': return px(pl.voice.ll); default: return px(pl.site.ll) }
+    switch (pl.stage) { case 'note': return px(pl.note.ll); case 'parts': return px(pl.parts.ll); case 'power': return px(pl.power.ll); case 'voice': return px(pl.voice.ll); case 'rescue': { const r = G().get().rescue; return px(r ? r.ll : pl.site.ll) } default: return px(pl.site.ll) }
   }
   function actionFor(pl, me, foot) {
     const near = (o, r) => dist(o, me) < r, st = px(pl.site.ll), v = pl.voice;
@@ -361,7 +363,7 @@
     if (pl.arm === 0) return { label: '📡 Raise the aerial', secs: 5, fn: () => { pl.arm = 1; setProp(pl); G().save(); sfx('lift'); sy('📡 The aerial goes up, section by section. Now the power.') } };
     if (pl.arm === 1) return { label: '🔌 Connect the power', secs: 3, fn: () => {
       pl.arm = 2; setProp(pl); sfx('click');
-      if (pl.power.id === 'tap' && Math.random() < CFG.tapBlip) { G().addHeat(CFG.tapHeat); sfx('buzz'); sy('⚡ The splice trips a breaker down the street and every dog barks. Heat +' + CFG.tapHeat + '.') }
+      if (pl.power.id === 'tap' && Math.random() < CFG.tapBlip) { G().addHeat(CFG.tapHeat); sfx('buzz'); sy('⚡ The splice trips a breaker down the street and every dog barks.') }
       else sy(pl.power.id === 'gen' ? '⚡ The generator coughs awake. It is LOUD.' : pl.power.id === 'solar' ? '☀️ The panels drink the sun. Give them time.' : '🔋 The tuner lights up.');
       G().save() } };
     if (pl.arm === 2) {
@@ -382,7 +384,7 @@
         btn.style.display = 'none'; stat.style.display = 'none'; act = null;
         if (W.visible) W.visible = false; syncLit();
         warm += dt; const sm = $('startMenu');
-        if (!(window.gcSignalCrew && gcSignalCrew.guest()) && S0.seen && S0.person && warm > CFG.warm && R.done.length < CFG.goal && Date.now() - (R.lastEnd || 0) > CFG.cool && !jailed() && !window.HIN && !$('etModal') && !$('whatsNew') && !(sm && sm.style.display !== 'none')) {
+        if ((!window.gcGoals || gcGoals.is('signal')) && !(window.gcSignalCrew && gcSignalCrew.guest()) && S0.seen && S0.person && warm > CFG.warm && R.done.length < CFG.goal && Date.now() - (R.lastEnd || 0) > CFG.cool && !jailed() && !window.HIN && !$('etModal') && !$('whatsNew') && !(sm && sm.style.display !== 'none')) {
           R.plan = makePlan(R.done.length + 1); R.plan.started = Date.now(); build(R.plan); W.visible = true; G().save();
           sy('📄 Something white under a stone, with a blue lantern hung over it. Go and look.');
         }
@@ -390,7 +392,7 @@
       }
       if (wplan !== pl.id) build(pl);
       W.visible = true;
-      const near0 = dist(px(pl.note.ll), me); if (near0 > 9000 && dist(px(pl.site.ll), me) > 9000) { R.plan = null; clearWorld(); R.lastEnd = Date.now(); G().save(); return }   // you left the city: the story is over
+      const near0 = dist(px(pl.note.ll), me); if (!jailed() && !window.HIN && near0 > 9000 && dist(px(pl.site.ll), me) > 9000) { /* v269: a jail cell is far off the map; it must not end the relay */ R.plan = null; clearWorld(); R.lastEnd = Date.now(); G().save(); return }   // you left the city: the story is over
       syncLit(); saveT += dt; if (saveT > 6) { saveT = 0; G().save() }
       const st = px(pl.site.ll), v = pl.voice, jh = jailed() || window.HIN;
       // objects
@@ -399,7 +401,7 @@
       const lampOn = pl.arm >= 3; O.lamp.visible = lampOn;
       if (lampOn) O.lamp.material.color.setHex(L ? 0xffd060 : cv && cv.phase === 'open' ? 0x30e060 : 0xff3b30);
       O.air.visible = !!L;
-      const goal = objective(pl), showL = pl.stage !== 'site'; O.lan.visible = showL;
+      const goal = objective(pl), showL = pl.stage !== 'site' && pl.stage !== 'rescue'; O.lan.visible = showL;
       if (showL) { O.lan.position.set(goal.x, gy(goal.x, goal.z), goal.z); const b = Math.sin(now / 300) * .5 + .5; O.lan.userData.bulb.scale.setScalar(1 + b * .25); O.lan.userData.col.material.opacity = .1 + b * .08 }
       const hut = px(v.ll); O.voice.visible = v.state === 'unmet' && !jh; O.kid.visible = v.state === 'unmet' && !v.back && (pl.stage === 'voice' || pl.stage === 'power' || pl.stage === 'parts' || pl.stage === 'note') && !jh;
       // the Voice walks with you
@@ -463,7 +465,7 @@
             passer = { x0: t.x + Math.sin(a) * 16, z0: t.z + Math.cos(a) * 16, x1: t.x - Math.sin(a) * 16, z1: t.z - Math.cos(a) * 16, t: 0, tx: t.x, tz: t.z };
             sy('👀 Someone is walking this way. Let go and stay still.');
           }
-          if (holding) { if (passer && passer.t > 0.2 && passer.t < 3.4 && Math.hypot(O.pass.position.x - me.x, O.pass.position.z - me.z) < 14) { prog = 0; holding = false; G().addHeat(8); sy('😰 They saw you fiddling with something. Heat +8. Start again when they are gone.'); sfx('buzz') } else { prog += dt; if (prog >= act.secs) { prog = 0; holding = false; const f = act.fn; f() } } }
+          if (holding) { if (passer && passer.t > 0.2 && passer.t < 3.4 && Math.hypot(O.pass.position.x - me.x, O.pass.position.z - me.z) < 14) { prog = 0; holding = false; G().addHeat(8); sy('😰 They saw you fiddling with something. Start again when they are gone.'); sfx('buzz') } else { prog += dt; if (prog >= act.secs) { prog = 0; holding = false; const f = act.fn; f() } } }
         } else holding = false;
         if (act) { const pc = act.secs > 0 ? Math.min(100, prog / act.secs * 100) : 0; btn.style.background = act.secs > 0 ? 'linear-gradient(to right,#4f8a3a ' + pc + '%,#2b3f5c ' + pc + '%)' : '#2b3f5c'; const t = act.label + (act.secs > 0 ? (holding ? '' : ' ⏱') : ''); if (btn.textContent !== t) btn.textContent = t; btn.style.display = 'block' } else btn.style.display = 'none';
         let t = ''; if (L) t = '📡 ' + Math.min(L.need, Math.floor(L.t)) + '/' + L.need + 's' + (L.lost > 1.5 ? ' static!' : '');
@@ -480,6 +482,7 @@
 
   // ---------- phone apps: Notes and Signal map (Story mode only)
   function notes() {
+    if (window.gcGoals && !gcGoals.is('signal')) return gcGoals.notes();
     const R = RS(), pl = R.plan, me = pp(); let h = '<h2 style="margin:0 0 6px">📝 Notes</h2>';
     if (!pl) {
       h += R.done.length >= CFG.goal ? '<p>Two relays are lit. The story goes on in a later update.</p>' : '<p>Nothing yet. Look for a white note under a stone with a blue lantern over it.</p>';
@@ -490,7 +493,7 @@
         if (pl.clue.p) h += '<p style="margin:6px 0"><b>⚡ Power</b><br>' + pl.power.label + '. ' + PD(pl.power.id).fx + '</p>';
         if (pl.clue.w) h += '<p style="margin:6px 0"><b>🎙️ The Voice</b><br>' + pl.voice.name + ', ' + pl.voice.role + ', at ' + pl.voice.home + '.' + (pl.voice.state === 'with' ? ' <b>With you.</b>' : '') + '</p>';
       }
-      const labels = { note: 'the note', parts: 'the radio parts', power: 'the power', voice: 'the Voice', site: 'the mast' };
+      const labels = { note: 'the note', parts: 'the radio parts', power: 'the power', voice: 'the Voice', site: 'the mast', rescue: 'the rescue' };
       if (pl.read || pl.stage === 'note') { const g = objective(pl); h += '<p style="margin:10px 0 0;padding:8px;border-radius:8px;background:#1e2b3d"><b>🔵 Next: ' + labels[pl.stage] + '</b><br>' + far(dist(g, me)) + ' to the ' + compass(me, g) + '.' + (pl.stage === 'site' && pl.arm < 3 ? ' ' + ['Raise the aerial.', 'Connect the power.', 'Set up the microphone.'][pl.arm] : '') + (pl.stage === 'site' && pl.arm >= 3 ? ' Cover: ' + (L ? 'on air' : cv && cv.phase === 'open' ? 'OPEN' : 'closed') + '.' : '') + '</p>' }
     }
     if (R.promises.length) h += '<p style="margin:10px 0 0"><b>🤝 Promises</b><br>' + R.promises.join('<br>') + '</p>';

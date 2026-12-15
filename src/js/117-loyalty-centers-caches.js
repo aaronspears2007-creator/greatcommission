@@ -1,31 +1,20 @@
 // ================= v257 LOYALTY CENTERS AND SUPPLY CACHES: Story mode only (needs 115 and 116) =================
-// - THE 30-DAY DEADLINE: when Story mode starts, the Accord gives everyone 30 days to take the Mark (Rev 13:16-17). Days count on the game
-//   calendar, and every 20 minutes of Story play also counts as a day, so it moves even on the real-date calendar. The HUD shows ⏳ days left.
-//   After the deadline you are "unmarked": informants call at heat 40 (not 65) and checkpoints go up at heat 20 (not 30). It never ends the game.
 // - LOYALTY CENTER: a grey Accord kiosk with a line of people and two enforcers, one near you per area (1° grid). Being within 60 m raises heat
 //   (cameras). On foot next to the line you can "Warn the line": very risky (heat +15) but people can turn away from the Mark and join your network.
-// - SUPPLY CACHE (network 5+): a crate under a green tarp near a road. Open it for food, water and 40% fuel in a vehicle within 15 m.
+// - SUPPLY CACHE (once you have a named contact): a crate under a green tarp near a road. Open it for food, water and 40% fuel in a vehicle within 15 m.
 //   Each cache refills after 15 minutes. Believers stockpile because they cannot buy.
-// Saved in gc_story_<id>: dl0 (start day), dlm (story minutes), lc (area: warned time), ca {id: last use}.
-// Stats: line_warnings, line_turned, caches_opened, unmarked_days (max).
+// Saved in gc_story_<id>: lc (area: warned time), ca {id: last use}.
+// Stats: line_warnings, line_turned, caches_opened.
 (() => {
   const G = () => window.gcStory, kit = () => window.gcNpcKit;
   if (!G() || typeof THREE === 'undefined') return;
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} }, sfx = n => { try { gcSfx(n) } catch (e) {} };
   const gy = (x, z) => { try { return gH(x, z) } catch (e) { return 0 } };
-  const CFG = { days: 30, minPerDay: 20, camR: 60, camHeat: 2.2 /* per minute */, warnHeat: 15, warnCd: 300000, cacheNet: 5, cacheCd: 900000, fuel: 40 };
+  const CFG = { camR: 60, camHeat: 2.2 /* per minute */, warnHeat: 15, warnCd: 300000, cacheCd: 900000, fuel: 40 };
   const RC = 16;
   const S = () => { const s = G().get(); s.ca = s.ca || {}; s.lc = s.lc || {}; return s };
   const story = () => G().story(), jailed = () => window.gcJailed && gcJailed();
   const onFoot = () => typeof drv === 'undefined' || !drv;
-  function calDay() { try { const d = gcDateInfo(); return Math.floor(Date.UTC(d.y, d.m - 1, d.d) / 864e5) } catch (e) { return Math.floor(Date.now() / 864e5) } }
-
-  // ---------- deadline
-  function daysUsed() { const s = S(); if (s.dl0 == null) return 0; return Math.max(0, calDay() - s.dl0) + Math.floor((s.dlm || 0) / CFG.minPerDay) }
-  const left = () => CFG.days - daysUsed();
-  window.gcMarkLate = () => story() && S().dl0 != null && left() <= 0;
-  window.gcMarkDays = () => { if (!story() || S().dl0 == null) return ''; const l = left(); return l > 0 ? '⏳ ' + l + 'd' : '⛔ Unmarked' };
-
   // ---------- roads
   function roadsNear(x, z, R) {
     const out = [], seen = new Set(), ci = Math.floor(x / RC), cj = Math.floor(z / RC), n = Math.ceil(R / RC) + 1;
@@ -122,10 +111,10 @@
     if (now - (s.lc[lc.area] || 0) < CFG.warnCd) { sy('👀 The enforcers are watching you now. Come back later.'); return }
     s.lc[lc.area] = now; G().addHeat(CFG.warnHeat); ae('stat', 'line_warnings', 1);
     const n = Math.random() < .55 ? 1 + (Math.random() < .3 ? 1 : 0) : 0;
-    if (n) { s.net = (s.net || 0) + n; ae('max', 'network_size', s.net); ae('stat', 'line_turned', n); sy('🤝 "Once you take it, you can never take it back." ' + (n > 1 ? 'Two people' : 'A young man') + ' quietly step out of line and follow you. Heat +' + CFG.warnHeat + '.') }
-    else sy('😟 People look away. One of them points you out to an enforcer. Heat +' + CFG.warnHeat + '.');
+    if (n) { const got = G().join(n, 'Stepped out of the line at a loyalty center'); ae('stat', 'line_turned', n); sy('🤝 "Once you take it, you can never take it back." ' + got.map(p => p.name).join(' and ') + ' quietly step' + (n > 1 ? '' : 's') + ' out of line and follow you.') }
+    else sy('😟 People look away. One of them points you out to an enforcer.');
     G().save(); G().hud();
-    if (G().heat() >= (window.gcMarkLate && gcMarkLate() ? 40 : 65)) { const N = window.gcNPC; if (N && N.POL && N.POL.mode && !(N.POL.wanted > 0)) { window.gcLastCrime = 'regime'; N.POL.wanted = 1; N.POL.loseT = 0; try { N.dispatch() } catch (e) {} sfx('siren'); sy('🚨 Enforcers move toward you. Walk away, fast.') } }
+    if (G().heat() >= 65) { const N = window.gcNPC; if (N && N.POL && N.POL.mode && !(N.POL.wanted > 0)) { window.gcLastCrime = 'regime'; N.POL.wanted = 1; N.POL.loseT = 0; try { N.dispatch() } catch (e) {} sfx('siren'); sy('🚨 Enforcers move toward you. Walk away, fast.') } }
   }
 
   // ---------- loop
@@ -137,13 +126,6 @@
       if (!story()) { if (lc) clearLc(); if (caches.length) clearCaches(); btn.style.display = 'none'; return }
       if (typeof paused !== 'undefined' && paused) return;
       const s = S();
-      if (s.dl0 == null && s.seen) { s.dl0 = calDay(); s.dlm = 0; G().save(); setTimeout(() => sy('📢 Accord broadcast: every citizen has 30 days to take the Mark at a loyalty center.'), 3000) }
-      if (s.dl0 != null) {
-        mAcc += dt; if (mAcc >= 60) { mAcc = 0; s.dlm = (s.dlm || 0) + 1; G().save() }
-        const l = left();
-        if (l <= 0) { if (mAcc === 0) ae('max', 'unmarked_days', -l + 1); if (!lateSaid) { lateSaid = 1; sy('⛔ The Mark deadline has passed. You are unmarked now: informants and checkpoints are quicker to act.') } }
-        else if (l <= 3 && !lateSaid) { lateSaid = 1; sy('⏳ ' + l + ' days until the Mark deadline. Build your network and stock up on forged papers.') }
-      }
       if (jailed() || window.HIN) { btn.style.display = 'none'; return }
       const px = P.position.x, pz = P.position.z;
       if (lc && (Math.hypot(lc.x - px, lc.z - pz) > 1500 || lc.area !== area())) clearLc();
@@ -154,7 +136,7 @@
         if (d < CFG.camR) { G().addHeat(CFG.camHeat / 60 * dt); if (!lc.seen) { lc.seen = 1; sy('📷 An Accord loyalty center. Cameras everywhere. Do not hang around.') } }
         if (onFoot() && Math.hypot(lc.lx - px, lc.lz - pz) < 5) { act = warnLine; label = '🗣️ Warn the line' }
       }
-      const want = (s.net || 0) >= CFG.cacheNet ? Math.min(3, 1 + Math.floor((s.net || 0) / 20)) : 0;
+      const nc = G().contacts().length, want = nc ? (nc >= 5 ? 2 : 1) : 0;
       for (const c of caches.slice()) if (Math.hypot(c.x - px, c.z - pz) > 1200) { sc.remove(c.grp); caches.splice(caches.indexOf(c), 1) }
       if (!want && caches.length) clearCaches();
       caT -= dt; if (caches.length < want && caT <= 0) { caT = 7; placeCache() }

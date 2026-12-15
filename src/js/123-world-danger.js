@@ -118,7 +118,8 @@
           const face = Math.atan2(o.rx * o.dir, o.rz * o.dir), sw = Math.sin(o.t * .5) * .35; o.h = face + sw;
           o.g.position.set(o.x, gy(o.x, o.z), o.z); o.body.rotation.y = o.h; o.cone.rotation.y = o.h;
           let inC = false;
-          if (!hid && d < CFG.cone) { let da = Math.atan2(dx, dz) - o.h; while (da > Math.PI) da -= 6.283; while (da < -Math.PI) da += 6.283; inC = Math.abs(da) < CFG.half && seen(o.x, o.z, me.x, me.z) }
+          const sight = window.gcLuck ? gcLuck.sight() : 1; o.cone.scale.setScalar(sight);
+          if (!hid && d < CFG.cone * sight) { let da = Math.atan2(dx, dz) - o.h; while (da > Math.PI) da -= 6.283; while (da < -Math.PI) da += 6.283; inC = Math.abs(da) < CFG.half && seen(o.x, o.z, me.x, me.z) }
           if (!jailed() && d < hr) inC = true;   // v266: heard through walls, even when not facing you
           sus(o, inC, spd, dt, 'patrol');
           o.cone.material.color.setHex(o.sus >= CFG.bang ? 0xff3b30 : o.sus >= CFG.q ? 0xffa02e : 0xffd23f);
@@ -148,7 +149,7 @@
     if (o.sus >= CFG.bang) setSign(o.s, 'b'); else if (o.sus >= CFG.q) setSign(o.s, 'q'); else setSign(o.s, '');
     if (before < CFG.q && o.sus >= CFG.q && !shown.q) { shown.q = 1; sy('❓ Someone noticed you. Break their line of sight.') }
     if (o.sus <= 0 && o.peak >= .5) { o.peak = 0; ae('stat', 'danger_slipped', 1) }
-    if (o.sus >= 1 && !o.called) { callIn(o, why); o.sus = .6 }
+    if (o.sus >= 1 && !o.called && !(window.gcLuck && gcLuck.save(o))) { callIn(o, why); o.sus = .6 }
     if (o.sus < .1) o.called = o.called && Date.now() - (callIn.last || 0) < CFG.cool ? o.called : 0;
   }
   requestAnimationFrame(loop);

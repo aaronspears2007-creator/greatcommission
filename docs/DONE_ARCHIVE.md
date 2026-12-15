@@ -245,3 +245,11 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 - v267 Relay crew (Story step 4, first slice): 5 roles with real effects, signal wheel, crew pay. File `125-relay-crew.js`; hooks in `122-light-the-signal.js` (`gcSignalCrew.holdMul/keeperCut/keeperReach/decoyHold/onFinish/guest`) and `123-world-danger.js` (`fillMul`).
 
 - v268 The finale (Story step 7): passage choice, 120 s Long Night with vans at every lit mast, three hopeful endings with epilogue, then a new story. File `126-the-finale.js`; `gcRelay` now exports `lit` and `clearLit`.
+
+### v269 (Story: capture, cell, goals, reel)
+- [x] **6. Shared capture and jail chapter:** rescue or finish the job; shared cell and co-op escape; burned cover gives a newly dealt person and the old one stays as a contact; partial wins and fallout carried to the next task.
+- [x] **8. Single player:** NPC cell members fill roles, can fail and be caught, can be rescued later; fewer captures.
+- [x] **7b. Highlight reel (owner request, v264):** when the goal is complete, show a short highlight reel of the story: who you were dealt, the Voice and their family, each relay (full, flicker or static), a decoy that fooled the van, close calls, promises kept or broken, and the epilogue. Phone friendly: a few swipeable cards, no long text, a Share/Save as picture button. Needs the finale (7); record events as the story goes (a small `s.reel` list in `gc_story_<id>`).
+- [x] **9. Longer-term:** more goals (Exodus, The Press, The Rescue, The Haven), the compromised-friend role, providence moments, Longplay mode.
+- [x] Removed (owner approved): Story Path checklist, operations popups, 30-day deadline, network number, old operations co-op (118, 119, 120). Judgments and regime escapes moved to 127.
+- Built in 127-story-shared, 128-capture, 129-cell, 130-highlight-reel, 131-more-goals.

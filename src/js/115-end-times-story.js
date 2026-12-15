@@ -32,21 +32,31 @@
   }
   const heat = () => S.heat[area()] || 0;
   function addHeat(n) { const a = area(); S.heat[a] = Math.max(0, Math.min(100, (S.heat[a] || 0) + n)); }
-  const netCut = () => Math.min(0.6, S.net * 0.012);   // up to 60% less scan risk and faster cooling
+  // v269: the believer network is named people (S.contacts), never a counter with tiers. S.net is kept only so old saves and achievements still work.
+  const ROLE_NAMES = ['baker', 'mechanic', 'night clerk', 'gardener', 'retired nurse', 'student', 'bus driver', 'carpenter', 'librarian', 'cook'];
+  const CN = ['Mara', 'Daniel', 'Esther', 'Tomas', 'Grace', 'Kofi', 'Lena', 'Isaac', 'Priya', 'Mateo', 'Ruth', 'Samuel', 'Anya', 'Joel', 'Nadia', 'Elias', 'Hana', 'Caleb', 'Ines', 'Jonah'];
+  const contacts = () => S.contacts || (S.contacts = []);
+  function join(n, how, who) {
+    const c = contacts(), added = [];
+    for (let i = 0; i < n && c.length < 500; i++) {
+      const name = (i === 0 && who && who.name) || CN[Math.floor(Math.random() * CN.length)] + ' ' + 'ABCDEFGHJKLMNPRSTW'[Math.floor(Math.random() * 18)] + '.';
+      const p = { name, role: (i === 0 && who && who.role) || ROLE_NAMES[Math.floor(Math.random() * ROLE_NAMES.length)], how: how || 'You met them on the way', ts: Date.now() };
+      c.push(p); added.push(p);
+    }
+    S.net = Math.max(S.net || 0, c.length); if (added.length) { try { achEvent('max', 'network_size', S.net) } catch (e) {} save(); }
+    return added;
+  }
 
   // ---------- HUD line under the place name
   const top = $('top'); let chip = null;
   if (top) {
     chip = document.createElement('div'); chip.id = 'etHeat'; chip.style.cssText = 'cursor:pointer;font-size:13px;pointer-events:auto;padding:6px 0;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
-    chip.title = 'End Times story'; chip.onclick = () => (story() && window.gcStoryPath ? gcStoryPath.panel() : openPanel()); ['pointerdown', 'touchstart'].forEach(t => chip.addEventListener(t, e => e.stopPropagation(), { passive: true })); top.appendChild(chip);
+    chip.title = 'End Times story'; chip.onclick = () => openPanel(); ['pointerdown', 'touchstart'].forEach(t => chip.addEventListener(t, e => e.stopPropagation(), { passive: true })); top.appendChild(chip);
   }
   function hud() {
     if (!chip) return;
     if (!story()) { chip.textContent = S.mode === 'explore' ? '🧭 Explore mode' : ''; return }
-    const h = Math.round(heat()), dots = h >= 80 ? '🔴🔴🔴' : h >= 50 ? '🟠🟠⚪' : h >= 20 ? '🟡⚪⚪' : '🟢⚪⚪';
-    let dl = ''; try { dl = window.gcMarkDays ? gcMarkDays() : '' } catch (e) {}
-    chip.textContent = '✝️ 🤝 ' + S.net   // v265: no heat number or dots on screen; danger is shown in the world (123-world-danger.js)
-    if (false) chip.textContent = '✝️ Heat ' + dots + ' ' + h + ' · 🤝 ' + S.net + (dl ? ' · ' + dl : '') + (window.gcPerson ? gcPerson.hudIcon() : '');
+    chip.textContent = '✝️ Story';   // v269: no heat number, network count or day counter on screen
   }
 
   // ---------- modal helper (same look as What's new)
@@ -78,7 +88,7 @@
   }
   function setMode(m) {
     const was = S.mode; S.mode = m; save(); close(); hud();
-    if (m === 'story') { try { achEvent('stat', 'story_mode', 1) } catch (e) {} if (!S.seen) opening(0); else sy('✝️ Story mode. Watch the heat, and keep the network close.') }
+    if (m === 'story') { try { achEvent('stat', 'story_mode', 1) } catch (e) {} if (!S.seen) opening(0); else sy('✝️ Story mode. Watch the street, and keep your people close.') }
     else if (was) sy('🧭 Explore mode. The regime is gone from your world.');
   }
 
@@ -92,21 +102,20 @@
   function opening(i) {
     const c = CARDS[i], last = i === CARDS.length - 1;
     modal('<div style="opacity:.6;font-size:12px">' + (i + 1) + ' / ' + CARDS.length + '</div><h2 style="margin:4px 0 10px">' + c[0] + '</h2><p>' + c[1] + '</p>',
-      [[last ? 'Begin' : 'Next', () => { if (last) { S.seen = 1; save(); close(); if (window.gcPerson) gcPerson.deal(); else sy('✝️ Your story begins. Talk to people, deliver Bibles, and watch the heat.') } else opening(i + 1) }, true]]);
+      [[last ? 'Begin' : 'Next', () => { if (last) { S.seen = 1; save(); close(); if (window.gcPerson) gcPerson.deal(); else sy('✝️ Your story begins.') } else opening(i + 1) }, true]]);
   }
 
   // ---------- story panel
   function openPanel() {
     if (!S.mode) return pick();
-    const h = Math.round(heat()), cut = Math.round(netCut() * 100);
+    const h = heat();
     const state = h >= INF() ? 'Informants are watching. A Mark scan here will bring the regime.' : h >= 30 ? 'Patrols are paying attention. Lie low for a while.' : 'Quiet. A good place to work.';
+    const c = story() ? contacts() : [];
+    const who = c.length ? '<ul style="margin:4px 0;padding-left:18px">' + c.slice(-6).reverse().map(p => '<li><b>' + p.name + '</b>, ' + p.role + '<br><span style="opacity:.7;font-size:13px">' + p.how + '</span></li>').join('') + '</ul>' : '<div style="opacity:.7">Nobody yet. Share your faith, pray with someone, or light a relay.</div>';
     modal('<h2 style="margin:0 0 8px">' + (story() ? '✝️ Story mode' : '🧭 Explore mode') + '</h2>' +
-      (story() ? '<p><b>This area:</b> <span style="opacity:.85">' + state + '</span></p>' +
-        '<p><b>Believer network:</b> ' + S.net + ' people<br><span style="opacity:.8">Mark scans ' + cut + '% less likely, heat cools faster.' +
-        (S.net >= NET_HIDE ? ' A believer can hide you from a regime pursuit.' : ' At ' + NET_HIDE + ' people, a believer can hide you from a regime pursuit.') + '</span></p>' +
-        '<p style="opacity:.8;font-size:13px">Sharing your faith, delivering Bibles and praying with people raise the heat a little and grow the network. Shopping without the Mark risks a scan. Heat cools over time. Real crimes still bring the normal police.</p>'
+      (story() ? '<p><b>This area:</b> <span style="opacity:.85">' + state + '</span></p><p style="margin-bottom:2px"><b>Your people</b></p>' + who
         : '<p>No regime, no Mark. Switch to Story mode for the End Times campaign.</p>'),
-      [[story() ? 'Switch to Explore' : 'Switch to Story', () => setMode(story() ? 'explore' : 'story')], ...(story() ? [['Your person', () => window.gcPerson && gcPerson.card()], ['Replay opening', () => opening(0)]] : []), ['Close', close, true]]);
+      [[story() ? 'Switch to Explore' : 'Switch to Story', () => setMode(story() ? 'explore' : 'story')], ...(story() ? [['Your person', () => window.gcPerson && gcPerson.card()], ['Goal', () => window.gcGoals && gcGoals.menu()], ['Highlight reel', () => window.gcReel && gcReel.show()], ['Replay opening', () => opening(0)]] : []), ['Close', close, true]]);
   }
 
   // ---------- regime pursuit (informant)
@@ -119,12 +128,13 @@
   }
   function tryHide() {   // a believer hides you, only from a regime pursuit
     const N = window.gcNPC; if (!N || !N.POL || !(N.POL.wanted > 0) || window.gcLastCrime !== 'regime') return false;
-    if (S.net < NET_HIDE || Date.now() - S.lastHide < HIDE_CD) return false;
-    if (Math.random() > 0.004 * Math.min(3, S.net / NET_HIDE)) return false;   // rolled every frame, so a hide comes within a short while
+    if (contacts().length < 3 || Date.now() - S.lastHide < HIDE_CD) return false;
+    if (Math.random() > 0.006) return false;   // rolled every frame, so a hide comes within a short while
     S.lastHide = Date.now(); S.hides++; addHeat(-10); save();
     try { N.clearWanted(false) } catch (e) { N.POL.wanted = 0 }
     try { achEvent('stat', 'regime_hides', 1) } catch (e) {}
-    sy('🤝 A believer waves you into a garage and pulls the door down. The patrols drive past.'); return true;
+    const who = contacts()[Math.floor(Math.random() * contacts().length)];
+    sy('🤝 ' + who.name + ', the ' + who.role + ', waves you into a garage and pulls the door down. The patrols drive past.'); return true;
   }
 
   // ---------- listen to the game: purchases and ministry
@@ -134,19 +144,19 @@
     if (n !== 'stat' || !story() || typeof a !== 'string') return;
     try {
       if (SHOP.test(a) && !SKIPSHOP.test(a) && !(window.gcJailed && gcJailed())) {
-        if (Math.random() < SCAN * pm('scan', 1) * (1 - netCut()) * (1 + heat() / 100)) {
+        if (Math.random() < SCAN * pm('scan', 1) * (1 + heat() / 100)) {
           S.scans++; addHeat(HEAT_SCAN); save();
           setTimeout(() => {
             achEvent('stat', 'mark_refused', 1);
             if (heat() >= INF()) informant();
-            else sy('⚠️ The card reader wants a Mark scan on your right hand. You pay cash and slip out. The clerk watches you go. Heat +' + HEAT_SCAN + '.');
+            else sy('⚠️ The card reader wants a Mark scan on your right hand. You pay cash and slip out. The clerk watches you go.');
           }, 600);
         }
       } else if (MINISTRY[a]) {
         const [h, grow] = MINISTRY[a], c = Math.max(1, +b || 1);
         addHeat(h * Math.min(c, 3) * pm('mheat', 1));
         let joined = 0; for (let i = 0; i < Math.min(c, 5); i++) if (Math.random() < grow * pm('grow', 1)) joined++;
-        if (joined) { S.net += joined; achEvent('max', 'network_size', S.net); if (S.net === NET_HIDE) setTimeout(() => sy('🤝 Your network has ' + NET_HIDE + ' believers. Someone will hide you if the regime comes.'), 900); else if (Math.random() < 0.35) setTimeout(() => sy('🤝 Someone new joins the underground church. Network: ' + S.net + '.'), 900) }
+        if (joined) { const p = join(1, 'Came to faith after you talked')[0]; if (p) setTimeout(() => sy('🤝 ' + p.name + ', the ' + p.role + ', joins you.'), 900) }
         save();
       }
     } catch (e) {}
@@ -164,7 +174,7 @@
     if (chased) tryHide();
     const a = area(), h = S.heat[a] || 0;
     if (h > 0 && !chased) {
-      const cool = HEAT_DECAY * pm('cool', 1) * (1 + netCut() * 2) / 60 * dt; S.heat[a] = Math.max(0, h - cool);
+      const cool = HEAT_DECAY * pm('cool', 1) / 60 * dt; S.heat[a] = Math.max(0, h - cool);
       if (h >= 20 && S.heat[a] < 20) { try { achEvent('stat', 'heat_cooled', 1) } catch (e) {} sy('🟢 Things have quieted down around here.') }
     }
     if (h >= INF() && !warned) { warned = 1; sy('🟠 Informants are watching this area. Shopping here is risky now.') } else if (h < INFORMANT - 10) warned = 0;
@@ -175,5 +185,5 @@
   // ---------- first launch: ask once, after the What's new popup closes
   function ask() { if (S.mode || ov) return; if ($('whatsNew')) return setTimeout(ask, 1500); pick() }
   setTimeout(ask, 4000);
-  window.gcStory = { get: () => S, story, heat, addHeat, pick, openPanel, save, modal, close, hud };
+  window.gcStory = { get: () => S, story, heat, addHeat, pick, openPanel, save, modal, close, hud, join, contacts };
 })();

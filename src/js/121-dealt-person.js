@@ -19,26 +19,26 @@
   // m = what changes. Texts are shown on the card exactly as written, so keep them true to m.
   const PEOPLE = [
     { id: 'trucker', job: 'Truck driver', icon: '🚛', money: 'modest', bio: 'Twenty years of hauling freight. The roads you know best are the ones nobody watches.',
-      S: { t: 'Knows every back road: regime checkpoints only appear at higher heat (12 points later).', m: { cp: 12 } }, W: { t: 'Long, lonely hours: 25% fewer people join your network.', m: { grow: 0.75 } } },
+      S: { t: 'Knows every back road: regime checkpoints appear later in your story.', m: { cp: 12 } }, W: { t: 'Long, lonely hours: 25% fewer of the people you talk to join you.', m: { grow: 0.75 } } },
     { id: 'nurse', job: 'Nurse', icon: '🩺', money: 'modest', bio: 'Years on a hospital floor. People tell a nurse things they tell no one else.',
-      S: { t: 'People trust a nurse: 40% more people join your network.', m: { grow: 1.4 } }, W: { t: 'On the medical registry: Mark scans are 40% more likely.', m: { scan: 1.4 } } },
+      S: { t: 'People trust a nurse: 40% more of the people you talk to join you.', m: { grow: 1.4 } }, W: { t: 'On the medical registry: Mark scans are 40% more likely.', m: { scan: 1.4 } } },
     { id: 'excop', job: 'Former police officer', icon: '🚓', money: 'modest', bio: 'You left the force when the Accord took over. You still know how patrols think.',
-      S: { t: 'Reads patrols: heat cools 50% faster, and checkpoints appear 8 points later.', m: { cool: 1.5, cp: 8 } }, W: { t: 'Old colleagues recognize you: sharing your faith raises heat 40% more.', m: { mheat: 1.4 } } },
+      S: { t: 'Reads patrols: the streets calm down 50% faster, and checkpoints appear later.', m: { cool: 1.5, cp: 8 } }, W: { t: 'Old colleagues recognize you: sharing your faith draws 40% more attention.', m: { mheat: 1.4 } } },
     { id: 'pastorkid', job: "Pastor's kid", icon: '⛪', money: 'modest', belief: 'Raised in a church that is gone now', net: 3, bio: 'You know the words by heart. Now you have to decide what they mean.',
-      S: { t: 'A church family: you start with 3 believers, and 25% more people join.', m: { grow: 1.25 } }, W: { t: 'Watched since childhood: informants call things in 12 points sooner.', m: { inf: -12 } } },
+      S: { t: 'A church family: you start with 3 named contacts, and 25% more people join you.', m: { grow: 1.25 } }, W: { t: 'Watched since childhood: informants call things in 12 points sooner.', m: { inf: -12 } } },
     { id: 'teacher', job: 'Teacher', icon: '🍎', money: 'modest', bio: 'You taught children for fifteen years. People still believe what you tell them.',
-      S: { t: 'A trusted face: Mark scans are 30% less likely.', m: { scan: 0.7 } }, W: { t: 'Talks too much: sharing your faith raises heat 30% more.', m: { mheat: 1.3 } } },
+      S: { t: 'A trusted face: Mark scans are 30% less likely.', m: { scan: 0.7 } }, W: { t: 'Talks too much: sharing your faith draws 30% more attention.', m: { mheat: 1.3 } } },
     { id: 'mechanic', job: 'Mechanic', icon: '🔧', money: 'modest', papers: 2, bio: 'You can fix anything with an engine, and you never trusted anything you could not take apart.',
-      S: { t: 'Knows a good forger: you start with 2 sets of papers, and papers pass 8% more often.', m: { pass: 0.08 } }, W: { t: 'A natural skeptic: 20% fewer people join your network.', m: { grow: 0.8 } } },
+      S: { t: 'Knows a good forger: you start with 2 sets of papers, and papers pass 8% more often.', m: { pass: 0.08 } }, W: { t: 'A natural skeptic: 20% fewer of the people you talk to join you.', m: { grow: 0.8 } } },
     { id: 'owner', job: 'Business owner', icon: '💼', money: 'comfortable', cash: 1500, papers: 2, bio: 'You built a company from nothing. The Accord wants its biggest customers marked first.',
       S: { t: 'Deep pockets: you start with $1,500 and 2 sets of forged papers.', m: {} }, W: { t: 'Pressured to take the Mark: scans are 50% more likely, and informants call things in 8 points sooner.', m: { scan: 1.5, inf: -8 } } },
     { id: 'student', job: 'College student', icon: '🎓', money: 'broke', bio: 'Three semesters in, no savings, and a lot of questions nobody on campus can answer anymore.',
-      S: { t: 'Nobody looks twice: informants wait 15 points longer before calling things in.', m: { inf: 15 } }, W: { t: 'Nowhere to lie low: heat cools 30% slower.', m: { cool: 0.7 } } }
+      S: { t: 'Nobody looks twice: informants wait 15 points longer before calling things in.', m: { inf: 15 } }, W: { t: 'Nowhere to lie low: the streets take 30% longer to calm down.', m: { cool: 0.7 } } }
   ];
   const BY = {}; PEOPLE.forEach(p => BY[p.id] = p);
   const CITY = {
-    tight: { name: 'tightly controlled', icon: '🔒', m: { scan: 1.25, cp: -10 }, t: 'Mark scans are 25% more likely and checkpoints appear 10 points sooner.', msg: '📍 This area is tightly controlled. Expect scans and checkpoints.' },
-    under: { name: 'a strong underground', icon: '🕯️', m: { scan: 0.8, grow: 1.25, cool: 1.2 }, t: 'Scans are 20% less likely, 25% more people join, and heat cools 20% faster.', msg: '📍 The underground is strong here. Believers look out for each other.' },
+    tight: { name: 'tightly controlled', icon: '🔒', m: { scan: 1.25, cp: -10 }, t: 'Mark scans are 25% more likely and checkpoints are up from the start.', msg: '📍 This area is tightly controlled. Expect scans and checkpoints.' },
+    under: { name: 'a strong underground', icon: '🕯️', m: { scan: 0.8, grow: 1.25, cool: 1.2, cp: 8 }, t: 'Scans are 20% less likely, 25% more people join you, checkpoints appear later and streets calm 20% faster.', msg: '📍 The underground is strong here. Believers look out for each other.' },
     plain: { name: 'ordinary', icon: '', m: {}, t: 'No special effect.', msg: '' }
   };
   const S = () => { const g = G(); return g ? g.get() : null; };
@@ -84,7 +84,7 @@
     s.played = Array.isArray(s.played) ? s.played : []; if (s.played.indexOf(p.id) < 0) s.played.push(p.id);
     // starting kit
     if (p.cash) { const give = Math.max(0, Math.min(p.cash, CASH_CAP - (s.cashGiven || 0))); if (give > 0) { s.cashGiven = (s.cashGiven || 0) + give; try { missionReward += give; const f = $('funds'); if (f) f.textContent = 'Wallet: $' + Math.floor(missionReward); window.cpDirty && window.cpDirty() } catch (e) {} } }
-    s.papers = Math.max(s.papers || 0, p.papers || 0); s.net = Math.max(s.net || 0, p.net || 0);
+    s.papers = Math.max(s.papers || 0, p.papers || 0); if (p.net) { const have = G().contacts().length; if (have < p.net) G().join(p.net - have, 'From the church you grew up in') }
     try { G().save(); G().hud() } catch (e) {}
     ae('stat', 'story_persons', 1); ae('max', 'persons_played', s.played.length);
     try { gcSfx('ding') } catch (e) {}
