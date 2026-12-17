@@ -5,7 +5,7 @@
 // - WANTED LEVELS: Clear / Watched / Wanted / Priority, rolled when a person is dealt (the ex-cop and the pastor's kid are always at least Watched).
 //   Effect: patrol and drone suspicion fills faster (x1.15 / x1.35 / x1.6) and Wanted and Priority add one patrol (123-world-danger.js reads gcId.fillMul() and gcId.extraPatrols()).
 //   People saved before v279 stay Clear. Wanted is about faith and conscience, never about real crime.
-// - ROUTE (only when Watched or worse): Careful or Risky, chosen from the card, shown with exact numbers; changing it later costs heat +10 and a 5 minute wait.
+// - ROUTE (everyone, v309): Careful or Risky, chosen from the card, shown with exact numbers; changing it later costs heat +10 and a 5 minute wait.
 //   Careful: suspicion x0.8, one fewer patrol, people joining x0.85, finale +$50. Risky: suspicion x1.3, one more patrol, people joining x1.3, finale +1 person per relay that held.
 // - FINALE (126-the-finale.js reads gcId.ending(held)): the route changes the ending, and the story's end cools the Accord's file on you by one level.
 // Saved inside gc_story_<id>.person: age is derived from dealt; wanted (0-3), wreason, route ('' | careful | risky), routeAsk, routeT. Stats: id_cards_read, wanted_dealt, routes_picked.
@@ -34,7 +34,7 @@
   const person = () => { const s = S(); return s && s.person ? s.person : null; };
   const def = () => { const p = person(); return p ? window.gcPerson.PEOPLE.find(x => x.id === p.id) : null; };
   const level = () => { const p = person(); return on() && p && p.wanted > 0 ? Math.min(3, p.wanted | 0) : 0; };
-  const route = () => { const p = person(); return level() > 0 && p && ROUTE[p.route] ? ROUTE[p.route] : null; };
+  const route = () => { const p = person(); return p && ROUTE[p.route] ? ROUTE[p.route] : null; };
   const ageOf = (p, d) => { const r = AGE[p.id] || [25, 50]; return r[0] + ((p.dealt || 0) % (r[1] - r[0] + 1)); };
 
   // ---------- numbers the story systems read
@@ -48,13 +48,13 @@
     const r = Math.random(); let lv = r < .6 ? 0 : r < .82 ? 1 : r < .96 ? 2 : 3;
     if (p.id === 'excop' || p.id === 'pastorkid') lv = Math.max(lv, 1);
     const pool = WHY[lv] || [], why = SPECIAL[p.id] && lv > 0 && Math.random() < .6 ? SPECIAL[p.id] : pool.length ? pool[Math.floor(Math.random() * pool.length)] : '';
-    s.person.wanted = lv; s.person.wreason = why; s.person.route = ''; s.person.routeAsk = lv > 0 ? 1 : 0; s.person.routeT = 0;
+    s.person.wanted = lv; s.person.wreason = why; s.person.route = ''; s.person.routeAsk = 1; s.person.routeT = 0;
     if (lv > 0) ae('stat', 'wanted_dealt', 1);
   }
 
   // ---------- the route
   function setRoute(k) {
-    const p = person(); if (!p || level() < 1 || !ROUTE[k]) return;
+    const p = person(); if (!p || !ROUTE[k]) return;
     if (p.route === k) { G().close(); return }
     if (p.route) {   // a later change costs something
       const wait = CFG.switchWait - (Date.now() - (p.routeT || 0));
@@ -94,12 +94,12 @@
       line('💵', 'Money', mny + '. In your wallet: $' + wal.toLocaleString() + (s.cashGiven && d.cash ? ' (started with $' + d.cash.toLocaleString() + ')' : '')) +
       line('📄', 'Papers', papers) + line('💪', 'Strength', d.S.t) + line('⚠️', 'Weakness', d.W.t) + line('📍', 'This area: ' + c.name, c.t) +
       line(w.icon, 'Accord file: ' + w.name + (lv && p.wreason ? ' (' + p.wreason + ')' : ''), w.t);
-    if (lv > 0) h += line(r ? r.icon : '🧭', r ? r.name : 'Route: not chosen yet', r ? r.t : 'Choose a careful or a risky route. Until you do, only the file above changes your risk.');
+    h += line(r ? r.icon : '🧭', r ? r.name : 'Route: not chosen yet', r ? r.t : 'Choose a careful or a risky route. Until you do, only the file above changes your risk.');
     h += ((window.gcClock && gcClock.line && gcClock.line()) || '');
     h += '<p style="opacity:.6;font-size:12px;margin-top:8px">Every area has its own personality. Move to another and your risks change.</p>';
     const b = [[redo ? 'Tap again: start over as someone new' : 'New person', () => { if (!redo) { redo = 1; card(first); return } redo = 0; P0.deal(true, false, true) }]];
-    if (lv > 0 && !first) b.push([p.route ? 'Change route' : 'Choose route', () => { redo = 0; routePick() }]);
-    b.push([first ? 'Begin as ' + nm.split(' ')[0] : 'Close', () => { redo = 0; g.close(); if (first) { sy('✝️ ' + nm + ' steps out into a world that is closing in.'); if (lv > 0 && !p.route) setTimeout(routePick, 400) } }, true]);
+    if (!first) b.push([p.route ? 'Change route' : 'Choose route', () => { redo = 0; routePick() }]);
+    b.push([first ? 'Begin as ' + nm.split(' ')[0] : 'Close', () => { redo = 0; g.close(); if (first) { sy('✝️ ' + nm + ' steps out into a world that is closing in.'); if (!p.route) setTimeout(routePick, 400) } }, true]);
     g.modal(h, b);
   }
 
@@ -109,7 +109,7 @@
     const r = route(), out = { net: 0, pay: 0, line: '' };
     if (r && p.route === 'risky') { out.net = held; out.line = '🔥 Your risky road reached ' + held + ' more ' + (held === 1 ? 'person' : 'people') + ' than a careful one would have.' }
     else if (r && p.route === 'careful') { out.pay = CFG.carefulPay; out.line = '🌙 Because you stayed careful, you kept $' + CFG.carefulPay + ' more of what you carried.' }
-    if (level() > 0) { p.wanted = level() - 1; p.route = p.wanted > 0 ? p.route : ''; p.routeAsk = 0; out.line += (out.line ? ' ' : '') + 'The Accord\'s file on you cools a step: ' + WANT[p.wanted].icon + ' ' + WANT[p.wanted].name + '.' }
+    if (level() > 0) { p.wanted = level() - 1; p.routeAsk = 0; out.line += (out.line ? ' ' : '') + 'The Accord\'s file on you cools a step: ' + WANT[p.wanted].icon + ' ' + WANT[p.wanted].name + '.' }
     return out;
   }
 

@@ -107,6 +107,10 @@
       A: { t: 'Go to the basement tonight', fx: { join: 1, heat: 6 }, line: 'Eight people sit in a circle on boxes. Nobody asks you to say anything. You stay the whole night.' },
       B: { t: 'Keep the flyer for later', fx: { cash: 10 }, line: 'You fold it into your pocket. A friend sees you and gives you $10 for the cafeteria.' } }
   };
+  // v292: two more first tasks per person. The player picks one of three, and how to handle it, in the briefing.
+  const EXTRA = {"trucker": [{"task": "📦 Restack the pallets", "next": "go there and restack the pallets", "secs": 4, "res": "Behind the last pallet a family of three is hiding.", "A": {"t": "Drive them across town", "fx": {"join": 1, "heat": 8}, "line": "They ride in the sleeper cab and do not look back."}, "B": {"t": "Leave them food and cash", "fx": {"cash": -10, "join": 1}, "line": "The father grips your hand and will not forget it."}}, {"task": "🗺️ Check the manifest", "next": "go there and check the manifest", "secs": 3, "res": "Your name is printed beside a stop that is not on your route.", "A": {"t": "Tear off the page", "fx": {"papers": 1}, "line": "Under it is a clean set of papers someone slipped in."}, "B": {"t": "Follow the hidden stop", "fx": {"join": 1, "heat": 5}, "line": "A small group is waiting there, praying you would come."}}], "nurse": [{"task": "💊 Restock the supply cart", "next": "go there and restock the supply cart", "secs": 3, "res": "A patient has hidden a torn Gospel page under the gauze.", "A": {"t": "Return it to her quietly", "fx": {"join": 1, "heat": 4}, "line": "She asks you to read it to her."}, "B": {"t": "Finish your count", "fx": {"cash": 15}, "line": "You are paid for the extra hour."}}, {"task": "📋 Change the chart", "next": "go there and change the chart", "secs": 4, "res": "A man is listed for transfer to the Accord at dawn.", "A": {"t": "Lose the transfer form", "fx": {"join": 1, "heat": 10}, "line": "He slips out before sunrise and finds his family."}, "B": {"t": "Warn his family only", "fx": {"heat": 3, "papers": 1}, "line": "His brother presses a set of papers on you in thanks."}}], "excop": [{"task": "📻 Listen on the old radio", "next": "go there and listen on the old radio", "secs": 4, "res": "A patrol calls out an address you know.", "A": {"t": "Run and warn them", "fx": {"join": 1, "heat": 8}, "line": "The house is empty when the patrol arrives."}, "B": {"t": "Note the patrol times", "fx": {"cash": 20}, "line": "A neighbour pays you for knowing when to stay in."}}, {"task": "🗄️ Meet your old partner", "next": "go there and meet your old partner", "secs": 3, "res": "He is scared, and asks what you believe now.", "A": {"t": "Tell him honestly", "fx": {"join": 1, "heat": 6}, "line": "He listens to every word."}, "B": {"t": "Ask him for papers", "fx": {"papers": 1}, "line": "He hands you an envelope and walks away."}}], "pastorkid": [{"task": "📖 Find your father's Bible", "next": "go there and find your father's Bible", "secs": 4, "res": "His notes fill the margins, with names of people who prayed.", "A": {"t": "Visit the first name", "fx": {"join": 1, "heat": 5}, "line": "An old woman weeps and lets you in."}, "B": {"t": "Keep the names hidden", "fx": {"papers": 1}, "line": "Folded in the back cover are papers he saved for you."}}, {"task": "🔔 Ring the small bell", "next": "go there and ring the small bell", "secs": 2, "res": "Two neighbours come out, afraid and hopeful.", "A": {"t": "Pray with them in the open", "fx": {"join": 2, "heat": 12}, "line": "Both stay. Others were watching."}, "B": {"t": "Send them home safely", "fx": {"cash": 20}, "line": "They leave a little money for the work."}}], "teacher": [{"task": "📝 Search your old desk", "next": "go there and search your old desk", "secs": 3, "res": "A student left a note asking if God still hears.", "A": {"t": "Go and answer her", "fx": {"join": 1, "heat": 5}, "line": "You talk until dark."}, "B": {"t": "Sell your old supplies", "fx": {"cash": 25}, "line": "You will need the money soon."}}, {"task": "🖍️ Chalk the fish sign", "next": "go there and chalk the fish sign", "secs": 2, "res": "A parent sees the sign and stops.", "A": {"t": "Invite him to meet", "fx": {"join": 1, "heat": 7}, "line": "He says he will bring his wife."}, "B": {"t": "Wipe it and ask for help", "fx": {"papers": 1}, "line": "He works at the records office, and helps."}}], "mechanic": [{"task": "🛞 Change the flat tire", "next": "go there and change the flat tire", "secs": 4, "res": "The driver is carrying a crate of Bibles.", "A": {"t": "Help hide the crate", "fx": {"join": 1, "heat": 7}, "line": "He invites you to the meeting."}, "B": {"t": "Charge for the work", "fx": {"cash": 30}, "line": "He pays and leaves quickly."}}, {"task": "🔋 Jump the dead battery", "next": "go there and jump the dead battery", "secs": 3, "res": "A mother and son need to leave town tonight.", "A": {"t": "Ride along and pray", "fx": {"join": 1, "heat": 4}, "line": "The boy asks you to pray again."}, "B": {"t": "Trade the job for papers", "fx": {"papers": 1}, "line": "Her cousin makes very good papers."}}], "owner": [{"task": "🔒 Open the back safe", "next": "go there and open the back safe", "secs": 3, "res": "Your savings are there, and a list of staff to be marked.", "A": {"t": "Burn the list", "fx": {"join": 1, "heat": 9}, "line": "One of your staff saw, and thanks you with tears."}, "B": {"t": "Pay your staff early", "fx": {"cash": -100, "join": 2}, "line": "Two of them ask why you did it. You tell them."}}, {"task": "🧾 Close the books", "next": "go there and close the books", "secs": 4, "res": "The accounts show who has been reporting on the shop.", "A": {"t": "Forgive him to his face", "fx": {"join": 1, "heat": 6}, "line": "He breaks down and asks for help."}, "B": {"t": "Quietly take the cash box", "fx": {"cash": 60}, "line": "You leave nothing for the Accord to take."}}], "student": [{"task": "💻 Wipe the group chat", "next": "go there and wipe the group chat", "secs": 3, "res": "One last message asks if anyone still believes.", "A": {"t": "Reply that you do", "fx": {"join": 1, "heat": 7}, "line": "She meets you by the library steps."}, "B": {"t": "Delete it all", "fx": {"papers": 1}, "line": "A friend trades you a clean ID for the help."}}, {"task": "🚪 Knock on your roommate's door", "next": "go there and knock on your roommate's door", "secs": 2, "res": "He has been crying, and asks you to stay.", "A": {"t": "Stay and share your hope", "fx": {"join": 1}, "line": "He says he wants to hear more."}, "B": {"t": "Help him pack to go home", "fx": {"cash": 20}, "line": "His parents send you something for your trouble."}}]};
+  const tasksOf = id => OPEN[id] ? [OPEN[id]].concat(EXTRA[id] || []) : [];
+  const defOf = o => { const d = OPEN[o.id], x = tasksOf(o.id)[o.task || 0]; return d && x ? Object.assign({}, d, x) : d };
   const gs = () => window.gcShared;
   const pxl = a => ({ x: lx(a[1]), z: lz(a[0]) });
   const rn = m => m < 950 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1) + ' km';
@@ -148,17 +152,11 @@
   }
   const polys = () => { let n = 0; try { chunks.forEach(ch => { n += (ch.polys || []).length }) } catch (e) {} return n };
 
-  // ---------- making an opening for the person who was just dealt
-  let waitT = 0;
-  function create() {
-    const s = G().get(), o = O(), d = OPEN[s.person.id], fresh = o.pid === undefined;
-    o.kinds = Array.isArray(o.kinds) ? o.kinds : [];
-    const r = s.rly || {}, g9 = s.g9 || {};
-    // a story that was already under way before this update gets no opening (the first time only)
-    if (!d || (fresh && (r.plan || (r.done && r.done.length) || g9.plan))) { o.pid = s.person.dealt; o.id = s.person.id; o.stage = 'done'; o.skipped = 1; o.doneAt = 0; G().save(); return }
+  // ---------- v288: choose the place (real building, else beside a road) and stand the person there
+  function placeIt(o, d) {
     let f = findPlace(d.kinds), real = 1;
     if (!f) { real = 0; const sp = gs().place(null, 60, 300); f = { x: sp.x, z: sp.z, name: '' } }
-    o.pid = s.person.dealt; o.id = s.person.id; o.stage = 'go'; o.brief = window.gcBriefing ? 1 : 0; o.ll = toLL(f.x, f.z); o.name = f.name || ''; o.real = real; o.choice = ''; o.doneAt = 0; o.skipped = 0;
+    o.ll = toLL(f.x, f.z); o.name = f.name || ''; o.real = real;
     // the person starts the story standing at the place (only when walking and it is in the loaded map)
     try {
       const m = gs().me(), dd = Math.hypot(f.x - m.x, f.z - m.z);
@@ -166,13 +164,32 @@
         for (const q of [[6, 5], [-6, 5], [6, -5], [-6, -5], [0, 7]]) { let bad = true; try { bad = blocked(f.x + q[0], f.z + q[1], 1) || inWater(f.x + q[0], f.z + q[1]) } catch (e) {} if (!bad) { P.position.set(f.x + q[0], 0, f.z + q[1]); break } }
       }
     } catch (e) {}
+    G().save();
+    try { window.gcBriefing && gcBriefing.refresh && gcBriefing.refresh() } catch (e) {}
+  }
+  function resolve() {   // runs every second while the briefing waits for the map
+    const o = O(); if (!story() || o.stage !== 'go' || o.ll) return;
+    const d = OPEN[o.id]; if (!d) return;
+    if (polys() >= 8 || Date.now() - (o.wait || 0) > 20000) placeIt(o, d);
+  }
+
+  // ---------- making an opening for the person who was just dealt
+  function create() {
+    const s = G().get(), o = O(), d = OPEN[s.person.id], fresh = o.pid === undefined;
+    o.kinds = Array.isArray(o.kinds) ? o.kinds : [];
+    const r = s.rly || {}, g9 = s.g9 || {};
+    // a story that was already under way before this update gets no opening (the first time only)
+    if (!d || (fresh && (r.plan || (r.done && r.done.length) || g9.plan))) { o.pid = s.person.dealt; o.id = s.person.id; o.stage = 'done'; o.skipped = 1; o.doneAt = 0; G().save(); return }
+    o.pid = s.person.dealt; o.id = s.person.id; o.stage = 'go'; o.brief = window.gcBriefing ? 1 : 0; o.ll = null; o.name = ''; o.real = 0; o.choice = ''; o.task = null; o.doneAt = 0; o.skipped = 0; o.wait = Date.now();
+    // v288: the briefing opens at once. The place is found now if the map around you is loaded, otherwise the moment it loads (resolve(), at most 20 s)
+    if (polys() >= 8) placeIt(o, d);
     G().save(); raise(); sfx('ding');
     ae('stat', 'openings_seen', 1);
     show(o, d);
   }
   // v272: the full-screen epic briefing (134-epic-briefing.js) replaces this card; the card stays as the fallback
   function show(o, d) {
-    if (window.gcBriefing && gcBriefing.show) { try { gcBriefing.show(o, d, textOf(o, d)); return } catch (e) {} }
+    if (window.gcBriefing && gcBriefing.show) { try { gcBriefing.show(o, d, () => textOf(o, d)); return } catch (e) {} }
     G().modal(paperCard(d, '<p style="margin:0 0 8px">' + textOf(o, d) + '</p><p style="margin:8px 0 0;opacity:.8">A blue lantern marks the place. Your Notes keep the details.</p>'), [['Go', () => { G().close(); sy('🔵 Follow the blue lantern. Your Notes tell you how far it is.') }, true]]);
   }
 
@@ -193,17 +210,19 @@
   // ---------- the first task: hold the shared button next to the person at the place
   if (gs()) gs().addAct(() => {
     const o = O(); if (!story() || o.stage !== 'go' || o.brief || !o.ll || !gs().foot() || gs().jailed() || window.HIN) return null;
-    const d = OPEN[o.id]; if (!d) return null;
-    return gs().dist(gs().me(), pxl(o.ll)) < 10 ? { label: d.task, secs: d.secs, run: () => result(o, d) } : null;
+    const d = defOf(o); if (!d) return null;
+    return gs().dist(gs().me(), pxl(o.ll)) < 10 ? { label: d.task, secs: 1, run: () => gcWatched(d.task, d.secs, () => { if (o.stage === 'go') result(o, d) }) } : null;
   });
   function result(o, d) {
     sfx('ding'); ae('stat', 'opening_task', 1);
+    if (d[o.choice]) { sy(d.res); setTimeout(() => choose(o, d, o.choice), 2500); return }   // v292: already decided in the briefing
     const opt = (k, x) => [x.t + ' (' + fxText(x.fx) + ')', () => choose(o, d, k)];
     G().modal(paperCard(d, '<p style="margin:0 0 10px">' + d.res + '</p><p style="margin:0;opacity:.8"><b>What do you do?</b></p>'), [opt('A', d.A), opt('B', d.B)]);
   }
   function choose(o, d, k) {
+    if (o.stage !== 'go') return;
     const x = d[k], fx = x.fx;
-    if (fx.cash < 0 && cashNow() < -fx.cash) { sy('💵 You do not have $' + (-fx.cash) + ' on you.'); return }
+    if (fx.cash < 0 && cashNow() < -fx.cash) { sy('💵 You do not have $' + (-fx.cash) + ' on you.'); o.choice = ''; return }
     if (fx.cash) pay(fx.cash);
     if (fx.join) G().join(fx.join, 'You met them on your first night');
     if (fx.heat) G().addHeat(fx.heat);
@@ -226,10 +245,11 @@
   }
   const pending = () => { try { return active() && O().pid === G().get().person.dealt && O().stage === 'go' } catch (e) { return false } };
   function notes() {
-    const o = O(), d = OPEN[o.id]; if (!d) return false;
+    const o = O(), d = defOf(o); if (!d) return false;
+    if (!o.ll) return false;
     const m = gs().me(), t = pxl(o.ll), dd = gs().dist(m, t);
     G().modal('<h2 style="margin:0 0 6px">📝 Notes</h2><p style="opacity:.8;margin:0 0 8px"><b>' + d.icon + ' ' + d.title + '</b> · how it begins</p><p style="margin:0 0 8px">' + textOf(o, d) + '</p>' +
-      '<p style="margin:10px 0 0;padding:8px;border-radius:8px;background:#1e2b3d"><b>🔵 Next: ' + d.next + '</b><br>' + (dd < 10 ? 'You are here. Hold the button.' : rn(dd) + ' to the ' + cpass(m, t) + '.') + '</p>' + ((window.gcClock && gcClock.line && gcClock.line()) || ''), [['Read the briefing again', () => { G().close(); if (window.gcBriefing) gcBriefing.replay(o, d, textOf(o, d)) }], ['Close', G().close, true]]);
+      '<p style="margin:10px 0 0;padding:8px;border-radius:8px;background:#1e2b3d"><b>🔵 Next: ' + d.next + '</b><br>' + (dd < 10 ? 'You are here. Start the task, and work while nobody is looking.' : rn(dd) + ' to the ' + cpass(m, t) + '.') + '</p>' + ((window.gcClock && gcClock.line && gcClock.line()) || ''), [['Read the briefing again', () => { G().close(); if (window.gcBriefing) gcBriefing.replay(o, d, () => textOf(o, d)) }], ['Close', G().close, true]]);
     return true;
   }
 
@@ -238,13 +258,12 @@
     if (!active() || !G().get().seen || !gs()) return;
     const o = O(), s = G().get(), again = o.pid === s.person.dealt && o.stage === 'go' && o.brief && window.gcBriefing && !gcBriefing.active();
     if (o.pid === s.person.dealt && !again) return;
-    if (jailedNow() || window.HIN || $('etModal') || $('whatsNew') || (typeof paused !== 'undefined' && paused)) return;
+    if (jailedNow() || window.HIN || $('etModal') || (typeof paused !== 'undefined' && paused)) return;
     const sm = $('startMenu'); if (sm && sm.style.display !== 'none') return;
-    waitT += 1; if (!again && polys() < 8 && waitT < 25) return;   // wait for the map around you to load
-    waitT = 0; if (again) { if (OPEN[o.id]) show(o, OPEN[o.id]); else { o.brief = 0; G().save() } } else create();
+    if (again) { if (OPEN[o.id]) show(o, OPEN[o.id]); else { o.brief = 0; G().save() } } else create();
   }
   const jailedNow = () => { try { return !!(window.gcJailed && gcJailed()) } catch (e) { return false } };
-  setInterval(() => { try { tryCreate(); world() } catch (e) { window.gcOpening && (window.gcOpening.err = String(e && e.stack || e).slice(0, 300)) } }, 1000);
+  setInterval(() => { try { tryCreate(); resolve(); world() } catch (e) { window.gcOpening && (window.gcOpening.err = String(e && e.stack || e).slice(0, 300)) } }, 1000);
 
-  window.gcOpening = { locked, marker, seen, raise, sig, ready, pending, notes, OPEN, err: '' };
+  window.gcOpening = { tasksOf, defOf, fxText, cash: cashNow, cur: O, locked, marker, seen, raise, sig, ready, pending, notes, OPEN, err: '', kick: () => { try { tryCreate(); resolve() } catch (e) {} }, textOf: o => textOf(o, OPEN[o.id]) };
 })();

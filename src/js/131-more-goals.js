@@ -1,4 +1,4 @@
-// ================= v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven, and Longplay =================
+// ================= v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven =================
 // Each story has exactly ONE goal (Light the Signal lives in 122 and 126). Same ingredients: a note under a stone, a lantern marks the next real
 // place, hold the button to do the work, guards watch the dangerous places, an ending with an epilogue and the highlight reel.
 // Followers walk with you. Every time a patrol calls you in, one of them slips away (partial win). Goals can be picked from the story panel.
@@ -31,6 +31,14 @@
       ['a corner near the holding office', '📻 Set the noise box', 3, 'hold', 60, 90, '📻 In two minutes it will play a car alarm.', { guards: 1 }],
       ['the holding office', '🗝️ Walk her out', 8, 'back', 0, 0, '🗝️ "Is it really you?" She follows.', { guards: 2, join: 1 }],
       ['the safe house', '🐟 Bring her home', 3, null, 450, 800, '🐟 The door with the chalk fish opens.', { guards: 1 }]] },
+    breakout: { name: 'Break Them Out', icon: '⛓️', brief: 'Believers are locked up for refusing the Mark. Get them out and fly them to the safe house before anyone notices. Your team: an ex-cop, a nurse, a mechanic and a pastor\'s kid.', end: 'At the safe house a family that had set three empty places at the table finally sits down to eat.', steps: [
+      ['the uniform locker', '👮 Get the uniforms', 4, ['shop', 'office'], 150, 700, '👮 The ex-cop says these will pass.', { guards: 1 }],
+      ['the pilot', '🛩️ Meet the pilot', 3, ['ware', 'barn', 'fact'], 250, 900, '🛩️ "Engine will be warm. Do not be long."', { mark: 'home' }],
+      ['the jail', '🔭 Scout the jail', 5, ['office', 'hard'], 250, 800, '🔭 The nurse has the cell block. The mechanic has the breaker box.', { guards: 2, mark: 'hold' }],
+      ['the breaker box', '⚡ Cut the power', 5, 'same', 0, 0, '⚡ The block goes dark.', { guards: 2, loud: 1 }],
+      ['the cell block', '🔓 Open the cell', 6, 'back', 0, 0, '🔓 Three believers. The pastor\'s kid knows them by name.', { guards: 2, join: 3 }],
+      ['the plane', '🛫 Get them aboard', 4, 'home', 0, 0, '🛫 Wheels up.', { guards: 1 }],
+      ['the safe house', '🐟 Lead them in', 3, null, 450, 800, '🐟 The door with the chalk fish opens.', {}]] },
     haven: { name: 'The Haven', icon: '🏚️', brief: 'Families are sleeping in cars. Build them a hidden room that nobody will look for.', end: 'A child draws a door on the new wall in chalk, and then a fish on the door.', steps: [
       ['timber', '🪵 Load timber', 4, ['ware', 'barn', 'shop'], 150, 800, '🪵 Old beams, still strong.', { cargo: 1 }],
       ['tools', '🔨 Borrow tools', 4, ['auto', 'shop', 'fact'], 150, 800, '🔨 A hammer, a saw, and no questions.', { cargo: 1, guards: 1 }],
@@ -45,7 +53,7 @@
   const cur = () => data().g9.plan;
   const step = pl => GOALS[pl.goal].steps[pl.step];
   // v281: only Longplay chains goals by itself. A Story gives its next goal only to a person dealt AFTER the last ending (a new story); closing an ending without "Start a new story" ends it there.
-  const chain = () => { const s = data(); return !!s.longplay || !!(s.person && (s.person.dealt || 0) > (s.g9.lastEnd || 0)) };
+  const chain = () => { const s = data(); return !!(s.person && (s.person.dealt || 0) > (s.g9.lastEnd || 0)) };
   const next = () => { const s = data(), o = IDS.filter(i => i !== s.goal); s.goal = o[Math.floor(Math.random() * o.length)]; s.g9.plan = null; s.g9.lastEnd = Date.now(); save() };
 
   function target(pl) {   // where the current step happens (chosen once, saved as lat/lon)
@@ -89,32 +97,29 @@
     G().modal('<div style="text-align:center;font-size:34px">' + g.icon + '</div><h2 style="margin:0 0 6px;text-align:center">' + g.name + ': ' + (full ? 'done' : 'partly done') + '</h2><p>' + g.end + '</p>' +
       (total ? '<p><b>' + saved + ' of ' + total + '</b> made it with you.' + (pl.lost ? ' The others scattered into the dark, and someone is still looking for them.' : '') + '</p>' : '') +
       (held.length ? '<p>' + held.join(', ') + (held.length > 1 ? ' are' : ' is') + ' still held. You will not forget.</p>' : '') + '<p>+$' + pay + '.</p>',
-      [['Highlight reel', () => { after(); window.gcReel && gcReel.show() }], [s.longplay ? 'Carry on' : 'Start a new story', () => { G().close(); after(); if (!s.longplay) try { window.gcPerson && gcPerson.deal(true) } catch (e) {} }, true]]);
+      [['Highlight reel', () => { after(); window.gcReel && gcReel.show() }], ['Start a new story', () => { G().close(); after(); try { window.gcPerson && gcPerson.deal(true) } catch (e) {} }, true]]);
     let did = false; function after() { if (did) return; did = true; next() }
     after();   // the next goal is chosen now, so closing the card another way never repeats this one
   }
 
   // ---------- menu and notes
   function set(id) { const s = data(); if (!GOALS[id]) return; s.goal = id; s.g9.plan = null; s.g9.lastEnd = 0; if (id !== 'signal' && s.rly) s.rly.plan = null; save(); sy(GOALS[id].icon + ' Goal: ' + GOALS[id].name + '. Look for a note.') }
-  function menu() {
-    const s = data();
-    if (!s.longplay) { sy('✝️ A Story has one goal. Longplay lets you change it.'); return }   // v281: goal swapping and the mode switch belong to Longplay; the mode is picked on the start menu only
-    G().modal('<h2 style="margin:0 0 6px">🎯 Story goal</h2><p>Now: <b>' + GOALS[s.goal].name + '</b>. Picking another drops the task you are on.</p><p style="opacity:.8;font-size:13px">Longplay: your person and your people carry on, and goals follow one another.</p>',
-      IDS.map(i => [GOALS[i].icon + ' ' + GOALS[i].name, () => { G().close(); if (i !== s.goal) set(i) }]).concat([['Close', G().close, true]]));
-  }
   function notes() {
     const pl = cur(), g = GOALS[data().goal]; let h = '<h2 style="margin:0 0 6px">📝 Notes</h2><p><b>' + g.icon + ' ' + g.name + '</b></p>';
     if (!pl || pl.step < 0) h += '<p>Look for a white note under a stone with a blue lantern over it.</p>';
     else { const t = target(pl), m = S().me(), d = Math.atan2(t.x - m.x, -(t.z - m.z)) * 180 / Math.PI; h += '<p>' + g.brief + '</p><p>Step ' + (pl.step + 1) + ' of ' + g.steps.length + ': <b>' + step(pl)[0] + '</b><br>' + Math.round(S().dist(m, t)) + ' m to the ' + ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((d + 360) % 360) / 45) % 8] + '.</p>' + (pl.group ? '<p>With you: ' + pl.group + (pl.lost ? ', lost on the way: ' + pl.lost : '') + '</p>' : '') }
+    if (data().goal === 'breakout') { const at = pl && pl.step >= 0 ? pl.step : -1, ph = at < 0 ? 0 : at < 3 ? 1 : at === 3 ? 2 : at === 4 ? 3 : at === 5 ? 4 : 5;
+      h += '<p>' + ['Prepare', 'Get in', 'Find them', 'Escape', 'Safe house'].map((n, i) => (i + 1 < ph ? '✅ ' : i + 1 === ph ? '▶️ ' : '▫️ ') + (i + 1) + '. ' + n).join('<br>') + '</p>' }
     h += ((window.gcClock && gcClock.line && gcClock.line()) || '');
     G().modal(h, [['Close', G().close, true]]);
   }
 
+  const MINI = { '👮 Get the uniforms': 'gcJbUniform', '🛩️ Meet the pilot': 'gcJbPilot', '🔭 Scout the jail': 'gcJbScout', '⚡ Cut the power': 'gcJbPower', '🔓 Open the cell': 'gcJbCell', '🛫 Get them aboard': 'gcJbBoard', '🐟 Lead them in': 'gcJbHome', '🐟 Bring her home': 'gcHome', '🚪 Invite them': 'gcBags', '🕯️ Welcome them in': 'gcCurtains' };
   S().addAct(() => {
     const pl = cur(); if (!pl || data().goal === 'signal' || S().jailed() || !S().foot()) return null;
     if (pl.step < 0) return S().dist(S().me(), S().px(pl.note)) < 5 ? { label: '📄 Read the note', secs: 0, run: () => read(pl) } : null;
     const st = step(pl);
-    return S().dist(S().me(), target(pl)) < (st[7].mark === 'hold' ? 30 : 8) ? { label: st[1], secs: st[2], run: () => done(pl) } : null;
+    return S().dist(S().me(), target(pl)) < (st[7].mark === 'hold' ? 30 : 8) ? MINI[st[1]] ? { label: st[1], secs: 1, run: () => { const at = pl.step; window[MINI[st[1]]](() => { if (pl.step === at) done(pl) }) } } : st[1] === '🔨 Borrow tools' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcTools(() => { if (pl.step === at) done(pl) }) } } : st[1] === '📖 Leave a bundle' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcDrop(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🪵 Load timber' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcTimber(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🧹 Clear the floor' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcFloor(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🔨 Raise the walls' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcWall(() => { if (pl.step === at) done(pl) }) } } : st[1] === '📻 Set the noise box' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcNoise(() => { if (pl.step === at) done(pl) }) } } : st[1] === '📄 Forge a transfer order' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcForge(() => { if (pl.step === at) done(pl) }) } } : st[1] === '👀 Watch the guards change' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcWatch(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🚩 Cross together' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcBorder(() => { if (pl.step === at) done(pl) }) } } : st[1] === '📄 Collect the papers' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcStamp(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🎒 Pack supplies' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcPack(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🚪 Knock quietly' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcKnock(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🖨️ Run the press' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcPress(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🔧 Set the type' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcType(() => { if (pl.step === at) done(pl) }) } } : st[1] === '📦 Load the paper' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcPaper(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🛢️ Take the ink' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcInk(() => { if (pl.step === at) done(pl) }) } } : st[1] === '🗝️ Walk her out' ? { label: st[1], secs: 1, run: () => { const at = pl.step; gcWalkOut(() => { if (pl.step === at) done(pl) }) } } : { label: st[1], secs: st[2], run: () => done(pl) } : null;
   });
 
   // ---------- world
@@ -142,14 +147,8 @@
       for (const o of (window.gcDanger ? gcDanger.T : [])) if (o.called && !o.counted) { o.counted = 1; if (pl.group > 0) { pl.group--; pl.lost++; save(); sy('🌫️ In the panic one of them slips away from the group.') } }
     } catch (e) { window.gcGoals.err = String(e && e.stack || e).slice(0, 300) }
   }
-  (function addApp() {
-    const grp = [...document.querySelectorAll('#mnGroups .mg')].find(g => /Me\s*(&amp;|&)/.test((g.querySelector('.mh') || {}).textContent || ''));
-    const pg = grp && grp.querySelector('.pg'); if (!pg) return;
-    const b = document.createElement('button'); b.type = 'button'; b.id = 'goalBtn'; b.textContent = '🎯 Story goal';
-    b.onclick = () => { const m = document.getElementById('menuPop'); if (m) m.style.display = 'none'; menu() }; pg.appendChild(b);
-  })();
   window.gcGoals = {
-    is: id => data().goal === id, chain, set, next, menu, notes, plan: cur, GOALS, err: '',
+    is: id => data().goal === id, chain, set, next, notes, plan: cur, GOALS, err: '',
     carrying: () => { const pl = cur(); return !!(pl && pl.step >= 0 && step(pl) && step(pl)[7].cargo) },
     skip: () => { const pl = cur(); if (!pl) return start(); if (pl.step < 0) { pl.step = 0; target(pl); save() } else done(pl) }
   };

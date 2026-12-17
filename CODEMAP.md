@@ -5,12 +5,12 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 
 | # | File | KB | What it is | Defines |
 |---|------|----|-----------|---------|
-| 1 | 00a-save-slots.js | 3 | v283 SAVE SLOTS: Story and Longplay keep their belongings apart (FUTURE_PLANS "Story vs Longplay cleanup" item 4) |  |
+| 1 | 00a-save-slots.js | 2 | v283/v291 STORY SAVE SLOT: Story's belongings are saved under gc_<thing>_<account/guest>~s |  |
 | 2 | 00-units.js | 2 | v187 UNITS: imperial (default) or metric, one setting for every distance and speed shown | KEY, sys, imp, lab |
 | 3 | 01-hud-toggles.js | 5 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll, reset, confirmBox, stop |
 | 4 | 00b-human-body.js | 37 | v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped | norm, rideSafe, randomLook, defs, merge, paint, makeFace, groups, fill, make |
 | 5 | bundle-01.js | 112 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
-| 6 | bundle-02.js | 117 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
+| 6 | bundle-02.js | 120 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
 | 7 | bundle-03.js | 104 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
 | 8 | bundle-04.js | 103 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
 | 9 | bundle-05.js | 100 | bundle-05.js: 3 game files joined in load order (21-calendar-time.js ... 23-jobs.js). Each original file starts at its "#### file" line. | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
@@ -27,7 +27,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 20 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
 | 21 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
 | 22 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
-| 23 | 94-whats-new.js | 40 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 23 | 94-whats-new.js | 45 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
 | 24 | 95-phone-apps.js | 15 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
 | 25 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
 | 26 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |
@@ -48,11 +48,11 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 41 | 112-parking.js | 16 | v244 PARKING: mapped parking lots (amenity=parking) with painted bays, aisles, blue bays, curbs, islands, lights and parked cars | layout, build, lotAt, bayNear, parkIn, park, setFunds, left, tick |
 | 42 | 113-character-style.js | 9 | v246 CHARACTER STYLE: boy or girl, hairstyles, tops and bottoms with a live preview in MENU > Character | applyAll, set, remote, track, chips, refreshUI, commit, startPreview, stopPreview |
 | 43 | 114-living-people.js | 24 | v252 LIVING PEOPLE: real walking, blinking, moods and faces for everybody | state, gait, face, moodFor, setEvent, context, figures, rootOf, shown, reparent |
-| 44 | 115-end-times-story.js | 15 | v255 END TIMES STORY: Story or Explore mode, regime heat, the Mark, the believer network and the Left Behind opening | load, save, area, addHeat, join, hud, modal, close, pick, setMode |
+| 44 | 115-end-times-story.js | 13 | v255 END TIMES STORY: Story mode, regime heat, the Mark, the believer network and the Left Behind opening | load, save, area, addHeat, join, hud, modal, close, setMode, opening |
 | 45 | 116-checkpoints-safehouses.js | 17 | v256 CHECKPOINTS AND SAFE HOUSES: Story mode only (needs 115-end-times-story.js) | regimeChase, roadsNear, placeCheckpoint, removeCp, smug, stopAt, scan, pass, cleanupSoon, pressure |
 | 46 | 117-loyalty-centers-caches.js | 10 | v257 LOYALTY CENTERS AND SUPPLY CACHES: Story mode only (needs 115 and 116) | roadsNear, spot, put, area, placeLc, clearLc, placeCache, clearCaches, openCache, warnLine |
 | 47 | 121-dealt-person.js | 13 | v263 DEALT PERSON: in Story mode you are dealt a person, and every area has a personality | areaKey, kindOf, mod, line, card, freshStory, deal, dealIfNeeded |
-| 48 | 122-light-the-signal.js | 50 | v264 LIGHT THE SIGNAL: Story goal 1, one relay played solo, done in the world (build step 2 of the Story redesign) | pay, outside, scan, spot, choose, makePlan, lantern, clearWorld, build, setProp |
+| 48 | 122-light-the-signal.js | 51 | v264 LIGHT THE SIGNAL: Story goal 1, one relay played solo, done in the world (build step 2 of the Story redesign) | pay, outside, scan, spot, choose, makePlan, lantern, clearWorld, build, setProp |
 | 49 | 123-world-danger.js | 14 | v265 WORLD DANGER: Story build step 3. Danger is read from the world, not from a number | tex, sign, setSign, coneGeo, make, drop, spawn, callIn, loop, sus |
 | 50 | 124-voice-loudness.js | 7 | v266 VOICE LOUDNESS: Story build step 5. Noise is heard, words never are | stop, start, setChip, loop |
 | 51 | 125-relay-crew.js | 24 | v267 RELAY CREW: Story build step 4. Bring friends into your relay as Engineer, Lookout, Runner, Voice-keeper or Decoy | handle, sendBrief, showBrief, sendState, invite, tex, showSig, signal, clearBeacons, beacon |
@@ -61,12 +61,39 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 54 | 128-capture.js | 13 | v269 SHARED CAPTURE AND THE JAIL CHAPTER: Story build step 6 | partners, booked, released, wait, choose, startRescue, finishWithout, clearO, rescued, help |
 | 55 | 129-cell.js | 10 | v269 MY CELL: Story build step 8. Solo, named people fill the crew roles. They can be caught and rescued later | risk, show, pickJob, loop |
 | 56 | 130-highlight-reel.js | 5 | v269 HIGHLIGHT REEL: Story build step 7b. A few swipeable cards of what happened, with share or save as picture | add, who, show, wrapText, draw, picture |
-| 57 | 131-more-goals.js | 15 | v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven, and Longplay | target, start, read, done, finish, set, menu, notes, clear, loop |
-| 58 | 132-start-menu.js | 4 | v269 START MENU: just Story and Longplay, then pick a city or get a random one | modeStep, go, cityStep |
-| 59 | 133-story-opening.js | 21 | v270 STORY OPENING: a situation, a place and a first task (FUTURE_PLANS item 10) | sig, tick, seen, raise, paint, pay, fxText, findPlace, create, show |
-| 60 | 134-epic-briefing.js | 14 | v272 EPIC BRIEFING: a full-screen mission briefing at the start of a Story (FUTURE_PLANS item 10, part 3, first quarter: solo) | padOn, padOff, show, mount, crew, finish |
+| 57 | 131-more-goals.js | 18 | v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven | target, start, read, done, finish, set, notes, clear, loop |
+| 58 | 132-start-menu.js | 3 | v291 START MENU: one BEGIN button (Story is the only mode; the game picks a big city, v288) | go, begin |
+| 59 | 133-story-opening.js | 29 | v270 STORY OPENING: a situation, a place and a first task (FUTURE_PLANS item 10) | sig, tick, seen, raise, paint, pay, fxText, findPlace, placeIt, resolve |
+| 60 | 134-epic-briefing.js | 19 | v272 EPIC BRIEFING: a full-screen mission briefing at the start of a Story (FUTURE_PLANS item 10, part 3, first quarter: solo) | padOn, padOff, parts, show, refresh, sync, picker, mount, crew, finish |
 | 61 | 135-crouch-camera.js | 11 | v273 CROUCH AND FREE THIRD-PERSON CAMERA, v274 DRIFT (owner request v272; FUTURE_PLANS "Crouching and a free third-person camera") | setCrouch, setTP, toggleDrift, labels, pose, poseFriends, hint, frame |
 | 62 | 136-id-card.js | 12 | v279 ID CARD: the ID app on the Story phone, wanted levels, and the careful or risky route | onDeal, setRoute, routePick, card, ending |
 | 63 | 137-story-clock.js | 6 | v280 STORY CLOCK: a generous time limit for the story's goal | start, stop, running, expire, line |
+| 64 | 138-story-tracker.js | 10 | v288 STORY TRACKER: an always-visible GOAL and NOW panel for Story mode (owner request v288: "make the tasks more clear in story mode") | read, paint |
+| 65 | 139-breaker-box.js | 3 | v293 BREAKER BOX: the Light the Signal power task is a real switch puzzle, not a hold button | scramble |
+| 66 | 140-lock-pick.js | 4 | v294 LOCK PICK: taking the radio parts means picking the shelf lock, not holding a button |  |
+| 67 | 141-cable-connect.js | 3 | v295 CABLE CONNECT: powering the mast means matching coloured cables to sockets |  |
+| 68 | 142-aerial-balance.js | 3 | v296 AERIAL BALANCE: raising the aerial means keeping it upright, not holding a button |  |
+| 69 | 143-tuning-dial.js | 3 | v297 TUNING DIAL: setting up the microphone means finding a clear frequency |  |
+| 70 | 144-note-cipher.js | 3 | v298 NOTE CIPHER: the first note has a scrambled first line that must be decoded |  |
+| 71 | 145-voice-talk.js | 3 | v299 VOICE TALK: before the Voice decides, listen and answer three worries |  |
+| 72 | 146-set-type.js | 3 | v300 SET TYPE: The Press type is set letter by letter, backwards |  |
+| 73 | 147-press-rhythm.js | 3 | v301 PRESS RHYTHM: running the press means pulling the lever in time |  |
+| 74 | 148-secret-knock.js | 3 | v302 SECRET KNOCK: the Exodus family only opens to the right knock |  |
+| 75 | 149-pack-supplies.js | 3 | v303 PACK SUPPLIES: take what is on the list while the guard looks away |  |
+| 76 | 150-stamp-align.js | 3 | v304 STAMP ALIGN: the travel papers need each stamp lined up with its mark |  |
+| 77 | 151-border-crossing.js | 4 | v305 BORDER CROSSING: the last step of Exodus is answering the guard, not holding a button |  |
+| 78 | 152-guard-watch.js | 3 | v306 GUARD WATCH: The Rescue starts by really watching the guards |  |
+| 79 | 153-forge-order.js | 3 | v307 FORGE ORDER: the transfer order must match a real one, detail by detail |  |
+| 80 | 154-noise-box.js | 3 | v308 NOISE BOX: the decoy has a 3 second delay, so start it ahead of the guard |  |
+| 81 | 155-hidden-wall.js | 3 | v309 HIDDEN WALL: The Haven's walls are a board-fitting puzzle |  |
+| 82 | 156-timber-cart.js | 3 | v310 TIMBER CART: load six beams and keep the cart level |  |
+| 83 | 157-quiet-floor.js | 2 | v310 QUIET FLOOR: clear the straw, avoid the loose boards |  |
+| 84 | 158-paper-stack.js | 3 | v311 PAPER STACK: load the paper by dropping each box straight on the pile |  |
+| 85 | 159-ink-pour.js | 3 | v312 INK POUR: pour two tins of ink, stopping at the line |  |
+| 86 | 160-walk-out.js | 4 | v313 WALK OUT: lead Pastor Imani down the corridor while the guard's back is turned |  |
+| 87 | 161-door-drop.js | 3 | v314 DOOR DROP: toss the bundle onto the doormat while the window is dark |  |
+| 88 | 162-tool-shelf.js | 3 | v315 TOOL SHELF: remember the list, then take only those tools |  |
+| 89 | 163-last-tasks.js | 5 | v316 LAST GOAL TASKS: the last three hold buttons in the goals are now minigames | open |
+| 90 | 164-watched-task.js | 3 | v318 WATCHED TASK: the opening's first task is done while someone might be looking |  |
 
 CSS (in load order): src/css/game.css

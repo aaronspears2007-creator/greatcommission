@@ -1,5 +1,5 @@
 // ================= v263 DEALT PERSON: in Story mode you are dealt a person, and every area has a personality =================
-// Vision: docs/GAME_VISION.md ("The new shape of Story mode"), build step 1. Story mode only; Explore mode never touches this.
+// Vision: docs/GAME_VISION.md ("The new shape of Story mode"), build step 1. Part of every story.
 // A person = a job, a belief background, a money level, ONE strength and ONE weakness. Every strength and weakness changes a real number in the
 // story systems (Mark scans, how fast heat cools, how many people join, how soon informants and checkpoints show up, forged papers, cash),
 // and the ID card says exactly what it does in plain words. No hidden effects.
@@ -75,7 +75,7 @@
   }
 
   // ---------- dealing
-  // v281: a NEW STORY (not Longplay) starts clean: your people, the Accord's attention, caches, held friends and your cell do not carry over.
+  // v281: a NEW STORY starts clean: your people, the Accord's attention, caches, held friends and your cell do not carry over.
   // A burned cover mid-story (128-capture.js) calls deal(true, true) and keeps all of it, because the old person stays in the network.
   function freshStory(s) {
     s.contacts = []; s.net = 0; s.heat = {}; s.lastHide = 0; s.ca = {}; s.lc = {}; s.held = []; s.cell = []; s.rescue = null;
@@ -84,7 +84,7 @@
   // (and their kit) is dealt after the reload by dealIfNeeded(). inPlace = the card's "New person" re-roll: no reload, belongings stay.
   function deal(again, keep, inPlace) {
     const s = S(); if (!s) return;
-    if (again && !keep && !s.longplay) {
+    if (again && !keep) {
       freshStory(s);
       if (!inPlace && window.gcSlots && gcSlots.active() === 'story') {
         s.person = null; s.cashGiven = 0; s.papers = 0; try { G().save() } catch (e) {}
@@ -102,6 +102,8 @@
     try { G().save(); G().hud() } catch (e) {}
     ae('stat', 'story_persons', 1); ae('max', 'persons_played', s.played.length);
     try { gcSfx('ding') } catch (e) {}
+    // v288: the epic briefing is the first thing you see; the ID card stays one tap away in the phone. A re-roll from the card, or a burned cover, still shows the card.
+    if (!inPlace && !keep && window.gcBriefing) return;
     if (window.gcId) gcId.card(true); else card(true);
   }
   function dealIfNeeded() { if (on() && !S().person) deal(false) }

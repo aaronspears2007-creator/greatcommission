@@ -6,7 +6,7 @@
 // - Engines are heard too (step 3 leftover: patrols react to your vehicle): a fast vehicle is heard up to 30 m away. Walking and bicycles are quiet.
 // - Heard = it fills a patrol's, drone's or informant's suspicion like standing in a sight cone (123-world-danger.js reads gcLoud.radius()).
 // - Phone friendly: one thin chip, only while an enforcer is within 90 m and your mic is live (or you are driving fast). No meters otherwise.
-// - Story mode only. Muted mic = silent. Explore mode never touches this. No mic = nothing changes (you simply cannot be heard).
+// - Story mode only. Muted mic = silent. No mic = nothing changes (you simply cannot be heard).
 // Stats: whisper_passes (stay a whisper while an enforcer is within 25 m for 4 s), voice_heard (an enforcer heard you; once per enforcer), engine_hushed (slow down after an engine was heard).
 // Tuning: CFG. Test hook: gcLoud.fake(level 0..1 or null). Needs 115 (gcStory) and 123 (gcDanger); mic comes from bundle-11 (gcVoiceStart).
 (() => {

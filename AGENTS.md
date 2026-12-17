@@ -1,6 +1,6 @@
 # Great Commission: End Times — agent guide (read this first, it is short)
 
-A Christian open-world 3D game (Three.js, real OpenStreetMap worlds, multiplayer). Fun first, never preachy, never rewards crime. Vision: `docs/GAME_VISION.md` (skim once; it opens with "The Story: End Times", the storyline that guides every update. v261 redesigned Story mode (one goal per story, 15 to 30 minutes); see "The new shape of Story mode" and do not code it until the owner says go).
+A Christian open-world 3D game (Three.js, real OpenStreetMap worlds, multiplayer). Fun first, never preachy, never rewards crime. Vision: `docs/GAME_VISION.md` (skim once; it opens with "The Story: End Times", the storyline that guides every update. v261 redesigned Story mode (one goal per story, 15 to 30 minutes); Story is the ONLY mode since v289 and tasks should be real minigames (v290): read the "v290 DIRECTION" section at the top of the vision and `FUTURE_PLANS.md` "STORY ONLY" and "REAL MINIGAMES").
 
 ## "What's new" popup (owner request)
 Every update adds its list at the top of `NOTES` in `src/js/94-whats-new.js` (`npm run check` enforces it). It shows once per profile per update. Details: grep "What's new" in `docs/DEVELOPMENT_NOTES.md`.
@@ -35,4 +35,4 @@ GitHub's web upload takes only 100 files at a time, so the 87 files `02-...88-` 
 - Christian spirit: teach through story and consequences, one or two short lines, never a lecture. Crime and police always cost something; turning around pays off.
 
 ## Delivery (owner's standing request)
-Send files only once, when the update is 100% done (the owner no longer wants 25 / 50 / 75% sends): run `npm run pack` (check + CODEMAP + `great-commission-update-vNN.zip`), then send the zip with a short plain list of what was added/fixed, any setup the owner must do (Supabase SQL in `supabase/`, or "No setup needed"), what's next. Move finished items from `FUTURE_PLANS.md` to `docs/DONE_ARCHIVE.md`, add new ideas to `FUTURE_PLANS.md`, add lasting lessons to the notes.
+For the big Story-only rebuild the owner wants a send every 10 to 25 percent. At each send run `npm run pack` (check + CODEMAP + `great-commission-update-vNN.zip`), then send the zip with a short plain list of what was added/fixed, any setup the owner must do (Supabase SQL in `supabase/`, or "No setup needed"), what's next. Move finished items from `FUTURE_PLANS.md` to `docs/DONE_ARCHIVE.md`, add new ideas to `FUTURE_PLANS.md`, add lasting lessons to the notes.

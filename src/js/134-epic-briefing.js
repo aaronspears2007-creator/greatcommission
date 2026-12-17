@@ -58,52 +58,108 @@
     '#gcBrief .ln b{display:block;font:700 11px system-ui,sans-serif;letter-spacing:3px;color:#7fb0ff;margin-bottom:2px}' +
     '#gcBrief .ln.goal{font-size:clamp(18px,5.2vw,23px);text-align:center;color:#fff;margin:16px 0}' +
     '#gcBrief .ln.goal b{color:#c9a227}' +
+    '#gcBrief button.pk{display:block;width:100%;text-align:left;margin:7px 0;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #ffffff44;background:#14233a;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}#gcBrief button.pk.sel{border:2px solid #f1d36a;background:#3a3113}#gcBrief button.pk:disabled{opacity:.4}#gcBrief button.pk small{display:block;font-weight:400;opacity:.8}' +
     '#gcBrief .show{opacity:1!important;transform:none!important}#gcBrief .rule.show{width:min(320px,70%)}' +
     '#gcBrief button.go{margin:18px auto 4px;display:block;min-height:58px;width:min(360px,100%);border-radius:14px;border:2px solid #f1d36a;background:linear-gradient(#d8b33a,#a8851a);color:#111;font:800 19px system-ui,sans-serif;letter-spacing:3px;cursor:pointer;touch-action:manipulation;opacity:0;pointer-events:none;transition:opacity 1.6s;box-shadow:0 0 26px rgba(216,179,58,.35)}' +
-    '#gcBrief button.go.show{pointer-events:auto;animation:gcGo 2.2s infinite}@keyframes gcGo{50%{box-shadow:0 0 40px rgba(241,211,106,.7)}}' +
+    '#gcBrief button.go.show{pointer-events:auto;animation:gcGo 2.2s infinite}#gcBrief button.go:disabled{opacity:.55!important;animation:none}#gcBrief .ln .v{display:block}@keyframes gcGo{50%{box-shadow:0 0 40px rgba(241,211,106,.7)}}' +
     '#gcBrief .skip{position:absolute;right:16px;top:max(12px,env(safe-area-inset-top));font:12px system-ui,sans-serif;opacity:.45;background:none;border:0;color:#fff;padding:10px;touch-action:manipulation}';
   document.head.appendChild(css);
 
   const clear = () => { timers.forEach(clearTimeout); timers = [] };
   const at = (ms, f) => timers.push(setTimeout(f, ms));
 
-  // replay = true when opened again from Notes: no story effects, the button just says CLOSE
+  // v288: the briefing opens the moment the story starts, a little faster, and spells out the plan (every task of the goal in order) and the first task.
+  // text = the "how it begins" scene, as a string or a function (the place may still be loading when the briefing opens). refresh() fills the place in.
+  const PLAN_SIG = '📄 Read the note → 🔧 Take the radio parts → ⚡ Get power → 💬 Meet the Voice → 📡 Raise the mast and go on air';
+  const WORLD = 'The Accord rules the world. Bibles and churches are banned, and nobody can buy or sell without the Mark. You refuse it, so every street is a risk.';
+  let cur = null;
+  const planOf = (goalId, gd) => {
+    if (goalId === 'signal') { let n = 2; try { n = gcRelay.CFG.goal || 2 } catch (e) {} return PLAN_SIG + '. Do it for ' + n + ' relays, then the finale night.' }
+    return gd && gd.steps ? gd.steps.map(x => x[1]).join(' → ') : '';
+  };
+  function parts(o, d, text) {
+    d = gcOpening.defOf(o) || d;
+    const where = (() => { try { const t = { x: lx(o.ll[1]), z: lz(o.ll[0]) }, m = gs().me(); return rn(gs().dist(m, t)) + ' to the ' + compass(m, t) } catch (e) { return '' } })();
+    const place = o.ll ? esc(o.name ? o.name.replace(/^the /, 'The ') : 'A quiet spot near you') + (where ? ' · ' + where : '') : 'Finding where it begins…';
+    const first = o.ll ? 'Walk to ' + esc(o.name ? o.name.replace(/^the /, 'the ') : 'the blue lantern') + (where ? ' (' + where + ')' : '') + '. When you are there, <b style="display:inline;font:inherit;letter-spacing:0;color:#f1d36a">hold the button: ' + esc(d.task) + '</b>. Your choices below decide what happens there.' : 'Your first task appears here in a moment.';
+    return { place, first, how: o.ll ? esc(typeof text === 'function' ? text() : text) : esc(d.title) + '…' };
+  }
   function show(o, d, text, replay) {
     if (ov) return;
     const s = G().get(), pl = window.gcPerson && gcPerson.PEOPLE.find(p => p.id === s.person.id);
     const goalId = s.goal || 'signal', gd = window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[goalId];
-    const goalT = GOAL_TXT[goalId] || (gd && gd.brief) || GOAL_TXT.signal;
-    const place = o.name ? esc(o.name.replace(/^the /, 'The ')) : 'A quiet spot near you';
-    let where = '';
-    try { const t = { x: lx(o.ll[1]), z: lz(o.ll[0]) }, m = gs().me(); where = rn(gs().dist(m, t)) + ' to the ' + compass(m, t) } catch (e) {}
+    const goalT = GOAL_TXT[goalId] || (gd && gd.brief) || GOAL_TXT.signal, plan = planOf(goalId, gd), q = parts(o, d, text);
+    cur = { o, d, text, replay };
     mount('<div class="bx">' +
       '<div class="kick" id="gbK">' + (replay ? 'THE BRIEFING' : 'A STORY BEGINS') + '</div>' +
       '<h1 id="gbT">' + esc((d.title || '').toUpperCase()) + '</h1>' +
       '<div class="sub" id="gbS">' + d.icon + ' ' + esc(s.person.name) + ' · ' + esc(pl ? pl.job : '') + '</div>' +
       '<div class="rule" id="gbR"></div>' +
       '<div class="ln goal" id="gbG"><b>THE GOAL</b>' + esc(goalT) + '</div>' +
+      (plan ? '<div class="ln" id="gbN"><b>THE PLAN, STEP BY STEP</b>' + esc(plan) + '</div>' : '') +
+      '<div class="ln" id="gbX"><b>THE WORLD</b>' + esc(WORLD) + '</div>' +
       '<div class="ln" id="gbP"><b>THE PERSON</b>' + esc(s.person.belief || '') + '. ' + esc(pl ? pl.bio : '') + '</div>' +
-      '<div class="ln" id="gbL"><b>THE PLACE</b>' + place + (where ? ' · ' + where : '') + '</div>' +
-      '<div class="ln" id="gbS2"><b>HOW IT BEGINS</b>' + esc(text) + '</div>' +
+      '<div class="ln" id="gbL"><b>THE PLACE</b><span class="v">' + q.place + '</span></div>' +
+      '<div class="ln" id="gbS2"><b>HOW IT BEGINS</b><span class="v">' + q.how + '</span></div>' +
+      '<div class="ln" id="gbF"><b>YOUR FIRST TASK</b><span class="v">' + q.first + '</span></div>' +
+      (replay ? '' : '<div class="ln" id="gbC"></div>') +
       '<div class="ln" id="gbW"><b>WHY IT MATTERS</b>' + esc(WHY[s.person.id] || 'Someone is waiting for you, and they are running out of time.') + '</div>' +
-      '<button class="go" id="gbGo">' + (replay ? 'CLOSE' : 'START THE MISSION') + '</button></div>', replay, () => finish(o, replay));
-    if (!replay) ae('stat', 'briefings_seen', 1);
+      '<button class="go" id="gbGo">' + (replay ? 'CLOSE' : o.ll ? 'START THE MISSION' : 'FINDING THE PLACE…') + '</button></div>', replay, () => finish(o, replay),
+      ['gbK', 'gbT', 'gbS', 'gbR', 'gbG', 'gbN', 'gbX', 'gbP', 'gbL', 'gbS2', 'gbF', 'gbC', 'gbW', 'gbGo']);
+    if (!replay) { ae('stat', 'briefings_seen', 1); picker() }
   }
+  // the place was found after the briefing opened: fill in the three place lines and unlock the button
+  function refresh() {
+    if (!ov || !cur || !cur.o.ll) return;
+    const q = parts(cur.o, cur.d, cur.text), set = (id, h) => { const e = ov.querySelector('#' + id + ' .v'); if (e) e.innerHTML = h };
+    set('gbL', q.place); set('gbS2', q.how); set('gbF', q.first);
+    sync();
+  }
+  // ---------- v292: every choice is made here, before the mission starts: the task, how to handle it, and (if wanted) the route
+  const routeNeeded = () => !!(window.gcId && !G().get().person.route);
+  function sync() {
+    const g = ov && ov.querySelector('#gbGo'); if (!g || !cur || cur.replay) return;
+    const o = cur.o, ready = o.task != null && !!o.choice && !routeNeeded();
+    g.disabled = !(o.ll && ready);
+    g.textContent = !ready ? 'MAKE YOUR CHOICES ABOVE' : o.ll ? 'START THE MISSION' : 'FINDING THE PLACE…';
+  }
+  function picker() {
+    const box = ov && ov.querySelector('#gbC'); if (!box) return;
+    const o = cur.o, P0 = G().get().person;
+    const btn = (k, v, on, label, off) => '<button class="pk' + (on ? ' sel' : '') + '" data-k="' + k + '" data-v="' + v + '"' + (off ? ' disabled' : '') + '>' + label + '</button>';
+    let h = '<b>CHOOSE YOUR TASK</b>' + gcOpening.tasksOf(o.id).map((t, i) => btn('task', i, o.task === i, esc(t.task))).join('');
+    if (o.task != null) {
+      const d = gcOpening.defOf(o);
+      h += '<p>' + esc(d.res) + '</p><b>WHAT WILL YOU DO THEN?</b>' + ['A', 'B'].map(k => btn('choice', k, o.choice === k, esc(d[k].t) + ' <small>(' + gcOpening.fxText(d[k].fx) + ')</small>', d[k].fx.cash < 0 && gcOpening.cash() < -d[k].fx.cash)).join('');
+    }
+    if (window.gcId && gcId) h += '<b>YOU ARE ' + esc(gcId.WANT[gcId.level()].name.toUpperCase()) + '. CHOOSE YOUR ROUTE</b>' + Object.keys(gcId.ROUTE).map(k => btn('route', k, P0.route === k, gcId.ROUTE[k].icon + ' ' + gcId.ROUTE[k].name + ' <small>' + esc(gcId.ROUTE[k].t) + '</small>')).join('');
+    box.innerHTML = h;
+    box.querySelectorAll('button.pk').forEach(b => b.onclick = () => {
+      const k = b.dataset.k, v = b.dataset.v;
+      if (k === 'task') { o.task = +v; o.choice = ''; refresh() }
+      else if (k === 'choice') o.choice = v;
+      else { P0.route = v; P0.routeAsk = 0; P0.routeT = Date.now(); ae('stat', 'routes_picked', 1) }
+      G().save(); sfx('click'); picker();
+    });
+    sync();
+  }
+  setInterval(() => { try { if (ov && cur && cur.o.ll) refresh() } catch (e) {} }, 1000);   // keeps the distance and direction fresh while it is read
 
   // the shared screen: html with the ids gbK gbT gbS gbR gbG gbP gbL gbS2 gbW gbGo (any may be missing); done() runs when the big button is pressed
-  function mount(html, replay, done) {
+  function mount(html, replay, done, ids) {
     ov = document.createElement('div'); ov.id = 'gcBrief'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     ov.innerHTML = html + (replay ? '' : '<button class="skip" id="gbSk">Tap to skip ▸▸</button>');
     ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'mousedown', 'keydown'].forEach(t => ov.addEventListener(t, e => e.stopPropagation(), { passive: true }));
     document.body.appendChild(ov);
     requestAnimationFrame(() => ov && ov.classList.add('on'));
     const q = id => ov && ov.querySelector('#' + id), rev = id => { const e = q(id); if (e) e.classList.add('show') };
-    const steps = [['gbK', 1200], ['gbT', 2200], ['gbS', 4200], ['gbR', 5000], ['gbG', 6400], ['gbP', 10000], ['gbL', 13600], ['gbS2', 16800], ['gbW', 21200], ['gbGo', 25000]];
+    const ids2 = ids || ['gbK', 'gbT', 'gbS', 'gbR', 'gbG', 'gbP', 'gbL', 'gbS2', 'gbW', 'gbGo'], t0 = [250, 600, 1150, 1400, 1800, 2600, 3300, 4000, 4700, 5400, 6100, 6900, 7700];
+    const steps = ids2.map((id, i) => [id, t0[i] || 7700]);
     if (replay) steps.forEach(([id], i) => at(300 + i * 220, () => rev(id)));
     else { padOn(); sfx('ding'); steps.forEach(([id, ms]) => at(ms, () => { rev(id); if (id === 'gbT') sfx('click') })) }
     const skip = () => { clear(); steps.forEach(([id]) => rev(id)); const k = q('gbSk'); if (k) k.remove() };
     ov.addEventListener('click', e => { if (e.target.id !== 'gbGo') skip() });
-    ov.querySelector('#gbGo').onclick = e => { e.stopPropagation(); done() };
+    ov.querySelector('#gbGo').onclick = e => { e.stopPropagation(); if (e.currentTarget.disabled) return; done() };
   }
 
   // ---------- co-op (v275): the briefing a friend reads when the host confirms them into the crew
@@ -150,5 +206,5 @@
     if (onStart) { try { onStart() } catch (er) {} }
   }
 
-  window.gcBriefing = { show, crew, active: () => !!ov, replay: (o, d, t) => show(o, d, t, true), WHY, set onStart(f) { onStart = f } };
+  window.gcBriefing = { show, crew, refresh, active: () => !!ov, replay: (o, d, t) => show(o, d, t, true), WHY, set onStart(f) { onStart = f } };
 })();

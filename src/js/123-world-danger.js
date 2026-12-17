@@ -1,5 +1,5 @@
 // ================= v265 WORLD DANGER: Story build step 3. Danger is read from the world, not from a number =================
-// Vision: docs/GAME_VISION.md ("No heat number on screen. Danger is read from the world"). Story mode only; Explore mode never touches this.
+// Vision: docs/GAME_VISION.md ("No heat number on screen. Danger is read from the world"). Part of every story.
 // - PATROLS: regime enforcers walk a short stretch of road with a visible yellow sight cone on the ground. Stay out of the cone, or break the line with a building.
 //   Standing in it fills suspicion: a "?" over their head at 35%, a "!" at 70%, and at 100% they call it in (regime pursuit, heat +10). Suspicion drains when you leave.
 //   Driving fast or being in a vehicle fills it 1.4x faster; indoors you are never seen.

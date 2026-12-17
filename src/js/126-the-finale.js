@@ -4,11 +4,11 @@
 //    Psalm 23 Peace: every false signal holds a van 10 s longer.   John 1 Light: vans start 15% farther away.   Romans 8 Love: each relay that holds brings 1 more believer.
 //    Isaiah 40 Strength: the night is 10 s shorter.                 Matthew 5 City on a hill: neighbours at a mast hold a van off 25 s instead of 15 s.
 // 2. THE LONG NIGHT (120 s): one locator van drives at EVERY lit mast. Solo, NPC cell members keep each mast on air; you choose which to save. At each mast you can
-//    "Send a false signal" (hold 3 s, within 14 m, on foot): the van loses 40 s, then 25 s, then 15 s there (three uses per mast). If a van reaches a mast while you stand within 30 m,
+//    "Send a false signal" (v317: tap three times with the needle in the green, within 14 m, on foot): the van loses 40 s, then 25 s, then 15 s there (three uses per mast). If a van reaches a mast while you stand within 30 m,
 //    the neighbours gather round and it backs off (15 s, longer with Matthew 5); otherwise that relay goes DARK. At the end the relay nearest you always holds (the neighbours relight it).
 // 3. Endings (all hopeful): FULL SIGNAL (every relay held), FLICKERS (some went dark), LAST LIGHT (one held). Each has an epilogue about a family that heard the chosen passage.
 //    Pay $200 / $100 / $50, plus 2 believers per held relay. Then you may start a new story (a newly dealt person) or keep playing as you are. Relays and Voices of the old story are cleared.
-// Phone friendly: one thin chip ("2/2 lit 1:12"), a small sign over each mast (📡 holding, 🚐 van close, 🌑 dark), one hold button near a mast. Nothing else on screen.
+// Phone friendly: one thin chip ("2/2 lit 1:12"), a small sign over each mast (📡 holding, 🚐 van close, 🌑 dark), one timing button near a mast. Nothing else on screen.
 // Saved: gc_story_<id>.rly.ends = [{ending, held, total, passage, voices, ts}] and .rly.stories. The running night is not saved (a reload restarts it).
 // Stats: stories_done, ending_full, ending_flick, ending_last, relays_held, passages_aired, false_signals; max endings_seen (3 kinds). Test hooks: gcFinale.start(i), gcFinale.skip(secs), gcFinale.state().
 // Needs 115 (gcStory), 117 (gcStorySpot), 122 (gcRelay with lit and clearLit), 121 (gcPerson, optional).
@@ -17,7 +17,7 @@
   if (!G() || !RL() || typeof THREE === 'undefined') return;
   const ae = (a, b, c) => { try { achEvent(a, b, c) } catch (e) {} }, sy = t => { try { say(t) } catch (e) {} }, sfx = n => { try { gcSfx(n) } catch (e) {} };
   const gy = (x, z) => { try { return gH(x, z) } catch (e) { return 0 } };
-  const CFG = { night: 120, vanSpeed: 9, farMin: 520, farMax: 780, delays: [40, 25, 15], hold: 3, reach: 14, near: 30, stall: 15, vanCatch: 26, warnAt: 330, quiet: 30000, payFull: 200, payFlick: 100, payLast: 50, netPer: 2 };
+  const CFG = { night: 120, vanSpeed: 9, farMin: 520, farMax: 780, delays: [40, 25, 15], reach: 14, near: 30, stall: 15, vanCatch: 26, warnAt: 330, quiet: 30000, payFull: 200, payFlick: 100, payLast: 50, netPer: 2 };
   const PASSAGES = [
     { id: 'psalm', ref: 'Psalm 23', verse: 'Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me.', title: 'Peace', fx: 'Every false signal holds a van 10 s longer.', epi: 'In a basement, a grandmother who had not spoken in a week whispers the words along with the radio, and her grandson stops shaking.' },
     { id: 'john', ref: 'John 1:5', verse: 'And the light shineth in darkness; and the darkness comprehended it not.', title: 'Light', fx: 'Vans start 15% farther away.', epi: 'In a dark apartment, a boy holds up his cupped hands to the glow of a tiny speaker as if it were a candle, and his mother lets him.' },
@@ -50,9 +50,15 @@
   const btn = document.createElement('button');
   btn.style.cssText = 'position:fixed;left:50%;bottom:128px;transform:translateX(-50%);z-index:61;padding:12px 18px;border-radius:12px;border:2px solid #ffd23f;background:#2b3f5c;color:#fff;font:700 15px system-ui,sans-serif;display:none;touch-action:none;user-select:none';
   document.body.append(chip, btn);
-  let holding = false, prog = 0, act = null;
-  const dn = e => { holding = true; e && e.preventDefault && e.preventDefault() }, up = () => { holding = false; prog = 0 };
-  btn.addEventListener('pointerdown', dn); btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', up); btn.addEventListener('pointercancel', up);
+  // v317: the false signal is a timing game on the button itself: tap while the needle is in the green, three times.
+  let act = null, at = null, hits = 0, zone = 40, pos = 0, sweep = 0;
+  const ZONE = 20;
+  btn.addEventListener('pointerdown', e => {
+    e.preventDefault(); if (!act) return;
+    if (pos < zone || pos > zone + ZONE) { hits = 0; sfx('buzz'); return }
+    zone = 5 + Math.random() * 70; sfx('click'); if (++hits < 3) return;
+    hits = 0; const gain = CFG.delays[act.uses] + (F.pas.id === 'psalm' ? 10 : 0); act.uses++; act.van.pause = Math.max(act.van.pause, 0) + gain; act.warned = 0; ae('stat', 'false_signals', 1); sfx('ding'); sy('📻 A false signal goes out. The van turns the wrong way and loses ' + gain + ' s' + (act.uses >= CFG.delays.length ? '. The regime will not fall for that again here.' : '.'));
+  });
   // ---------- start
   function ready() {
     const R = RS(); pending = true; sfx('banner');
@@ -87,7 +93,7 @@
     const s = G().get(); G().join(net, 'Heard the broadcast');
     const voices = R.done.map(d => d.voice).filter(Boolean);
     try { window.gcReel && (gcReel.add(E.icon, E.name, held + ' of ' + total + ' relays held. ' + pas.ref + ': ' + pas.epi), gcReel.end()) } catch (e) {}
-    const stillHeld = (s.held || []).map(h => h.name); if (s.longplay) R.kept = (R.kept || []).concat(F.rel.filter(r => !r.dark).map(r => r.rec)).slice(-12);
+    const stillHeld = (s.held || []).map(h => h.name);
     R.ends = R.ends || []; R.ends.push({ ending: kind, held, total, passage: pas.id, voices, ts: Date.now() }); R.stories = (R.stories || 0) + 1;
     try { window.gcClock && gcClock.stop(true) } catch (e) {} ae('stat', 'stories_done', 1); ae('stat', 'ending_' + kind, 1); ae('stat', 'relays_held', held);
     try { const seen = JSON.parse(localStorage.getItem('gc_endings_seen') || '{}'); seen[kind] = 1; localStorage.setItem('gc_endings_seen', JSON.stringify(seen)); ae('max', 'endings_seen', Object.keys(seen).length) } catch (e) {}
@@ -99,7 +105,7 @@
       '<p style="margin:0 0 8px">' + E.line + '</p><p style="margin:0 0 8px">' + pas.epi + '</p><p style="margin:0 0 8px">' + vn + ' switches off the microphone and, for the first time in a long while, sleeps.</p>' +
       (rt.line ? '<p style="margin:0 0 8px">' + rt.line + '</p>' : '') + (stillHeld.length ? '<p style="margin:0 0 8px">' + stillHeld.join(', ') + (stillHeld.length > 1 ? ' are' : ' is') + ' still held. You will not forget.</p>' : '') +
       '<p style="margin:0"><b>' + held + ' of ' + total + ' relays held.</b> +$' + (E.pay + rt.pay) + ', ' + net + ' people join you.</p>',
-      [['Highlight reel', () => { window.gcReel && gcReel.show() }], [s.longplay ? 'Carry on' : 'Start a new story', () => { G().close(); if (!s.longplay) try { window.gcPerson && gcPerson.deal(true) } catch (e) {} }, true]]);
+      [['Highlight reel', () => { window.gcReel && gcReel.show() }], ['Start a new story', () => { G().close(); try { window.gcPerson && gcPerson.deal(true) } catch (e) {} }, true]]);
   }
   function clearNight() { while (W.children.length) W.remove(W.children[0]); F = null; chip.style.display = 'none'; btn.style.display = 'none' }
   // ---------- loop
@@ -149,9 +155,14 @@
       // the hold button at a mast
       act = null; const foot = typeof drv === 'undefined' || !drv;
       if (foot && !window.HIN && !document.getElementById('etModal')) for (const r of F.rel) if (!r.dark && r.uses < CFG.delays.length && dist(me, r.m) < CFG.reach) { act = r; break }
-      if (act) { btn.style.display = 'block'; const pc = Math.min(100, prog / CFG.hold * 100); btn.style.background = 'linear-gradient(to right,#4f8a3a ' + pc + '%,#2b3f5c ' + pc + '%)'; const t = '📻 Send a false signal' + (holding ? '' : ' ⏱'); if (btn.textContent !== t) btn.textContent = t }
-      else { btn.style.display = 'none'; holding = false; prog = 0 }
-      if (act && holding) { prog += dt; if (prog >= CFG.hold) { holding = false; prog = 0; const gain = CFG.delays[act.uses] + (F.pas.id === 'psalm' ? 10 : 0); act.uses++; act.van.pause = Math.max(act.van.pause, 0) + gain; act.warned = 0; ae('stat', 'false_signals', 1); sfx('click'); sy('📻 A false signal goes out. The van turns the wrong way and loses ' + gain + ' s' + (act.uses >= CFG.delays.length ? '. The regime will not fall for that again here.' : '.')) } }
+      if (act !== at) { at = act; hits = 0 }
+      if (act) {
+        sweep += dt * (70 + act.uses * 25); pos = sweep % 200; if (pos > 100) pos = 200 - pos;
+        const n = 'transparent ', g = '#4f8a3a ';
+        btn.style.display = 'block'; btn.style.width = 'min(320px,88vw)';
+        btn.style.background = 'linear-gradient(to right,' + n + (pos - 1.5) + '%,#fff ' + (pos - 1.5) + '%,#fff ' + (pos + 1.5) + '%,' + n + (pos + 1.5) + '%),linear-gradient(to right,#2b3f5c ' + zone + '%,' + g + zone + '%,' + g + (zone + ZONE) + '%,#2b3f5c ' + (zone + ZONE) + '%)';
+        const t = '📻 Tap in the green · ' + hits + '/3'; if (btn.textContent !== t) btn.textContent = t;
+      } else btn.style.display = 'none';
       if (F.t <= 0) endNight();
     } catch (e) { window.gcFinale && (window.gcFinale.err = String(e && e.stack || e).slice(0, 400)) }
   }

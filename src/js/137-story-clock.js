@@ -1,6 +1,6 @@
 // ================= v280 STORY CLOCK: a generous time limit for the story's goal =================
 // Owner request (v280): a timer for the goal, with plenty of time: you would have to be pretty bad to run out.
-// - Starts when START THE MISSION is pressed (134-epic-briefing.js calls gcClock.start()). Story mode only: Longplay and co-op guests have no clock.
+// - Starts when START THE MISSION is pressed (134-epic-briefing.js calls gcClock.start()). Co-op guests have no clock.
 // - 60 minutes of PLAY (the design length of a story is 15 to 30 minutes, so this is 2x to 4x). It only runs while you are really playing: it stops while the game is paused,
 //   on the start menu, during the briefing, in a cell, and during the finale night. It does not stop for the phone (the world keeps going in Story mode).
 // - One thin chip (hh:mm style, m:ss) near the top. White above 15 minutes, amber at 15, red at 5; one short line at 15, 5 and 1 minute left. No other meters.
@@ -22,7 +22,7 @@
   document.body.appendChild(chip);
 
   function start() {
-    const s = S(); if (!storyOn() || !s || s.longplay) return;
+    const s = S(); if (!storyOn() || !s) return;
     if (window.gcSignalCrew && gcSignalCrew.guest && gcSignalCrew.guest()) return;
     s.clock = { left: CFG.total, total: CFG.total, on: 1, warned: 0 }; try { G().save() } catch (e) {}
     sy('⏳ You have ' + Math.round(CFG.total / 60) + ' minutes. The clock only runs while you play, never in a cell, a briefing or a pause.');

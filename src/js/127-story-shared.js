@@ -1,5 +1,5 @@
 // ================= v269 STORY SHARED: one hold button, places, figures, judgments, providence, regime escapes =================
-// Used by 128-capture, 129-cell, 130-reel and 131-goals. Story mode only; Explore mode never touches this.
+// Used by 128-capture, 129-cell, 130-reel and 131-goals. Part of every story.
 // JUDGMENTS (moved here from the removed operations file) come when the story moves to a new phase, and each one is visible:
 //   blood-red water (red tint, thirst), darkness (dim screen, patrols see 40% less far), earthquake (the view shakes), scorching sun (orange tint,
 //   hunger and thirst), sores (patrols see 30% less far).

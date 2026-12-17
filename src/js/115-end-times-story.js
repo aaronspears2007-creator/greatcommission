@@ -1,4 +1,4 @@
-// ================= v255 END TIMES STORY: Story or Explore mode, regime heat, the Mark, the believer network and the Left Behind opening =================
+// ================= v255 END TIMES STORY: Story mode, regime heat, the Mark, the believer network and the Left Behind opening =================
 // First slice of "The Story: End Times" (docs/GAME_VISION.md). Self-contained: it only listens to achievement stats, so no old file had to change.
 // - Mode: Story or Explore, picked once per profile (tap the ✝️ line under the place name to switch). Explore = the game exactly as before v255.
 // - Regime heat (0-100) per area (1° lat/lon grid). Ministry acts raise it a little, time lowers it, the believer network lowers it faster.
@@ -21,7 +21,7 @@
     needy_prayed: [1.5, 0.3], cashier_prayed: [2, 0.3], patients_prayed: [1.5, 0.3], own_tracts_used: [2, 0.15] };
   let S = null, k0 = '';
   const blank = () => ({ mode: '', net: 0, heat: {}, seen: 0, scans: 0, hides: 0, lastHide: 0 });
-  function load() { k0 = KEY(); try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(k0) || 'null') || {}) } catch (e) { S = blank() } }
+  function load() { k0 = KEY(); try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(k0) || 'null') || {}) } catch (e) { S = blank() } S.mode = 'story'; S.longplay = 0 }   // v291: Story only; old Explore and Longplay saves become Story
   function save() { try { localStorage.setItem(KEY(), JSON.stringify(S)); if (window.cpDirty) window.cpDirty() } catch (e) {} }
   load();
   const story = () => S && S.mode === 'story';
@@ -55,7 +55,7 @@
   }
   function hud() {
     if (!chip) return;
-    if (!story()) { chip.textContent = S.mode === 'explore' ? '🧭 Explore mode' : ''; return }
+    if (!story()) { chip.textContent = ''; return }
     chip.textContent = '✝️ Story';   // v269: no heat number, network count or day counter on screen
   }
 
@@ -78,19 +78,11 @@
   }
   function close() { if (ov) { ov.remove(); ov = null } }
 
-  // ---------- mode picker
-  function pick() {
-    modal('<h2 style="margin:0 0 8px">✝️ Great Commission: End Times</h2>' +
-      '<p><b>Story</b>: the rapture has happened. A new world leader has banned every faith but his one-world religion. Share the gospel, build the underground church and stay one step ahead of the regime.</p>' +
-      '<p><b>Explore</b>: the open world as you know it. No regime, no Mark, just drive, fly and help people.</p>' +
-      '<p style="opacity:.7;font-size:13px">You can switch any time: tap the ✝️ line under the place name.</p>',
-      [['Explore', () => setMode('explore')], ['Story', () => setMode('story'), true]]);
-  }
-  function setMode(m) {
-    if (m === 'explore' && window.gcOpening && gcOpening.locked()) { sy('✝️ Your story is already under way. It stays Story mode until it ends.'); return }   // v270: Story is locked in
-    const was = S.mode; S.mode = m; save(); close(); hud();
-    if (m === 'story') { try { achEvent('stat', 'story_mode', 1) } catch (e) {} if (!S.seen) opening(0); else sy('✝️ Story mode. Watch the street, and keep your people close.') }
-    else if (was) sy('🧭 Explore mode. The regime is gone from your world.');
+  // ---------- start of a story (v291: there is no mode to pick)
+  function setMode() {
+    S.mode = 'story'; save(); close(); hud();
+    try { achEvent('stat', 'story_mode', 1) } catch (e) {}
+    if (!S.seen) { S.seen = 1; save(); if (window.gcPerson) gcPerson.deal(); else sy('✝️ Your story begins.') }   // v288: the epic briefing is the opening
   }
 
   // ---------- the Left Behind opening
@@ -108,15 +100,13 @@
 
   // ---------- story panel
   function openPanel() {
-    if (!S.mode) return pick();
     const h = heat();
     const state = h >= INF() ? 'Informants are watching. A Mark scan here will bring the regime.' : h >= 30 ? 'Patrols are paying attention. Lie low for a while.' : 'Quiet. A good place to work.';
     const c = story() ? contacts() : [];
     const who = c.length ? '<ul style="margin:4px 0;padding-left:18px">' + c.slice(-6).reverse().map(p => '<li><b>' + p.name + '</b>, ' + p.role + '<br><span style="opacity:.7;font-size:13px">' + p.how + '</span></li>').join('') + '</ul>' : '<div style="opacity:.7">Nobody yet. Share your faith, pray with someone, or light a relay.</div>';
-    modal('<h2 style="margin:0 0 8px">' + (story() ? '✝️ Story mode' : '🧭 Explore mode') + '</h2>' +
-      (story() ? '<p><b>This area:</b> <span style="opacity:.85">' + state + '</span></p><p style="margin-bottom:2px"><b>Your people</b></p>' + who
-        : '<p>No regime, no Mark. Switch to Story mode for the End Times campaign.</p>'),
-      [...(story() && window.gcOpening && gcOpening.locked() ? [] : [[story() ? 'Switch to Explore' : 'Switch to Story', () => setMode(story() ? 'explore' : 'story')]]), ...(story() ? [['Your person', () => window.gcPerson && gcPerson.card()], ...(S.longplay ? [['Goal', () => window.gcGoals && gcGoals.menu()]] : []), ['Highlight reel', () => window.gcReel && gcReel.show()]] : []), ['Close', close, true]]);
+    modal('<h2 style="margin:0 0 8px">' + '✝️ Your story' + '</h2>' +
+      '<p><b>This area:</b> <span style="opacity:.85">' + state + '</span></p><p style="margin-bottom:2px"><b>Your people</b></p>' + who,
+      [['Your person', () => window.gcPerson && gcPerson.card()], ['Highlight reel', () => window.gcReel && gcReel.show()], ['Close', close, true]]);
   }
 
   // ---------- regime pursuit (informant)
@@ -184,7 +174,5 @@
   hud(); requestAnimationFrame(tick);
 
   // ---------- first launch: ask once, after the What's new popup closes
-  function ask() { if (S.mode || ov) return; { const sm = $('startMenu'); if (sm && getComputedStyle(sm).display !== 'none') return setTimeout(ask, 1000) } /* v269: the start menu picks the mode now */ if ($('whatsNew')) return setTimeout(ask, 1500); pick() }
-  setTimeout(ask, 4000);
-  window.gcStory = { get: () => S, setMode, story, heat, addHeat, pick, openPanel, save, modal, close, hud, join, contacts };
+  window.gcStory = { get: () => S, setMode, story, heat, addHeat, openPanel, save, modal, close, hud, join, contacts };
 })();

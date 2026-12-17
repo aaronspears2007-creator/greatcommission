@@ -1,5 +1,5 @@
 // ================= v264 LIGHT THE SIGNAL: Story goal 1, one relay played solo, done in the world (build step 2 of the Story redesign) =================
-// Vision: docs/GAME_VISION.md ("The new shape of Story mode"). Story mode only; Explore mode never touches this. No quest board and no popups for the goal itself:
+// Vision: docs/GAME_VISION.md ("The new shape of Story mode"). Part of every story. No quest board and no popups for the goal itself:
 // a folded note under a stone starts it, a blue lantern marks the next stop, and the Notes phone app keeps what you have pieced together.
 // THE RELAY (about 5 to 8 minutes): note -> parts (a real nearby place) -> power (a real nearby place, 4 kinds) -> the Voice (a named person with a story,
 // a hesitation and a family) -> the site (a mast beside a real church, roof, garage, silo yard or a generated water tower) -> raise the aerial, connect power,
@@ -342,10 +342,10 @@
   }
   function actionFor(pl, me, foot) {
     const near = (o, r) => dist(o, me) < r, st = px(pl.site.ll), v = pl.voice;
-    if (pl.stage === 'note') return foot && near(px(pl.note.ll), 4.5) ? { label: '📄 Read the note', secs: 0, fn: () => readNote(pl) } : null;
-    if (pl.stage === 'parts') return foot && near(px(pl.parts.ll), 7) ? { label: '🔧 Take the radio parts', secs: 4, risk: 1, fn: () => gotParts(pl) } : null;
-    if (pl.stage === 'power') { if (!foot || !near(px(pl.power.ll), 7)) return null; const d = PD(pl.power.id); return { label: d.verb || '📦 Take the supplies', secs: 3, risk: 1, fn: () => gotPower(pl) } }
-    if (pl.stage === 'voice') return foot && near(px(pl.voice.ll), 9) && v.state === 'unmet' ? { label: '💬 Talk to ' + first(v.name), secs: 0, fn: () => talkVoice(pl) } : null;
+    if (pl.stage === 'note') return foot && near(px(pl.note.ll), 4.5) ? { label: '📄 Decode the note', secs: 0, fn: () => gcCipher(() => { if (pl.stage === 'note') readNote(pl) }) } : null;
+    if (pl.stage === 'parts') return foot && near(px(pl.parts.ll), 7) ? { label: '🔐 Pick the shelf lock', secs: 1, risk: 1, fn: () => gcLockPick(() => { if (pl.stage === 'parts') gotParts(pl) }) } : null;
+    if (pl.stage === 'power') { if (!foot || !near(px(pl.power.ll), 7)) return null; const d = PD(pl.power.id); return { label: '⚡ Open the breaker box', secs: 1, risk: 1, fn: () => gcBreaker(pl.power.label, () => { if (pl.stage === 'power') gotPower(pl) }) } }
+    if (pl.stage === 'voice') return foot && near(px(pl.voice.ll), 9) && v.state === 'unmet' ? { label: '💬 Talk to ' + first(v.name), secs: 0, fn: () => v.back ? talkVoice(pl) : gcTalk(v.name, () => { if (pl.stage === 'voice') talkVoice(pl) }) } : null;
     if (pl.stage !== 'site') return null;
     const atMast = near(st, CFG.reachMast), vNear = vp && dist(vp, me) < CFG.reachVoice || (!foot && atMast);
     if (L) return null;
@@ -360,15 +360,15 @@
     }
     if (!foot || !atMast) return null;
     if (!(vp && dist(vp, me) < CFG.reachVoice)) { if (stuckMsg < performance.now()) { stuckMsg = performance.now() + 6000; sy('🎙️ Wait for ' + first(v.name) + ' to catch up.') } return null }
-    if (pl.arm === 0) return { label: '📡 Raise the aerial', secs: 5, fn: () => { pl.arm = 1; setProp(pl); G().save(); sfx('lift'); sy('📡 The aerial goes up, section by section. Now the power.') } };
-    if (pl.arm === 1) return { label: '🔌 Connect the power', secs: 3, fn: () => {
-      pl.arm = 2; setProp(pl); sfx('click');
+    if (pl.arm === 0) return { label: '📡 Raise the aerial', secs: 1, fn: () => gcAerial(() => { if (pl.arm !== 0) return; pl.arm = 1; setProp(pl); G().save(); sfx('lift'); sy('📡 The aerial goes up, section by section. Now the power.') }) };
+    if (pl.arm === 1) return { label: '🔌 Plug in the cables', secs: 1, fn: () => gcCables(() => {
+      if (pl.arm !== 1) return; pl.arm = 2; setProp(pl); sfx('click');
       if (pl.power.id === 'tap' && Math.random() < CFG.tapBlip) { G().addHeat(CFG.tapHeat); sfx('buzz'); sy('⚡ The splice trips a breaker down the street and every dog barks.') }
       else sy(pl.power.id === 'gen' ? '⚡ The generator coughs awake. It is LOUD.' : pl.power.id === 'solar' ? '☀️ The panels drink the sun. Give them time.' : '🔋 The tuner lights up.');
-      G().save() } };
+      G().save() }) };
     if (pl.arm === 2) {
       if (pl.power.id === 'solar' && pl.charge < CFG.charge) return null;
-      return { label: '🎙️ Set up the microphone', secs: 2, fn: () => { pl.arm = 3; startCover(pl); G().save(); sfx('ding'); sy('🔴 Everything is ready. Wait for the cover: the lamp on the mast turns green when ' + pl.cover.name + ' starts. Place the decoy first.') } };
+      return { label: '🎙️ Set up the microphone', secs: 1, fn: () => gcTune(() => { if (pl.arm !== 2) return; pl.arm = 3; startCover(pl); G().save(); sfx('ding'); sy('🔴 Everything is ready. Wait for the cover: the lamp on the mast turns green when ' + pl.cover.name + ' starts. Place the decoy first.') }) };
     }
     return null;
   }

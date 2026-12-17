@@ -3,6 +3,42 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [319, ['⛓️ New Story goal: Break Them Out (first stage).']],
+    [318, ['👀 Your first task in a new story: work only while nobody is looking.']],
+    [317, ['📻 Finale night: send a false signal by tapping while the needle is in the green, three times.']],
+    [316, ['🐟 The Rescue: take the dark street to bring her home.', '👜 The Haven: pack two bags to exactly 10 kg.', '🕯️ The Haven: keep the curtains closed.']],
+    [315, ['🔨 The Haven: remember the list and borrow the right tools without a clatter.']],
+    [314, ['📖 The Press: toss each bundle onto the doormat while the window is dark.']],
+    [313, ['🗝️ The Rescue: walk Pastor Imani out only while the guard faces away. If he sees you, heat goes up and you go back a doorway.']],
+    [312, ['🛢️ The Press: pour the ink yourself. Stop at the line; too much spills and raises heat.']],
+    [311, ['📦 The Press: stack the paper boxes straight. A box that lands off slips and raises heat.']],
+    [310, ['🪵 The Haven: load the timber cart yourself and keep it level.', '🧹 The Haven: clear the straw without stepping on a loose board.']],
+    [309, ['🧭 Everyone now picks a Careful or Risky route, even with a Clear file.', '🔨 The Haven: fit the boards of the false wall yourself. A wrong board knocks and heat goes up.']],
+    [308, ['📻 The Rescue: time the noise box so it sounds while the guard is far away.']],
+    [307, ['📄 The Rescue: copy a real transfer order yourself. Sign a mistake and heat goes up.']],
+    [306, ['👀 The Rescue: watch the guard round yourself and find the unwatched door.']],
+    [305, ['🚩 Exodus: crossing the border now means answering the guard with your family’s story.']],
+    [304, ['📄 Exodus: stamp the travel papers yourself. A crooked stamp raises heat.']],
+    [303, ['🎒 Exodus: pack the listed supplies yourself, while the guard looks away.']],
+    [302, ['🚪 Exodus: the family only opens to the right knock. Learn it and knock it back.']],
+    [301, ['🖨️ The Press: running the press is now a rhythm challenge. Pull off beat too often and heat goes up.']],
+    [300, ['🔤 The Press: you now set the type yourself, letter by letter, backwards.']],
+    [299, ['💬 Light the Signal: listen to the Voice’s worries before asking for a yes. Push too hard and the door closes.']],
+    [298, ['📄 Light the Signal: the first note now has a coded line to crack with a letter wheel.']],
+    [297, ['🎙️ Light the Signal: the microphone now has to be tuned by hand. Take too long and heat goes up.']],
+    [296, ['📡 Light the Signal: raising the aerial is now a balancing act. Drop it and heat goes up.']],
+    [295, ['🔌 Light the Signal: powering the mast now means matching the cables. A wrong socket sparks and raises heat.']],
+    [294, ['🔐 Light the Signal: taking the radio parts now means picking the shelf lock. Jam it and heat goes up.']],
+    [293, ['⚡ Light the Signal: getting the power is now a breaker box puzzle. Trip it and heat goes up.']],
+    [292, ['📋 The briefing is the first thing you see after BEGIN.', '🎯 Choose your first task from three made for your character, and decide how to handle it (and your route) before the mission starts.']],
+    [291, ['Story is now the only mode: one BEGIN button, no Longplay or Explore.', 'Old Longplay belongings are kept in your save but no longer used.']],
+    [290, ['📝 Plans updated: the game is becoming Story only, and tasks will become real in-world minigames like the escape from solitary. The game vision was rewritten. Nothing changes in play yet.']],
+    [289, ['📝 Plan added: the game will become Story only (no Explore or Longplay), with the extra open-world features cut or folded into the story. Nothing changes in play yet.']],
+    [288, ['⚡ Your story now starts at once: no intro cards and no ID card first. The epic briefing opens the moment the game loads.',
+      '🏙️ You no longer pick the city. Every story drops you into a big, busy city.',
+      '🎯 A new goal and task panel stays on screen: the goal, "STEP 2 OF 5", what to do right now in plain words, an arrow, and the distance. Tap it to open your Notes.',
+      '📋 The briefing now lists every step of your goal and tells you your first task.',
+      '🏆 2 new achievement sets: Eyes on the Goal and Big City Lights.']],
     [287, ['🧎 Friends in multiplayer now see you crouch, and you see them.',
       '🏆 1 new achievement set: Keep Your Heads Down, for crouching beside a friend.']],
     [286, ['🧎 Crouching now really looks like crouching: your character bends the knees and leans in, in third person.',
@@ -251,6 +287,8 @@
     document.body.appendChild(ov); shownFor = k;
   }
   function check() {
+    // v292: nothing comes before the briefing or the first task; this waits and shows afterwards
+    if ((window.gcBriefing && gcBriefing.active()) || (window.gcOpening && gcOpening.pending())) { close(); return }
     const k = key();
     if (ov) { if (k !== shownFor) close(); return }
     const rec = document.getElementById('authRec');
