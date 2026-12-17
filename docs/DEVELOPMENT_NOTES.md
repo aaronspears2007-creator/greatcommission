@@ -574,3 +574,12 @@ Code: src/js/111-restaurants.js. Chains are matched on the OSM name (apostrophes
 - Gate: `gcOpening.ready()` is read by 122 (relay note) and 131 (goals). `gcOpening.pending()` makes the relay's `notes()` show the opening instead. Part 3 can replace the opening card by defining `window.gcBriefing.show(o, def, text)`; the red-dot marker already hides while `window.gcBriefing` exists, so part 3 must remove that flag again when the briefing closes or define it only while open.
 - Achievements (bundle-02): First Night (`openings_done`), Every Life Begins (`opening_kinds`), The Kind Way (`opening_kind`).
 - Tested with a stubbed vm harness only (no browser in the build box): create, move, lantern, hold action, both choices, gate. Still worth checking in a real phone: the person appears near a real hospital, the lantern and figure show, and the Notes direction is right.
+
+## v288 instant start, big cities, task panel
+- No city picker: `BIG` in `132-start-menu.js` (26 big cities). STORY/LONGPLAY goes straight into a random one; after the slot reload one BEGIN button shows.
+- `115` setMode no longer plays the four Left Behind cards; `121` deal() skips the ID card popup on a first deal (the card still shows for the in-place re-roll and a burned cover).
+- `133` create() opens the briefing at once; `placeIt()` picks the place now if 8+ map polygons are loaded, else `resolve()` does it each second (20 s cap). o.ll is null until then, so anything reading it must guard. `134` briefing has refresh(), THE PLAN, THE WORLD, YOUR FIRST TASK; START is disabled until the place exists.
+- `138-story-tracker.js`: read-only card (goal, STEP n OF m, now, arrow, distance). Tracker hides in briefing, jail, finale, modals and with Mission text / HIDE toggles. Tested headless with jsdom stubs, not on a real phone.
+
+## v292
+- Briefing is the first screen after BEGIN. Player picks 1 of 3 first tasks (EXTRA in 133), the outcome (A/B) and route there; START is locked until then. No popup at the place. What's New waits until the first task is done.

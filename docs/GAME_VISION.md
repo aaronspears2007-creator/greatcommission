@@ -3,29 +3,38 @@
 This file is the north star for the game. When choosing what to build next, or how to build it, come back here.
 It is written from the creator's own words. Add to it when the vision grows; do not water it down.
 
+## v290 DIRECTION: one game, Story only, and every task a real minigame
+
+*Owner direction, v289 and v290. This section wins over anything below that says otherwise.*
+
+- **Story is the whole game.** Explore mode and Longplay mode are gone (v289). The game is one hopeful, intense End Times story of 15 to 30 minutes with one goal, then a new person and a new story. Everything that does not help that story is cut or folded into a goal: shops and banks, jobs and paychecks, houses and businesses, hobbies, gyms, restaurants, holidays, planes and jet skis (the full list and what stays is in `FUTURE_PLANS.md`, "STORY ONLY").
+- **Tasks are things you play, not popups.** The owner loved the escape from solitary confinement: a place you walk through, guards that move, short different puzzles that unlock each other, a cost for getting caught and a way to try again. It was intense, fun and engaging. That is the model for every task: **a place, a threat, a hands-on challenge and a cost for failing**, played in the world (see `FUTURE_PLANS.md`, "REAL MINIGAMES, NOT POPUPS"). A button you hold until a bar fills, or a text box with two choices, is only acceptable for story beats and the one big choice.
+- **Start fast.** You are dropped into a big city chosen for you (v288), the epic briefing opens at once, and a task panel always tells you the goal, the step, what to do now and which way to go.
+- Still true: fun first, never preachy, the game never rewards real wrongdoing, prayer is always the player's choice, nothing gory, the regime stays fictional.
+
 ## The Story: End Times
 
 *Added in v254 and redesigned in v261. This is the storyline for the game. Some early systems were built in v255 to v260 (heat, the Mark, checkpoints, safe houses, loyalty centers, caches, a Story Path, operations and co-op crews); the v261 redesign below decides which of them stay. Every future update should be checked against it.*
 
-The game is now called **Great Commission: End Times**. Everything below the story (the real world, missions, friends, fun first) still stands. The story gives all of it a reason to exist.
+The game is now called **Great Commission: End Times**. Since v289 the story is the whole game: the real maps, friends and fun first all serve it.
 
 ### The new shape of Story mode (v261 redesign, owner direction)
 
-*After playing v260, the owner asked for a different feel. Where this section conflicts with the v255 to v260 systems or with older lines below, this section wins. Nothing in it is built yet, and nothing should be coded until the owner says go.*
+*After playing v260, the owner asked for a different feel. Where this section conflicts with the v255 to v260 systems or with older lines below, this section wins. Most of it was built from v263 on (see `FUTURE_PLANS.md` for what is left).*
 
 #### One goal, one story, 15 to 30 minutes
 
 - A story is a short, replayable run of **15 to 30 minutes**, not an endless campaign. Think of it as a longer minigame: a player or a crew works toward **one goal** through a handful of tasks, reaches an ending and an epilogue, and can then start a new story.
 - There are several possible goals, but **each story has exactly one** (chosen or randomized at the start).
 - **Everything is randomized** so each story feels different: the person you are, the city, the goal's tasks, the places, the twists. But **tasks must never feel out of place**: every task is a real step toward the goal, and the real map decides which tasks are possible where you are.
-- Story mode comes first. A **Longplay mode** (open-ended, same engine, long-term network building) may come later. Explore mode stays the game as it always was.
+- Story is the only mode (v289). There is no Explore mode and no Longplay mode.
 
 #### You are dealt a person
 
 - At the start you are assigned a person: a **job**, a **belief background** (atheist, lapsed, another faith, pastor's kid, hostile to faith), a **background story**, **money** (a lot or very little), one **strength** and one **weakness**.
 - Strengths and weaknesses must have **visible effects in play**, never hidden percentages. Examples: a trucker carries heavy loads and has hidden compartments but has a known plate; a nurse can treat the wounded and get into hospitals but is on a registry; an ex-cop reads patrols and checkpoints but is recognized by old colleagues; a rich person can buy forged papers but is watched and pressured to take the Mark early; a broke person is unseen but cannot buy anything.
 - The job is also a **cover story**: a believable reason to be in certain places. The belief background shapes the story scenes (a former atheist and a pastor's kid come to the underground differently, and not everyone has a "coming to faith" scene). Praying is always the player's choice. The weakness carries a story hook, such as a sibling loyal to the Accord.
-- You **pick a city or are given one at random**. Each city has a personality: tightly controlled, a strong underground, a port built for smuggling, and so on.
+- You are **dropped into a big city, chosen for you** (v288; you do not pick it). Each city has a personality: tightly controlled, a strong underground, a port built for smuggling, and so on.
 
 #### Missions are things you do in the world
 
@@ -217,18 +226,15 @@ Nonviolent always. Scary but never gory. Hope is what players remember. Prayer i
 - The game uses real maps and places, but the regime is a fictional global power.
 - This is the game's story, based on one reading of Revelation. Players don't need to share that view to enjoy it.
 
-### Modes (planned, not built)
+### One mode: Story (v289)
 
-- **Story mode:** a 15 to 30 minute End Times story with one goal (see "The new shape of Story mode"). Built in early form in v255 to v260.
-- **Explore mode:** free roam with no regime pressure, for players who just want to drive, fly and explore. Everything built before v254 works this way today.
-- Players choose a mode on the title screen.
-- **Longplay mode:** an open-ended mode that may come later, reusing the same engine.
+- **Story mode** is the only mode: a 15 to 30 minute End Times story with one goal (see "The new shape of Story mode"). Explore and Longplay were removed by the owner's decision, and the game is being rebuilt around Story (see "v290 DIRECTION" above).
 
 ### How the story changes older lines in this document
 
 - Police, roadblocks, chases and jail (see "How this connects to what is already built") become the regime's enforcers in Story mode.
 - "Restricted countries" are no longer only far-away places; in Story mode the whole world is restricted, at different heat levels.
-- Real weather stays real in Explore mode. In Story mode the big disasters are story-driven judgments.
+- The big disasters are story-driven judgments.
 - "Never rewards crime" still holds. What changes is that believing, meeting and sharing the faith are not crimes in the game's eyes, even though the regime calls them that.
 
 ## Why the game is being made
@@ -239,6 +245,7 @@ To make a Christian game that is actually fun. Not a lesson with a game painted 
 
 - **Fun first.** If a feature is not fun to play, it does not belong, however good the idea sounds.
 - **Everything is interactive.** The world should respond to you. Doors open, people answer, buildings can be entered, things can go right or wrong. Avoid scenery that just sits there.
+- **Tasks are minigames in the world.** Like the escape from solitary: a place, a threat, a hands-on challenge and a cost for failing (v290).
 - **Every time you play feels like a new adventure.** Different missions, different events, different places, different people. No two sessions should feel the same.
 - **Especially fun with friends.** The game is at its best when you play together: joining each other's missions, meeting in the world, helping each other out.
 - **It feels like the real world.** Real maps, real places, real weather, real time of day, real buildings with real doors. The world should feel like somewhere that exists, not a level.
@@ -264,12 +271,14 @@ Quiet, everyday ministry matters too (visiting the sick, praying with people, he
 4. Is it better with friends? Can friends take part in it together?
 5. Does it feel like the real world?
 6. Does it add to the missionary work, or at least not get in its way? Can it add tension, risk or a surprise?
+7. Does it help a 15 to 30 minute Story? If not, it does not belong (v289).
+8. If it is a task, is it a real minigame in the world (place, threat, hands-on challenge, cost for failing) and not just a popup or a hold button? (v290)
 
 ## How this connects to what is already built
 
 - Real-world map and buildings, weather and time: the "feels like the real world" part. (In Story mode the big disasters become story judgments, see "The Story: End Times".)
-- Missions, church planting, wonders, restricted countries, police and jail ministry, airlifts: the missionary work. (In Story mode the police, chases and checkpoints are the regime's enforcers.) See `FUTURE_PLANS.md` (sections "Mission and ministry" and "Restricted countries, police and jail ministry") for what is still to come.
-- Real doors and walk-in buildings (v118), jobs, shops, health, hospitals and clinics (v119): the interactive, lived-in world.
+- Missions, church planting, wonders, restricted countries, police and jail ministry, airlifts: the missionary work. (In Story mode the police, chases and checkpoints are the regime's enforcers.) See `FUTURE_PLANS.md` ("STORY ONLY" and "Restricted countries, police and jail ministry") for what is still to come.
+- Real doors and walk-in buildings (v118): the places where task minigames happen. Jobs, shops and the rest of the open-world life-sim are planned to be cut (see "STORY ONLY").
 - Multiplayer: playing with friends.
 
 ## Spirit of the game (v136)
