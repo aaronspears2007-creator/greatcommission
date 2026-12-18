@@ -1,22 +1,17 @@
-# Development notes for Great Commission: Open World
+# Development notes for Great Commission: End Times
 
 Read this before making any update.
 
-## IF YOU ARE AN AI AGENT AND WERE JUST HANDED THIS PROJECT (read first)
+## "What's new" popup (built in v199: `src/js/94-whats-new.js`)
 
-If you were given this project with no other instructions, or just "vibe code it", do this:
+- It is an info popup that shows the first time each account opens the game after a new update, and lists what is new in that update.
+- It must show **only once per profile** for each update: remember the last version that profile has seen (for example `gc_whatsnew_<account|guest>`, cloud-synced for logged-in accounts so it does not show again on another device). Mark it seen when it is closed.
+- Show it after the profile is known (after login or "Play as guest"), so one player on a shared device does not use up another player's popup.
+- **Every update must add its own short, plain-language "what's new" list** with the new `gcVersion`.
 
-1. **Don't ask what to do. Start coding the next update right away.** Open `FUTURE_PLANS.md`, take the "Fix first" items first, then the next smallest unfinished items, and start building. Pick the next one yourself and say which one you picked.
-2. Read `GAME_VISION.md` and the sections below before you code. Keep the game fun, interactive and true to its Christian vision, and never preachy or educational.
-3. **Report and send files at every 25% of completion** (25%, 50%, 75% and 100% of the update you are working on). At each checkpoint send:
-   - The current, complete game files: the updated zip (`great-commission-update-vNN.zip`, with `index.html`, these notes and `FUTURE_PLANS.md` inside) and the matching `index.html`, so no work is lost if you run out of credits or time.
-   - A short plain-language list of what was added, changed or fixed so far.
-   - Any setup instructions the owner has to follow (for example Supabase SQL or Netlify changes). If there are none, say "No setup needed".
-   - What you are building next, and what is still left.
-4. Every checkpoint must leave the game working: run `node --check` on every script block before you zip.
-5. Add new achievements with every new feature (see the Achievements section).
-6. When something is finished, move it to Done in `FUTURE_PLANS.md`, add what you learned to these notes, and add new ideas to `FUTURE_PLANS.md`.
-7. Name each zip with the next version number. Never break existing features.
+## Agents: start with `/AGENTS.md`
+
+The agent protocol (what to build, checkpoints, zips) now lives in `/AGENTS.md`. **This file is reference only: do not read it top to bottom (it is 148 KB). Grep it for the feature or version you are touching.** Where these notes say "script block" or "the JOBS block", that is now a file in `src/js/` (see `/CODEMAP.md`).
 
 ## Game spirit: good Christian principles, still fun (requested v136)
 
@@ -63,7 +58,7 @@ If you were given this project with no other instructions, or just "vibe code it
   - Do the zip step before the long, slow checks, not after them.
   - Keep each request small and focused where possible: one feature at a time finishes sooner and gets tested before the next.
 
-- Keep the game in the single `index.html`. Check the script with `node --check` after extracting it.
+- Code lives in `src/js/*.js` (classic scripts loaded in order by `index.html`, shared global scope). Check with `npm run check`.
 - Read `GAME_VISION.md` first: it says why the game exists and how it should feel (fun, interactive, always a new adventure, best with friends, epic and tense missionary work, like the real world). Check new features against it.
 - When a feature from `FUTURE_PLANS.md` is finished, move it to the Done section there.
 - Name each delivered zip with the next version number (`great-commission-update-vNN.zip`) and include this notes file.
@@ -464,3 +459,129 @@ All in the smuggling block (the one that starts with "v96: SMUGGLING BIBLES"). T
 - index.html: two script blocks before the HEALTH (v119) block. Part 1 = opt-in panel, rules, microphone, mute, per-player mute, LIVE pill. Part 2 = WebRTC links and Web Audio panner (distanceModel linear, refDistance 3, maxDistance = hearing range).
 - Player updates carry `voice` (0/1) and `vr` (hearing range in meters). WSChannel carries `rtc` messages (with `to`).
 - server.mjs: `/ice` endpoint, `voice` flag normalised, `rtc` relay gated by both players' voice flag and 250 m distance, payload checks, rate limit. Tuning: RANGES / LINK_EXTRA / REF_M in the panel script.
+
+## v157 card payments and monthly ledger
+- index.html: `window.gcAtm.pay(n)` (bank block) takes a card payment from savings; `payCart(card)` in the shop block uses it, and `cardBtn()` draws the button. Stat `card_payments` (achievement Tap to Pay).
+- Budget: `budgetHTML()` shows jobs + bank interest (`bank_interest`) + house sales (`house_sale_inc`, new stat added in `sell()`). The ledger script (before the HEALTH block) wraps `window._ach`, adds income and spending per calendar month into `gc_ledger_<id>` = {m, c:{i,s}, p:{m,i,s}} (cloud synced through CPRE), and exposes `gcLedgerHTML()`. A finished month with income > spending adds stat `months_black` (achievement In the Black).
+
+
+## v166 GPS and map loading when Overpass is overloaded
+- Symptom: GPS finds nothing; console full of 502 from /.netlify/functions/overpass, 429 from overpass-api.de, 400 from overpass.private.coffee.
+- Cause: every mirror was rate-limiting or failing, and the game kept hitting the same ones (proxy first on every tile, 3 parallel GPS workers).
+- Fix: `directFetch(q,ms)` in 04 now has 5 browser mirrors and pauses a failing one (429: 45 s, 400: 10 min, 5xx/timeout: 20-25 s). The proxy is skipped for 60 s after it reports every mirror failed (04 and 54). GPS uses 2 workers and, if the closest tiles all fail, falls back to Nominatim (type/name search in a box).
+- Not changed: the "computeBoundingSphere radius is NaN" warning (some chunk mesh has a NaN vertex); not yet traced.
+
+## v167 Clothing and looks
+- `70-clothing.js`: ITEMS table (slot, price, color, shape). Meshes are added to P and the vehicle rider (syncRider is wrapped); `dress(g)` removes old pieces first. Saved as gc_wear_<id> (also gc_coat_ added to the cloud list). Hooks added in 35: gcHasCoat, gcShopOpenNear. Menu: acts.wardrobe in 14, button in index.html.
+- Not done: remote players do not see your clothes (needs a field in the multiplayer presence/update packet).
+
+## v168 Bicycle, electric scooter, energy rules
+- New vehicle types `bike` and `scoot` in 10-vehicles (VS, mkVeh branches, SEAT/MSEAT, lean) with menu buttons (data-m bike/scoot, `veh` in 14). Logic lives in `71-bike-scooter.js` by wrapping `window.gcFuelUse` (28 calls it each frame and uses the returned throttle). Bike: energy via gcEnergyGet/gcEnergyAdd (27). Scooter: v.batt, saved gc_scoot_<id> (in the cloud list). 27 no longer applies the driving x1.3 tiredness.
+- Not done: other players' clients draw the new types via MSEAT but the server/vehicle sync was not tested with them; Garage tabs do not list them.
+
+## v185/v186 notes
+- NPC `mk()` boxes were wound inward (cars and people looked see-through); fixed by reversing triangle order. Any new box builder must wind outward (check dot(normal, outward) > 0).
+- Traffic dodge: `dodgePlan()` in 15-npcs-police.js sets `n.dgO/n.dgT`; `place()` shifts the lane by `n.dg` toward the road centre. Needs half-width >= 3.2 and a clear lane, else the car stops.
+- `window.gcHits` counts your own crashes (used by the clean_trips achievement in 82-fender-bender.js).
+- v187 units: `src/js/00-units.js` (loads first) owns imperial/metric (default imperial, saved as gc_units). Physics stay in metres; always show distances with gcDist(m,step), speeds with gcSpd(mps), heights with gcAlt(m), km values with gcFar(km). Never hardcode "km" or "m" in new text. Toggle: phone menu > Settings > Units.
+
+
+## v196 / v197: police chase update (from the owner's request)
+- v196 `src/js/90-police-chase-plus.js`: chasers rubber-band (`CAP` by wanted level 1..5: 34/44/56/66/76 m/s) by raising `n.sp` after the NPC loop runs; heat adds a star every 40 s (max 4) with an evading fine; PIT: a chaser behind you for 1.2 s takes over (`n.hold`), swings to your rear quarter, then `doPit()` spins you (`spin`) or rolls the car through `window.gcRollCar` (added in 81-drifting). The cop gets `n.pitT` so `hitCar()` in the NPC block ignores contact during a PIT. Fines: `FINES` in the NPC block are getters times `gcFineMul()` = 1 + 0.3 x record score (ticket +1, arrest +2, -1 per 3 real days), saved `gc_record_<id>`. `window.gcNPC` now also exports `arrest, crime, me, toRoad`.
+- v196 other: sports car x2.3 top / x2.1 accel, sport bike x1.9 (dealership table in 73-dealership); the automatic transmission and its Auto button are removed (72-gears), manual shifting only.
+- v197 `src/js/91-police-roadblocks-air.js`: spike strips (heat 2+), roadblocks (heat 3+) and the helicopter (heat 3+ or a level 3 search). Props are placed on a road segment ahead of your heading using the same road index as traffic (`chunk.RS`, 16 m cells, segment `[x0,z0,x1,z1,halfWidth,dx,dz,len,class]`). Strip hit = crossing test between frames; blown tires cap speed at `CFG.blowCap` until E / the button swaps them. The roadblock crash calls `gcNPC.crime('hitcar',true)`; stopping within about 15 m for 1.6 s calls `gcNPC.arrest()`. Helicopter: orbit/chase, searchlight cone + ground disc, chop sound (WebAudio, respects gc_sound off), keeps `POL.loseT` at 0 while it sees you, re-spots you during a search.
+- v197 `src/js/92-bail-debit-card.js`: `gcBailPay(fee, msLeft, done)` popup (cash or debit card = `gcAtm.pay`), `gcBailFee(ms)` = $50 per minute left x fine multiplier; the jail door in 30-jail calls it.
+- Testing: no browser here, so the logic was exercised in Node with a stub world (real three.js, fake road + cars). Please play-test chases, spike strips, roadblocks and the helicopter in a real browser.
+
+
+## v201: sports car speed, police sports cars, free look + rearview mirror, solid objects
+
+- Sports car is back to a pre-v196 style speed: dealership table in `73-dealership` (bundle-12) now `1.3` top / `1.25` accel (v196 had 2.3 / 2.1). The exact old numbers were not written down, so these are an estimate; change the two numbers to tune. The sport bike is still x1.9.
+- Police sports cars: the COPS entry for the sports geometry (bundle-12, v172 NPC variety) now has patrol speed x1.8 and sets `n.sportCop=1`. In a chase `chaseStep` (bundle-04) top speed is x1.7 and `boost()` in `90-police-chase-plus.js` multiplies the rubber-band speed and cap by `SPORTCOP` (1.7). Tune `SPORTCOP`.
+- `96-drive-look-mirror.js`: wraps `window.chaseCam`. Dragging while driving (or as a passenger) adds a look offset (`lookYaw`, `lookPitch`) on top of the chase camera; it eases back after 1.1 s idle. Z (or holding the mirror) looks straight back. The game's own drag still changes `yaw`, so the handler undoes that. The rearview mirror renders the scene from the vehicle looking backward into a `WebGLRenderTarget` every other frame (own vehicle and player hidden for that pass) and draws it, flipped, into a scissor viewport over the `#gcMirror` frame after the main `R.render` (wrapped). `body.gc-mirror` moves the achievement bar and toast below it. Not shown for planes, indoors or when HIDE is on.
+- `97-solid-objects.js`: `bundle-01` calls `solid(x,z,r)` / `solidSeg(a,b,r)` while building a chunk (trees except shrubs and reeds, rocks, cacti, street lamps, stop signs, other signs, traffic signal poles, mapped fences/walls and pitch/prison fences). They live in their own spatial hash (not the building grid, so NPC population and "inside a building" are untouched) and are purged when their chunk unloads. `hit()` is wrapped (walking and NPCs); `driveStep` is wrapped to push vehicles out, cut speed and damage them on hard hits. Buildings were already solid. Not covered yet: benches, hydrants, bus stops and other small props.
+- Stats/achievements: `look_arounds`, `look_backs`, `solid_hits`.
+
+
+## v202: gyms and strength
+
+- `98-gym-strength.js`: a GO TO THE GYM button (in `#actStack`) shows within 9 m of any poly with `bk==='gym'` (OSM fitness or sports centres). $5 day pass = 2 real hours. Four workouts, each a set of timing-game reps that costs energy (`gcEnergyAdd`). Strength is saved as `gc_strength_<id>` = `{l,x,sets,pass}` (prefix added to `CPRE`, so it syncs). `window.gcStrength()` returns the level. Each level makes the energy drain 1% lower by wrapping `window.gcHealthEn` in an accessor (the health code still sets it normally). Stats: `workouts`, `gym_visits`, `strength_lv`, `perfect_reps`.
+- Not done yet: treadmill (speed), home treadmill and home weights, arm wrestling, other uses of strength. See FUTURE_PLANS.md.
+
+
+## v223 Tires
+Garage > Tires (car, motorcycle, bicycle, scooter; one setup per vehicle type like the other Garage upgrades). Code: `src/js/109-tires.js`; small hooks in `103-off-road.js` (gcOffRoad reads `gcTireMods(type)`) and in the Garage (`bundle-04.js`: Tires box, `data-g="tire"` click, `GARAGE.spend/funds/rerender` exported). Off-road tires tier n: off-road speed x(1+.10n), grip x(1+.15n), road top speed -2n%. Slick tier n: road top speed, pickup and braking +3n%, off-road speed x(1-.10n), grip x(1-.12n). Tier 2 needs vehicle Lv 3, tier 3 Lv 6; price base (car 500, moto 350, bike 120, scooter 150) x 1 / 2.5 / 5. Saved as `gc_tires_<account|guest>`. Wheels change look (slick = wide and black, off-road = taller and brown). Achievements: tire_buys, tire_tier, tire_off_m, tire_slick_m, tire_swaps. Not synced in multiplayer yet.
+
+
+## v224 Same look for everyone (multiplayer)
+Before: only the paint colour (`pc`) of a vehicle was sent, so other players saw a default sedan/shape with no trim, stripe, extras, glow or tires. Now `mpSendUpdate` (bundle-02.js) adds `lk=[model, trim, light, stripe colour, flags(1 stripe, 2 extra, 4 glow, already level-gated), tire tag]` to the driven vehicle (`veh.lk`) and to each parked vehicle (6th array item). Receiving side: `mkRemoteVeh(t,pc,lk)` (bundle-03.js) calls `gcApplyModel` (bundle-12.js, dealership shapes), `GARAGE.lookRemote` (bundle-04.js, same painter as `look`) and `gcTireLook` (109-tires.js). A model change rebuilds the remote vehicle; anything else repaints in place. Passenger and driver seats are scaled by the vehicle's model scale like your own seat. Old clients without `lk` still work (paint only).
+
+
+## v225 Tires and weather, flats by tire
+`gcTireMods` (109-tires.js) now reads `wxCur` (wet = rain*1.2 + storm*.5, snow = snow*1.2, each capped at 1): slick on-road grip = 1 + .03n - .20*wet - .30*snow (floor .45), off-road tires on-road grip + .04n * (wet+snow). Slick warning message at most every 90 s. `gcTireFlatMul(type)`: off-road 1 - .15n, slick 1 + .10n, stock 1; used by the breakdown roll in `38-flat-tire-overheating.js` (inside bundle-07.js) to scale the flat-tire share (base 50% of breakdowns). Spike strips are not affected. Stat tire_wet_m, achievement Foul Weather Driver.
+
+## v233 Restaurants
+Code: src/js/111-restaurants.js. Chains are matched on the OSM name (apostrophes stripped) in CH; unknown names get a generic look from a name hash. Interiors are drawn at (-30000,-43000) like the grocery rooms (HIN with store:1, rest:1). Takeaway food = pack items rk_<kind>. Test hook: window.gcRestaurants (enter, ctx, perform, seats, state).
+
+## v244 Parking lots (112-parking.js)
+- buildChunk collects `amenity=parking` outlines (not multi-storey/underground) and calls `gcParking.build` before roads. Layout is a pure function of the outline, so every player sees the same lot.
+- Use `gcHitNoSolids` (buildings only) for placement. Lot ground counts as paved in 103-off-road. Paint sits .012 to .07 m above the surface.
+- Headless testing without live map servers: intercept `/.netlify/functions/overpass` with Playwright and return hand-made elements for the bbox in the query.
+
+## One human body for everybody (v245, `src/js/00b-human-body.js`, window.gcBody)
+- Owner request: all people look the same except clothes and colours, and more realistic. There is exactly ONE body shape now; never add a second person model.
+- `man(color, {pants, skin, hair, shoe, cap})` (bundle-02) returns the animated figure (`.aL .aR .lL .lR`, `.mat .skinMat .pantsMat .hairMat .shoeMat`, leg `children[1]` = shoe: the wardrobe code (70-clothing.js, inside bundle-12) relies on that). `standMan(g, x, z, color, opt, yaw)` puts one on the ground inside a building (cashiers, tellers, managers, guards use it).
+- Crowd and vehicle people are merged vertex-coloured meshes from `gcBody.staticGeo({skin, shirt, pants, hair, shoe, cap}, scale, {sit, at})` (colours are [r,g,b] 0..1): pedestrians (bundle-04 `pg`), officers on foot (93), roadblock officers (91), bike and jet ski riders seated (`withRider` in 74-npc-variety, bundle-12). Low-poly version (about 1500 triangles) is used for these.
+- Head centre is y 2.05, torso y .96-1.83, arm pivots (+-.38, 1.75), leg pivots (+-.15, .8): wardrobe items (hats, glasses, tie, coats) are placed against these numbers. If you change the body, re-check `build()` in the wardrobe code (bundle-12).
+- Figure geometry is cached and shared, only the materials are per person, so `killMan` disposes materials, not geometry.
+- v246 looks: a figure's look is `{sex:'m'|'f', hair, top, bot}` (lists in `gcBody.LISTS`, first entry = default). `gcBody.make(c,{look})` builds it, `gcBody.restyle(group, look, {ride})` swaps the body meshes in place and keeps the materials (so colours, wardrobe items and `children[1]` = shoe stay valid), `gcBody.staticGeo(c, scale, {look, sit})` does the same for crowds. Girls use arm pivots at +-.35 (boys .38), so always read pivots from `gcBody.pivOf(look)`, never from constants. Dresses and skirts are skipped when `sit`/`ride` is set (bikes, jet skis). The look is saved inside the existing `colors` object as `sex`, `hs`, `tp`, `bt` (profiles, Supabase `profiles.colors`, multiplayer presence), and `window.gcLook` (src/js/113-character-style.js) is the only door other files use: `pack()`, `set(colors, keepIfMissing)`, `remote(group, colors)`. The Character screen preview is a second small WebGL renderer that exists only while the panel is open, with a fresh canvas each time (a context lost with forceContextLoss cannot be reused).
+- v247 arms: shoulder pivots moved to x=.385 (boy) / .345 (girl), y=1.68 (were .38/.35 at 1.75) and the torso profiles `PM`/`PF` in `00b-human-body.js` widened at y 1.6-1.73 so the shoulder joint is inside the chest and arms hang touching the body. All arm parts are relative to the pivot, so held items, sitting and walking are unchanged. Offline check: dump `gcBody.defs` with node + three@0.128 and plot with matplotlib.
+- v248 body: torso depth `DZ`=.78 and hip depth `HZ`=.8 (chest wider than deep), `rz(y)` gives how far the shirt sticks out in front so buttons, strings, buckle and bow sit on the surface. New parts: trapezius, bust (girls) or chest (boys), jaw, seat, elbows (forearm bent .2 rad via the 10th `add()` argument `bd`), palm and 4 fingers (not in crowd/lo geometry), knees, calf muscles, ankle collars.
+- v249 hair: each style in `defs()` = scalp shell + old masses (these stay in crowd/lo figures) + `if (!lo)` detail made with helpers `lock` (tapered strand), `chain` (curved strand), `fringe(kind,len,n)` (bangs: side/part/straight), `burns` (sideburns), `nape`, `spike`, `hpt(a,e,k)` (point on the head). Seeded `rnd` keeps each style identical every time. Offline check: dump `gcBody.defs` per hair with node + three@0.128 and plot with matplotlib.
+- v250: Garage Handling upgrade removed. In `bundle-04.js` the Garage list skips `UPN[2]` and `eff()` no longer scales turn/brake by `g.up[2]`. The slot stays in the save array (`up` has 4 entries) so old saves load unchanged.
+- v251 body: went back to a simple body. Removed bust/chest bumps, trapezius, seat, chin, knees, calf muscles, ankle collar, elbow bend and fingers. Kept: arms joined to torso (v247), torso depth DZ/HZ, new hair (v249). `add()` still accepts the optional bend argument but nothing uses it.
+- v253 intersections: in `bundle-01.js`, `roadPlan()` turns every road segment of a chunk into an asphalt rectangle; `buildRoads` trims curb and sidewalk polygons against them (`paved()`), rounds the outside of bends from the node map, and skips centre-line dashes at cross streets as wide or wider. Roads only trim roads on the same bridge level.
+
+## v266 Voice loudness (Story build step 5)
+- `124-voice-loudness.js` wraps `gcVoiceStart/Stop` to read a loudness number from the same mic stream (second AnalyserNode, not connected to speakers). Only the number is used, locally. Never record, send or transcribe audio.
+- Tiers and radii are in `CFG`. `gcLoud.radius()` is read by `123-world-danger.js`; a heard voice or engine fills suspicion like a sight cone, even through walls. Mic AGC is on, so very quiet rooms may read louder; tune `CFG.talk`.
+- Players with no mic or a muted mic are never heard (engines still are). Test: `gcLoud.fake(0.12)` then `gcLoud.fake(null)`.
+- New achievement sets: whisper_passes, voice_heard, engine_hushed. Christian spirit: courage and quiet trust; no punishment beyond suspicion.
+
+## v267 Relay crew (Story build step 4, first slice)
+- `125-relay-crew.js`. Host = relay owner; guests get no relay of their own while in a crew (`gcSignalCrew.guest()` blocks new notes in 122). Messages use the existing server `op` relay with title "SG" (so `120-coop-operations.js` ignores them) and only whitelisted fields, so server.mjs needs no change. Host sends a small state message every 2.5 s (mast, cover, van, decoy); guests read crew positions from `remotePlayers`.
+- Role numbers are in `CFG` at the top (engineer half time within 14 m, runner half within 20 m, lookout 0.7x suspicion within 60 m, keeper -6 s, decoy hold 20 s). Crew is session-only, one of each role, up to 5.
+- Tested with stubbed host and guest (join, role taken, hold multiplier, payout). Not yet tested with two real browsers: first thing to check next time.
+- New achievement sets: crew_relays, crew_roles_sg, crew_signals. Christian spirit: working together and trusting each other; no punishment for leaving.
+
+## v268 The finale (Story build step 7)
+- `126-the-finale.js` starts by itself when `R.done.length >= gcRelay.CFG.goal` and nothing else is going on (30 s quiet, 6 s idle). A paper note offers 3 of 5 passages; effects are in `PASSAGES` and spelled in the note. Night length, van speed, delays and pay are in `CFG`.
+- The running night is not saved. Results are saved in `rly.ends` and `rly.stories`; `R.done` is cleared at the end, so 122 starts a new relay note after its cool-down. 'Start a new story' calls `gcPerson.deal(true)`.
+- Rule that keeps every ending hopeful: the relay nearest you at the end always holds, so the worst result is Last Light. Co-op crew members do not take masts yet.
+- Tested with a stubbed world (trigger, passage choice, vans, dark relay, Last Light, payout, reset). Not yet tested in a real browser or with real roads.
+- New achievement sets: stories_done, ending_full, ending_flick, ending_last, relays_held, passages_aired, false_signals, endings_seen. Christian spirit: courage, neighbours standing together, scripture as comfort, never a lecture.
+
+## Story mode after v269
+- New story tasks use `gcShared.addAct()` (one shared hold button), not another floating button.
+- One goal per story: `gcStory.get().goal`; 122 only spawns its note when the goal is `signal`.
+- The jail cell is far off the map (x=-30000). World cleanup that checks distance must skip while jailed.
+- Named people: add with `gcStory.join(n, how, who)`; do not set `s.net` directly.
+- Headless tests: close the mode picker and the What's new card before clicking a city.
+
+
+## v271 Story opening, part 2 (50% of FUTURE_PLANS item 10)
+- Code: `src/js/133-story-opening.js` (`OPEN` table, `findPlace`, `create`, `result`, `choose`, `ready`, `pending`, `notes`). State: `gc_story_<id>` `.opening = { seen, flag, pid, id, stage 'go'|'done', ll, name, real, choice, kinds[], doneAt }`. `pid` is `person.dealt`, so each newly dealt person gets a fresh opening; a story already under way when the update arrives (relay plan, lit relays or goal plan, and `pid` never set) is marked done and skipped once.
+- Gate: `gcOpening.ready()` is read by 122 (relay note) and 131 (goals). `gcOpening.pending()` makes the relay's `notes()` show the opening instead. Part 3 can replace the opening card by defining `window.gcBriefing.show(o, def, text)`; the red-dot marker already hides while `window.gcBriefing` exists, so part 3 must remove that flag again when the briefing closes or define it only while open.
+- Achievements (bundle-02): First Night (`openings_done`), Every Life Begins (`opening_kinds`), The Kind Way (`opening_kind`).
+- Tested with a stubbed vm harness only (no browser in the build box): create, move, lantern, hold action, both choices, gate. Still worth checking in a real phone: the person appears near a real hospital, the lantern and figure show, and the Notes direction is right.
+
+## v288 instant start, big cities, task panel
+- No city picker: `BIG` in `132-start-menu.js` (26 big cities). STORY/LONGPLAY goes straight into a random one; after the slot reload one BEGIN button shows.
+- `115` setMode no longer plays the four Left Behind cards; `121` deal() skips the ID card popup on a first deal (the card still shows for the in-place re-roll and a burned cover).
+- `133` create() opens the briefing at once; `placeIt()` picks the place now if 8+ map polygons are loaded, else `resolve()` does it each second (20 s cap). o.ll is null until then, so anything reading it must guard. `134` briefing has refresh(), THE PLAN, THE WORLD, YOUR FIRST TASK; START is disabled until the place exists.
+- `138-story-tracker.js`: read-only card (goal, STEP n OF m, now, arrow, distance). Tracker hides in briefing, jail, finale, modals and with Mission text / HIDE toggles. Tested headless with jsdom stubs, not on a real phone.
+
+## v292
+- Briefing is the first screen after BEGIN. Player picks 1 of 3 first tasks (EXTRA in 133), the outcome (A/B) and route there; START is locked until then. No popup at the place. What's New waits until the first task is done.
+
+- v325 lesson: never set `position` on `#menuBtn` (or any fixed HUD button) from a feature's CSS. v270's `#menuBtn{position:relative}` (for the red dot) pushed the phone button off screen. A fixed element already anchors absolute children.
