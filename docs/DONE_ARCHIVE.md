@@ -261,3 +261,5 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 - v287: friends see your crouch (cr flag in player_update; 135 poses remote figures at render); achievement Keep Your Heads Down.
 
 - [x] **v320 Break Them Out, the jail you walk into**: `165-jail-break-in.js`; three ways in (desk questions, breaker box, window), patrolling guards with cones, cell lock, three believers follow, back door exit. Achievements: Inside Job, Tired Officer, Lights Out, Through the Window.
+
+- [x] **v326 Break Them Out: airstrip chase**: `167-airstrip-chase.js`; van, searchlight sweeps, crates to hide behind, believers lost on a catch, reach the plane.

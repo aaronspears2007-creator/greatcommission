@@ -10,8 +10,8 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 3 | 01-hud-toggles.js | 5 | v75: one-tap HIDE / SHOW for all the top-of-screen details (info panel, wallet, needs, mission text, minimap, achievement bar) under the MENU button.  | GC_HV, gcHVGet, gcHVApply, gcHV, gcHideAllApply, gcHideAll, reset, confirmBox, stop |
 | 4 | 00b-human-body.js | 37 | v245 REALISTIC PEOPLE: one human body for everybody (v246: boy or girl, hairstyles, clothes; v247: arms joined to the torso; v248: whole body reshaped | norm, rideSafe, randomLook, defs, merge, paint, makeFace, groups, fill, make |
 | 5 | bundle-01.js | 112 | bundle-01.js: 3 game files joined in load order (02-map-terrain-3d.js ... 04-roads-and-building-details.js). Each original file starts at its "#### fi | LAT0, M, nx, OX, snap, wrapLon, toLL, lx, lz, tileURL |
-| 6 | bundle-02.js | 120 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
-| 7 | bundle-03.js | 104 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
+| 6 | bundle-02.js | 121 | bundle-02.js: 4 game files joined in load order (05-world-recenter.js ... 08-achievements.js). Each original file starts at its "#### file" line. | placeCC, bClear, recenter, gcJailed, teleport, lookupName, parts, mini, man, standMan |
+| 7 | bundle-03.js | 103 | bundle-03.js: 6 game files joined in load order (09-missions-daily-weekly.js ... 14-ui-menu-controls.js). Each original file starts at its "#### file" | zs, LIM, weaponGroup, reset, missionTypes, XMAS_M, FOOD_M, EGG_M, SEAS, xmasSync |
 | 8 | bundle-04.js | 103 | bundle-04.js: 6 game files joined in load order (15-npcs-police.js ... 20-small-extras.js). Each original file starts at its "#### file" line. | mat, mk, pick, SK, pg, CC, cgs, COPG, LAMPG, nearRoads |
 | 9 | bundle-05.js | 100 | bundle-05.js: 3 game files joined in load order (21-calendar-time.js ... 23-jobs.js). Each original file starts at its "#### file" line. | DAYS, MONS, REAL, isReal, ae, pad, SIM, lonNow, zoneH, localNow |
 | 10 | bundle-06.js | 106 | bundle-06.js: 5 game files joined in load order (24-sound-effects.js ... 28-gas-pumps.js). Each original file starts at its "#### file" line. | SVL, VOL_, ac, ctx, wake, tone, noise, SFX, SVN, loops |
@@ -27,7 +27,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 20 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
 | 21 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
 | 22 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
-| 23 | 94-whats-new.js | 45 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 23 | 94-whats-new.js | 47 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
 | 24 | 95-phone-apps.js | 15 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
 | 25 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
 | 26 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |
@@ -61,7 +61,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 54 | 128-capture.js | 13 | v269 SHARED CAPTURE AND THE JAIL CHAPTER: Story build step 6 | partners, booked, released, wait, choose, startRescue, finishWithout, clearO, rescued, help |
 | 55 | 129-cell.js | 10 | v269 MY CELL: Story build step 8. Solo, named people fill the crew roles. They can be caught and rescued later | risk, show, pickJob, loop |
 | 56 | 130-highlight-reel.js | 5 | v269 HIGHLIGHT REEL: Story build step 7b. A few swipeable cards of what happened, with share or save as picture | add, who, show, wrapText, draw, picture |
-| 57 | 131-more-goals.js | 18 | v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven | target, start, read, done, finish, set, notes, clear, loop |
+| 57 | 131-more-goals.js | 19 | v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven | target, start, read, done, finish, set, notes, clear, loop |
 | 58 | 132-start-menu.js | 3 | v291 START MENU: one BEGIN button (Story is the only mode; the game picks a big city, v288) | go, begin |
 | 59 | 133-story-opening.js | 29 | v270 STORY OPENING: a situation, a place and a first task (FUTURE_PLANS item 10) | sig, tick, seen, raise, paint, pay, fxText, findPlace, placeIt, resolve |
 | 60 | 134-epic-briefing.js | 19 | v272 EPIC BRIEFING: a full-screen mission briefing at the start of a Story (FUTURE_PLANS item 10, part 3, first quarter: solo) | padOn, padOff, parts, show, refresh, sync, picker, mount, crew, finish |
@@ -95,5 +95,8 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 88 | 162-tool-shelf.js | 3 | v315 TOOL SHELF: remember the list, then take only those tools |  |
 | 89 | 163-last-tasks.js | 5 | v316 LAST GOAL TASKS: the last three hold buttons in the goals are now minigames | open |
 | 90 | 164-watched-task.js | 3 | v318 WATCHED TASK: the opening's first task is done while someone might be looking |  |
+| 91 | 165-jail-break-in.js | 21 | v320 JAIL BREAK-IN: Break Them Out is played inside a jail you walk into | sign, guardFig, patrol, build, destroy, leave, thrown, desk, leaveWith, transfer |
+| 92 | 166-phone-always.js | 1 | v323 PHONE ALWAYS: the 📱 button can never be hidden or lost off screen in Story |  |
+| 93 | 167-airstrip-chase.js | 9 | v326 AIRSTRIP CHASE: run the believers to the waiting plane | cone, build, destroy, leave, lose |
 
 CSS (in load order): src/css/game.css

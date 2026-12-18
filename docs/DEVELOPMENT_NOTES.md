@@ -583,3 +583,5 @@ Code: src/js/111-restaurants.js. Chains are matched on the OSM name (apostrophes
 
 ## v292
 - Briefing is the first screen after BEGIN. Player picks 1 of 3 first tasks (EXTRA in 133), the outcome (A/B) and route there; START is locked until then. No popup at the place. What's New waits until the first task is done.
+
+- v325 lesson: never set `position` on `#menuBtn` (or any fixed HUD button) from a feature's CSS. v270's `#menuBtn{position:relative}` (for the red dot) pushed the phone button off screen. A fixed element already anchors absolute children.
