@@ -20,7 +20,7 @@
     const g = G(), sh = gs(); if (!g || !sh) return null;
     let s; try { if (!g.story()) return null; s = g.get() } catch (e) { return null }
     if (!s || !s.person) return null;
-    const goalId = s.goal || 'signal', gd = window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[goalId];
+    const goalId = (window.gcGoals && gcGoals.id && gcGoals.id()) || s.goal || 'signal', gd = window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[goalId];
     const gname = (gd && gd.name) || 'Light the Signal', gicon = (gd && gd.icon) || '📡';
     const me = sh.me(), o = s.opening;
     const mk = (goal, step, now, sub, ll, near) => {

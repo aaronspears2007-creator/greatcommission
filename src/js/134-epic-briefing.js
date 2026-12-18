@@ -81,13 +81,13 @@
     d = gcOpening.defOf(o) || d;
     const where = (() => { try { const t = { x: lx(o.ll[1]), z: lz(o.ll[0]) }, m = gs().me(); return rn(gs().dist(m, t)) + ' to the ' + compass(m, t) } catch (e) { return '' } })();
     const place = o.ll ? esc(o.name ? o.name.replace(/^the /, 'The ') : 'A quiet spot near you') + (where ? ' · ' + where : '') : 'Finding where it begins…';
-    const first = o.ll ? 'Walk to ' + esc(o.name ? o.name.replace(/^the /, 'the ') : 'the blue lantern') + (where ? ' (' + where + ')' : '') + '. When you are there, <b style="display:inline;font:inherit;letter-spacing:0;color:#f1d36a">hold the button: ' + esc(d.task) + '</b>. Your choices below decide what happens there.' : 'Your first task appears here in a moment.';
+    const first = o.ll ? 'Walk to ' + esc(o.name ? o.name.replace(/^the /, 'the ') : 'the blue lantern') + (where ? ' (' + where + ')' : '') + '. When you are there, <b style="display:inline;font:inherit;letter-spacing:0;color:#f1d36a">hold the button: ' + esc(d.task) + '</b>. Your choices below decide what happens there.' : (o.task != null ? 'Your task: ' + esc(d.task) + '. Walking there starts as soon as the place is found.' : 'Pick your task below. The place is still being found.');
     return { place, first, how: o.ll ? esc(typeof text === 'function' ? text() : text) : esc(d.title) + '…' };
   }
   function show(o, d, text, replay) {
     if (ov) return;
     const s = G().get(), pl = window.gcPerson && gcPerson.PEOPLE.find(p => p.id === s.person.id);
-    const goalId = s.goal || 'signal', gd = window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[goalId];
+    const goalId = (window.gcGoals && gcGoals.id && gcGoals.id()) || s.goal || 'signal', gd = window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[goalId];
     const goalT = GOAL_TXT[goalId] || (gd && gd.brief) || GOAL_TXT.signal, plan = planOf(goalId, gd), q = parts(o, d, text);
     cur = { o, d, text, replay };
     mount('<div class="bx">' +
@@ -110,9 +110,10 @@
   }
   // the place was found after the briefing opened: fill in the three place lines and unlock the button
   function refresh() {
-    if (!ov || !cur || !cur.o.ll) return;
+    if (!ov || !cur) return;
     const q = parts(cur.o, cur.d, cur.text), set = (id, h) => { const e = ov.querySelector('#' + id + ' .v'); if (e) e.innerHTML = h };
-    set('gbL', q.place); set('gbS2', q.how); set('gbF', q.first);
+    if (cur.o.ll) { set('gbL', q.place); set('gbS2', q.how) }
+    set('gbF', q.first);   // v337: also before the place is found, so the line follows the task picked below
     sync();
   }
   // ---------- v292: every choice is made here, before the mission starts: the task, how to handle it, and (if wanted) the route

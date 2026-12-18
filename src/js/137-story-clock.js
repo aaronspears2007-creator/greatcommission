@@ -25,7 +25,7 @@
     const s = S(); if (!storyOn() || !s) return;
     if (window.gcSignalCrew && gcSignalCrew.guest && gcSignalCrew.guest()) return;
     s.clock = { left: CFG.total, total: CFG.total, on: 1, warned: 0 }; try { G().save() } catch (e) {}
-    sy('⏳ You have ' + Math.round(CFG.total / 60) + ' minutes. The clock only runs while you play, never in a cell, a briefing or a pause.');
+    sy('⏳ You have ' + Math.round(CFG.total / 60) + ' minutes, and most stories take 15 to 30. The clock only runs while you play, never in a cell, a briefing or a pause.');
   }
   function stop(finished) {
     const s = S(), c = s && s.clock; if (!c || !c.on) { hide(); return }
@@ -49,7 +49,7 @@
 
   function expire() {
     const s = S(); stop(false); ae('stat', 'time_ups', 1);
-    const gn = (window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[s.goal || 'signal'] || { name: 'the goal', icon: '⌛' });
+    const gn = (window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[(gcGoals.id && gcGoals.id()) || s.goal || 'signal'] || { name: 'the goal', icon: '⌛' });
     try { window.gcReel && (gcReel.add('⌛', 'Too late', 'The Accord closed in before ' + gn.name + ' was done.'), gcReel.end()) } catch (e) {}
     try { const R = s.rly; if (R) { R.plan = null; R.done = []; R.burned = []; R.promises = []; R.fall = 0; R.lastEnd = Date.now() } window.gcRelay && gcRelay.clearLit() } catch (e) {}
     try { window.gcGoals && gcGoals.next() } catch (e) {}

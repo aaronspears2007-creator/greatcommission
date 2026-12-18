@@ -3,6 +3,12 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [338, ['🏆 "Achievement unlocked" pop-ups no longer cover the top of your phone or its app search. If one comes while the phone is open, it waits and shows when you close the phone.']],
+    [337, ['📋 The briefing no longer says "Your first task appears here in a moment" right above the task buttons. While the place is still being found it tells you to pick a task below, and then shows the task you picked.']],
+    [336, ['⏳ The welcome screen and the story clock now agree: a story usually takes 15 to 30 minutes, and the clock gives you 60 so you are never rushed.']],
+    [335, ['💵 You no longer start a story with hundreds of dollars from achievements. Achievement pay now waits until your first task is done, so the money you begin with is the money your person really has.']],
+    [334, ['📋 The mission briefing now shows the steps of your real goal. Before, a Rescue or Exodus story could list the Light the Signal steps (radio parts, mast) by mistake. The goal and time chips use the right goal too.']],
+    [333, ['📰 The What\'s new popup is short now: a new player sees only the latest update, a returning player sees the last 5, and the GOT IT button always stays on screen.']],
     [332, ['🔔 Break Them Out: yard time is real now. Two guards walk out to the yard and stand watching the yard, then walk back when the bell ends. Slip out while they stand there for a new achievement.']],
     [331, ['🔔 Break Them Out: the jail now has yard time. Every minute, for 20 seconds, the guards drift to the yard, their lights shrink and the wall boost is quicker. Watch the bell in the top chip.']],
     [330, ['👨‍✈️ Airstrip: a pilot now waits at the plane with the engine running. Reach him within 80 seconds. Run late and the plane starts rolling, and one believer cannot catch it.']],
@@ -284,13 +290,18 @@
   const seen = k => { try { return +localStorage.getItem(k) || 0 } catch (e) { return 0 } };
   const close = () => { if (ov) { ov.remove(); ov = null } };
   function show(k) {
-    const last = seen(k), list = NOTES.filter(n => n[0] > last);
+    const last = seen(k), all = NOTES.filter(n => n[0] > last);
+    // v333: a new player sees only the newest update; a returning player sees at most the newest 5. GOT IT never scrolls away.
+    const list = all.slice(0, last === 0 ? 1 : 5), older = all.length - list.length;
     ov = document.createElement('div'); ov.id = 'whatsNew'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', "What's new");
     ov.style.cssText = 'position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif';
-    ov.innerHTML = '<div style="background:#1b2530;color:#fff;border:2px solid #8fc7a1;border-radius:14px;padding:16px;width:min(420px,92vw);max-height:80vh;overflow:auto;text-align:left">'
-      + '<h2 style="margin:0 0 4px;font-size:21px">📰 What\'s new</h2>'
+    ov.innerHTML = '<div style="background:#1b2530;color:#fff;border:2px solid #8fc7a1;border-radius:14px;padding:16px;width:min(420px,92vw);max-height:80vh;display:flex;flex-direction:column;text-align:left">'
+      + '<h2 style="margin:0 0 4px;font-size:21px;flex:none">📰 What\'s new</h2>'
+      + '<div style="flex:1 1 auto;min-height:0;overflow:auto">'
       + list.map(n => '<div style="font-size:12px;font-weight:900;color:#a9d8b8;margin-top:10px">UPDATE ' + n[0] + '</div><ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.4">' + n[1].map(t => '<li style="margin-bottom:6px">' + t + '</li>').join('') + '</ul>').join('')
-      + '<button type="button" style="display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font:inherit;font-weight:800;color:#fff;background:#1f6f43">GOT IT</button></div>';
+      + (older > 0 ? '<div style="font-size:12px;color:#a9d8b8;margin-top:10px">+ ' + older + ' older update' + (older === 1 ? '' : 's') + ' not shown</div>' : '')
+      + '</div>'
+      + '<button type="button" style="flex:none;display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font:inherit;font-weight:800;color:#fff;background:#1f6f43">GOT IT</button></div>';
     ov.querySelector('button').onclick = () => {
       try { localStorage.setItem(k, String(VER)) } catch (e) {}
       close();

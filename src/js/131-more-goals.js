@@ -152,7 +152,7 @@
     } catch (e) { window.gcGoals.err = String(e && e.stack || e).slice(0, 300) }
   }
   window.gcGoals = {
-    is: id => data().goal === id, chain, set, next, notes, plan: cur, GOALS, err: '',
+    is: id => data().goal === id, id: () => data().goal, chain, set, next, notes, plan: cur, GOALS, err: '',
     carrying: () => { const pl = cur(); return !!(pl && pl.step >= 0 && step(pl) && step(pl)[7].cargo) },
     skip: () => { const pl = cur(); if (!pl) return start(); if (pl.step < 0) { pl.step = 0; target(pl); save() } else done(pl) }
   };
