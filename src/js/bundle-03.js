@@ -104,7 +104,7 @@ function updateChurchPrompt(){const mb=$('missionBtn');if(drv){mb.style.display=
 // input
 const K={};let wRun=false,lastWT=0;addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;K[e.code]=1;if(e.code==='KeyW'&&!e.repeat){const t=performance.now();if(t-lastWT<350)wRun=true;lastWT=t}
  if(e.code==='Escape')$('missionPanel').style.display='none';
- if(e.code==='KeyE'&&!e.repeat){if(!mInteract()&&!(window.cpInteract&&window.cpInteract()))interactChurch()}if(e.code==='KeyR'&&!e.repeat)toggleRun();if(e.code==='KeyF')toggleVeh();if(e.code==='KeyU'&&!e.repeat)openCustomization();if(e.code==='KeyK'&&!e.repeat&&window.openGarage)window.openGarage();if(e.code==='KeyM'&&!e.repeat)document.getElementById('menuBtn').click();if(e.code==='KeyC')spawnVeh('car');if(e.code==='KeyB')spawnVeh('moto');if(e.code==='KeyJ')spawnVeh('ski');if(e.code==='KeyP'&&!e.repeat)spawnPlane();
+ if(e.code==='KeyE'&&!e.repeat){if(!(window.gcShared&&gcShared.actNow&&gcShared.actNow())&&!mInteract()&&!(window.cpInteract&&window.cpInteract()))interactChurch()}   /* v346: a story task at this spot wins over doors, banks and shops */if(e.code==='KeyR'&&!e.repeat)toggleRun();if(e.code==='KeyF')toggleVeh();if(e.code==='KeyU'&&!e.repeat)openCustomization();if(e.code==='KeyK'&&!e.repeat&&window.openGarage)window.openGarage();if(e.code==='KeyM'&&!e.repeat)document.getElementById('menuBtn').click();if(e.code==='KeyC')spawnVeh('car');if(e.code==='KeyB')spawnVeh('moto');if(e.code==='KeyJ')spawnVeh('ski');if(e.code==='KeyP'&&!e.repeat)spawnPlane();
 });addEventListener('keyup',e=>{K[e.code]=0;if(e.code==='KeyW')wRun=false});addEventListener('blur',()=>{wRun=false});
 let jx=0,jz=0,jid=null;
 const js=$('js'),kn=$('kn');

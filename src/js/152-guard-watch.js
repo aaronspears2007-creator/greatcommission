@@ -30,7 +30,7 @@
     };
     const timer = setInterval(tick, 800);
     const close = () => { clearInterval(timer); box.remove(); };
-    box.onpointerdown = e => {
+    const press = e => {
       const b = e.target.closest('button'); if (!b) return;
       const a = b.dataset.a;
       if (a === 'back') return close();
@@ -41,6 +41,7 @@
       else { fresh(); msg = '💥 A guard comes out of that door.'; window.gcStory.addHeat(8); if (window.gcSfx) gcSfx('buzz'); }
       draw();
     };
+    let pd = 0; box.onpointerdown = e => { pd = 1; press(e); }; box.onclick = e => { if (pd) { pd = 0; return; } press(e); };   // click and keyboard work too
     fresh(); draw(); document.body.appendChild(box);
   };
 })();

@@ -589,7 +589,7 @@ let mode='',cur=null;
 function refresh(){let t='',m='';
  if(typeof paused!=='undefined'&&!paused&&!over&&!drv){
   if(inStore()){if(atDoor()){t='🚪 LEAVE STORE · E';m='leave'}else if(fixture()){t=kind==='bank'?'🏦 BANKING · E':'🛒 SHOP · E';m='shop'}}
-  else if(!window.HIN){const p=nearStore(RANGE);if(p){cur=p;const op=openNow(p.bk);t=op?(p.bk==='bank'?'🏦 ENTER BANK · E':'🛒 ENTER STORE · E'):(p.bk==='bank'?'🏦':'🛒')+' CLOSED · '+(p.bk==='bank'&&bankClosed()?bankClosed().s:'opens '+hr(hrs(p.bk)[0]));m=op?'enter':'closed'}}}
+  else if(!window.HIN&&!(window.gcShared&&gcShared.actNow&&gcShared.actNow())){const p=nearStore(RANGE);if(p){cur=p;const op=openNow(p.bk);t=op?(p.bk==='bank'?'🏦 ENTER BANK · E':'🛒 ENTER STORE · E'):(p.bk==='bank'?'🏦':'🛒')+' CLOSED · '+(p.bk==='bank'&&bankClosed()?bankClosed().s:'opens '+hr(hrs(p.bk)[0]));m=op?'enter':'closed'}}}
  mode=m;bb.style.display=t?'block':'none';if(t&&bb.textContent!==t)bb.textContent=t}
 setInterval(()=>{try{refresh()}catch(e){}},250);
 function act(){

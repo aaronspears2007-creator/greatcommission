@@ -3,6 +3,17 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [349, ['🚓 The Police ON/OFF switch is gone. The Accord is always watching, because that is the whole story. The old "Know the Rules" achievement went with it.']],
+    [348, ['🧭 The Careful and Risky route cards now describe the goal you are on. Only Light the Signal talks about relays and the finale; the Press, the Rescue, Break Them Out, the Haven and Exodus say what the route changes there.']],
+    [347, ['🧭 The task and choice you pick in the briefing are kept. If the game reloads your save or finds the place while you are choosing, your picks are put back instead of clearing.']],
+    [346, ['🚪 When a story task is at the spot where you stand, pressing E does the task. It no longer walks you into a bank or shop next door, and the shop button stays hidden until the task is done or you step away.']],
+    [345, ['📝 Behind the scenes: the plan for what comes next was updated (chapters, a clearer heat bar, things to spend money on, and removing leftovers from the old game). Nothing in the game itself changed.']],
+    [344, ['🌫️ A person you rescued can no longer slip away while you are in the middle of a task. If a patrol calls you in during one, it waits until the task is over.']],
+    [343, ['🗝️ Walk him out is a different game now. A guard patrols the corridor with a light. Wait hidden in a doorway, then tap GO to dash to the next one when the light is far away. The watched task is still hold-while-they-look-away, so the two no longer feel the same.']],
+    [342, ['🚶 Story steps are closer together now. The next place on your list is usually 100 to 450 meters away instead of up to 800, so there is less walking between tasks.']],
+    [341, ['⌨️ The guard round, the noise box, the door drop and the dark street now work with a mouse click or the keyboard, not only a touch. In the door drop, hold Space or Enter to wind up and let go to toss.']],
+    [340, ['📻 The noise box fuse now counts real seconds. On a slow phone it used to tick slower than the walking guard, so the timing felt off.']],
+    [339, ['⛪ Every pastor in the game is a man now. The pastor you rescue in The Rescue is now Pastor Elias, and the pastors who give out jobs are all men too.']],
     [338, ['🏆 "Achievement unlocked" pop-ups no longer cover the top of your phone or its app search. If one comes while the phone is open, it waits and shows when you close the phone.']],
     [337, ['📋 The briefing no longer says "Your first task appears here in a moment" right above the task buttons. While the place is still being found it tells you to pick a task below, and then shows the task you picked.']],
     [336, ['⏳ The welcome screen and the story clock now agree: a story usually takes 15 to 30 minutes, and the clock gives you 60 so you are never rushed.']],
@@ -28,7 +39,7 @@
     [316, ['🐟 The Rescue: take the dark street to bring her home.', '👜 The Haven: pack two bags to exactly 10 kg.', '🕯️ The Haven: keep the curtains closed.']],
     [315, ['🔨 The Haven: remember the list and borrow the right tools without a clatter.']],
     [314, ['📖 The Press: toss each bundle onto the doormat while the window is dark.']],
-    [313, ['🗝️ The Rescue: walk Pastor Imani out only while the guard faces away. If he sees you, heat goes up and you go back a doorway.']],
+    [313, ['🗝️ The Rescue: walk Pastor Elias out only while the guard faces away. If he sees you, heat goes up and you go back a doorway.']],
     [312, ['🛢️ The Press: pour the ink yourself. Stop at the line; too much spills and raises heat.']],
     [311, ['📦 The Press: stack the paper boxes straight. A box that lands off slips and raises heat.']],
     [310, ['🪵 The Haven: load the timber cart yourself and keep it level.', '🧹 The Haven: clear the straw without stepping on a loose board.']],

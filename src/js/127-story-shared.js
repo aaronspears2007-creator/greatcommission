@@ -123,6 +123,6 @@
       else if (wasRegime && !(w > 0)) { wasRegime = 0; setTimeout(() => { if (story() && !jailed()) ae('stat', 'regime_escapes', 1) }, 1500) }
     } catch (e) { window.gcShared.err = String(e && e.stack || e).slice(0, 300) }
   }
-  window.gcShared = { story, foot, me, dist, px, ll, place, figure, lantern, put, follow, guard, addAct, jailed, busy, err: '' };
+  window.gcShared = { actNow: () => !!cur, story, foot, me, dist, px, ll, place, figure, lantern, put, follow, guard, addAct, jailed, busy, err: '' };
   requestAnimationFrame(loop);
 })();

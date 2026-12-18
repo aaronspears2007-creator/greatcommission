@@ -111,6 +111,7 @@
   // the place was found after the briefing opened: fill in the three place lines and unlock the button
   function refresh() {
     if (!ov || !cur) return;
+    keepPicks();
     const q = parts(cur.o, cur.d, cur.text), set = (id, h) => { const e = ov.querySelector('#' + id + ' .v'); if (e) e.innerHTML = h };
     if (cur.o.ll) { set('gbL', q.place); set('gbS2', q.how) }
     set('gbF', q.first);   // v337: also before the place is found, so the line follows the task picked below
@@ -124,6 +125,19 @@
     g.disabled = !(o.ll && ready);
     g.textContent = !ready ? 'MAKE YOUR CHOICES ABOVE' : o.ll ? 'START THE MISSION' : 'FINDING THE PLACE…';
   }
+  // v347 (fix #4, choices resetting): if the saved state was reloaded or reset while the briefing is open (for example the cloud save
+  // arriving, or the place being found), the opening object can be a new one with the picks gone. Follow the live object and put
+  // the player's last picks back, so a pick the player already made is never lost.
+  function keepPicks() {
+    if (!cur || cur.replay) return;
+    try { const n = window.gcOpening && gcOpening.cur && gcOpening.cur(); if (n && n !== cur.o && n.pid === cur.o.pid) cur.o = n } catch (e) {}
+    const o = cur.o, k = cur.pk;
+    if (k && k.pid === o.pid && o.stage === 'go' && (o.task == null || (k.choice && !o.choice))) {
+      if (o.task == null) o.task = k.task;
+      if (!o.choice && k.choice && o.task === k.task) o.choice = k.choice;
+      G().save(); picker();
+    }
+  }
   function picker() {
     const box = ov && ov.querySelector('#gbC'); if (!box) return;
     const o = cur.o, P0 = G().get().person;
@@ -133,13 +147,14 @@
       const d = gcOpening.defOf(o);
       h += '<p>' + esc(d.res) + '</p><b>WHAT WILL YOU DO THEN?</b>' + ['A', 'B'].map(k => btn('choice', k, o.choice === k, esc(d[k].t) + ' <small>(' + gcOpening.fxText(d[k].fx) + ')</small>', d[k].fx.cash < 0 && gcOpening.cash() < -d[k].fx.cash)).join('');
     }
-    if (window.gcId && gcId) h += '<b>YOU ARE ' + esc(gcId.WANT[gcId.level()].name.toUpperCase()) + '. CHOOSE YOUR ROUTE</b>' + Object.keys(gcId.ROUTE).map(k => btn('route', k, P0.route === k, gcId.ROUTE[k].icon + ' ' + gcId.ROUTE[k].name + ' <small>' + esc(gcId.ROUTE[k].t) + '</small>')).join('');
+    if (window.gcId && gcId) h += '<b>YOU ARE ' + esc(gcId.WANT[gcId.level()].name.toUpperCase()) + '. CHOOSE YOUR ROUTE</b>' + Object.keys(gcId.ROUTE).map(k => btn('route', k, P0.route === k, gcId.ROUTE[k].icon + ' ' + gcId.ROUTE[k].name + ' <small>' + esc(gcId.routeText ? gcId.routeText(k) : gcId.ROUTE[k].t) + '</small>')).join('');
     box.innerHTML = h;
     box.querySelectorAll('button.pk').forEach(b => b.onclick = () => {
       const k = b.dataset.k, v = b.dataset.v;
       if (k === 'task') { o.task = +v; o.choice = ''; refresh() }
       else if (k === 'choice') o.choice = v;
       else { P0.route = v; P0.routeAsk = 0; P0.routeT = Date.now(); ae('stat', 'routes_picked', 1) }
+      cur.pk = { pid: o.pid, task: o.task, choice: o.choice };
       G().save(); sfx('click'); picker();
     });
     sync();

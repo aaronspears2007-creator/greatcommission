@@ -25,6 +25,20 @@
     careful: { icon: '🌙', name: 'Careful route', fill: .8, pat: -1, grow: .85, t: 'Back roads, hiding and waiting. Suspicion fills 20% slower, one fewer patrol, and 15% fewer of the people you talk to join you. At the finale you keep $' + CFG.carefulPay + ' more.' },
     risky: { icon: '🔥', name: 'Risky route', fill: 1.3, pat: 1, grow: 1.3, t: 'Open roads and shortcuts. Suspicion fills 30% faster, one more patrol, and 30% more of the people you talk to join you. At the finale 1 more person joins you for every relay that held.' }
   };
+  // v348: route text for the goal you are on. Only Light the Signal has relays and a finale, so the other goals say what the route really changes.
+  const GOAL_ROUTE = {
+    press: ['Back streets between the shop, the press and the houses.', 'Straight down the main roads with a box of paper.'],
+    rescue: ['Alleys and side doors to the holding office.', 'The front streets, fast, past the guards\' own corner.'],
+    breakout: ['Dark side roads to the jail and the plane.', 'The direct way, past the checkpoints.'],
+    haven: ['Quiet lanes, timber moved at dusk.', 'Open roads in daylight, the quickest way to the site.'],
+    exodus: ['Back roads and waiting, with the family kept out of sight.', 'Open roads and shortcuts, with the family in the car.']
+  };
+  const routeText = k => {
+    const r = ROUTE[k]; let g = ''; try { g = window.gcGoals ? gcGoals.id() : '' } catch (e) {}
+    const f = GOAL_ROUTE[g]; if (!r || !f) return r ? r.t : '';
+    return k === 'careful' ? f[0] + ' Suspicion fills 20% slower, one fewer patrol, and 15% fewer of the people you talk to join you.'
+      : f[1] + ' Suspicion fills 30% faster, one more patrol, and 30% more of the people you talk to join you.';
+  };
   const COVER = { trucker: 'Delivery driver on a freight run', nurse: 'On shift at the clinic', excop: 'Retired and living quietly', pastorkid: 'Helping at a community pantry', teacher: 'Tutoring a neighbour\'s children',
     mechanic: 'Fixing a neighbour\'s car', owner: 'Meeting suppliers', student: 'Studying at the library' };
   const AGE = { trucker: [38, 58], nurse: [28, 52], excop: [35, 55], pastorkid: [19, 27], teacher: [30, 58], mechanic: [26, 55], owner: [35, 60], student: [19, 24] };
@@ -69,7 +83,7 @@
   function routePick() {
     const g = G(), p = person(); if (!g || !p || level() < 1) return;
     const cur = p.route, sw = cur ? '<p style="margin:8px 0;opacity:.8">Changing route now makes the streets a little hotter (a patrol may take notice) and you must wait 5 minutes between changes.</p>' : '';
-    const part = k => '<p style="margin:8px 0"><b>' + ROUTE[k].icon + ' ' + ROUTE[k].name + (cur === k ? ' (now)' : '') + '</b><br><span style="opacity:.85">' + ROUTE[k].t + '</span></p>';
+    const part = k => '<p style="margin:8px 0"><b>' + ROUTE[k].icon + ' ' + ROUTE[k].name + (cur === k ? ' (now)' : '') + '</b><br><span style="opacity:.85">' + routeText(k) + '</span></p>';
     g.modal('<h2 style="margin:0 0 6px">🧭 Choose your route</h2><p style="margin:0 0 6px;opacity:.85">You are ' + WANT[level()].name.toLowerCase() + ', so how you move is your choice.</p>' + part('careful') + part('risky') + sw,
       [[ROUTE.careful.icon + ' Careful', () => setRoute('careful')], [ROUTE.risky.icon + ' Risky', () => setRoute('risky')], ['Not now', g.close]]);
   }
@@ -94,7 +108,7 @@
       line('💵', 'Money', mny + '. In your wallet: $' + wal.toLocaleString() + (s.cashGiven && d.cash ? ' (started with $' + d.cash.toLocaleString() + ')' : '')) +
       line('📄', 'Papers', papers) + line('💪', 'Strength', d.S.t) + line('⚠️', 'Weakness', d.W.t) + line('📍', 'This area: ' + c.name, c.t) +
       line(w.icon, 'Accord file: ' + w.name + (lv && p.wreason ? ' (' + p.wreason + ')' : ''), w.t);
-    h += line(r ? r.icon : '🧭', r ? r.name : 'Route: not chosen yet', r ? r.t : 'Choose a careful or a risky route. Until you do, only the file above changes your risk.');
+    h += line(r ? r.icon : '🧭', r ? r.name : 'Route: not chosen yet', r ? routeText(p.route) : 'Choose a careful or a risky route. Until you do, only the file above changes your risk.');
     h += ((window.gcClock && gcClock.line && gcClock.line()) || '');
     h += '<p style="opacity:.6;font-size:12px;margin-top:8px">Every area has its own personality. Move to another and your risks change.</p>';
     const b = [[redo ? 'Tap again: start over as someone new' : 'New person', () => { if (!redo) { redo = 1; card(first); return } redo = 0; P0.deal(true, false, true) }]];
@@ -121,5 +135,5 @@
     b.onclick = () => { const m = $('menuPop'); if (m) m.style.display = 'none'; card(false) }; pg.appendChild(b);
   })();
 
-  window.gcId = { card, onDeal, fillMul, extraPatrols, routeM, ending, routePick, level: () => level(), WANT, ROUTE, CFG };
+  window.gcId = { routeText, card, onDeal, fillMul, extraPatrols, routeM, ending, routePick, level: () => level(), WANT, ROUTE, CFG };
 })();

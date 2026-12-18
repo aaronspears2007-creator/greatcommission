@@ -512,7 +512,7 @@ F.push(['gasrepay','World','Make It Right','gas_repaid',[1,5,15],0,0,'n','Insist
 F.push(['homestart','World','There\'s No Place Like Home','home_starts',[1,10,50],0,0,'n','Start your game by teleporting home {} times']);
 F.push(['fender','World','Fender Bender','cars_hit',[1,10,50],0,0,'n','Bump into {} cars']);
 F.push(['cleandrive','World','Clean Driver','clean_km',[3,10,30],0,0,'n','Drive {} km in one session without breaking the law']);
-F.push(['policeset','World','Know the Rules','police_set',[1,3],0,0,'n','Change the police setting {} times']);
+
 F.push(['refresh','World','Fresh Start','refreshes',[1,5,20],0,0,'n','Refresh the game from Settings {} times']);
 F.push(['intlight','World','Light Touch','int_light',[1,5],0,0,'n','Change the interior brightness {} times']);
 F.push(['txtsize','World','Easy Reading','txt_size',[1,5],0,0,'n','Change the text size {} times']);

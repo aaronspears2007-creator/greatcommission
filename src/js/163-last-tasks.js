@@ -1,5 +1,5 @@
 // ================= v316 LAST GOAL TASKS: the last three hold buttons in the goals are now minigames =================
-// gcHome(ok): Bring her home. gcBags(ok): Invite them. gcCurtains(ok): Welcome them in. STEP BACK leaves it for later.
+// gcHome(ok): Bring him home. gcBags(ok): Invite them. gcCurtains(ok): Welcome them in. STEP BACK leaves it for later.
 (() => {
   const btn = 'min-height:56px;border:0;border-radius:8px;font:600 16px system-ui;color:#fff;background:#33455f;margin:4px;padding:0 12px;touch-action:manipulation';
   const b = (k, t, bg) => '<button data-k="' + k + '" style="' + btn + (bg ? ';background:' + bg : '') + '">' + t + '</button>';
@@ -13,13 +13,13 @@
     const g = { box, timers: [], grid: box.querySelector('[data-g]'), say: t => { box.querySelector('[data-s]').textContent = t; } };
     g.close = () => { g.timers.forEach(clearTimeout); box.remove(); };
     g.later = (f, ms) => g.timers.push(setTimeout(() => (!box.isConnected || window.gcShared.jailed()) ? g.close() : f(), ms));
-    g.on = f => { box.onpointerdown = e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.k === 'back') g.close(); else f(t.dataset.k); }; };
+    g.on = f => { const press = e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.k === 'back') g.close(); else f(t.dataset.k); }; let pd = 0; box.onpointerdown = e => { pd = 1; press(e); }; box.onclick = e => { if (pd) { pd = 0; return; } press(e); }; };
     g.win = (ok, stat) => { g.close(); if (window.gcSfx) gcSfx('ding'); if (window.achEvent) achEvent('stat', stat, 1); ok(); };
     document.body.appendChild(box); return g;
   }
 
   window.gcHome = (ok, title) => {
-    const g = open(title || '🐟 Bring her home', 'watch the headlights. Two streets get lit; take the one that stays dark. Three corners to go.'); if (!g) return;
+    const g = open(title || '🐟 Bring him home', 'watch the headlights. Two streets get lit; take the one that stays dark. Three corners to go.'); if (!g) return;
     let n = 0, safe = 0, live = false;
     const draw = lit => { g.grid.innerHTML = ['⬅️ Left', '⬆️ Ahead', '➡️ Right'].map((t, i) => b(i, t, lit === i ? '#d9b23a' : '')).join(''); };
     const corner = msg => {

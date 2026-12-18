@@ -20,7 +20,7 @@
     const close = () => { cancelAnimationFrame(raf); box.remove(); };
     const move = now => {
       if (!box.isConnected || window.gcShared.jailed()) return close();
-      const dt = Math.min(now - (last || now), 50) / 1000; last = now;
+      const dt = Math.min(now - (last || now), 1000) / 1000; last = now;   // real elapsed time (cap only guards a tab that was hidden)
       t += dt;
       const at = Math.abs(1 - ((t / 4) % 2)) * 100;   // 8 seconds there and back
       if (fuse > 0 && (fuse -= dt) <= 0) {
@@ -31,11 +31,12 @@
       q('[data-s]').textContent = fuse > 0 ? 'Ticking… ' + Math.ceil(fuse) : msg || 'Watch his walk.';
       raf = requestAnimationFrame(move);
     };
-    box.onpointerdown = e => {
+    const press = e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.a === 'back') return close();
       if (fuse <= 0) { fuse = 3; msg = ''; if (window.gcSfx) gcSfx('click'); }
     };
+    let pd = 0; box.onpointerdown = e => { pd = 1; press(e); }; box.onclick = e => { if (pd) { pd = 0; return; } press(e); };   // click and keyboard work too
     document.body.appendChild(box); raf = requestAnimationFrame(move);
   };
 })();

@@ -68,14 +68,14 @@ function step(n,arr,dt,now){const P_=P.position,m=n.m,dx=m.position.x-P_.x,dz=m.
 // WANTED 1 to 3 stars: cops chase you across the map. Stop near them (or get boxed in) and you are ARRESTED: fine, vehicle impounded, a short hold, then released.
 // v136: you only shake them by getting 130 m away for 22 to 30 s (longer at higher levels), or by staying inside a building for 14 s. Losing them is not the end: the police keep SEARCHING the last place they saw you (see startSearch/searchTick) and the chase starts again if they spot you. Settings > Police: ON, LENIENT (tickets only, never arrested) or OFF (saved on this device).
 // Tuning: SPEEDLIM, FINES, CHASE speeds in chaseStep(), hold time in arrest(). A jail building and jail ministry are still in FUTURE_PLANS.md (this version has no jail building yet).
-const POL={mode:(()=>{try{const v=localStorage.getItem('gc_police');return v===null?2:Math.max(0,Math.min(2,+v||0))}catch(e){return 2}})(),wanted:0,fine:0,speedT:0,loseT:0,catchT:0,hideT:0,cleanM:0,cd:0,hold:false,ml:0};
+const POL={mode:2,/* v349: the Accord is always on; the Police ON/OFF switch was removed (old saved gc_police values are ignored) */wanted:0,fine:0,speedT:0,loseT:0,catchT:0,hideT:0,cleanM:0,cd:0,hold:false,ml:0};
 const SPEEDLIM={car:34,moto:40};
 // v196: fines climb with your record (see 90-police-chase-plus.js, window.gcFineMul): every ticket and arrest makes the next fine bigger.
 const FM=()=>{try{return window.gcFineMul?window.gcFineMul():1}catch(e){return 1}};
 const FINES={get hitped(){return Math.round(250*FM())},get hitcar(){return Math.round(120*FM())},get hitcop(){return Math.round(250*FM())},get speed(){return Math.round(75*FM())}};
 const gid=id=>document.getElementById(id);
 const polLab=()=>{const b=document.querySelector('[data-a=police]');if(b)b.textContent='🚓 Police: '+['OFF','LENIENT','ON'][POL.mode]};
-window.gcPolice=()=>{POL.mode=(POL.mode+2)%3;try{localStorage.setItem('gc_police',String(POL.mode))}catch(e){}if(!POL.mode)clearWanted(false);polLab();try{achEvent('stat','police_set',1)}catch(e){}say('Police: '+['off','lenient (tickets only)','on'][POL.mode])};
+window.gcPolice=()=>{POL.mode=2};
 polLab();
 const ph=document.createElement('div');ph.id='polHud';ph.style.cssText='font-size:12px;font-weight:800;margin-top:2px;display:none';{const top=gid('top');if(top)top.appendChild(ph)}
 function me(){if(pax||window.HIN||(typeof insideChurch!=='undefined'&&insideChurch))return null;if(drv){if(drv.t==='plane'||drv.t==='ski')return null;return{x:drv.g.position.x,z:drv.g.position.z,spd:Math.abs(drv.v),v:drv}}return{x:P.position.x,z:P.position.z,spd:0,v:null}}

@@ -40,7 +40,9 @@
       if (b.dataset.a === 'back') return close();
       hold = true; msg = ''; p = 0; dir = 1;
     };
+    box.onkeydown = e => { if (e.target.dataset && e.target.dataset.a === 'back') return; if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !hold) { e.preventDefault(); hold = true; msg = ''; p = 0; dir = 1; } };
+    box.onkeyup = e => { if ((e.key === ' ' || e.key === 'Enter') && hold) { e.preventDefault(); toss(); } };   // keyboard: hold Space, let go
     box.onpointerup = toss; box.onpointercancel = () => { hold = false; };
-    document.body.appendChild(box); raf = requestAnimationFrame(tick);
+    document.body.appendChild(box); box.tabIndex = -1; box.focus(); raf = requestAnimationFrame(tick);
   };
 })();

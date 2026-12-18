@@ -26,7 +26,7 @@ const CARGO={bibles:{n:'Bibles',e:'📖',ask:'Our people are asking for Bibles i
  med:{n:'Medicine',e:'💊',ask:'Several children are sick and the clinic has run out of medicine. Please hurry.',done:'The nurse took the medicine straight to the clinic.',pm:1.2,tm:.8}};
 const CK=['bibles','food','med'];
 const VA=['Ka','Mo','Ta','Ri','Be','Su','Na','Lu','Ma','Ko','Zi','Ha','Pe','Do','Sa'],VB=['lan','wen','bru','ndo','kiri','mba','sel','tuk','vana','rho','dai','lem'],VC=['','','a','o','ia','ou'];
-const PN=['Pastor Daniel','Pastor Grace','Mama Ruth','Elder Samuel','Pastor Joy','Brother Peter','Sister Lydia','Pastor Mark'];
+const PN=['Pastor Daniel','Pastor Gabriel','Mama Ruth','Elder Samuel','Pastor Josiah','Brother Peter','Sister Lydia','Pastor Mark'];
 const hh=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h};
 const dayKey=()=>{try{return gcDayKey()}catch(e){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}};
 let D=null,lf='';
