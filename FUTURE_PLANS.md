@@ -4,7 +4,30 @@ The plan for the game. **Story is the only mode (owner direction v289)**, and ta
 
 > **ONE FEATURE AT A TIME (owner request):** build features one at a time. Finish and test one feature completely before starting the next, even where an older plan below groups several together.
 
-> **AI agents:** if you were just handed this project, read `docs/GAME_VISION.md` first (it was rewritten in v290), then start with "STORY ONLY" slice 1 or "REAL MINIGAMES" step 1 and say which you picked. For the Story-only rebuild, send the files every 10 to 25 percent (owner request).
+> **AI agents:** if you were just handed this project, do "FIX FIRST: Story test report after v332" before anything else, then read `docs/GAME_VISION.md` first (it was rewritten in v290), then start with "STORY ONLY" slice 1 or "REAL MINIGAMES" step 1 and say which you picked. For the Story-only rebuild, send the files every 10 to 25 percent (owner request).
+
+## FIX FIRST: Story test report after v332 (owner request; PLAN ONLY, nothing fixed yet)
+
+A test run of v332 listed these problems. Fix them one at a time, before any new feature. Item numbers are from the report (there is no #11).
+
+**Confirmed still there**
+- #3 What's new: FIXED v333 (new player sees only the latest update, returning player the last 5, GOT IT always on screen). (`94-whats-new.js`)
+- #5 Briefing plan: FIXED v334 (the goal was picked lazily, so the briefing read an empty goal and fell back to Light the Signal; it now asks `gcGoals.id()`, also used by the task panel and clock). (`134-epic-briefing.js`, `131-more-goals.js`)
+- #8 Money: FIXED v335 (achievement pay is held in Story until the opening's first task is done, then paid; toasts say so). (`bundle-02.js` holdPay)
+- #9 Clock: FIXED v336 (welcome and the start-of-story line now say 15 to 30 minutes of story with a 60 minute clock). (`132-start-menu.js`, `137-story-clock.js`)
+- #10 Briefing text: FIXED v337 (YOUR FIRST TASK line now says to pick a task, then names the picked task, while the place loads). (`134-epic-briefing.js`)
+- #13 Toasts: FIXED v338 (achievement toasts wait while the phone is open, then show). (`bundle-02.js` phoneOpen)
+- #6 Same minigames: the watched task and Walk her out (`164-watched-task.js`, `160-walk-out.js`) are unchanged and feel the same. Make them different from each other.
+- #7 Long walks: steps were 440 m and 730 m apart. Place steps closer together.
+- #14 Pointer-only minigames: the guard round, the noise box and the dark street only respond to `pointerdown`, so a click or the keyboard does nothing. Add click and keyboard support. (`152-guard-watch.js`, `154-noise-box.js`, `161-door-drop.js` and the dark street task)
+- #15 Noise box timing: each frame is capped at 50 ms, so the fuse runs slow on a slow phone. Use real elapsed time. (`154-noise-box.js`)
+
+**Likely still there (code unchanged, but the test could not trigger it)**
+- #1 Losing her to a patrol: the "slips away from the group" line (`131-more-goals.js` line 151) can still take a rescued person in the middle of a minigame. It did not happen in the test because heat stayed low. Never remove a rescued person while a minigame is open.
+- #2 E goes into the bank, and #12 shop buttons at task spots: shops did not load in the test. The E key handler in `bundle-03.js` and the store buttons in `bundle-06.js` have not changed, so E can still win over the story task. The story task should win near its spot.
+
+**Could not test**
+- #4 Choices resetting: the place loaded too fast on the phone run to catch it, and picks held on desktop. Test on a slow phone connection before calling it fixed.
 
 ## REAL MINIGAMES, NOT POPUPS (owner direction v290: "I loved the escaping solitary confinement minigame. It was intense, fun and engaging. Make more tasks feel like that.")
 
