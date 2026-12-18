@@ -1,5 +1,6 @@
 // ================= v320 JAIL BREAK-IN: Break Them Out is played inside a jail you walk into =================
 // window.gcJbBreakIn(ok): builds a small jail (yard, front door, side door, window, lobby, cell block, back door) far off the map and walks you in.
+// v329: besides the back door there are two more ways out: a forged transfer order at the desk, and a boosted climb over the yard wall.
 // Three ways in: the desk (needs the uniforms: answer small-talk questions), the breaker box (cuts the power: side door opens, guards see far less),
 // the window (ease it open while nobody looks). Then pick the cell lock, let the three believers follow you and leave by the back door.
 // Guards patrol with a light cone. Caught = thrown back to the street, heat up, nothing lost. LEAVE (south edge) steps back out.
@@ -31,11 +32,11 @@
     m.position.set(JX + x, y, JZ + z); g.add(m);
   }
   function guardFig(g, x, z) { const p = gcBody.make(0x1f3f7a, { pants: 0x2b2f3a, cap: 0x14264f }); p.scale.setScalar(.72); p.position.set(JX + x, 0, JZ + z); g.add(p); return p }
-  function patrol(g, x, z, a, b, range) {
+  function patrol(g, x, z, a, b, range, route) {
     const p = guardFig(g, x, z), gm = new THREE.BufferGeometry();
     gm.setAttribute('position', new THREE.Float32BufferAttribute([0, .05, 0, -range * .7, .05, range, range * .7, .05, range], 3));
     const cone = new THREE.Mesh(gm, new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: .24, side: THREE.DoubleSide, depthWrite: false })); p.add(cone);
-    GD.push({ m: p, cone, full: range, pts: [[JX + a, JZ + z], [JX + b, JZ + z]], i: 0 });
+    GD.push({ m: p, cone, full: range, pts: [[JX + a, JZ + z], [JX + b, JZ + z]], i: 0, route: route ? route.map(r => [JX + r[0], JZ + r[1]]) : null, ri: 0 });
   }
 
   function build() {
@@ -68,13 +69,18 @@
     const a = gcAmb(); g.add(a); for (const [x, z] of [[0, 3], [-14, -10], [14, -14], [0, 14]]) { const l = new THREE.PointLight(0xc4cbd2, .35, 18); l.position.set(JX + x, 3, JZ + z); g.add(l) }
     room = g; sc.add(g);
     const dg = guardFig(g, 0, 1.6); dg.rotation.y = 0;
-    patrol(g, -20, 11, -20, 20, 9); patrol(g, -18, 4.6, -22, -6, 8); patrol(g, -16, -6, -20, 20, 9);
+    patrol(g, -20, 11, -20, 20, 9); patrol(g, -18, 4.6, -22, -6, 8, [[0, 1.5], [0, -4], [17, -8]]); patrol(g, -16, -6, -20, 20, 9, [[17, -6.2]]);
     stn(0, 8.4, 'door', '👮 SPEAK TO THE GUARD · E'); stn(-18, 8.4, 'power', '⚡ OPEN THE BREAKER BOX · E'); stn(14, 8.4, 'window', '🪟 TRY THE WINDOW · E');
+    sign(g, 'YARD WALL', HW - 1, 3, -4, 2.4, '#3d3d2a'); W(g, 1.4, 1.1, 1.8, HW - 2.4, -4, 0x7a5a32);   // a crate to climb from
+    stn(HW - 4, -4, 'wall', '🧗 BOOST THEM OVER THE WALL · E'); stn(6, 1.6, 'order', '📄 SHOW THE TRANSFER ORDER · E');
     stn(0, 17.5, 'leave', '🚶 LEAVE · E'); stn(14, -9, 'cell', '🔓 PICK THE CELL LOCK · E'); stn(-20, -17.8, 'back', '🚪 BACK DOOR · E');
     inm = mix([1, 1, 1, 0, 0]).map((bel, i) => { const f = gcShared.figure(i + 1, .72); f.position.set(JX + 9.5 + i * 2.2, 0, JZ - 16.5); g.add(f); return { f, bel, i, joined: 0 } });
     for (const o of inm) stn(9.5 + o.i * 2.2, -16.3, 'in' + o.i, '💬 TALK TO THE INMATE · E');
-    S0 = { warned: 0, doorB, sideB, winB, cellB, backB, cop: 0, dark: 0, free: 0, strikes: 0 };
+    S0 = { t0: Date.now(), yardAnn: 0, warned: 0, doorB, sideB, winB, cellB, backB, cop: 0, dark: 0, free: 0, strikes: 0 };
   }
+  // v331 yard time: every 60 s the inmates and half the guards go out to the yard for 20 s. Guard cones halve, and the wall boost is quicker.
+  const yardNow = () => !!S0 && ((Date.now() - S0.t0) / 1000) % 60 >= 40;
+  const yardLeft = () => Math.ceil(60 - ((Date.now() - S0.t0) / 1000) % 60), yardIn = () => Math.ceil(40 - ((Date.now() - S0.t0) / 1000) % 60);
   function destroy() {
     if (!room) return; sc.remove(room); room.traverse(o => { if (o.material && o.material.map) o.material.map.dispose() }); room = null;
     kin.forEach(k => sc.remove(k)); kin = [];
@@ -121,12 +127,54 @@
     document.body.appendChild(box); draw();
   }
 
+  // ---------- v329 two more ways out: a forged transfer order at the desk, or over the yard wall
+  const TQ = [
+    ['Transfer? Nobody told me.', ['Dispatch sent it an hour ago. Here is the order.', 'It is a surprise to me too.', 'Ask somebody else.'], 0],
+    ['Where are you taking them?', ['North block, it is on the order.', 'Somewhere warm.', 'I was not told.'], 0],
+    ['Sign the book, please.', ['Sure. Date and time, there you go.', 'I forgot my pen. Forget the book.', 'You sign it.'], 0]];
+  function leaveWith(kind) {
+    window.gcJbFound = kin.length; window.gcJbHave = Math.max(1, kin.length); ae('stat', kind, 1); if (yardNow()) ae('stat', 'breakin_yardwin', 1); leave(true);
+  }
+  function transfer() {
+    if (!S0.free || !kin.length) return sy('📄 You need people to transfer first. Open the cell and find the believers.');
+    if (S0.orderBurned) return sy('The order is burned. Try another way out.');
+    gcForge(() => {
+      const qs = mix(TQ).slice(0, 2); let n = 0, wrong = 0;
+      const box = document.createElement('div'); box.id = 'etModal';
+      box.style.cssText = 'position:fixed;inset:0;z-index:9999;overflow:auto;background:rgba(5,10,16,.92);display:flex;color:#eee;font:15px system-ui;text-align:center';
+      const btn = 'display:block;width:100%;min-height:52px;border:0;border-radius:8px;font:600 15px system-ui;color:#fff;background:#33455f;margin:6px 0;padding:6px 10px';
+      const draw = () => {
+        const q = qs[n], ans = mix([0, 1, 2]);
+        box.innerHTML = '<div style="width:min(340px,92vw);margin:auto"><h3>👮 The desk guard reads your order</h3><p>How it works: the order is good. Now sound like someone doing a boring job. Two odd answers and he calls it in.</p><p><b>"' + q[0] + '"</b></p>' +
+          ans.map(i => '<button data-i="' + (i === q[2] ? 1 : 0) + '" style="' + btn + '">' + q[1][i] + '</button>').join('') + '</div>';
+      };
+      box.onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.i === '0') wrong++;
+        if (wrong >= 2) { box.remove(); S0.orderBurned = 1; return thrown('"This order looks wrong to me."') }
+        if (++n >= qs.length) { box.remove(); sy('📄 He stamps the book and unlocks the front door. "Move them along." You walk out in a line.'); return leaveWith('breakin_order') }
+        draw();
+      };
+      document.body.appendChild(box); draw();
+    });
+  }
+  function overWall() {
+    if (!S0.free || !kin.length) return sy('🧗 Nobody to boost yet. Open the cell and find the believers first.');
+    const yd = yardNow(), secs = Math.max(2, 3 + kin.length * 2 - (yd ? 3 : 0));
+    gcWatched('🧗 Boost them over the wall', secs, () => {
+      try { gcStory.addHeat(4) } catch (e) {}
+      sy('🧗 You boost each one up and over, then climb out after them. The rope scrapes the stone, and heat goes up a little.'); leaveWith('breakin_wall');
+    });
+  }
+
   // ---------- stations
   function act(s) {
     if (!room || !s || document.getElementById('etModal') || Date.now() < cool) return; cool = Date.now() + 400;
     const k = s.k;
     if (k === 'leave') return leave(false);
     if (k === 'door') return desk();
+    if (k === 'order') return transfer();
+    if (k === 'wall') return overWall();
     if (k === 'power') {
       if (S0.dark) return sy('The power is already out.');
       return gcBreaker('Cut the jail power', () => { S0.dark = 1; open(S0.sideB); GD.forEach(o => { o.cone.scale.set(.45, 1, .45) }); a0.intensity *= .35; ae('stat', 'breakin_dark', 1); sy('⚡ The lights die. The side door lock lets go, and the guards can hardly see.'); try { gcSfx('door') } catch (e) {} });
@@ -152,7 +200,7 @@
     if (k === 'back') {
       if (!S0.free) return sy('🚪 The back door is locked from outside, and you have nobody with you yet.');
       if (kin.length < 3 && !S0.warned) { S0.warned = 1; return sy('⚠️ Only ' + kin.length + ' of 3 believers are with you. Press again to leave anyway, and the others stay behind.') }
-      window.gcJbFound = kin.length;
+      window.gcJbFound = kin.length; window.gcJbHave = Math.max(1, kin.length); if (yardNow()) ae('stat', 'breakin_yardwin', 1);
       leave(true);
     }
   }
@@ -170,17 +218,28 @@
   setInterval(() => {
     if (!room) { bt.style.display = 'none'; return }
     hud.style.display = 'block';
-    hud.textContent = '⛓️ BREAK-IN · ' + (S0.cop ? '👮 desk ' : '') + (S0.dark ? '⚡ dark ' : '') + (!S0.winB.m.visible ? '🪟 open ' : '') + (S0.free ? '· believers ' + kin.length + '/3' : '· find the cell');
+    hud.textContent = '⛓️ BREAK-IN · ' + (S0.cop ? '👮 desk ' : '') + (S0.dark ? '⚡ dark ' : '') + (!S0.winB.m.visible ? '🪟 open ' : '') + (S0.free ? '· believers ' + kin.length + '/3' : '· find the cell') + (yardNow() ? ' · 🔔 YARD TIME ' + yardLeft() + 's' : ' · 🔔 yard in ' + yardIn() + 's');
+    const yn = yardNow(); if (yn && !S0.yardAnn) { S0.yardAnn = 1; ae('stat', 'breakin_yard', 1); sy('🔔 Yard time. Two guards walk out to the yard and stand watching the yard, and every light shrinks. Move now.') } else if (!yn) S0.yardAnn = 0;
+    GD.forEach(o => { const k = (S0.dark ? .45 : 1) * (yn ? .5 : 1); o.cone.scale.set(k, 1, k) });
     let b = null, bd = 2.4;
     for (const s of ST) { const d = Math.hypot(P.position.x - s.x, P.position.z - s.z); if (d < bd) { bd = d; b = s } }
     if (b && b.k === 'door' && S0.cop) b = null;
     if (b && b.k.startsWith('in') && !S0.free) b = null;
+    if (b && (b.k === 'order' || b.k === 'wall') && !(S0.free && kin.length)) b = null;
     cur = b; if (b) { bt.style.display = 'block'; bt.textContent = b.l } else bt.style.display = 'none';
   }, 250);
   setInterval(() => {
     if (!room) return;
     for (const o of GD) {
-      const t = o.pts[o.i], p = o.m.position, dx = t[0] - p.x, dz = t[1] - p.z, d = Math.hypot(dx, dz);
+      const p = o.m.position, yd = yardNow();
+      if (o.route) {   // v332: during yard time these two guards really walk to the yard, stand facing the cells, then walk back
+        const n = o.route.length, w = yd ? (o.ri < n ? o.route[o.ri] : null) : (o.ri > 0 ? o.route[o.ri - 1] : null);
+        if (w) { const ex = w[0] - p.x, ez = w[1] - p.z, ed = Math.hypot(ex, ez);
+          if (ed < .3) o.ri += yd ? 1 : -1; else { p.x += ex / ed * .1; p.z += ez / ed * .1; o.m.rotation.y = Math.atan2(ex, ez); try { walk(o.m, performance.now() / 150, .6) } catch (e) {} }
+          continue; }
+        if (yd) { o.m.rotation.y = 0; continue; }
+      }
+      const t = o.pts[o.i], dx = t[0] - p.x, dz = t[1] - p.z, d = Math.hypot(dx, dz);
       if (d < .3) o.i = (o.i + 1) % 2; else { p.x += dx / d * .08; p.z += dz / d * .08; o.m.rotation.y = Math.atan2(dx, dz); try { walk(o.m, performance.now() / 170, .5) } catch (e) {} }
     }
     kin.forEach((f, i) => {   // the believers follow in a line
@@ -194,7 +253,7 @@
     for (const o of GD) {
       if (S0.cop && P.position.z - JZ < 7 && P.position.z - JZ > -2) continue;   // staff in the lobby are not stopped
       const dx = P.position.x - o.m.position.x, dz = P.position.z - o.m.position.z, d = Math.hypot(dx, dz), fx = Math.sin(o.m.rotation.y), fz = Math.cos(o.m.rotation.y);
-      const reach = o.full * (S0.dark ? .45 : 1) * mul;
+      const reach = o.full * (S0.dark ? .45 : 1) * (yardNow() ? .5 : 1) * mul;
       if (d < 1.8 || (d < reach && (dx * fx + dz * fz) / (d || 1) > .82)) return thrown(d < 1.8 ? 'A guard bumped right into you.' : 'A guard spotted you.');
     }
   }, 120);

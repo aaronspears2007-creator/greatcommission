@@ -78,6 +78,7 @@
   function done(pl) {
     const st = step(pl), x = st[7]; sfx('ding'); sy(st[6]);
     if (x.join) pl.group += x.join;
+    if (window.gcJbLost) { const l = window.gcJbLost; window.gcJbLost = 0; pl.group = Math.max(1, pl.group - l); pl.lost += l }
     if (x.find) { const n = window.gcJbFound == null ? 3 : window.gcJbFound; window.gcJbFound = null; pl.group += n; pl.lost += 3 - n }
     if (x.loud) { try { G().addHeat(15) } catch (e) {} }
     pl.step++; guards = null;
@@ -90,11 +91,14 @@
     G().join(Math.max(1, saved), 'From ' + g.name);
     ae('stat', 'goals_done', 1); ae('stat', 'goal_' + pl.goal, 1); ae('stat', 'stories_done', 1); if (saved) ae('stat', 'saved_people', saved);
     const held = (s.held || []).map(h => h.name);
+    // v328: Break Them Out has its own epilogue for who got out (all, some, or one)
+    let endTxt = g.end;
+    if (pl.goal === 'breakout' && pl.lost) endTxt = saved > 1 ? 'At the safe house the family had set three empty places. ' + saved + ' sit down to eat, and one chair stays empty. The table keeps a place for the one who was left behind.' : 'At the safe house the family had set three empty places. Only one chair is filled tonight, and the others are left waiting, with a light kept on in the window.';
     try { window.gcClock && gcClock.stop(true) } catch (e) {}
-    try { window.gcReel && (gcReel.add(g.icon, g.name, g.end + (total ? ' ' + saved + ' of ' + total + ' made it.' : '')), gcReel.end()) } catch (e) {}
+    try { window.gcReel && (gcReel.add(g.icon, g.name, endTxt + (total ? ' ' + saved + ' of ' + total + ' made it.' : '')), gcReel.end()) } catch (e) {}
     try { window.gcSignalCrew && gcSignalCrew.onFinish('full') } catch (e) {}
     s.g9.plan = null; s.g9.done++; s.g9.lastEnd = Date.now(); save(); sfx('fanfare');
-    G().modal('<div style="text-align:center;font-size:34px">' + g.icon + '</div><h2 style="margin:0 0 6px;text-align:center">' + g.name + ': ' + (full ? 'done' : 'partly done') + '</h2><p>' + g.end + '</p>' +
+    G().modal('<div style="text-align:center;font-size:34px">' + g.icon + '</div><h2 style="margin:0 0 6px;text-align:center">' + g.name + ': ' + (full ? 'done' : 'partly done') + '</h2><p>' + endTxt + '</p>' +
       (total ? '<p><b>' + saved + ' of ' + total + '</b> made it with you.' + (pl.lost ? ' The others scattered into the dark, and someone is still looking for them.' : '') + '</p>' : '') +
       (held.length ? '<p>' + held.join(', ') + (held.length > 1 ? ' are' : ' is') + ' still held. You will not forget.</p>' : '') + '<p>+$' + pay + '.</p>',
       [['Highlight reel', () => { after(); window.gcReel && gcReel.show() }], ['Start a new story', () => { G().close(); after(); try { window.gcPerson && gcPerson.deal(true) } catch (e) {} }, true]]);
@@ -114,7 +118,7 @@
     G().modal(h, [['Close', G().close, true]]);
   }
 
-  const MINI = { '👮 Get the uniforms': 'gcJbUniform', '🛩️ Meet the pilot': 'gcJbPilot', '🔭 Scout the jail': 'gcJbScout', '⛓️ Break them out': 'gcJbBreakIn', '🛫 Get them aboard': 'gcJbBoard', '🐟 Lead them in': 'gcJbHome', '🐟 Bring her home': 'gcHome', '🚪 Invite them': 'gcBags', '🕯️ Welcome them in': 'gcCurtains' };
+  const MINI = { '👮 Get the uniforms': 'gcJbUniform', '🛩️ Meet the pilot': 'gcJbPilot', '🔭 Scout the jail': 'gcJbScout', '⛓️ Break them out': 'gcJbBreakIn', '🛫 Get them aboard': 'gcJbChase', '🐟 Lead them in': 'gcJbHome', '🐟 Bring her home': 'gcHome', '🚪 Invite them': 'gcBags', '🕯️ Welcome them in': 'gcCurtains' };
   S().addAct(() => {
     const pl = cur(); if (!pl || data().goal === 'signal' || S().jailed() || !S().foot()) return null;
     if (pl.step < 0) return S().dist(S().me(), S().px(pl.note)) < 5 ? { label: '📄 Read the note', secs: 0, run: () => read(pl) } : null;

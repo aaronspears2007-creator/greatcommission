@@ -35,7 +35,7 @@
 
   // ---------- red dot on the phone button and on the home screen tile
   const css = document.createElement('style');
-  css.textContent = '.apDot{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#ff3b30;border:2px solid #fff;box-shadow:0 0 8px #ff3b30;animation:gcDot 1.4s infinite}@keyframes gcDot{50%{transform:scale(1.25)}}#menuBtn{position:relative}#menuBtn .apDot{top:2px;right:2px}';
+  css.textContent = '.apDot{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#ff3b30;border:2px solid #fff;box-shadow:0 0 8px #ff3b30;animation:gcDot 1.4s infinite}@keyframes gcDot{50%{transform:scale(1.25)}}#menuBtn .apDot{top:2px;right:2px}';
   document.head.appendChild(css);
   function paint() {
     const b = $('menuBtn'); if (!b) return;

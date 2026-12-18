@@ -185,14 +185,14 @@ const ae=(a,b,c)=>{try{achEvent(a,b,c)}catch(e){}};
 const HX=-30000,HZ=-45000,RH=3.4,RANGE=4.5;
 const INJ_S=[0,480,600,600],SICK_S=900,COOL_S=1200,COLD_P=.0004;
 const HOURS={hosp:[0,24],clin:[8,18],pharm:[8,21]},COST={clin:40,hosp:120};
-const MED={cold:{n:'Cold medicine',e:'\uD83D\uDC8A',p:8,d:'Cures a cold'},pain:{n:'Pain relievers',e:'\uD83E\uDE79',p:10,d:'Eases an injury by one level'},kit:{n:'First aid kit',e:'\uD83E\uDDF0',p:18,d:'Eases an injury by two levels'}};
+const MED={pain:{n:'Pain relievers',e:'\uD83E\uDE79',p:10,d:'Eases an injury by one level'},kit:{n:'First aid kit',e:'\uD83E\uDDF0',p:18,d:'Eases an injury by two levels'}};
 const LV=['','Minor injury','Serious injury','Critical injury'],MUL=[1,.92,.78,.58];
 const NAMES={hosp:'Hospital',clin:'Clinic',pharm:'Pharmacy'};
 const uid=()=>(typeof acct!=='undefined'&&acct)?'u'+acct.id:'guest';
 const key=()=>'gc_health_'+uid();
 let S={inj:0,injS:0,sick:0,sickS:0,cool:0,pv:{},pp:{}},loadedFor='',hurtCD=0;
 function load(){const u=uid();if(u===loadedFor)return;loadedFor=u;let d=null;try{d=JSON.parse(localStorage.getItem(key()))}catch(e){}
- const n=v=>Math.max(0,Math.floor(+v)||0);S={inj:Math.min(3,n(d&&d.inj)),injS:n(d&&d.injS),sick:(d&&d.sick)?1:0,sickS:n(d&&d.sickS),cool:n(d&&d.cool),pv:(d&&d.pv&&typeof d.pv==='object')?d.pv:{},pp:(d&&d.pp&&typeof d.pp==='object')?d.pp:{}};fx()}
+ const n=v=>Math.max(0,Math.floor(+v)||0);S={inj:Math.min(3,n(d&&d.inj)),injS:n(d&&d.injS),sick:0,sickS:0,cool:n(d&&d.cool),pv:(d&&d.pv&&typeof d.pv==='object')?d.pv:{},pp:(d&&d.pp&&typeof d.pp==='object')?d.pp:{}};fx()}
 function save(){try{localStorage.setItem(key(),JSON.stringify(S));if(window.gcCloudSave)window.gcCloudSave()}catch(e){}}
 const funds=()=>Math.floor(missionReward);
 function spend(a){missionReward=Math.max(0,missionReward-a);const f=$('funds');if(f)f.textContent='Wallet: $'+Math.floor(missionReward);if(window.cpDirty)window.cpDirty()}
@@ -204,7 +204,7 @@ function setInj(l){l=Math.max(0,Math.min(3,l));S.inj=l;S.injS=INJ_S[l]||0;fx();s
 window.gcHurt=function(sev,why){load();if(hurtCD>0||!(sev>=1))return;hurtCD=4;const was=S.inj;let l=Math.max(S.inj,Math.min(3,Math.floor(sev)));if(was>0&&sev>=was)l=Math.min(3,was+1);setInj(l);
  ae('stat','injuries',1);ae('max','injury_lvl',l);try{gcSfx('lowbar')}catch(e){}
  say((why||'You were hurt')+' \u2014 '+LV[l].toLowerCase()+'. Rest in bed, buy medicine at a pharmacy, or see a doctor.')};
-function getSick(){S.sick=1;S.sickS=SICK_S;fx();save();ae('stat','colds',1);say('You caught a cold. Sleep in your own bed, buy cold medicine, or see a doctor.');try{gcSfx('lowbar')}catch(e){}}
+function getSick(){return;S.sick=1;S.sickS=SICK_S;fx();save();ae('stat','colds',1);say('You caught a cold. Sleep in your own bed, buy cold medicine, or see a doctor.');try{gcSfx('lowbar')}catch(e){}}
 function heal(how){load();let ch=false;
  if(how==='rest'){if(S.sick){S.sick=0;S.sickS=0;S.cool=COOL_S;ch=true}if(S.inj){setInj(S.inj-2);ch=true}}
  else if(how==='doctor'){if(S.sick){S.cool=COOL_S}S.sick=0;S.sickS=0;setInj(0);ch=true}
@@ -224,7 +224,7 @@ setInterval(()=>{try{load();if(hurtCD>0)hurtCD--;if(typeof paused!=='undefined'&
   try{if(window.gcColdMul)p*=gcColdMul()}catch(e){} // v153: a winter coat
  let lat=40;try{lat=toLL(P.position.x,P.position.z)[0]}catch(e){}const mo=new Date().getMonth(),win=lat>=0?(mo===11||mo<=1):(mo>=5&&mo<=7);if(win)p*=2.5;
  try{if(window.gcNeedMul&&gcNeedMul<1)p*=2}catch(e){}
- if(Math.random()<p*10)getSick()}catch(e){}},1000);
+ }catch(e){}},1000);
 setInterval(()=>{try{save()}catch(e){}},15000);addEventListener('pagehide',()=>{try{save()}catch(e){}});
 // ---- the building outside ----
 const isOpen=k=>{const h=HOURS[k];if(!h)return false;if(k==='clin'){try{const I=gcDateInfo();if(I&&(I.wd===0||I.wd===6))return false}catch(e){}}return tod>=h[0]&&tod<h[1]};

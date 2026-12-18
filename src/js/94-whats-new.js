@@ -3,6 +3,14 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [332, ['🔔 Break Them Out: yard time is real now. Two guards walk out to the yard and stand watching the yard, then walk back when the bell ends. Slip out while they stand there for a new achievement.']],
+    [331, ['🔔 Break Them Out: the jail now has yard time. Every minute, for 20 seconds, the guards drift to the yard, their lights shrink and the wall boost is quicker. Watch the bell in the top chip.']],
+    [330, ['👨‍✈️ Airstrip: a pilot now waits at the plane with the engine running. Reach him within 80 seconds. Run late and the plane starts rolling, and one believer cannot catch it.']],
+    [329, ['📄 Break Them Out: two new ways out of the jail. Forge a transfer order and walk the believers out the front past the desk guard, or boost them over the yard wall. More believers means a longer climb.']],
+    [328, ['⛓️ Break Them Out now has its own ending for who got out: if every believer made it the family eats together, and if some were left behind their chairs stay empty and a light is kept on.']],
+    [327, ['🤧 Colds are gone from Story: no more getting sick, and the pharmacy no longer sells cold medicine. Injuries still work as before.','🧹 Removed the on-screen "C car, B bike" vehicle key text.']],
+    [326, ['🛫 New airstrip chase: run the believers to the waiting plane while a van closes in and searchlights sweep the strip. Crouch behind crates to hide, but crouching is slow.']],
+    [325, ['📱 Fixed: the phone button was pushed off the bottom of the screen by the new red dot style. It is back under the minimap.']],
     [324, ['🏙️ Stories now start in medium-sized cities, not the giant ones, so tunnels, underpasses and crowds no longer get in the way.']],
     [323, ['📱 The phone button always stays on screen in Story, even if a saved layout hid it.']],
     [322, ['🍞 The hunger, thirst and energy bars are gone from Story, and so are their slowdowns and warnings.']],
