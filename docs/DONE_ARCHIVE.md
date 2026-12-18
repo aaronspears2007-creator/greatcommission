@@ -259,3 +259,5 @@ Finished items moved out of FUTURE_PLANS.md so agents do not have to read them. 
 - v286: real crouch pose (135, applied only during render), third-person choice remembered (gc_tp), one-time tap gesture hint, sneak-past achievement (123).
 
 - v287: friends see your crouch (cr flag in player_update; 135 poses remote figures at render); achievement Keep Your Heads Down.
+
+- [x] **v320 Break Them Out, the jail you walk into**: `165-jail-break-in.js`; three ways in (desk questions, breaker box, window), patrolling guards with cones, cell lock, three believers follow, back door exit. Achievements: Inside Job, Tired Officer, Lights Out, Through the Window.

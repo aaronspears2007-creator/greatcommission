@@ -3,6 +3,11 @@
 // Seen version is saved as gc_whatsnew_u<account id> (cloud-synced) or gc_whatsnew_guest_<local profile id>.
 (() => {
   const NOTES = [
+    [324, ['🏙️ Stories now start in medium-sized cities, not the giant ones, so tunnels, underpasses and crowds no longer get in the way.']],
+    [323, ['📱 The phone button always stays on screen in Story, even if a saved layout hid it.']],
+    [322, ['🍞 The hunger, thirst and energy bars are gone from Story, and so are their slowdowns and warnings.']],
+    [321, ['🙏 Break Them Out: the believers are hidden among five inmates. Talk to each one; the believers answer with a prayer. Leave early and the others stay behind.']],
+    [320, ['⛓️ Break Them Out: you now walk into the jail yourself. Get in through the desk (in uniform, answer the guard), the breaker box or the window, pick the cell lock and lead three believers out the back.']],
     [319, ['⛓️ New Story goal: Break Them Out (first stage).']],
     [318, ['👀 Your first task in a new story: work only while nobody is looking.']],
     [317, ['📻 Finale night: send a false signal by tapping while the needle is in the green, three times.']],

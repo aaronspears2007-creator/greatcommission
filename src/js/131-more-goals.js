@@ -34,9 +34,8 @@
     breakout: { name: 'Break Them Out', icon: '⛓️', brief: 'Believers are locked up for refusing the Mark. Get them out and fly them to the safe house before anyone notices. Your team: an ex-cop, a nurse, a mechanic and a pastor\'s kid.', end: 'At the safe house a family that had set three empty places at the table finally sits down to eat.', steps: [
       ['the uniform locker', '👮 Get the uniforms', 4, ['shop', 'office'], 150, 700, '👮 The ex-cop says these will pass.', { guards: 1 }],
       ['the pilot', '🛩️ Meet the pilot', 3, ['ware', 'barn', 'fact'], 250, 900, '🛩️ "Engine will be warm. Do not be long."', { mark: 'home' }],
-      ['the jail', '🔭 Scout the jail', 5, ['office', 'hard'], 250, 800, '🔭 The nurse has the cell block. The mechanic has the breaker box.', { guards: 2, mark: 'hold' }],
-      ['the breaker box', '⚡ Cut the power', 5, 'same', 0, 0, '⚡ The block goes dark.', { guards: 2, loud: 1 }],
-      ['the cell block', '🔓 Open the cell', 6, 'back', 0, 0, '🔓 Three believers. The pastor\'s kid knows them by name.', { guards: 2, join: 3 }],
+      ['the jail', '🔭 Scout the jail', 5, ['office', 'hard'], 250, 800, '🔭 The nurse has the cell block. The mechanic has the breaker box.', { guards: 1, mark: 'hold' }],
+      ['the jail', '⛓️ Break them out', 12, 'same', 0, 0, '⛓️ Out the back and into the dark.', { find: 1 }],
       ['the plane', '🛫 Get them aboard', 4, 'home', 0, 0, '🛫 Wheels up.', { guards: 1 }],
       ['the safe house', '🐟 Lead them in', 3, null, 450, 800, '🐟 The door with the chalk fish opens.', {}]] },
     haven: { name: 'The Haven', icon: '🏚️', brief: 'Families are sleeping in cars. Build them a hidden room that nobody will look for.', end: 'A child draws a door on the new wall in chalk, and then a fish on the door.', steps: [
@@ -79,6 +78,7 @@
   function done(pl) {
     const st = step(pl), x = st[7]; sfx('ding'); sy(st[6]);
     if (x.join) pl.group += x.join;
+    if (x.find) { const n = window.gcJbFound == null ? 3 : window.gcJbFound; window.gcJbFound = null; pl.group += n; pl.lost += 3 - n }
     if (x.loud) { try { G().addHeat(15) } catch (e) {} }
     pl.step++; guards = null;
     if (pl.step >= GOALS[pl.goal].steps.length) return finish(pl);
@@ -108,13 +108,13 @@
     const pl = cur(), g = GOALS[data().goal]; let h = '<h2 style="margin:0 0 6px">📝 Notes</h2><p><b>' + g.icon + ' ' + g.name + '</b></p>';
     if (!pl || pl.step < 0) h += '<p>Look for a white note under a stone with a blue lantern over it.</p>';
     else { const t = target(pl), m = S().me(), d = Math.atan2(t.x - m.x, -(t.z - m.z)) * 180 / Math.PI; h += '<p>' + g.brief + '</p><p>Step ' + (pl.step + 1) + ' of ' + g.steps.length + ': <b>' + step(pl)[0] + '</b><br>' + Math.round(S().dist(m, t)) + ' m to the ' + ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((d + 360) % 360) / 45) % 8] + '.</p>' + (pl.group ? '<p>With you: ' + pl.group + (pl.lost ? ', lost on the way: ' + pl.lost : '') + '</p>' : '') }
-    if (data().goal === 'breakout') { const at = pl && pl.step >= 0 ? pl.step : -1, ph = at < 0 ? 0 : at < 3 ? 1 : at === 3 ? 2 : at === 4 ? 3 : at === 5 ? 4 : 5;
+    if (data().goal === 'breakout') { const at = pl && pl.step >= 0 ? pl.step : -1, ph = at < 0 ? 0 : at < 3 ? 1 : at === 3 ? 2 : at === 4 ? 4 : 5;
       h += '<p>' + ['Prepare', 'Get in', 'Find them', 'Escape', 'Safe house'].map((n, i) => (i + 1 < ph ? '✅ ' : i + 1 === ph ? '▶️ ' : '▫️ ') + (i + 1) + '. ' + n).join('<br>') + '</p>' }
     h += ((window.gcClock && gcClock.line && gcClock.line()) || '');
     G().modal(h, [['Close', G().close, true]]);
   }
 
-  const MINI = { '👮 Get the uniforms': 'gcJbUniform', '🛩️ Meet the pilot': 'gcJbPilot', '🔭 Scout the jail': 'gcJbScout', '⚡ Cut the power': 'gcJbPower', '🔓 Open the cell': 'gcJbCell', '🛫 Get them aboard': 'gcJbBoard', '🐟 Lead them in': 'gcJbHome', '🐟 Bring her home': 'gcHome', '🚪 Invite them': 'gcBags', '🕯️ Welcome them in': 'gcCurtains' };
+  const MINI = { '👮 Get the uniforms': 'gcJbUniform', '🛩️ Meet the pilot': 'gcJbPilot', '🔭 Scout the jail': 'gcJbScout', '⛓️ Break them out': 'gcJbBreakIn', '🛫 Get them aboard': 'gcJbBoard', '🐟 Lead them in': 'gcJbHome', '🐟 Bring her home': 'gcHome', '🚪 Invite them': 'gcBags', '🕯️ Welcome them in': 'gcCurtains' };
   S().addAct(() => {
     const pl = cur(); if (!pl || data().goal === 'signal' || S().jailed() || !S().foot()) return null;
     if (pl.step < 0) return S().dist(S().me(), S().px(pl.note)) < 5 ? { label: '📄 Read the note', secs: 0, run: () => read(pl) } : null;

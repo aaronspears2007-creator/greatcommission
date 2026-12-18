@@ -241,10 +241,12 @@ function needMul(){let f=1,w=1;try{if(typeof wxCur!=='undefined'&&wxCur&&!window
  if((x.rain||0)<.1&&(x.storm||0)<.1&&(x.snow||0)<.1&&(x.cloud||0)<.5&&h>=11&&h<=17){const mo=new Date().getMonth();if(mo>=5&&mo<=7)w=1.5}}}catch(e){}return{f:f,w:w}}
 const nd=document.createElement('div');nd.id='needs';nd.style.cssText='font-size:12px;font-weight:800;margin-top:2px';
 {const top=$('top');if(top)top.appendChild(nd)}
-function needsUI(){const f=Math.round(N.food),w=Math.round(N.water),e=Math.round(N.energy),c=v=>v<=0?'#ff6b5e':v<20?'#ffd27a':'#fff';
+const stMode=()=>{try{return !!(window.gcStory&&gcStory.story())}catch(e){return false}};
+function needsUI(){if(stMode()){nd.style.display='none';window.gcNeedMul=1;return}nd.style.display='';const f=Math.round(N.food),w=Math.round(N.water),e=Math.round(N.energy),c=v=>v<=0?'#ff6b5e':v<20?'#ffd27a':'#fff';
  nd.innerHTML='<span style="color:'+c(f)+'">🍞 '+f+'%</span> &nbsp; <span style="color:'+c(w)+'">💧 '+w+'%</span> &nbsp; <span style="color:'+c(e)+'">🔋 '+e+'%</span>';
  window.gcNeedMul=(f<=0||w<=0||e<=0)?PENALTY:1}
 setInterval(()=>{try{load();if(typeof paused!=='undefined'&&(paused||over)){return}
+ if(stMode()){needsUI();return} /* v322: no hunger, thirst or energy in Story */
  const m=needMul();N.food=clamp(N.food-m.f*100/(DECAY_FOOD*60),0,100);N.water=clamp(N.water-m.w*100/(DECAY_WATER*60),0,100);
  const t=Date.now();
  if(m.w>1&&t-(warned.h||0)>600000){warned.h=t;say('The hot sun is making you thirsty faster');ae('stat','hot_days',1)}
