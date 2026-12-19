@@ -18,5 +18,5 @@
   "dependencies": {
     "ws": "^8.18.0"
   },
-  "gcVersion": 349
+  "gcVersion": 363
 }

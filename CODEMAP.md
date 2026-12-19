@@ -18,8 +18,8 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 11 | bundle-07.js | 114 | bundle-07.js: 13 game files joined in load order (29-backup-howto-access.js ... 41-quiet-time-fireworks.js). Each original file starts at its "#### fi | $, ae, sayS, esc, get, hcOn, hcApply, cbOn, cbApply, rmOn |
 | 12 | bundle-08.js | 118 | bundle-08.js: 1 game files joined in load order (42-smuggling-bibles.js ... 42-smuggling-bibles.js). Each original file starts at its "#### file" line | $, esc, ae, jr, R, NOTE, BASE, MNAME, BUYIN, key |
 | 13 | bundle-09.js | 90 | bundle-09.js: 6 game files joined in load order (43-coin-hunt-picnic.js ... 48-leisure-upgrade.js). Each original file starts at its "#### file" line. | sy, uid, rd, free, flag, cname, busy, PL, oN, C |
-| 14 | bundle-10.js | 104 | bundle-10.js: 6 game files joined in load order (49-wildlife.js ... 54-gps.js). Each original file starts at its "#### file" line. | sy, uid, ld, sv, MAXA, D, A, REG, ORDER, region |
-| 15 | bundle-11.js | 98 | bundle-11.js: 11 game files joined in load order (55-voice-part1.js ... 65-phone.js). Each original file starts at its "#### file" line. | $, sy, esc, uid, SK, RANGES, LINK_EXTRA, vOn, pref, savePref |
+| 14 | bundle-10.js | 103 | bundle-10.js: 6 game files joined in load order (49-wildlife.js ... 54-gps.js). Each original file starts at its "#### file" line. | sy, uid, ld, sv, MAXA, D, A, REG, ORDER, region |
+| 15 | bundle-11.js | 97 | bundle-11.js: 11 game files joined in load order (55-voice-part1.js ... 65-phone.js). Each original file starts at its "#### file" line. | $, sy, esc, uid, SK, RANGES, LINK_EXTRA, vOn, pref, savePref |
 | 16 | bundle-12.js | 107 | bundle-12.js: 11 game files joined in load order (66-supply-runs.js ... 76-salvation.js). Each original file starts at its "#### file" line. | $, esc, ae, sy, uid, KEY, TIERS, CARGO, CK, VA |
 | 17 | bundle-13.js | 53 | bundle-13.js: 12 game files joined in load order (77-inventory.js ... 88-tracts.js). Each original file starts at its "#### file" line. | render, settle, list, act, smoke, squeal, upright, roll, tumble, pay |
 | 18 | 89-engine-sounds.js | 11 | v195 ENGINE SOUNDS: every vehicle model has its own engine voice | curve, build, setProfile, apply, pop, maxSpeed, tick |
@@ -27,7 +27,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 20 | 91-police-roadblocks-air.js | 21 | v197 POLICE ROADBLOCKS AND AIR: spike strips, roadblocks and police helicopters in a chase | roadsNear, copCar, removeProp, clearProps, pickRoad, placeStrip, placeBlock, dropProp, dropAll, fixTires |
 | 21 | 92-bail-debit-card.js | 4 | v197 BAIL DEBIT CARD: pay bail with cash or your debit card (savings account) |  |
 | 22 | 93-police-surrender-foot.js | 7 | v198 SURRENDER, OFFICERS ON FOOT, HELICOPTER HINT | surrender, model, drop, clearOfficers, footTick, hintTick, loop |
-| 23 | 94-whats-new.js | 51 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
+| 23 | 94-whats-new.js | 55 | v199 WHAT'S NEW: shows once per profile, the first time the game is opened after an update | key, show, check |
 | 24 | 95-phone-apps.js | 15 | v200 PHONE APPS: the phone menu looks like a real phone (app icons, folders, Home button) | folderOfGroup, section, read, draw, status, go |
 | 25 | 96-drive-look-mirror.js | 8 | v201 DRIVE LOOK MIRROR: free look and a rearview mirror while driving | updateLook, setShown, mirror |
 | 26 | 97-solid-objects.js | 5 | v201 SOLID OBJECTS: trees, rocks, cacti, street lamps, signs, traffic signals, fences and walls are solid | gap |
@@ -48,7 +48,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 41 | 112-parking.js | 16 | v244 PARKING: mapped parking lots (amenity=parking) with painted bays, aisles, blue bays, curbs, islands, lights and parked cars | layout, build, lotAt, bayNear, parkIn, park, setFunds, left, tick |
 | 42 | 113-character-style.js | 9 | v246 CHARACTER STYLE: boy or girl, hairstyles, tops and bottoms with a live preview in MENU > Character | applyAll, set, remote, track, chips, refreshUI, commit, startPreview, stopPreview |
 | 43 | 114-living-people.js | 24 | v252 LIVING PEOPLE: real walking, blinking, moods and faces for everybody | state, gait, face, moodFor, setEvent, context, figures, rootOf, shown, reparent |
-| 44 | 115-end-times-story.js | 13 | v255 END TIMES STORY: Story mode, regime heat, the Mark, the believer network and the Left Behind opening | load, save, area, addHeat, join, hud, modal, close, setMode, opening |
+| 44 | 115-end-times-story.js | 14 | v255 END TIMES STORY: Story mode, regime heat, the Mark, the believer network and the Left Behind opening | load, save, area, addHeat, join, hud, modal, close, setMode, opening |
 | 45 | 116-checkpoints-safehouses.js | 17 | v256 CHECKPOINTS AND SAFE HOUSES: Story mode only (needs 115-end-times-story.js) | regimeChase, roadsNear, placeCheckpoint, removeCp, smug, stopAt, scan, pass, cleanupSoon, pressure |
 | 46 | 117-loyalty-centers-caches.js | 10 | v257 LOYALTY CENTERS AND SUPPLY CACHES: Story mode only (needs 115 and 116) | roadsNear, spot, put, area, placeLc, clearLc, placeCache, clearCaches, openCache, warnLine |
 | 47 | 121-dealt-person.js | 13 | v263 DEALT PERSON: in Story mode you are dealt a person, and every area has a personality | areaKey, kindOf, mod, line, card, freshStory, deal, dealIfNeeded |
@@ -64,7 +64,7 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 57 | 131-more-goals.js | 19 | v269 MORE GOALS: Story build step 9. Exodus, The Press, The Rescue, The Haven | target, start, read, done, finish, set, notes, clear, loop |
 | 58 | 132-start-menu.js | 4 | v291 START MENU: one BEGIN button (Story is the only mode; the game picks a big city, v288) | go, begin |
 | 59 | 133-story-opening.js | 29 | v270 STORY OPENING: a situation, a place and a first task (FUTURE_PLANS item 10) | sig, tick, seen, raise, paint, pay, fxText, findPlace, placeIt, resolve |
-| 60 | 134-epic-briefing.js | 20 | v272 EPIC BRIEFING: a full-screen mission briefing at the start of a Story (FUTURE_PLANS item 10, part 3, first quarter: solo) | padOn, padOff, parts, show, refresh, sync, keepPicks, picker, mount, crew |
+| 60 | 134-epic-briefing.js | 21 | v272 EPIC BRIEFING: a full-screen mission briefing at the start of a Story (FUTURE_PLANS item 10, part 3, first quarter: solo) | padOn, padOff, parts, show, refresh, sync, keepPicks, picker, mount, crew |
 | 61 | 135-crouch-camera.js | 11 | v273 CROUCH AND FREE THIRD-PERSON CAMERA, v274 DRIFT (owner request v272; FUTURE_PLANS "Crouching and a free third-person camera") | setCrouch, setTP, toggleDrift, labels, pose, poseFriends, hint, frame |
 | 62 | 136-id-card.js | 13 | v279 ID CARD: the ID app on the Story phone, wanted levels, and the careful or risky route | onDeal, setRoute, routePick, card, ending |
 | 63 | 137-story-clock.js | 6 | v280 STORY CLOCK: a generous time limit for the story's goal | start, stop, running, expire, line |
@@ -98,5 +98,9 @@ Grep a name from the "Defines" column to find where something lives. Names are o
 | 91 | 165-jail-break-in.js | 21 | v320 JAIL BREAK-IN: Break Them Out is played inside a jail you walk into | sign, guardFig, patrol, build, destroy, leave, thrown, desk, leaveWith, transfer |
 | 92 | 166-phone-always.js | 1 | v323 PHONE ALWAYS: the 📱 button can never be hidden or lost off screen in Story |  |
 | 93 | 167-airstrip-chase.js | 9 | v326 AIRSTRIP CHASE: run the believers to the waiting plane | cone, build, destroy, leave, lose |
+| 94 | 168-heat-bar.js | 6 | v354 HEAT BAR: a visible heat bar with the reason it rose, and a way to lower it by lying low (crouch and stay still) | why, busy |
+| 95 | 169-opening-tasks.js | 11 | v356 OPENING TASKS: the first tasks stop all playing as the same hold-while-they-look-away game | shell, bell, search, seal, engine |
+| 96 | 170-change-look.js | 2 | v359 CHANGE YOUR LOOK: what you wear is a way to cool the heat |  |
+| 97 | 171-come-back.js | 3 | v361 THEY COME BACK: the person you saved writes to you after the ending (v362: and joins you to help) | tick |
 
 CSS (in load order): src/css/game.css
