@@ -137,6 +137,7 @@
       if (SHOP.test(a) && !SKIPSHOP.test(a) && !(window.gcJailed && gcJailed())) {
         if (Math.random() < SCAN * pm('scan', 1) * (1 + heat() / 100)) {
           S.scans++; addHeat(HEAT_SCAN); save();
+          try { window.gcHeatWhy && gcHeatWhy('+' + Math.round(HEAT_SCAN) + ' A clerk scanned you at the register') } catch (e) {}   // v360: say why on the heat bar
           setTimeout(() => {
             achEvent('stat', 'mark_refused', 1);
             if (heat() >= INF()) informant();
@@ -145,7 +146,8 @@
         }
       } else if (MINISTRY[a]) {
         const [h, grow] = MINISTRY[a], c = Math.max(1, +b || 1);
-        addHeat(h * Math.min(c, 3) * pm('mheat', 1));
+        const mh = h * Math.min(c, 3) * pm('mheat', 1); addHeat(mh);
+        try { if (mh >= 1 && window.gcHeatWhy) gcHeatWhy('+' + Math.round(mh) + ' Your ministry was noticed') } catch (e) {}   // v360: say why on the heat bar
         let joined = 0; for (let i = 0; i < Math.min(c, 5); i++) if (Math.random() < grow * pm('grow', 1)) joined++;
         if (joined) { const p = join(1, 'Came to faith after you talked')[0]; if (p) setTimeout(() => sy('🤝 ' + p.name + ', the ' + p.role + ', joins you.'), 900) }
         save();

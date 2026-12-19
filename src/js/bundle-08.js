@@ -608,7 +608,7 @@ function renderXD(){
  const alts=XC.filter(q=>q.c===x.c&&q.id!==x.id).map(q=>({q,r:riskOf(q),d:hav(ll[0],ll[1],q.la,q.lo)})).filter(o=>o.r.loss<r.loss-.03).sort((a,b)=>a.r.loss-b.r.loss).slice(0,2);
  if(alts.length)h+='<div class="sr"><b>Safer ways into '+esc(nameOf(x.c))+'</b>'+alts.map(o=>'<button class="xr" data-xi="'+o.q.id+'">'+XTY[o.q.ty][0]+' <b>'+esc(o.q.n)+'</b><small>'+dKm(o.d)+' away</small><span class="bd">'+badge(o.q,o.r.loss)+'</span></button>').join('')+'</div>';
  if(H)h+='<div class="sr">You have crossed here <b>'+H.n+'</b> time'+(H.n===1?'':'s')+(H.c?' and been caught <b>'+H.c+'</b>':'')+'.</div>';
- h+='<button data-xgo="'+x.id+'">🧭 Guide me there (GPS)</button> <button data-xtp="'+x.id+'">🚀 Travel there now</button> <button data-xpl="'+x.id+'" class="'+(S.sel===x.id?'on':'')+'">'+(S.sel===x.id?'✖ Cancel my plan to cross here':'📍 Plan to cross here')+'</button><small style="margin-top:6px">A planned crossing steadies your nerves at the gate. Going there puts you on the border itself.</small>';
+ h+='<button data-xgo="'+x.id+'">🧭 Guide me there (GPS)</button> <button data-xpl="'+x.id+'" class="'+(S.sel===x.id?'on':'')+'">'+(S.sel===x.id?'✖ Cancel my plan to cross here':'📍 Plan to cross here')+'</button><small style="margin-top:6px">A planned crossing steadies your nerves at the gate. Going there puts you on the border itself.</small>';
  $('smgBody').innerHTML=h}
 function planBtn(){let n=null,b=1e12;const ll=myLL();for(const x of XC){const d=hav(ll[0],ll[1],x.la,x.lo);if(d<b){b=d;n=x}}
  const pl=S.sel?XC.find(q=>q.id===S.sel):null;

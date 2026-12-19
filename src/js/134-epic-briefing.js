@@ -59,6 +59,7 @@
     '#gcBrief .ln.goal{font-size:clamp(18px,5.2vw,23px);text-align:center;color:#fff;margin:16px 0}' +
     '#gcBrief .ln.goal b{color:#c9a227}' +
     '#gcBrief button.pk{display:block;width:100%;text-align:left;margin:7px 0;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #ffffff44;background:#14233a;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}#gcBrief button.pk.sel{border:2px solid #f1d36a;background:#3a3113}#gcBrief button.pk:disabled{opacity:.4}#gcBrief button.pk small{display:block;font-weight:400;opacity:.8}' +
+    '#gcBrief button.more{display:block;width:100%;margin:6px 0;min-height:44px;border-radius:10px;border:1px solid #ffffff33;background:transparent;color:#9cc2ff;font:600 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
     '#gcBrief .show{opacity:1!important;transform:none!important}#gcBrief .rule.show{width:min(320px,70%)}' +
     '#gcBrief button.go{margin:18px auto 4px;display:block;min-height:58px;width:min(360px,100%);border-radius:14px;border:2px solid #f1d36a;background:linear-gradient(#d8b33a,#a8851a);color:#111;font:800 19px system-ui,sans-serif;letter-spacing:3px;cursor:pointer;touch-action:manipulation;opacity:0;pointer-events:none;transition:opacity 1.6s;box-shadow:0 0 26px rgba(216,179,58,.35)}' +
     '#gcBrief button.go.show{pointer-events:auto;animation:gcGo 2.2s infinite}#gcBrief button.go:disabled{opacity:.55!important;animation:none}#gcBrief .ln .v{display:block}@keyframes gcGo{50%{box-shadow:0 0 40px rgba(241,211,106,.7)}}' +
@@ -81,7 +82,7 @@
     d = gcOpening.defOf(o) || d;
     const where = (() => { try { const t = { x: lx(o.ll[1]), z: lz(o.ll[0]) }, m = gs().me(); return rn(gs().dist(m, t)) + ' to the ' + compass(m, t) } catch (e) { return '' } })();
     const place = o.ll ? esc(o.name ? o.name.replace(/^the /, 'The ') : 'A quiet spot near you') + (where ? ' · ' + where : '') : 'Finding where it begins…';
-    const first = o.ll ? 'Walk to ' + esc(o.name ? o.name.replace(/^the /, 'the ') : 'the blue lantern') + (where ? ' (' + where + ')' : '') + '. When you are there, <b style="display:inline;font:inherit;letter-spacing:0;color:#f1d36a">hold the button: ' + esc(d.task) + '</b>. Your choices below decide what happens there.' : (o.task != null ? 'Your task: ' + esc(d.task) + '. Walking there starts as soon as the place is found.' : 'Pick your task below. The place is still being found.');
+    const first = o.ll ? 'Walk to ' + esc(o.name ? o.name.replace(/^the /, 'the ') : 'the blue lantern') + (where ? ' (' + where + ')' : '') + '. When you are there, <b style="display:inline;font:inherit;letter-spacing:0;color:#f1d36a">hold the button: ' + esc(d.task) + '</b>. You decide what to do once you have met them.' : (o.task != null ? 'Your task: ' + esc(d.task) + '. Walking there starts as soon as the place is found.' : 'Pick your task below. The place is still being found.');
     return { place, first, how: o.ll ? esc(typeof text === 'function' ? text() : text) : esc(d.title) + '…' };
   }
   function show(o, d, text, replay) {
@@ -90,22 +91,33 @@
     const goalId = (window.gcGoals && gcGoals.id && gcGoals.id()) || s.goal || 'signal', gd = window.gcGoals && gcGoals.GOALS && gcGoals.GOALS[goalId];
     const goalT = GOAL_TXT[goalId] || (gd && gd.brief) || GOAL_TXT.signal, plan = planOf(goalId, gd), q = parts(o, d, text);
     cur = { o, d, text, replay };
-    mount('<div class="bx">' +
-      '<div class="kick" id="gbK">' + (replay ? 'THE BRIEFING' : 'A STORY BEGINS') + '</div>' +
+    // v358 (plan #8): the first screen is short: the goal, your person, the place, your first task and your picks. The plan, the world,
+    // the person's story, how it begins and why it matters are behind a MORE button. Reading the briefing again from the Notes shows everything.
+    const L = (id, label, body, cls) => '<div class="ln' + (cls || '') + '" id="' + id + '"><b>' + label + '</b>' + body + '</div>';
+    const back = [
+      plan ? L('gbN', 'THE PLAN, STEP BY STEP', esc(plan)) : '',
+      L('gbX', 'THE WORLD', esc(WORLD)),
+      L('gbP', 'THE PERSON', esc(s.person.belief || '') + '. ' + esc(pl ? pl.bio : '')),
+      L('gbS2', 'HOW IT BEGINS', '<span class="v">' + q.how + '</span>'),
+      L('gbW', 'WHY IT MATTERS', esc(WHY[s.person.id] || 'Someone is waiting for you, and they are running out of time.'))
+    ];
+    const head = '<div class="kick" id="gbK">' + (replay ? 'THE BRIEFING' : 'A STORY BEGINS') + '</div>' +
       '<h1 id="gbT">' + esc((d.title || '').toUpperCase()) + '</h1>' +
       '<div class="sub" id="gbS">' + d.icon + ' ' + esc(s.person.name) + ' · ' + esc(pl ? pl.job : '') + '</div>' +
       '<div class="rule" id="gbR"></div>' +
-      '<div class="ln goal" id="gbG"><b>THE GOAL</b>' + esc(goalT) + '</div>' +
-      (plan ? '<div class="ln" id="gbN"><b>THE PLAN, STEP BY STEP</b>' + esc(plan) + '</div>' : '') +
-      '<div class="ln" id="gbX"><b>THE WORLD</b>' + esc(WORLD) + '</div>' +
-      '<div class="ln" id="gbP"><b>THE PERSON</b>' + esc(s.person.belief || '') + '. ' + esc(pl ? pl.bio : '') + '</div>' +
-      '<div class="ln" id="gbL"><b>THE PLACE</b><span class="v">' + q.place + '</span></div>' +
-      '<div class="ln" id="gbS2"><b>HOW IT BEGINS</b><span class="v">' + q.how + '</span></div>' +
-      '<div class="ln" id="gbF"><b>YOUR FIRST TASK</b><span class="v">' + q.first + '</span></div>' +
-      (replay ? '' : '<div class="ln" id="gbC"></div>') +
-      '<div class="ln" id="gbW"><b>WHY IT MATTERS</b>' + esc(WHY[s.person.id] || 'Someone is waiting for you, and they are running out of time.') + '</div>' +
-      '<button class="go" id="gbGo">' + (replay ? 'CLOSE' : o.ll ? 'START THE MISSION' : 'FINDING THE PLACE…') + '</button></div>', replay, () => finish(o, replay),
-      ['gbK', 'gbT', 'gbS', 'gbR', 'gbG', 'gbN', 'gbX', 'gbP', 'gbL', 'gbS2', 'gbF', 'gbC', 'gbW', 'gbGo']);
+      L('gbG', 'THE GOAL', esc(goalT), ' goal');
+    const place = L('gbL', 'THE PLACE', '<span class="v">' + q.place + '</span>') + L('gbF', 'YOUR FIRST TASK', '<span class="v">' + q.first + '</span>');
+    const go = '<button class="go" id="gbGo">' + (replay ? 'CLOSE' : o.ll ? 'START THE MISSION' : 'FINDING THE PLACE…') + '</button>';
+    if (replay) {
+      mount('<div class="bx">' + head + back.slice(0, 3).join('') + place + back[3] + back[4] + go + '</div>', replay, () => finish(o, replay),
+        ['gbK', 'gbT', 'gbS', 'gbR', 'gbG', 'gbN', 'gbX', 'gbP', 'gbL', 'gbS2', 'gbF', 'gbW', 'gbGo']);
+    } else {
+      mount('<div class="bx">' + head + place + '<div class="ln" id="gbC"></div>' +
+        '<div class="ln" id="gbM"><button class="more" id="gbMore">MORE: the plan, the world and the story ▾</button><div id="gbMB" style="display:none">' + back.join('').replace(/class="ln"/g, 'class="ln show"') + '</div></div>' + go + '</div>',
+        replay, () => finish(o, replay), ['gbK', 'gbT', 'gbS', 'gbR', 'gbG', 'gbL', 'gbF', 'gbC', 'gbM', 'gbGo']);
+      const mb = ov && ov.querySelector('#gbMore');
+      if (mb) mb.onclick = e => { e.stopPropagation(); const b = ov.querySelector('#gbMB'), open = b.style.display === 'none'; b.style.display = open ? 'block' : 'none'; mb.textContent = open ? 'LESS ▴' : 'MORE: the plan, the world and the story ▾'; sfx('click') };
+    }
     if (!replay) { ae('stat', 'briefings_seen', 1); picker() }
   }
   // the place was found after the briefing opened: fill in the three place lines and unlock the button
@@ -121,9 +133,9 @@
   const routeNeeded = () => !!(window.gcId && !G().get().person.route);
   function sync() {
     const g = ov && ov.querySelector('#gbGo'); if (!g || !cur || cur.replay) return;
-    const o = cur.o, ready = o.task != null && !!o.choice && !routeNeeded();
+    const o = cur.o, ready = o.task != null && !routeNeeded();
     g.disabled = !(o.ll && ready);
-    g.textContent = !ready ? 'MAKE YOUR CHOICES ABOVE' : o.ll ? 'START THE MISSION' : 'FINDING THE PLACE…';
+    g.textContent = !ready ? 'PICK YOUR TASK ABOVE' : o.ll ? 'START THE MISSION' : 'FINDING THE PLACE…';
   }
   // v347 (fix #4, choices resetting): if the saved state was reloaded or reset while the briefing is open (for example the cloud save
   // arriving, or the place being found), the opening object can be a new one with the picks gone. Follow the live object and put
@@ -143,10 +155,8 @@
     const o = cur.o, P0 = G().get().person;
     const btn = (k, v, on, label, off) => '<button class="pk' + (on ? ' sel' : '') + '" data-k="' + k + '" data-v="' + v + '"' + (off ? ' disabled' : '') + '>' + label + '</button>';
     let h = '<b>CHOOSE YOUR TASK</b>' + gcOpening.tasksOf(o.id).map((t, i) => btn('task', i, o.task === i, esc(t.task))).join('');
-    if (o.task != null) {
-      const d = gcOpening.defOf(o);
-      h += '<p>' + esc(d.res) + '</p><b>WHAT WILL YOU DO THEN?</b>' + ['A', 'B'].map(k => btn('choice', k, o.choice === k, esc(d[k].t) + ' <small>(' + gcOpening.fxText(d[k].fx) + ')</small>', d[k].fx.cash < 0 && gcOpening.cash() < -d[k].fx.cash)).join('');
-    }
+    // v355: no moral choice here any more. It is asked after the task, when the person is standing in front of you (133-story-opening.js result()).
+    if (o.task != null) h += '<p style="opacity:.8">When the task is done you will meet them, and then you decide what to do.</p>';
     if (window.gcId && gcId) h += '<b>YOU ARE ' + esc(gcId.WANT[gcId.level()].name.toUpperCase()) + '. CHOOSE YOUR ROUTE</b>' + Object.keys(gcId.ROUTE).map(k => btn('route', k, P0.route === k, gcId.ROUTE[k].icon + ' ' + gcId.ROUTE[k].name + ' <small>' + esc(gcId.routeText ? gcId.routeText(k) : gcId.ROUTE[k].t) + '</small>')).join('');
     box.innerHTML = h;
     box.querySelectorAll('button.pk').forEach(b => b.onclick = () => {

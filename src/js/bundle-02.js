@@ -510,6 +510,10 @@ F.push(['towcall','World','Tow Truck Hero','road_tows',[1,5,15],0,0,'n','Call a 
 F.push(['handset','World','Your Way','ctl_changed',[1,5],0,0,'n','Change your control layout or button size {} times']);
 F.push(['gasrepay','World','Make It Right','gas_repaid',[1,5,15],0,0,'n','Insist on repaying a stranger who helped you {} times']);
 F.push(['homestart','World','There\'s No Place Like Home','home_starts',[1,10,50],0,0,'n','Start your game by teleporting home {} times']);
+F.push(['opengames','World','First Night Skills','opening_games',[1,5,20],0,0,'n','Finish {} first-night tasks with their own minigame']);
+F.push(['newlook','World','New Look','new_look',[1,5,15],0,0,'n','Change your look to cool the heat {} times']);
+F.push(['comeback','World','They Remember','come_back_texts',[1,3,10],0,0,'n','Hear back from {} people you saved']);
+F.push(['laylow','World','Lie Low','lay_low',[1,5,20],0,0,'n','Cool the heat by lying low {} times']);
 F.push(['fender','World','Fender Bender','cars_hit',[1,10,50],0,0,'n','Bump into {} cars']);
 F.push(['cleandrive','World','Clean Driver','clean_km',[3,10,30],0,0,'n','Drive {} km in one session without breaking the law']);
 

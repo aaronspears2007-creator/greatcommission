@@ -211,11 +211,11 @@
   if (gs()) gs().addAct(() => {
     const o = O(); if (!story() || o.stage !== 'go' || o.brief || !o.ll || !gs().foot() || gs().jailed() || window.HIN) return null;
     const d = defOf(o); if (!d) return null;
-    return gs().dist(gs().me(), pxl(o.ll)) < 10 ? { label: d.task, secs: 1, run: () => gcWatched(d.task, d.secs, () => { if (o.stage === 'go') result(o, d) }) } : null;
+    return gs().dist(gs().me(), pxl(o.ll)) < 10 ? { label: d.task, secs: 1, run: () => (window.gcOpenTask || gcWatched)(d.task, d.secs, () => { if (o.stage === 'go') result(o, d) }) } : null;
   });
   function result(o, d) {
     sfx('ding'); ae('stat', 'opening_task', 1);
-    if (d[o.choice]) { sy(d.res); setTimeout(() => choose(o, d, o.choice), 2500); return }   // v292: already decided in the briefing
+    if (d[o.choice]) { sy(d.res); setTimeout(() => choose(o, d, o.choice), 2500); return }   // v292: decided in the briefing. Since v355 the briefing no longer asks, so this only runs for a story saved before v355; everyone else gets the question below
     const opt = (k, x) => [x.t + ' (' + fxText(x.fx) + ')', () => choose(o, d, k)];
     G().modal(paperCard(d, '<p style="margin:0 0 10px">' + d.res + '</p><p style="margin:0;opacity:.8"><b>What do you do?</b></p>'), [opt('A', d.A), opt('B', d.B)]);
   }

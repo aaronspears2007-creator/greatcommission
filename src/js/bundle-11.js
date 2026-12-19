@@ -812,12 +812,7 @@ window.gcPhoneMsg=(from,text,key,act)=>{try{const d=ld();if(key){if(d.seen[key])
 // ---- automatic texts
 function autoMsgs(){try{
  if(typeof paused!=='undefined'&&paused)return;const d=ld();
- if(!d.seen.welcome)gcPhoneMsg('Mission Desk','Welcome to your phone. Texts from the mission desk and from people you help show up here. Tap an icon to open maps, the calendar, your prayer list and more.','welcome');
- if(typeof gcDailyId==='function'&&typeof missionTypes!=='undefined'){
-  const dm=missionTypes.find(m=>m.id===gcDailyId()),k='daily-'+gcDayKey();
-  if(dm&&!d.seen[k])gcPhoneMsg('Mission Desk','Today’s starred assignment: '+dm.name+'. Finish all three of today’s assignments for a bonus.',k,'mission');
-  if(typeof gcWeeklyId==='function'&&typeof gcWeekKey==='function'){const wm=missionTypes.find(m=>m.id===gcWeeklyId()),wk='weekly-'+gcWeekKey(0);
-   if(wm&&!d.seen[wk])gcPhoneMsg('Mission Desk','This week’s starred mission: '+wm.name+'. Keep your weekly streak going.',wk,'mission')}}
+ if(!d.seen.welcome)gcPhoneMsg('Your phone','Welcome to your phone. Texts from people you help show up here. Tap an icon to open maps, your ID card, your notes and more.','welcome');
  }catch(e){}}
 setInterval(autoMsgs,8000);setTimeout(autoMsgs,3000);setInterval(paintBtn,5000);setTimeout(paintBtn,1500);
 

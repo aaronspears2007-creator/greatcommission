@@ -328,7 +328,7 @@ const pend=e=>{ptr.delete(e.pointerId);pdist=0};pmc.addEventListener('pointerup'
 pmc.addEventListener('wheel',e=>{e.preventDefault();const t=performance.now();if(t-wt>120){wt=t;pzoom(e.deltaY<0?1:-1)}},{passive:false});
 function openTp(){const ll=toLL(P.position.x,P.position.z);pv={lat:ll[0],lon:ll[1],z:11};paused=true;ov.style.display='flex';$('res').innerHTML='';requestAnimationFrame(pdraw)}
 function hideTp(){ov.style.display='none';paused=false;jx=jz=0}
-$('tp').onclick=openTp;$('qx').onclick=hideTp;$('zi').onclick=()=>pzoom(1);$('zo').onclick=()=>pzoom(-1);$('pg').onclick=()=>teleport(pv.lat,pv.lon);
+$('tp').onclick=()=>{};$('qx').onclick=hideTp;$('zi').onclick=()=>pzoom(1);$('zo').onclick=()=>pzoom(-1);$('pg').onclick=()=>teleport(pv.lat,pv.lon);
 addEventListener('resize',()=>{if(ov.style.display==='flex')pdraw()});
 async function doSearch(){const v=$('q').value.trim(),R_=$('res');if(!v)return;const m=v.match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/);if(m){const a=+m[1],b=+m[2];if(Math.abs(a)>90||Math.abs(b)>180){R_.textContent='Latitude must be -90..90 and longitude -180..180';return}teleport(a,b);return}
 R_.textContent='Searching...';
@@ -446,6 +446,8 @@ $('wxSlider').oninput=e=>{tod=parseFloat(e.target.value);if(window.gcSim)gcSim()
 // ================= NATURAL DISASTERS (rare: roughly one every 20-50 min of play; synced over multiplayer) =================
 WX.blizzard={cloud:1,rain:0,snow:1,fog:.8,storm:0,n:'Blizzard'};
 let disOn=true,disNext=600+Math.random()*1200,dis=null,disSlow=1,disSeen=[],disRemoteT=0;
+const DIS_RANDOM=false;   // v363: natural disasters no longer start on their own. The mechanics stay: a goal starts one with gcDisaster.start('quake'|'tornado'|'fire'|'blizzard')
+window.gcDisaster={start:t=>disStart(t),active:()=>!!dis,types:['quake','tornado','fire','blizzard']};
 try{if(localStorage.getItem('gcDis')==='off')disOn=false}catch(e){}
 const tnM=new THREE.MeshBasicMaterial({color:0x6b7078,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}),dbM=new THREE.MeshLambertMaterial({color:0x5a4a3a}),DN={quake:'earthquake',tornado:'tornado',fire:'wildfire',blizzard:'blizzard'},DR={quake:12000,blizzard:25000,tornado:3000,fire:3000};
 const disRng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -472,7 +474,7 @@ function disRemote(p){if(!disOn||!p||p.from===MP_ID||typeof p.eid!=='string'||di
  if(disStart(null,{eid:p.eid,type:p.type,seed,lat,lon,el:+p.el||0})){disSeen.push(p.eid);if(disSeen.length>30)disSeen.shift();disRemoteT=n;try{achEvent('stat','dis_shared',1)}catch(e){}}}
 function disEnd(){const d=dis;if(d.g){sc.remove(d.g);d.g.traverse(o=>{if(o.geometry&&o.geometry!==fxG)o.geometry.dispose()})}disSlow=1;if(d.wx){if(d.prev.a)wxNext=0;else wxKey=d.prev.k}dis=null;disNext=1200+Math.random()*1800;say('The '+DN[d.type]+' has passed')}
 function disTick(dt){if(paused||over)return;
- if(!dis){if(disOn&&(disNext-=dt)<=0){if(window.gcEvents&&!gcEvents.can('disaster')){disNext=150+Math.random()*150;return}const cold=Math.abs(toLL(P.position.x,P.position.z)[0])>40;if(drv&&drv.t==='plane'&&agl(drv)>1.5){disNext=60;return}const bag=cold?['quake','blizzard','blizzard']:['quake','tornado','tornado','fire','fire'];if(disStart(bag[Math.floor(Math.random()*bag.length)])&&window.gcEvents)gcEvents.used('disaster')}return}
+ if(!dis){if(DIS_RANDOM&&disOn&&(disNext-=dt)<=0){if(window.gcEvents&&!gcEvents.can('disaster')){disNext=150+Math.random()*150;return}const cold=Math.abs(toLL(P.position.x,P.position.z)[0])>40;if(drv&&drv.t==='plane'&&agl(drv)>1.5){disNext=60;return}const bag=cold?['quake','blizzard','blizzard']:['quake','tornado','tornado','fire','fire'];if(disStart(bag[Math.floor(Math.random()*bag.length)])&&window.gcEvents)gcEvents.used('disaster')}return}
  const d=dis,px=P.position.x,pz=P.position.z,AX=lx(d.lon),AZ=lz(d.lat),ad=Math.hypot(px-AX,pz-AZ),k=Math.max(0,Math.min(1,d.t/3,(d.dur-d.t)/3));d.t+=dt;if(d.t>d.dur||ad>d.R*1.5){disEnd();return}
  if(d.type==='quake'){const inf=Math.max(0,Math.min(1,1.3-ad/d.R));shake=Math.max(shake,.32*k*inf*(.7+.3*Math.sin(d.t*3)));if(inf>.1&&(d.fx-=dt)<=0){d.fx=.12;const a=Math.random()*6.283,r=3+Math.random()*25;puff(px+Math.cos(a)*r,0,pz+Math.sin(a)*r,Math.cos(a)*1.5,3+Math.random()*3,Math.sin(a)*1.5,1.6,.8+Math.random(),0x8a7d6a,2.5)}}
  else if(d.type==='tornado'){d.x=AX+d.ox+d.vx*d.t+2/.7*(1-Math.cos(.7*d.t));d.z=AZ+d.oz+d.vz*d.t+4*Math.sin(.5*d.t);d.g.position.set(d.x,gH(d.x,d.z),d.z);d.cy.forEach(m=>m.rotation.y+=m.userData.s*dt);

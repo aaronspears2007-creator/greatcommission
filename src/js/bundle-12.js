@@ -455,8 +455,8 @@ function paint(){if(fb)fb.textContent='\uD83C\uDFB2 Random events: '+LBL[mode];i
  const t=document.querySelector('[data-d=toggle]');if(t&&mode==='off')t.title='Random events are off, so no disasters start on their own'}
 if(wg){
  const g=document.createElement('div');g.className='mg';g.innerHTML='<button class="mh" type="button">\uD83C\uDFB2 Random Events</button><div class="pg"></div>';const pg=g.querySelector('.pg');
- fb=document.createElement('button');fb.type='button';fb.setAttribute('data-a','evfreq');fb.onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%3];try{localStorage.setItem('gc_evfreq',mode)}catch(e){}paint();sy(mode==='off'?'Random events are off: no disasters, stranded drivers, hitchhikers or breakdowns.':mode==='rare'?'Random events are RARE: only a few in a session.':'Random events are NORMAL: a few more, but still spaced out.')};
- sb=document.createElement('button');sb.type='button';sb.setAttribute('data-a','evstat');sb.onclick=()=>sy('Random events cover natural disasters, stranded drivers, hitchhikers and breakdowns on your own vehicle. Counts reset each time you open the game.');
+ fb=document.createElement('button');fb.type='button';fb.setAttribute('data-a','evfreq');fb.onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%3];try{localStorage.setItem('gc_evfreq',mode)}catch(e){}paint();sy(mode==='off'?'Random events are off: no stranded drivers, hitchhikers or breakdowns.':mode==='rare'?'Random events are RARE: only a few in a session.':'Random events are NORMAL: a few more, but still spaced out.')};
+ sb=document.createElement('button');sb.type='button';sb.setAttribute('data-a','evstat');sb.onclick=()=>sy('Random events cover stranded drivers, hitchhikers and breakdowns on your own vehicle. Natural disasters only happen when a goal starts one. Counts reset each time you open the game.');
  pg.appendChild(fb);pg.appendChild(sb);
  // the old disaster buttons live here now (moved, not copied, so they keep working)
  document.querySelectorAll('[data-d]').forEach(b=>pg.appendChild(b));

@@ -659,7 +659,7 @@ function render(){const sc_=pop.querySelector('.popCard').scrollTop;let h='<div 
   +(c.vis.length?'<br><span style="font-size:12px">Expected visitors: '+c.vis.map(v=>v.n+(v.t?' (visit '+v.t+')':'')).join(', ')+'</span>':'')
   +(c.self?'<div class="cph">STATUS</div><span class="ok">Self-sufficient \u2014 it pays its own way and shares surplus with you.</span>':'<div class="cph">SELF-SUFFICIENCY</div><span style="font-size:12px"><span class="'+(c.pastor?'ok':'no')+'">pastor</span> \u00b7 <span class="'+(c.members>=SELF_M?'ok':'no')+'">'+SELF_M+'+ members ('+c.members+')</span> \u00b7 <span class="'+(c.h>=55?'ok':'no')+'">health 55%+</span> \u00b7 <span class="'+(eo>=e?'ok':'no')+'">offering \u2265 bills</span> \u00b7 surplus Sundays in a row <b>'+c.sur+'/'+SELF_W+'</b> <span style="opacity:.7">(Sundays where you cover bills do not count)</span></span>')
   +(c.log.length?'<div class="cph">CHURCH LOG</div>'+c.log.slice(0,6).map(l=>'<div class="cpl">'+l+'</div>').join(''):'')
-  +'<div class="pg" style="margin-top:8px"><button data-a="g25" data-id="'+c.id+'">Give $25</button><button data-a="g100" data-id="'+c.id+'">Give $100</button>'+(c.vol?'<button data-a="app" data-id="'+c.id+'">Appoint '+c.vol+'</button>':'')+'<button data-a="auto" data-id="'+c.id+'">Auto-cover bills: '+(c.auto?'ON':'OFF')+'</button><button data-a="visit" data-id="'+c.id+'">Visit</button></div></div>'}
+  +'<div class="pg" style="margin-top:8px"><button data-a="g25" data-id="'+c.id+'">Give $25</button><button data-a="g100" data-id="'+c.id+'">Give $100</button>'+(c.vol?'<button data-a="app" data-id="'+c.id+'">Appoint '+c.vol+'</button>':'')+'<button data-a="auto" data-id="'+c.id+'">Auto-cover bills: '+(c.auto?'ON':'OFF')+'</button><button data-a="visit" data-id="'+c.id+'">Guide me</button></div></div>'}
  const price=CL.length?COST:0;h+='<button id="cpPlant" data-a="plant">\u26ea Plant a church here \u2014 '+(price?'$'+price:'free')+(CL.length>=slots()?' (locked: grow one to self-sufficiency)':'')+'</button>';$('cpBody').innerHTML=h;pop.querySelector('.popCard').scrollTop=sc_}
 function open(){pop.style.display='flex';render();uiT=1}
 pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')){close();return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=CL.find(x=>x.id===b.dataset.id);
@@ -667,7 +667,7 @@ pop.addEventListener('click',e=>{if(e.target===pop||e.target.closest('[data-x]')
  if(a==='g25'||a==='g100'){const n=a==='g25'?25:100;if(funds()<n)say('Not enough money in your wallet');else{addF(-n);c.treasury+=n;ae('stat','cp_give',n);save()}}
  else if(a==='app'&&c.vol){c.pastor=c.vol;c.vol=null;c.h=Math.min(100,c.h+5);ae('stat','cp_pastor',1);banner('PASTOR APPOINTED','Pastor '+c.pastor+' now leads '+c.name+' \u2014 offerings grow, but his stipend costs $55 a week',6000);c.log.unshift('Pastor '+c.pastor+' was appointed.');save()}
  else if(a==='auto'){c.auto=!c.auto;save()}
- else if(a==='visit'){close();teleport(c.lat,c.lon)}
+ else if(a==='visit'){close();if(window.gcGpsTo)gcGpsTo(c.lat,c.lon,c.name)}
  render()});
 addEventListener('keydown',e=>{if(e.code==='Escape')close()});
 const btn=document.createElement('button');btn.id='cpBtn';btn.style.cssText='display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);z-index:6;background:#7a5a1e;color:#fff;border:2px solid #fff;border-radius:9px;padding:12px 14px;font-weight:800';document.getElementById('actStack').appendChild(btn);
@@ -725,11 +725,11 @@ const saveSpots=()=>{try{localStorage.setItem(spKey||skey(),JSON.stringify(spots
 window.gcSave=()=>{syncSpots();if(spots.length>=20){say('Saved spots are full (20) — delete one first');return}const c=here(),nm=(typeof placeName==='string'&&placeName&&placeName!=='...'?placeName:'Spot '+(spots.length+1)).slice(0,40);spots.push({n:nm,la:c[0],lo:c[1]});saveSpots();try{achEvent('stat','spots',1)}catch(e){}say('Saved: '+nm)};
 const pop=document.createElement('div');pop.className='pop';pop.id='spotPop';pop.innerHTML='<div class="popCard"><h2>📌 Saved Spots <button class="x" data-x>Close</button></h2><div id="spotBody"></div></div>';document.body.appendChild(pop);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function renderSpots(){syncSpots();gE('spotBody').innerHTML=spots.length?spots.map((s,i)=>'<div style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(s.n)+'</span><button class="x" data-go="'+i+'">Go</button><button class="x" data-cp="'+i+'">Link</button><button class="x" data-del="'+i+'">✕</button></div>').join(''):'<p style="font-size:13px;opacity:.85">No saved spots yet. Use "Save this spot" in the Actions menu.</p>'}
+function renderSpots(){syncSpots();gE('spotBody').innerHTML=spots.length?spots.map((s,i)=>'<div style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(s.n)+'</span><button class="x" data-go="'+i+'">Guide</button><button class="x" data-cp="'+i+'">Link</button><button class="x" data-del="'+i+'">✕</button></div>').join(''):'<p style="font-size:13px;opacity:.85">No saved spots yet. Use "Save this spot" in the Actions menu.</p>'}
 window.gcSpots=()=>{renderSpots();pop.style.display='flex'};
 pop.addEventListener('click',e=>{const t=e.target;if(t===pop||t.hasAttribute('data-x')){pop.style.display='none';return}
  const g=t.dataset.go,c=t.dataset.cp,d=t.dataset.del;
- if(g!==undefined&&spots[g]){pop.style.display='none';teleport(spots[g].la,spots[g].lo)}
+ if(g!==undefined&&spots[g]){pop.style.display='none';if(window.gcGpsTo)gcGpsTo(spots[g].la,spots[g].lo,spots[g].n)}
  else if(c!==undefined&&spots[c])copy(link(spots[c].la,spots[c].lo));
  else if(d!==undefined){spots.splice(+d,1);saveSpots();renderSpots()}});
 // shared link on the start screen

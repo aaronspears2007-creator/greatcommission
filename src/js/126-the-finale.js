@@ -9,7 +9,7 @@
 // 3. Endings (all hopeful): FULL SIGNAL (every relay held), FLICKERS (some went dark), LAST LIGHT (one held). Each has an epilogue about a family that heard the chosen passage.
 //    Pay $200 / $100 / $50, plus 2 believers per held relay. Then you may start a new story (a newly dealt person) or keep playing as you are. Relays and Voices of the old story are cleared.
 // Phone friendly: one thin chip ("2/2 lit 1:12"), a small sign over each mast (📡 holding, 🚐 van close, 🌑 dark), one timing button near a mast. Nothing else on screen.
-// Saved: gc_story_<id>.rly.ends = [{ending, held, total, passage, voices, ts}] and .rly.stories. The running night is not saved (a reload restarts it).
+// Saved: gc_story_<id>.rly.ends = [{ending, held, total, passage, voices, ts, who, job, back}] and .rly.stories. The running night is not saved (a reload restarts it).
 // Stats: stories_done, ending_full, ending_flick, ending_last, relays_held, passages_aired, false_signals; max endings_seen (3 kinds). Test hooks: gcFinale.start(i), gcFinale.skip(secs), gcFinale.state().
 // Needs 115 (gcStory), 117 (gcStorySpot), 122 (gcRelay with lit and clearLit), 121 (gcPerson, optional).
 (() => {
@@ -94,7 +94,7 @@
     const voices = R.done.map(d => d.voice).filter(Boolean);
     try { window.gcReel && (gcReel.add(E.icon, E.name, held + ' of ' + total + ' relays held. ' + pas.ref + ': ' + pas.epi), gcReel.end()) } catch (e) {}
     const stillHeld = (s.held || []).map(h => h.name);
-    R.ends = R.ends || []; R.ends.push({ ending: kind, held, total, passage: pas.id, voices, ts: Date.now() }); R.stories = (R.stories || 0) + 1;
+    R.ends = R.ends || []; R.ends.push({ ending: kind, held, total, passage: pas.id, voices, ts: Date.now(), who: (s.person && s.person.name) || '', job: (() => { try { const p = gcPerson.PEOPLE.find(x => x.id === s.person.id); return p ? p.job : '' } catch (e) { return '' } })() });   // v361: who, so 171-come-back.js can have them write later R.stories = (R.stories || 0) + 1;
     try { window.gcClock && gcClock.stop(true) } catch (e) {} ae('stat', 'stories_done', 1); ae('stat', 'ending_' + kind, 1); ae('stat', 'relays_held', held);
     try { const seen = JSON.parse(localStorage.getItem('gc_endings_seen') || '{}'); seen[kind] = 1; localStorage.setItem('gc_endings_seen', JSON.stringify(seen)); ae('max', 'endings_seen', Object.keys(seen).length) } catch (e) {}
     clearNight(); try { window.gcGoals && gcGoals.next() } catch (e) {} R.done = []; R.burned = []; R.promises = []; R.fall = 0; R.lastEnd = Date.now(); R.plan = null; try { RL().clearLit() } catch (e) {}

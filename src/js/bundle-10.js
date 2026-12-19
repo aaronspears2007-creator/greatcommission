@@ -700,7 +700,7 @@ const hav2=d=>{const p0=pos(),c=toLL(p0.x,p0.z);return hav(c[0],c[1],d.lat,d.lon
 const nearest=l=>l.reduce((b,x)=>(!b||dist(x)<dist(b))?x:b,null);
 // ---- guidance
 const hud=document.createElement('div');hud.id='gpsHud';hud.style.cssText='display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 46px);z-index:6;background:#101820e6;border:2px solid #2cf;border-radius:12px;padding:6px 10px;color:#fff;font:700 13px system-ui;align-items:center;gap:9px;max-width:min(360px,92vw)';
-hud.innerHTML='<svg id="gpsArr" width="38" height="38" viewBox="0 0 40 40" style="flex:none"><path d="M20 3 L34 35 L20 28 L6 35 Z" fill="#2cf" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div style="min-width:0;flex:1"><div id="gpsNm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="gpsDs" style="font-weight:600;font-size:12px;opacity:.9"></div></div><button id="gpsTv" style="display:none;padding:6px 8px;font-weight:800">Travel</button><button id="gpsFv" title="Save this place" style="padding:6px 8px;font-weight:800">⭐</button><button id="gpsX" style="padding:6px 9px;font-weight:800">✕</button>';
+hud.innerHTML='<svg id="gpsArr" width="38" height="38" viewBox="0 0 40 40" style="flex:none"><path d="M20 3 L34 35 L20 28 L6 35 Z" fill="#2cf" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div style="min-width:0;flex:1"><div id="gpsNm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="gpsDs" style="font-weight:600;font-size:12px;opacity:.9"></div></div><button id="gpsFv" title="Save this place" style="padding:6px 8px;font-weight:800">⭐</button><button id="gpsX" style="padding:6px 9px;font-weight:800">✕</button>';
 document.body.appendChild(hud);
 function makeBeam(){beam=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,90,10),new THREE.MeshBasicMaterial({color:0x33ccff,transparent:true,opacity:.4,depthWrite:false,fog:false}));sc.add(beam)}
 const DK=()=>'gc_gpsdest_'+uid();
@@ -710,7 +710,6 @@ function go(d,k,quiet){dest={lat:d.lat,lon:d.lon,name:d.name,r:KINDS[k].r,k};try
 setTimeout(()=>{try{if(dest)return;const v=JSON.parse(localStorage.getItem(DK()));if(v&&isFinite(v.lat)&&isFinite(v.lon)&&v.name&&KINDS[v.k]){go(v,v.k,true);sy('🧭 GPS picked up where you left off: '+v.name)}}catch(e){}},4000);
 hud.querySelector('#gpsX').onclick=()=>{stop();sy('GPS off')};
 hud.querySelector('#gpsFv').onclick=()=>{if(!dest)return;const a=favs();if(a.some(f=>Math.abs(f.lat-dest.lat)<1e-4&&Math.abs(f.lon-dest.lon)<1e-4)){sy('Already saved');return}if(a.length>=8){sy('You can save up to 8 places. Remove one in Phone > GPS.');return}a.push({lat:dest.lat,lon:dest.lon,name:dest.name});saveFavs(a);ae('stat','gps_fav',1);sy('⭐ Saved '+dest.name)};
-hud.querySelector('#gpsTv').onclick=()=>{if(!dest)return;if(true){const d=dest;try{teleport(d.lat,d.lon)}catch(e){}}};
 const d3=new THREE.Vector3();
 const compass=(dx,dz)=>['N','NE','E','SE','S','SW','W','NW'][Math.round((Math.atan2(dx,-dz)/RD+360)%360/45)%8]; // v155: which way, in plain words (north is up the map)
 setInterval(()=>{try{if(!dest){return}if(window.HIN){hud.style.display='none';return}hud.style.display='flex';const q=xz(dest),p=pos(),d=Math.hypot(q.x-p.x,q.z-p.z);
@@ -718,7 +717,7 @@ setInterval(()=>{try{if(!dest){return}if(window.HIN){hud.style.display='none';re
  cam.getWorldDirection(d3);const h=Math.atan2(d3.x,d3.z),dx=q.x-p.x,dz=q.z-p.z,f=dx*Math.sin(h)+dz*Math.cos(h),r=-dx*Math.cos(h)+dz*Math.sin(h),a=Math.atan2(r,f);
  const ar=$('gpsArr');if(ar)ar.style.transform='rotate('+a+'rad)';
  if(d<dest.r){const n=dest.name;stop();ae('stat','gps_arrive',1);try{banner('YOU HAVE ARRIVED',n,3500)}catch(e){}return}
- if((tk++%3)===0){$('gpsNm').textContent='🧭 '+dest.name;$('gpsDs').textContent=fmtD(d)+' '+compass(dx,dz)+' · '+eta(d);$('gpsTv').style.display=d>3000?'block':'none'}}catch(e){}},150);
+ if((tk++%3)===0){$('gpsNm').textContent='🧭 '+dest.name;$('gpsDs').textContent=fmtD(d)+' '+compass(dx,dz)+' · '+eta(d);}}catch(e){}},150);
 window.gcGpsXZ=()=>dest&&!window.HIN?xz(dest):null;
 // ---- panel
 const pop=document.createElement('div');pop.id='gpsPop';pop.className='pop';pop.innerHTML='<div class="popCard" style="width:min(420px,100%)"><h2>🧭 GPS <button class="x" data-x>Close</button></h2><div id="gpsBody"></div></div>';document.body.appendChild(pop);
